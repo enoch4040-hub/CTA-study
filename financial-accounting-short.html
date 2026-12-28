@@ -101,8 +101,9 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   .card{scroll-margin-top:10px}
   .flt{flex-wrap:wrap}
   .fbtns{flex:1 1 100%;gap:4px}
-  .fbtns button{font-size:11px;padding:4px 7px;letter-spacing:-.02em}
+  .fbtns button{font-size:11px;padding:4px 6px;letter-spacing:-.02em}
   .fbtns button small{font-size:9.5px}
+  .fl-long{display:none}
   #q{flex:1 1 100%}
   .meta .hint{display:none}
   .tacc{grid-template-columns:minmax(0,1fr) 4px minmax(0,1fr);column-gap:5px}
@@ -131,7 +132,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <body>
 <header id="top">
 <div class="bar"><div><b class="tt">⚡ 재무회계 축약본</b><span class="sub">시험 직전 10분 컷 · 전 26장 · WBT 3요소 43장면</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="등식·비교·함정 답을 가려 1탭 인출 점검">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄 / PDF">🖨️ 인쇄/PDF</button></div></div>
-<div class="flt"><div class="fbtns" role="tablist" aria-label="출제비중 필터"><button type="button" data-f="all" class="on">전체 <small>(26장)</small></button><button type="button" data-f="s1a">1차 ★★★ 최빈출 <small>(2)</small></button><button type="button" data-f="s1b">1차 ★★↑ 빈출 <small>(10)</small></button><button type="button" data-f="s2a">2차 ★★★ <small>(3)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 감모 · 사할차)" autocomplete="off" aria-label="빠른 검색"></div>
+<div class="flt"><div class="fbtns" role="tablist" aria-label="출제비중 필터"><button type="button" data-f="all" class="on">전체 <small>(26장)</small></button><button type="button" data-f="s1a" title="1차 ★★★ 최빈출">1차 ★★★<span class="fl-long"> 최빈출</span> <small>(2)</small></button><button type="button" data-f="s1b" title="1차 ★★↑ 빈출">1차 ★★↑<span class="fl-long"> 빈출</span> <small>(10)</small></button><button type="button" data-f="s2a" title="2차 ★★★">2차 ★★★ <small>(3)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 감모 · 사할차)" autocomplete="off" aria-label="빠른 검색"></div>
 <div class="meta"><span id="cnt">26장 표시</span><span id="prog">복습 0/26</span><span class="hint">비중 칩 = <b>00 맥 › W</b> 공식 APL (새로 세지 않음) · 불꽃/별 임의 배지 없음</span></div>
 </header>
 <main>
