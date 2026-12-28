@@ -34,7 +34,7 @@ button{font-family:inherit}
 .meta b{color:var(--ink)}
 #resultMeta{color:var(--blue)}
 main{max-width:980px;margin:0 auto;padding:8px 10px 90px}
-.sec{margin-top:14px}
+.sec{margin-top:14px;scroll-margin-top:108px}
 .sec-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 2px 5px}
 .sec-h h2{margin:0;font:900 17px/1.25 -apple-system,"Noto Sans KR",sans-serif;letter-spacing:-.01em}
 .sec-s{font:700 11.5px/1.4 -apple-system,"Noto Sans KR",sans-serif;color:var(--sub);flex:1 1 160px}
@@ -78,6 +78,7 @@ main{max-width:980px;margin:0 auto;padding:8px 10px 90px}
 .tp.open .tpt{color:var(--pc)}
 .tchev{flex:none;color:var(--pc);font-size:11px;opacity:.75;margin-top:1px;transition:transform .15s;display:inline-block}
 .tp-desc{margin-top:5px;padding-top:5px;border-top:1px dashed #DDD8CC;font:600 12.5px/1.68 -apple-system,"Noto Sans KR",sans-serif;color:#374151;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.tp:not(.open) .tp-desc{display:none}
 .tp-chips{display:none;flex-wrap:wrap;gap:3px;margin-top:5px}
 .tp.open .tp-chips{display:flex}
 .tp-chips .chip{font-size:10px;padding:1.5px 6px}
@@ -163,7 +164,7 @@ body.hideans #secSongs .ans{filter:none}
   .chips{padding-left:4px}
   .tg{grid-template-columns:1fr}
   .tp{scroll-margin-top:10px}
-  .ch,.part,.tgroup,.song,.trap{scroll-margin-top:10px}
+  .ch,.part,.tgroup,.song,.trap,.sec{scroll-margin-top:10px}
   .pcount{font-size:10px}
   .fbtns button{font-size:11.5px;padding:4px 8px}
   #q{flex:1 1 100%}
@@ -466,7 +467,7 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
       <span class="sec-s">2022~2026 5개년 200문항 반영 · 장면형 · 곡을 열고 가사 / Style / Exclude 원클릭 복사</span>
     </div>
     <div class="suno-set">
-      <p class="snote">재정학은 1\~20번이 조세론, 21\~40번이 후생·공공재·분배·지출로 5개년 내내 고정이라, 가사를 시험지 순서대로 열다섯 곡으로 나눴어요. 곡마다 아래 Style과 Exclude를 그대로 붙여넣으면 됩니다.</p>
+      <p class="snote">재정학은 1~20번이 조세론, 21~40번이 후생·공공재·분배·지출로 5개년 내내 고정이라, 가사를 시험지 순서대로 열다섯 곡으로 나눴어요. 곡마다 아래 Style과 Exclude를 그대로 붙여넣으면 됩니다.</p>
       <div class="srow"><b>Style<small>15곡 공통</small></b><button class="cp" type="button" data-copy="style">Style 복사</button></div>
       <div class="stxt" id="gStyle">Japanese indie rock, emotional J-rock, clean electric guitar arpeggios, melodic bass, live drums, soft piano, airy clear female vocals, bittersweet nostalgic mood, mid-tempo 100 BPM, clear Korean diction, every word clearly audible, vocals upfront in the mix, unhurried phrasing, different rhythm feel for each section, Korean lyrics</div>
       <div class="srow"><b>Exclude<small>15곡 공통</small></b><button class="cp" type="button" data-copy="exclude">Exclude 복사</button></div>
@@ -2025,12 +2026,11 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
   var secTraps = document.getElementById('secTraps');
   var secSongs = document.getElementById('secSongs');
   var secFoot = document.getElementById('secFoot');
-  var parts = $$('.part');
-  var chs = $$('.ch[data-ch]');
-  var tps = $$('.tp');
-  var groups = $$('.tgroup');
-  var traps = $$('.trap');
-  var songs = $$('.song');
+  var parts = $$('section.part');
+  var chs = $$('div.ch[data-ch]');
+  var tps = $$('div.tp');
+  var groups = $$('div.tgroup');
+  var songs = $$('div.song');
   var viewBtns = $$('#viewBtns button[data-view]');
   var qInput = document.getElementById('q');
   var resultMeta = document.getElementById('resultMeta');
@@ -2043,12 +2043,12 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
   var partsData = {};
   parts.forEach(function(p){
     var pd = { el: p, chapters: [] };
-    $$('.ch[data-ch]', p).forEach(function(chEl){
+    $$('div.ch[data-ch]', p).forEach(function(chEl){
       var cid = chEl.dataset.ch;
       var lbl = ((chEl.dataset.cno || '') + ' ' + (chEl.dataset.cname || '')).trim();
       CH_LABEL[cid] = lbl;
       var cd = { el: chEl, id: cid, labelText: nm(lbl), topics: [] };
-      $$('.tp', chEl).forEach(function(tpEl){
+      $$('div.tp', chEl).forEach(function(tpEl){
         var t = tpEl.querySelector('.tpt').textContent + ' ' + tpEl.querySelector('.tp-desc').textContent;
         cd.topics.push({ el: tpEl, text: nm(t) });
       });
@@ -2062,7 +2062,7 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     var songEl = document.getElementById('song-' + g.dataset.song);
     var songTitle = songEl ? songEl.querySelector('.stitle').textContent : '';
     var gd = { el: g, traps: [] };
-    $$('.trap', g).forEach(function(trEl){
+    $$('div.trap', g).forEach(function(trEl){
       var lines = trEl.querySelector('.trap-lines').textContent;
       var chsIn = (trEl.dataset.chs || '').split(',').filter(Boolean).map(function(c){ return CH_LABEL[c] || c; }).join(' ');
       gd.traps.push({
@@ -2177,9 +2177,13 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
 
     if (searching) {
       var total = nTp + nTrap + nSong;
+      var bits = [];
+      if (isAll || isPart) bits.push('토픽 <b>' + nTp + '</b>');
+      if (isAll || isTraps) bits.push('함정 <b>' + nTrap + '</b>');
+      if (isAll || isSongs) bits.push('가사 <b>' + nSong + '</b>');
       resultMeta.innerHTML = total === 0
         ? '검색 결과 없음'
-        : '검색: 토픽 <b>' + nTp + '</b> · 함정 <b>' + nTrap + '</b> · 가사 <b>' + nSong + '</b>';
+        : '검색: ' + bits.join(' · ');
     } else {
       resultMeta.textContent = '';
     }
