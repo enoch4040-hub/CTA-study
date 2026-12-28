@@ -271,7 +271,7 @@ body.sk .pt.g,body.sk .ky,body.sk .xx,body.sk details.rec,body.sk .skh,body.sk .
 .mv-cap{font-weight:800;font-size:clamp(16px,4.4vw,21px);line-height:1.42;color:#fff;word-break:keep-all;text-wrap:balance;letter-spacing:-.01em}
 .mv-cap.sm{font-size:clamp(14.5px,4vw,18.5px)}
 .mv-role{display:inline-block;font-size:10.5px;font-weight:800;color:#111;background:#ffd60a;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:3px;letter-spacing:0}
-.mv-cases{display:none;align-items:center;gap:5px;margin-top:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch;text-align:left}
+.mv-cases{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 5px;margin-top:5px;max-height:74px;overflow-y:auto;padding:2px 4px;text-align:center}
 .mv-cases.on{display:flex}
 .mv-cases::-webkit-scrollbar{display:none}
 .mv-clbl{flex:none;font-size:11px;font-weight:800;color:#cfd6e6}
@@ -1604,7 +1604,7 @@ function mvStage(id,k){
 function mvCases(id){
   const box=$('.mv-cases',mvOv); box.textContent='';
   const chips=$$('.v-cases .vc-chip',mvSec(id));
-  if(!chips.length){box.classList.remove('on');return}
+  if(!chips.length){box.append(el('span','mv-clbl','⚖️ 판례 없음 (조문 중심)'));box.classList.add('on');return}
   box.append(el('span','mv-clbl','⚖️ 판례'));
   chips.forEach(a=>{
     const cls=a.classList.contains('eb')?' eb':(a.classList.contains('imp')?' imp':'');
@@ -1799,5 +1799,43 @@ addEventListener('resize',()=>{ if(!mvOv.hidden)mvFit(); });
 D.addEventListener('visibilitychange',()=>{ if(D.hidden&&!mvOv.hidden&&!mv.paused){ const e=$('.mv-end',mvOv); if(e&&e.hidden)mvPause(); } });
 /* ── 시작 ── */
 paint();prog();show(fromHash(),{back:1,top:1});$$('.v-reel').forEach(r=>r._reset());
+})();
+
+/* 2026-12-28: 기존 '▶ 영상 복기'(#ci) 안에도 현재 문제 판례번호 함께 표시 */
+(()=>{
+  const ciEl=document.getElementById('ci');
+  if(!ciEl)return;
+  let lastCiId='';
+  function syncCiCases(){
+    if(ciEl.hidden)return;
+    const ttl=ciEl.querySelector('h2,b,.ci-t,.ttl')||ciEl;
+    const txt=(ciEl.getAttribute('data-id')||'')||lastCiId;
+    if(!txt)return;
+    const sec=document.getElementById(txt);
+    if(!sec)return;
+    const chips=[...sec.querySelectorAll('.v-cases .vc-chip')];
+    let bar=ciEl.querySelector('.ci-cases');
+    if(!bar){
+      bar=document.createElement('div');
+      bar.className='mv-cases on ci-cases';
+      bar.style.cssText='position:relative;z-index:2;max-width:720px;margin:6px auto 0;padding:4px 8px;';
+      const cap=ciEl.querySelector('.ci-cap,.cap,.c-sub,.sub');
+      if(cap&&cap.parentNode)cap.parentNode.insertBefore(bar,cap.nextSibling);
+      else ciEl.appendChild(bar);
+    }
+    bar.textContent='';
+    const lbl=document.createElement('span');lbl.className='mv-clbl';
+    lbl.textContent=chips.length?'⚖️ 판례':'⚖️ 판례 없음 (조문 중심)';
+    bar.appendChild(lbl);
+    chips.forEach(a=>{
+      const cls=a.classList.contains('eb')?' eb':(a.classList.contains('imp')?' imp':'');
+      const sp=document.createElement('span');sp.className='mv-chip'+cls;
+      sp.innerHTML=a.innerHTML;bar.appendChild(sp);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target&&e.target.closest&&e.target.closest('.v-play');
+    if(b&&b.dataset&&b.dataset.id){lastCiId=b.dataset.id;setTimeout(syncCiCases,60);setTimeout(syncCiCases,300);}
+  },true);
 })();
 </script></body></html>
