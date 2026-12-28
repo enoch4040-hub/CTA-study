@@ -2522,7 +2522,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -4440,7 +4440,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -6274,7 +6274,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -8164,7 +8164,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -9992,7 +9992,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -12214,7 +12214,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -14589,7 +14589,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -16377,7 +16377,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -18266,7 +18266,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -20122,7 +20122,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -22388,7 +22388,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -24217,7 +24217,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -26110,7 +26110,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -28168,7 +28168,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -30650,7 +30650,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -33296,7 +33296,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -35357,7 +35357,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -37275,7 +37275,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -39206,7 +39206,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -41400,7 +41400,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -43371,7 +43371,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -45249,7 +45249,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -47377,7 +47377,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -49193,7 +49193,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -51278,7 +51278,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -53617,7 +53617,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
@@ -55604,7 +55604,7 @@ function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
 let auto=false,at=0,hold=0;
 function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
 function autoRun(from){if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
- if(VEIL&&sc.o.q&&!sc._rev){raf=0;run=null;camOff();at=0;base(sc,0.05);mark();autoOff();return}// 2026-12-28: 미공개 '먼저 풀어 보기' 슬라이드 — 쭉 보기가 풀이(f0)를 몰래 재생하지 않고 문제 화면에서 멈춘다
+ if(VEIL&&sc.o.q&&!sc._rev){sc._rev=1;mark();}// 2026-12-28 fix: '쭉 보기' 클릭/진행 시 멈추거나 안 눌리지 않도록 풀이 공개 후 정상 재생
  if(from>=b){autoNext();return}
  const step=now=>{if(last!=null)t+=(now-last)/1000*SPD;last=now;at=t;if(t>=b){raf=0;camOff();base(sc,b);autoNext();return}camStep(sc,t);base(sc,t);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function autoNext(){hold=setTimeout(()=>{hold=0;if(!auto)return;if(cur>=N-1){autoOff();return}go._a=1;go(cur+1);go._a=0;at=0;autoRun(0)},1500/SPD)}
