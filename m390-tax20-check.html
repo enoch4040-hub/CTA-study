@@ -13,9 +13,10 @@ fr.addEventListener('load',()=>{
       const el=d.getElementById('요약5');
       ww.scrollTo(0, el.getBoundingClientRect().top + ww.scrollY - 6);
     }else if(mode==='vcases'){
-      const b=d.querySelector('.v-cases .vc-allbtn');
+      const sec=d.querySelector('section.on')||d.getElementById((location.hash||'').slice(1));
+      const b=sec.querySelector('.vc-allbtn');
       if(b) b.click();
-      const vc=d.querySelector('.v-cases');
+      const vc=sec.querySelector('.v-cases');
       ww.scrollTo(0, vc.getBoundingClientRect().top + ww.scrollY - 6);
     }else if(mode==='movie'){
       const id=q.get('id')||'국기-2';
