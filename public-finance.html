@@ -175,12 +175,14 @@ body.hideans #secSongs .ans{filter:none}
 @media print{
   @page{margin:8mm}
   body{background:#fff;font-size:9.5pt}
-  #top,#copyModal,.sec-h button,#secFoot a,.btns,.chiprow,.chips,.done-btn,.chev,.trap-chs,.tp-chips,.suno-set{display:none!important}
+  #top,#copyModal,.sec-h button,#secFoot a,.btns,.chiprow,.chips,.done-btn,.chev,.tchev,.trap-chs,.tp-chips,.suno-set{display:none!important}
   main{max-width:none;padding:0}
   .sec{margin-top:8px}
   .part,.ch,.tp,.tgroup,.song,.qacc{border-color:#999;box-shadow:none}
   .part{break-inside:auto}
-  .ch,.tp,.trap,.qacc{break-inside:avoid}
+  .ch{break-inside:auto}
+  .tp,.trap,.qacc{break-inside:avoid}
+  .phead,.chd,.thead{break-after:avoid}
   .pbody,.chbody,.tbody,.sbody,.tp-desc,.qbody{display:block!important}
   .tg{grid-template-columns:1fr 1fr}
   .tp{background:#fff}
@@ -188,7 +190,7 @@ body.hideans #secSongs .ans{filter:none}
   .shead{break-after:avoid}
   .song{break-inside:auto}
   .song .slbl,.song .tiny{display:none!important}
-  pre.lyrics{max-height:none;overflow:visible;border:0;padding:0;background:#fff;font-size:8.6pt;line-height:1.5}
+  pre.lyrics{max-height:none;overflow:visible;border:0;padding:0;background:#fff;font-size:8.2pt;line-height:1.4}
   body.hideans .ans{filter:none!important}
   .banner{display:none!important}
   a{color:inherit;text-decoration:none}
