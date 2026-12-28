@@ -33,6 +33,17 @@ h3{font-size:14.5px;margin:14px 0 2px;color:#1F4E99}
 #top2{max-width:860px;margin:8px auto 0;padding:0 10px;display:flex;gap:7px;flex-wrap:wrap}#top2 span{background:#12151C;color:#FFD23F;font:800 13.5px sans-serif;border-radius:999px;padding:9px 14px;cursor:pointer}
 #fv{display:none;position:fixed;inset:0;z-index:60;background:#12151C}#fv iframe{border:0;width:100%;height:100%}
 /* 🗺️ 재무회계 큰 지도 (#fmap) — 5덩어리 T계정형 목차 */
+#fmap .fmap-leg{font:700 11px/1.45 -apple-system,"Noto Sans KR",sans-serif;color:#374151;background:#F3F1EA;border:1px solid #DDD8CC;border-radius:9px;padding:6px 9px;margin:0 0 8px}
+#fmap .fmap-leg .lg-s{color:#9A3412;font-weight:800}
+#fmap .fmap-leg .lg-a{color:#1E3A5F;font-weight:800}
+#fmap .fmap-leg .lg-b{color:#6B7280}
+#fmap .fmc.t-s{border-color:#C2410C;border-width:2px;background:#FFF7ED}
+#fmap .fmc.t-s i.bd{background:#9A3412;color:#fff;font-weight:800}
+#fmap .fmc.t-a{border-color:#475569;background:#F8FAFC}
+#fmap .fmc.t-a i.bd{background:#E2E8F0;color:#1E293B;font-weight:800}
+#fmap .fmc.t-b{border-color:#D1D5DB;background:#F9FAFB;opacity:.92}
+#fmap .fmc.t-b i.bd{background:#E5E7EB;color:#6B7280}
+#fmap .fmc.t-0{border-style:dashed;border-color:#D1D5DB;background:#F9FAFB}
 #fmap{margin:10px 0 16px}
 #fmap .fmap-t{font:900 18px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2430;margin:2px 0 1px}
 #fmap .fmap-s{font:700 11.5px/1.4 -apple-system,"Noto Sans KR",sans-serif;color:#6B7280;margin:0 0 8px}
@@ -79,14 +90,17 @@ const byK={};D.forEach(c=>byK[c.k]=c);
 const exN=c=>c.j.reduce((n,j)=>n+j.q.filter(q=>/^\d\d-/.test(q.e)).length,0);
 const shortT=c=>String(c.t).replace(/^\d+\s*/,'');
 function flowK(k){const h=document.getElementById('c'+k);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}
-function fmChip(c){const b=E('button','fmc');b.type='button';b.appendChild(E('b','',c.k));b.appendChild(E('span','nm',shortT(c)));
- const n=exN(c);if(n)b.appendChild(E('i','','기출 '+n));if(FM.k&&FM.k[c.k])b.appendChild(E('em','','🎬'));
- b.title=c.k+' '+shortT(c);b.onclick=()=>flowK(c.k);return b}
+function fmChip(c){const n=exN(c),tier=n>=8?'t-s':n>=4?'t-a':n>=1?'t-b':'t-0';
+ const b=E('button','fmc '+tier);b.type='button';b.appendChild(E('b','',c.k));b.appendChild(E('span','nm',shortT(c)));
+ if(n){const pct=Math.round(n/120*100);const lbl=n>=8?'🔥 '+n+'('+pct+'%)':n>=4?'⭐ '+n:'· '+n;const bi=E('i','bd',lbl);bi.title='수록 기출 '+n+'건 / 고유 120문항 (약 '+pct+'%)';b.appendChild(bi)}
+ if(FM.k&&FM.k[c.k])b.appendChild(E('em','','🎬'));
+ b.title=c.k+' '+shortT(c)+(n?' · 5년 수록 '+n+'건(약 '+Math.round(n/120*100)+'%)':'');b.onclick=()=>flowK(c.k);return b}
 function fmBlock(i,sub){const g=FMAP[i],b=E('div','fmb'),h=E('div','fmb-h');h.appendChild(E('b','',g[0]));h.appendChild(E('span','',sub==null?g[1]:sub));b.appendChild(h);
  const cs=E('div','fmchips');g[2].forEach(k=>cs.appendChild(fmChip(byK[k])));b.appendChild(cs);return b}
 function buildMap(m){const S=document.createElement('section');S.id='fmap';
  S.appendChild(E('div','fmap-t','🗺️ 재무회계 큰 지도 — 5덩어리'));
- S.appendChild(E('div','fmap-s','칩을 누르면 그 장으로 내려간다 · 왼쪽 = 차변(자산을 굴리는 돈) | 오른쪽 = 대변(부채 · 자본 · 수익) · 가운데 굵은 선이 T선'));
+ S.appendChild(E('div','fmap-s','칩을 누르면 그 장으로 내려간다 · 왼쪽 = 차변(자산) | 오른쪽 = 대변(부채 · 자본 · 수익) · 가운데 굵은 선이 T선'));
+ const _lg=E('div','fmap-leg','');_lg.innerHTML='<b>출제 비중</b> · 2022~2026 1차 고유 <b>120문항</b>(24×5) 전수 수록 기준 · 3문항(25-2·22-21·23-22)은 2개 장에 중복 연결(합 123) · <span class="lg-s">🔥 최빈출 8↑(4개 장=37.5%)</span> · <span class="lg-a">⭐ 빈출 4~7</span> · <span class="lg-b">· 저빈출 1~3</span>';S.appendChild(_lg);
  S.appendChild(fmBlock(0));
  const tw=E('div','tacc');
  const L=E('div','tcol fmb'),Lh=E('div','fmb-h');Lh.appendChild(E('b','',FMAP[1][0]));Lh.appendChild(E('span','',FMAP[1][1]));L.appendChild(Lh);
