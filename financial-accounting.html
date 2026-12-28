@@ -145,6 +145,7 @@ function fmChip(c){
    const yg=YG[sid];if(yg&&yg.keys.length){const a=E('span','ap apy','2차 예감');a.title='2차 출제 예감 — '+yg.txt+' (장면 '+yg.keys.join(' · ')+')';ch.appendChild(a)}
    if(ch.childNodes.length)r.appendChild(ch);box.appendChild(r)});
   w.appendChild(box)}
+ else if(c.k==='04')w.appendChild(E('div','fmcap','1차 2022~2026 · 2차 2016~2026 출제 없음 — 뼈대만 잡고 넘어간다'));
  return w}
 function fmBlock(i,sub){const g=FMAP[i],b=E('div','fmb'),h=E('div','fmb-h');h.appendChild(E('b','',g[0]));h.appendChild(E('span','',sub==null?g[1]:sub));b.appendChild(h);
  const cs=E('div','fmchips');g[2].forEach(k=>cs.appendChild(fmChip(byK[k])));b.appendChild(cs);return b}
@@ -3006,6 +3007,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -5311,6 +5381,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -7531,6 +7670,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -9809,6 +10017,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -12023,6 +12300,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -14632,6 +14978,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -17394,6 +17809,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -19568,6 +20052,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -21845,6 +22398,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -23308,7 +23930,7 @@ add(SD.end+8,(t)=>{head('3.1c','적용: 일곱 지출 중 개발단계 활동만
  const al=seg(t,SD.end,SD.end+.8),y=SD.yb+16,B=Math.min(690,y+170),k=(B-y-30)/350000;
  sbar(150,B,110,[['(5)',140000,'a',al],['(6)',210000,'a',al]],k,{s:12});T_('개발비 350,000',150,B-350000*k-8,{s:12,w:800,a:'center',al});
  RR(300,y,940,B-y,12,C.note,null,1,al);TG('틀리기 쉬운 곳',318,y+28,C.red,al);
- TL('① 210,000: (6)만 — 공구 · 금형 "설계"도 개발 활동 · ③ 420,000: (4) 대체안 설계까지 → 대체안 = 연구\n④ 500,000: (7) 상업생산 품질관리까지 → 생산 단계 · ⑤ 580,000: (3) 시설물까지 → 시설물은 개발비 아님',318,y+58,{s:13.5,lh:25,w:700,al});},{mv:SD.mv});
+ TL('① 210,000: (6)만 — 공구 · 금형 "설계"도 개발 활동 · ③ 420,000: (4) 대체안 설계까지 → 대체안 = 연구\n④ 500,000: (7) 상업생산 품질관리까지 → 생산 단계 · ⑤ 580,000: (1) · (3) · (4)의 합 → 셋 다 개발비 아님',318,y+58,{s:13.5,lh:25,w:700,al});},{mv:SD.mv});
 tools([[2, 960, 84, "일곱 지출을 줄마다 단계 판정 → 분개"], [11, 1100, 300, "보기 ③④⑤ 숫자 → 어느 지출을 더했나로 거슬러"]]);
 // 워크북 위 풀기 08_02 (2026-11-25, 도구/워크북위풀기/만들기.py — 손으로 고치지 말고 설계 json을 고칠 것)
 WBSOLVE({"no": "3.1w", "dur": 18.6, "title": "문제 위에서 바로: 예제 02 — 지출마다 연구 · 개발 · 둘 다 아님을 가른다", "sub": "워크북 8-8쪽 예제 02 (회계사 2009) · 정답 ② 350,000 · 개발비 = 개발단계 지출만 (상업생산 전 · 특정 신기술)", "src": "워크북 8장 예제 02 (8-8쪽)", "ink": [{"a": 0.8, "k": "x", "c": "#868E96", "n": "연구", "r": [0.8128, 0.3672, 0.8859, 0.427]}, {"a": 1.4, "k": "x", "c": "#868E96", "n": "연구", "r": [0.8153, 0.431, 0.8859, 0.4814], "np": [0.7592, 0.4694]}, {"a": 2.0, "k": "x", "c": "#868E96", "n": "유형자산", "r": [0.8176, 0.4896, 0.8859, 0.5412]}, {"a": 2.6, "k": "x", "c": "#868E96", "n": "연구", "r": [0.8225, 0.549, 0.8859, 0.6041], "np": [0.7664, 0.5898]}, {"a": 3.4, "k": "o", "c": "#2B8A3E", "n": "개발", "r": [0.8153, 0.6081, 0.8859, 0.667]}, {"a": 3.9, "k": "o", "c": "#2B8A3E", "n": "개발", "r": [0.8099, 0.6652, 0.8864, 0.7322], "np": [0.7538, 0.7119]}, {"a": 4.6, "k": "x", "c": "#868E96", "n": "생산 중 비용", "r": [0.8128, 0.7261, 0.8859, 0.7849], "np": [0.6832, 0.7687]}, {"a": 6.5, "k": "x", "c": "#868E96", "r": [0.0742, 0.8774, 0.1747, 0.9243]}, {"a": 7.7, "k": "x", "c": "#868E96", "r": [0.6788, 0.873, 0.7739, 0.9203]}, {"a": 8.9, "k": "x", "c": "#868E96", "r": [0.0845, 0.9403, 0.1773, 0.9919]}, {"a": 10.1, "k": "x", "c": "#868E96", "r": [0.376, 0.937, 0.479, 0.994]}, {"a": 11.0, "k": "o", "c": "#2B8A3E", "r": [0.3786, 0.869, 0.4718, 0.9243]}], "side": [{"a": 1.0, "t": "물음 하나: 상업생산 전, 특정 신기술 쪽 지출인가?", "s": 13, "w": 800}, {"a": 2.8, "t": "(1)(2)(4) 신지식 탐구 · 평가 · 대체안 = 연구 → 비용\n(3) 전용시설물 = 유형자산 (그 감가상각비만 원가 후보)", "c": "#5B616B", "s": 12.5}, {"a": 4.2, "t": "(5) 140,000 + (6) 210,000 = 350,000 → ②", "c": "#2B8A3E", "s": 13.5, "w": 800}, {"a": 4.9, "t": "(7) 상업생산 중 품질관리 = 그때 비용", "c": "#5B616B", "s": 12.5}, {"a": 6.2, "t": "① 210,000 = (6)만 → 지움", "c": "#5B616B", "s": 12.5}, {"a": 7.4, "t": "③ 420,000 = 350,000 + (4) 70,000 (대체안을 개발로) → 지움", "c": "#5B616B", "s": 12.5}, {"a": 8.6, "t": "④ 500,000 = 350,000 + (7) 150,000 (생산 중 지출) → 지움", "c": "#5B616B", "s": 12.5}, {"a": 9.8, "t": "⑤ 580,000 — 정답 350,000이 아님 → 지움", "c": "#5B616B", "s": 12.5}], "je": [{"a": 12.0, "h": "개발단계 지출 (요건 충족)", "dr": [["개발비 (무형자산)", 350000, "a"]], "cr": [["현금", 350000, "c"]]}], "tl": [[3, 1110, 440, "지출마다 연구 · 개발 · 아님으로 가르기"]], "key": "08_02", "_한줄": 1});
@@ -24087,6 +24709,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -26741,6 +27432,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -28956,6 +29716,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -31236,6 +32065,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -33681,6 +34579,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -36550,6 +37517,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -39584,6 +40620,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -42032,6 +43137,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -44336,6 +45510,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -46654,6 +47897,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -49236,6 +50548,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -51594,6 +52975,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -53858,6 +55308,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -56374,6 +57893,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -58576,6 +60164,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -61048,6 +62705,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
@@ -63775,6 +65501,75 @@ stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouch
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
 
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
+
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
@@ -66148,6 +67943,75 @@ let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
 const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+
+// ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에 들어가면 🌊 물길이 바로 메인. 플레이어 IIFE 안, function boot(){ 바로 앞에 붙임
+// 자료(SC · QSOLVE · WBT …)는 읽기만. qriverHTML이 만든 SVG를 그대로 쓰고 크기만 화면에 맞춤. 하나라도 없으면 아무 일도 안 함
+;(function(){
+try{
+ if(typeof go!=='function'||typeof SC==='undefined'||typeof qriverHTML!=='function'||!document.getElementById('stage'))return;
+ const st=document.getElementById('stage'),barEl=document.getElementById('bar'),tlnEl=document.getElementById('tln');
+ if(!barEl)return;
+ const css=document.createElement('style');css.textContent=`
+#rvm{display:none;position:fixed;left:0;right:0;top:0;z-index:40;background:#FAF8F3;box-sizing:border-box;flex-direction:column;overflow:hidden;touch-action:pan-y;text-align:left;font:14px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2328}
+#rvm.on{display:flex}
+#rvm .rvh{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;box-sizing:border-box;border-bottom:1px solid #D9D4C7}
+#rvm .rvt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:14px}
+#rvm .rvb{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex}
+#rvm .rvs{margin:auto;flex:none}
+#rvm .rvs svg{display:block;width:100%;height:auto}
+.rvbt{flex:none;height:28px;padding:0 12px;border:1px solid #0E7C86;border-radius:8px;background:#fff;color:#0E7C86;font:800 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+#rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff}
+#rvk.on{display:block}
+body.rvpin #bar{position:fixed;left:0;right:0;bottom:0;z-index:41}`;
+ document.head.appendChild(css);
+ const box=document.createElement('div');box.id='rvm';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt">📖 원본 슬라이드 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ st.appendChild(box); // stage 안에 두어 좌우 밀기(스와이프)가 그대로 먹음. fixed라 stage 크기 · 캔버스에는 영향 없음
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길로 돌아가기';document.body.appendChild(back);
+ const ttl=box.querySelector('.rvt'),body=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),toSlide=box.querySelector('button');
+ let slide=false,key='',raw=0,bad=-1; // slide = 이 장면에서 원본 슬라이드를 펼쳐 둠. raw = 장면의 물길 자료 자리, bad = 그리기에 실패한 장면
+
+ const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
+  try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
+ const draw=(qd,w,h)=>{const r=qriverHTML(qd,w,h),s=typeof r==='string'?r:r&&r.svg;if(!s)return null;
+  const v=/viewBox\s*=\s*["']\s*[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(s),vw=v?+v[1]:w,vh=v?+v[2]:+r.h;if(!(vw>0&&vh>0))return null;return{s,r:vh/vw,vw}};
+ const minFont=s=>{let m=99;s.replace(/font-size\s*[=:]\s*["']?\s*([\d.]+)/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});s.replace(/font\s*:[^;"']*?([\d.]+)px/g,(a,n)=>{if(+n>0)m=Math.min(m,+n)});return m<99?m:12};
+ // 배율 k: 폭 W/k로 그린 물길을 폭 W로 보여 줌(k>1 확대, k<1 축소). 한 화면에 드는 가장 큰 k. 안 들면 확대하지 않고 1.5화면 → 2화면 → 가장 짧은 것 순. 글자는 9px 밑으로 줄이지 않음
+ function best(qd,W,H){const wide=W>=640,ks=[];for(let k=wide?1.6:1.2;k>.499;k-=.05)ks.push(Math.round(k*100)/100);
+  let x15=null,x2=null,last=null;
+  for(const k of ks){const w=Math.round(W/k);if(wide&&w<640)continue;const d=draw(qd,w,Math.floor(H/k));if(!d)continue;
+   const f=minFont(d.s)*W/d.vw,h=d.r*W;if(k<1&&f<9)break;if(h<=H)return d;if(k>1)continue;if(!last||h<last.h)last={s:d.s,h};if(!x15&&h<=H*1.5)x15=d;if(!x2&&h<=H*2)x2=d}
+  return x15||x2||last}
+ function hide(){box.classList.remove('on');back.classList.remove('on');document.body.classList.remove('rvpin')}
+ // 돌아가기 단추 자리: 아래가 비면(세로 휴대폰) 단추줄 밑, 아니면 도구 띠 오른쪽, 띠가 없으면(가로 휴대폰) 옆 여백
+ function placeBack(){const b=barEl.getBoundingClientRect(),s=st.getBoundingClientRect(),t=tlnEl&&tlnEl.getBoundingClientRect();back.style.cssText='';
+  if(innerHeight-b.bottom>=44)back.style.cssText='left:50%;transform:translateX(-50%);height:36px;top:'+(b.bottom+10)+'px';
+  else if(t&&t.height>20)back.style.cssText='right:'+Math.max(4,innerWidth-t.right+6)+'px;top:'+(t.top+(t.height-28)/2)+'px';
+  else back.style.cssText='right:4px;bottom:'+(innerHeight-b.top+6)+'px;'+(innerWidth-s.right>=70?'width:'+Math.min(140,innerWidth-s.right-8)+'px;height:auto;padding:8px 4px;white-space:normal;word-break:keep-all;line-height:1.25':'')}
+ function show(){const qd=qdOf(cur);
+  if(!qd){hide();return}
+  if(slide){box.classList.remove('on');document.body.classList.remove('rvpin');back.classList.add('on');placeBack();return}
+  back.classList.remove('on');document.body.classList.remove('rvpin');
+  if(innerWidth<80||innerHeight<80)return; // 아직 안 보이는 창 — 크기가 잡히면 resize가 다시 부름
+  const pin=innerHeight-barEl.getBoundingClientRect().bottom>=44;document.body.classList.toggle('rvpin',pin);
+  box.style.height=Math.max(80,Math.round(barEl.getBoundingClientRect().top))+'px';box.classList.add('on');
+  const T=typeof TITLES!=='undefined'&&TITLES[cur]||'';ttl.textContent=T;ttl.title=T;
+  const W=body.clientWidth-12,H=body.clientHeight-8,k=cur+'|'+W+'|'+H;if(k===key&&raw===qd)return;
+  const d=best(qd,W,H);if(!d){bad=cur;key='';hide();return}
+  // 오버레이의 같은 SVG와 id가 겹치지 않게 이 사본의 id만 바꿈
+  const ids=[];d.s.replace(/\sid\s*=\s*["']([^"']+)["']/g,(a,n)=>{ids.push(n)});let s=d.s;
+  ids.forEach(n=>{const e=n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp('(\\sid\\s*=\\s*["\'])'+e+'(["\'])','g'),(a,p,q)=>p+'rvm_'+n+q).replace(new RegExp('#'+e+'(?=["\')])','g'),()=>'#rvm_'+n)});
+  slot.style.width=W+'px';slot.innerHTML=s;body.scrollTop=0;key=k;raw=qd}
+ const safe=()=>{try{show()}catch(e){hide()}};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)slide=false;safe();return r};
+ // ↻ 처음부터 · Enter · r = 슬라이드를 움직이는 단추 → 원본 슬라이드를 펴고 재생 (▶ 쭉 보기는 물길 그대로)
+ if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&!slide){slide=true;safe()}return p0.apply(this,arguments)}}
+ toSlide.onclick=e=>{e.stopPropagation();slide=true;toSlide.blur();safe()};
+ back.onclick=e=>{e.stopPropagation();slide=false;if(typeof stop==='function'&&run)stop();back.blur();safe()};
+ let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+}catch(e){}
+})();
+// ▲물길메인
 
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
