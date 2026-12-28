@@ -16,7 +16,9 @@ fr.addEventListener('load',()=>{
       const want=q.get('voice');
       if(want==='1'||want==='0'){ const vb=d.querySelector('.mv-voiceb'); if(vb && ((vb.getAttribute('aria-pressed')==='true')!==(want==='1'))) vb.click(); }
       const n=+(q.get('next')||0); for(let i=0;i<n;i++){ d.querySelector('.mv-nextb').click(); }
-      if(q.get('pause')==='1') d.querySelector('.mv-playb').click();
+      const wait=+(q.get('wait')||0);
+      const doPause=()=>{ if(q.get('pause')==='1'){ const pb=d.querySelector('.mv-playb'); if(pb&&pb.getAttribute('aria-label')==='일시정지') pb.click(); } };
+      if(wait>0) setTimeout(doPause,wait); else doPause();
     }
   }catch(e){document.title='ERR '+e.message}
 });
