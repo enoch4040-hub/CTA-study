@@ -239,7 +239,7 @@ body.sk .pt.g,body.sk .ky,body.sk .xx,body.sk details.rec,body.sk .skh,body.sk .
 .mv-prev{z-index:1;pointer-events:none;opacity:0}
 .mv-shot{z-index:2;background:#0b0b10}
 .mv-shot.go{animation:mvIn .5s ease both}
-.mv-shot .mv-stg{width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 45%}
+.mv-shot .mv-stg{width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none;will-change:transform;transform-origin:50% 50%}
 .mv-shot.kb1 .mv-stg{animation:mvKB1 var(--kbdur,9s) linear both}
 .mv-shot.kb2 .mv-stg{animation:mvKB2 var(--kbdur,9s) linear both}
 .mv-shot.go .v-stg>.v-fl{animation:mvUp .55s .25s both}
@@ -257,8 +257,8 @@ body.sk .pt.g,body.sk .ky,body.sk .xx,body.sk details.rec,body.sk .skh,body.sk .
 .mv-shot.go .v-ln.bad{animation:vdraw .55s var(--d,0s) both,mvFlash 1.4s calc(var(--d,0s) + .8s) ease-in-out infinite}
 .mv-shot.go .v-dr.on{animation:vdoor .5s var(--d,0s) both,mvGlow 2.2s calc(var(--d,0s) + .9s) ease-in-out infinite}
 .mv-shot.go .v-hero{animation:vwalk 4.4s both ease-in-out,mvpulse 1.4s 4.4s ease-in-out infinite}
-@keyframes mvKB1{0%{transform:scale(1.035) translate(0,0)}50%{transform:scale(1.08) translate(1.2%,-1%)}100%{transform:scale(1.06) translate(-1.2%,1%)}}
-@keyframes mvKB2{0%{transform:scale(1.035) translate(0,0)}50%{transform:scale(1.08) translate(-1.2%,-1%)}100%{transform:scale(1.06) translate(1.2%,1%)}}
+@keyframes mvKB1{0%{transform:scale(1.003) translate(0,0)}50%{transform:scale(1.022) translate(.3%,-.25%)}100%{transform:scale(1.01) translate(-.3%,.3%)}}
+@keyframes mvKB2{0%{transform:scale(1.003) translate(0,0)}50%{transform:scale(1.022) translate(-.3%,-.25%)}100%{transform:scale(1.01) translate(.3%,.3%)}}
 @keyframes mvIn{from{opacity:0}to{opacity:1}}
 @keyframes mvOut{from{opacity:1}to{opacity:0}}
 @keyframes mvBounce{0%{opacity:0;translate:0 10cqw;scale:.5}55%{opacity:1;translate:0 -1.8cqw;scale:1.12}78%{translate:0 .6cqw;scale:.97}100%{translate:0 0;scale:1}}
@@ -1680,7 +1680,7 @@ function mvFrame(initial){
   $('.mv-cut',mvOv).textContent='컷 '+(k+1)+'/5';
   const shot=$('.mv-shot',mvOv),pv=$('.mv-prev',mvOv),old=$('.mv-stg',shot);
   pv.textContent=''; pv.style.animation='none';
-  if(old&&!initial){ old.classList.remove('ps'); pv.append(old); void pv.offsetWidth; pv.style.animation='mvOut .5s ease both'; }
+  if(old&&!initial){ old.classList.remove('ps'); pv.append(old); void pv.offsetWidth; pv.style.animation='mvOut .5s ease both'; const o=old; setTimeout(()=>{ if(o.parentNode===pv)o.remove(); },560); }
   shot.className='mv-shot go '+(k%2?'kb1':'kb2');
   shot.style.setProperty('--kbdur',Math.max(5000,mv.dur)+'ms');
   shot.textContent=''; shot.append(mvStage(id,k));
@@ -1791,7 +1791,7 @@ D.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();mvGo(1)}
   else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();mvGo(-1)}
   else if(e.key===' '||e.key==='Spacebar'){
-    const t=e.target; if(t&&t.closest&&t.closest('#mv-ov button'))return;
+    const t=e.target; if(t&&t.tagName&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
     e.preventDefault(); e.stopPropagation(); mvPause();
   }
 },true);
