@@ -101,11 +101,12 @@ const shortT=c=>String(c.t).replace(/^\d+\s*/,'');
 function flowK(k){const h=document.getElementById('c'+k);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}
 // ── #fmap 출제 비중 배지 = 00 맥 › W 의 공식 칩(APL) 그대로 (2026-12-28 사용자: 단순 횟수 🔥·⭐ 배지 철거)
 //    임베드 장(<script id="apg"> 자리)의 SECS · APL 을 그대로 읽는다 — APL["0"] = 장, APL[큰 절 id] = 그 큰 절. 새로 세지 않는다
-const APLD={};
-document.querySelectorAll('script[type="text/plain"][id^="P_"]').forEach(el=>{const id=el.id.slice(2),t=el.textContent,i=t.indexOf('SECS=[');if(i<0)return;const j=t.indexOf(';APL=',i),k=t.indexOf(';APW=',j);if(j<0||k<0)return;try{APLD[id]={secs:JSON.parse(t.slice(i+5,j)),apl:JSON.parse(t.slice(j+5,k))}}catch(e){}});
+const APLD={};let _APLB=0;
+function aplBuild(){if(_APLB)return;const L=document.querySelectorAll('script[type="text/plain"][id^="P_"]');if(!L||!L.length)return;_APLB=1;L.forEach(el=>{const id=el.id.slice(2),t=el.textContent,i=t.indexOf('SECS=[');if(i<0)return;const j=t.indexOf(';APL=',i),k=t.indexOf(';APW=',j);if(j<0||k<0)return;try{APLD[id]={secs:JSON.parse(t.slice(i+5,j)),apl:JSON.parse(t.slice(j+5,k))}}catch(e){}});}
+aplBuild();// 이 스크립트는 P_ 블록보다 먼저 실행된다 → DOMContentLoaded 에서 다시 부른다(아래 끝 스크립트)
 function deckOfChapter(c){const s=new Set();(c.j||[]).forEach(j=>(j.q||[]).forEach(q=>s.add(String(q.h||'').split('#')[0].replace('.html',''))));if(!s.size){const d='d'+c.k;if(document.getElementById('P_'+d))s.add(d)}return[...s]}
 function apCls(k0){return 'ap '+(k0==='1'?'ap1':k0==='예감'?'apy':'ap2')}
-function fmChip(c){const dks=deckOfChapter(c),multi=dks.length>1,seen=new Set();
+function fmChip(c){aplBuild();const dks=deckOfChapter(c),multi=dks.length>1,seen=new Set();
  const b=E('button','fmc');b.type='button';b.appendChild(E('b','',c.k));b.appendChild(E('span','nm',shortT(c)));if(FM.k&&FM.k[c.k])b.appendChild(E('em','','🎬'));
  const box=document.createElement('span');box.className='apls';
  dks.forEach(dk=>{const A=APLD[dk];if(!A||!Array.isArray(A.apl['0']))return;const tg=String(dk).replace(/^d/,'').toUpperCase();let tg0=0;A.apl['0'].forEach(([s0,k0])=>{const ky=k0+'|'+s0;if(seen.has(ky))return;seen.add(ky);if(multi&&!tg0){box.appendChild(E('span','dk',tg));tg0=1}const e=document.createElement('span');e.className=apCls(k0);e.textContent=s0;box.appendChild(e)})});
@@ -51417,4 +51418,5 @@ b:[
 ]});
 %%ES%%><script>boot()%%ES%%></body></html>
 </script>
+<script>if(typeof aplBuild==='function'&&!Object.keys(APLD).length){aplBuild();if(Object.keys(APLD).length)render()}</script>
 </body></html>
