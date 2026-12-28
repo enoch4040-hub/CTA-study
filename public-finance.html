@@ -157,6 +157,68 @@ body.hideans #secSongs .ans{filter:none}
 .cm-p{margin:0;font:700 12px/1.5 -apple-system,"Noto Sans KR",sans-serif;color:#374151}
 #copyTa{width:100%;height:44vh;font:600 12.5px/1.5 -apple-system,"Noto Sans KR",sans-serif;border:1.5px solid #C9D0D9;border-radius:9px;padding:8px;resize:none;background:#FAF9F5;color:var(--ink)}
 .cm-b{display:flex;justify-content:flex-end}
+/* ── 재정학 퀴즈 40 (OX 30 · 계산 10) ── */
+#secQuiz .sec-h{margin-bottom:6px}
+.qz-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
+.qz-prog{flex:1 1 auto;min-width:0}
+.qz-prog-txt{font:800 12px/1.4 -apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}
+.qz-prog-txt b{color:var(--blue);font-weight:900}
+.qz-prog-txt small{font-weight:700;color:var(--sub);font-size:11px;margin-left:3px}
+.qz-track{height:7px;background:#ECE8DD;border-radius:999px;overflow:hidden;margin-top:5px}
+.qz-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--ok));border-radius:999px;transition:width .25s ease}
+.qz-reset{flex:none;font:800 12px -apple-system,"Noto Sans KR",sans-serif;cursor:pointer;border-radius:999px;border:1.5px solid #C9D0D9;background:#fff;color:var(--ink);padding:5px 11px;white-space:nowrap}
+.qz-reset:hover{border-color:var(--blue2)}
+.qz-filters{display:flex;flex-direction:column;gap:5px;margin:7px 0 3px}
+.qz-parts button{font:800 11px -apple-system,"Noto Sans KR",sans-serif;cursor:pointer;border-radius:999px;border:1.5px solid #C9D0D9;background:#fff;color:var(--ink);padding:3px 9px;white-space:nowrap}
+.qz-parts button small{font-weight:800;opacity:.7;font-size:10px;margin-left:2px}
+.qz-parts button.on{background:#374151;border-color:#374151;color:#fff}
+.qz-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.qcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px 10px;scroll-margin-top:112px}
+.qcard.ok{border-color:#9FD3AE}
+.qcard.ng{border-color:#E7B4AE}
+.qtop{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.qno{font:900 12px/1 -apple-system,sans-serif;color:#fff;background:var(--blue);border-radius:6px;padding:4px 6px;flex:none}
+.qtype{font:800 10px/1 -apple-system,"Noto Sans KR",sans-serif;border-radius:999px;padding:3px 6px;border:1.5px solid #C9D0D9;color:var(--sub);flex:none}
+.qtype.ox{background:#FCEFEE;border-color:#EBC3BF;color:var(--rbad)}
+.qtype.calc{background:#EAF2FF;border-color:#B9CBE8;color:var(--blue)}
+.qbadges{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.qb{font:800 10.5px/1.35 -apple-system,"Noto Sans KR",sans-serif;border-radius:999px;border:1.5px solid #DDD8CC;background:#F7F5EF;color:#4B5563;padding:2px 7px;white-space:nowrap}
+button.qb{cursor:pointer}
+button.qb:hover{border-color:var(--blue2)}
+.qb.btopic{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-weight:700}
+.qb.btrap{background:#FCEFEE;border-color:#EBC3BF;color:var(--rbad)}
+.qq{font:800 14px/1.55 -apple-system,"Noto Sans KR",sans-serif;margin:2px 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+.qopts{display:flex;gap:6px;flex-wrap:wrap}
+.qopts.ox .qopt{flex:1 1 0;max-width:150px;justify-content:center;font:900 17px/1.2 -apple-system,"Noto Sans KR",sans-serif;padding:9px 10px}
+.qopts.calc{flex-direction:column;gap:5px}
+.qopts.calc .qopt{width:100%;display:flex;align-items:flex-start;gap:7px;text-align:left;font:700 13.5px/1.45 -apple-system,"Noto Sans KR",sans-serif;padding:8px 10px;word-break:keep-all;overflow-wrap:anywhere}
+.qonum{flex:none;font-weight:900;color:var(--blue)}
+.qopt{cursor:pointer;border:1.5px solid #C9D0D9;background:#FAF9F5;color:var(--ink);border-radius:10px;min-height:40px;transition:border-color .12s,background .12s}
+.qopt:hover{border-color:var(--blue2);background:#F3F7FE}
+.qcard.answered .qopt{cursor:default}
+.qcard.answered .qopt:hover{border-color:#C9D0D9;background:#FAF9F5}
+.qopt.sel{font-weight:900}
+.qopt.cor{border-color:var(--ok)!important;background:#E9F8EE!important;color:#12602E!important}
+.qopt.bad{border-color:var(--rbad)!important;background:#FCE9E7!important;color:#8F241C!important}
+.qopt.cor .qonum,.qopt.bad .qonum{color:inherit}
+.qcard.ok .qq,.qcard.ng .qq{margin-bottom:7px}
+.qexp{margin-top:8px;border-top:1px dashed #DDD8CC;padding-top:7px}
+.qres{font:900 12.5px/1.4 -apple-system,"Noto Sans KR",sans-serif;margin-bottom:3px}
+.qres.ok{color:var(--ok)}
+.qres.ng{color:var(--rbad)}
+.qex{font:600 13px/1.55 -apple-system,"Noto Sans KR",sans-serif;color:#374151;word-break:keep-all;overflow-wrap:anywhere}
+.qz-empty{font:700 13px/1.5 -apple-system,"Noto Sans KR",sans-serif;color:var(--sub);text-align:center;padding:18px 8px;background:#fff;border:1.5px dashed var(--line);border-radius:12px;margin-top:6px}
+.trap.flash{box-shadow:0 0 0 2.5px var(--blue2);border-radius:8px;transition:box-shadow .2s}
+@media (max-width:560px){
+  .qz-bar{padding:7px 8px}
+  .qq{font-size:13.5px}
+  .qcard{padding:8px 8px 9px}
+  .qopts.calc .qopt{font-size:13px;padding:8px 9px}
+  .qb{font-size:10px;padding:2px 6px}
+  .qcard{scroll-margin-top:12px}
+}
+@media print{#secQuiz{display:none!important}}
+
 @media (max-width:560px){
   #top{position:static}
   .bar .tt{font-size:15px}
@@ -193,6 +255,7 @@ body.hideans #secSongs .ans{filter:none}
   pre.lyrics{max-height:none;overflow:visible;border:0;padding:0;background:#fff;font-size:8.2pt;line-height:1.4}
   body.hideans .ans{filter:none!important}
   .banner{display:none!important}
+  #secQuiz{display:none!important}
   a{color:inherit;text-decoration:none}
 }
 
@@ -220,6 +283,7 @@ body.hideans #secSongs .ans{filter:none}
       <button type="button" data-view="p7">Part 7</button>
       <button type="button" data-view="traps">⚠️ 여기서 함정<small>65</small></button>
       <button type="button" data-view="songs">🎵 Suno 가사<small>15</small></button>
+      <button type="button" data-view="quiz" title="OX 30 · 계산 10 · 클릭 즉시 채점">📝 퀴즈 40 (OX 30 · 계산 10)</button>
     </div>
     <input id="q" type="search" placeholder="주제·가사·함정 검색 (다중어 AND)" autocomplete="off" aria-label="검색">
   </div>
@@ -1978,6 +2042,30 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
 일감별 바구니, 성과주의는 관리 중심
 자물쇠 서랍, 품목별은 통제 중심</pre><div class="slbl">Style <span class="snote">(15곡 공통)</span></div><div class="tiny g-s">Japanese indie rock, emotional J-rock, clean electric guitar arpeggios, melodic bass, live drums, soft piano, airy clear female vocals, bittersweet nostalgic mood, mid-tempo 100 BPM, clear Korean diction, every word clearly audible, vocals upfront in the mix, unhurried phrasing, different rhythm feel for each section, Korean lyrics</div><div class="slbl">Exclude <span class="snote">(15곡 공통)</span></div><div class="tiny g-e">rap, fast rap, mumbled vocals, rushed phrasing, autotune, EDM, trap beats, male vocals, screaming, repeated chorus</div><div class="chiprow"><span class="crl">관련 마인드맵</span><button class="chip ch" type="button" data-goch="c6" title="Ch.6 공공경비와 예산제도">Ch.6</button><button class="chip ch" type="button" data-goch="c7" title="Ch.7 비용-편익분석">Ch.7</button><button class="chip trap" type="button" data-gotrapssong="15">⚠ 이 곡의 함정 3개</button></div></div></div></div>
   </section>
+  <section class="sec" id="secQuiz" hidden>
+    <div class="sec-h">
+      <h2>📝 재정학 퀴즈 40</h2>
+      <span class="sec-s">OX 30 · 계산 10 · 클릭 즉시 채점 · 86토픽 · 65함정 매핑 · 계산 10/10 검산 완료</span>
+    </div>
+    <div class="qz-bar">
+      <div class="qz-prog">
+        <div class="qz-prog-txt" id="quizProgTxt">맞힌 수 <b>0</b> / 40 · 진행률 <b>0%</b><small>(0/40 풀이)</small></div>
+        <div class="qz-track"><div class="qz-fill" id="quizFill"></div></div>
+      </div>
+      <button type="button" class="qz-reset" id="quizReset" title="퀴즈 채점 기록을 모두 지움">↺ 초기화</button>
+    </div>
+    <div class="qz-filters">
+      <div class="fbtns" id="quizModeBtns">
+        <button type="button" class="on" data-qmode="all">전체<small>40</small></button>
+        <button type="button" data-qmode="ox">함정 OX<small>30</small></button>
+        <button type="button" data-qmode="calc">계산<small>10</small></button>
+        <button type="button" data-qmode="wrong">오답만<small id="quizWrongCnt">0</small></button>
+      </div>
+      <div class="fbtns qz-parts" id="quizPartBtns"></div>
+    </div>
+    <div class="qz-list" id="quizList"></div>
+    <div class="qz-empty" id="quizEmpty" hidden>조건에 맞는 문항이 없습니다.</div>
+  </section>
   <section id="secFoot">
     <p><b>원본</b> — 클로드 「재정학 마인드맵 v2」(React JSX · Part 7 · 16장 · 86토픽, 교재 「객관식 재정학」 1~12·14~17장 정리 · 기출 없음) + 「세무사 1차 재정학 Suno 암기 가사집」(15곡 · 여기서 함정 65절 · 2022~2026 5개년 200문항 반영).</p>
     <p><b>교차 색인</b> — 장·토픽의 🎵 칩 → 해당 Suno 곡 / 함정의 Ch 칩 → 해당 장 / 곡의 관련 마인드맵 칩. 가사·설명은 원문 그대로 옮겼고, 원본에 없는 내용(Ch.13 등)은 보충하지 않았습니다.</p>
@@ -1992,6 +2080,9 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     <div class="cm-b"><button class="cp main" id="copySelect" type="button">전체 선택</button></div>
   </div>
 </div>
+<script type="application/json" id="quizData">
+[{"id":"ox-01","part":4,"ch":"Ch.8","topic_ref":"Mill의 균등희생 원칙 (함정 1-2)","type":"ox","q":"희생원칙 가운데 가장 누진적인 것은 균등절대희생이다.","choices":null,"ans":"X","explain":"가장 누진적인 것은 균등한계희생이다. 부자부터 깎아 소득을 똑같이 맞추므로 최소희생과 같다. [근거: 재정학 1곡 공평 파트 함정]"},{"id":"ox-02","part":6,"ch":"Ch.12","topic_ref":"재산세: 전통적 vs 새로운 견해 (함정 1-4)","type":"ox","q":"재산세는 직접세이면서 물세이다.","choices":null,"ans":"O","explain":"재산세는 납세자와 담세자가 같은 직접세이면서, 사람의 사정이 아니라 물건만 보는 물세이다. [근거: 재정학 1곡 직접세 간접세 파트 함정]"},{"id":"ox-03","part":5,"ch":"Ch.10","topic_ref":"보상수요곡선(Dh) vs 통상수요곡선(D) (함정 2-2)","type":"ox","q":"초과부담은 보통수요곡선으로 측정한다.","choices":null,"ans":"X","explain":"초과부담은 대체효과에서 생기므로 보통수요가 아니라 보상수요곡선으로 잰다. [근거: 재정학 2곡 초과부담 파트 함정]"},{"id":"ox-04","part":5,"ch":"Ch.11","topic_ref":"최적선형소득세 (Mirrlees) (함정 2-5)","type":"ox","q":"멀리스의 최적소득세에서 최고 소득자의 한계세율이 0이라는 것은 그 사람의 평균세율도 0이라는 뜻이다.","choices":null,"ans":"X","explain":"0인 것은 최고 소득자의 한계세율뿐이다. 평균세율이 0이라는 뜻이 아니다. [근거: 재정학 2곡 최적과세 파트 함정]"},{"id":"ox-05","part":4,"ch":"Ch.9","topic_ref":"탄력성과 조세부담 (함정 3-1)","type":"ox","q":"물품세를 생산자에게 부과하면 소비자는 세금을 부담하지 않는다.","choices":null,"ans":"X","explain":"누구에게 부과해도 귀착은 같고 비탄력적인 쪽이 더 낸다. 생산자에게 부과해도 소비자가 더 낼 수 있다. [근거: 재정학 3곡 전가와 귀착 파트 함정]"},{"id":"ox-06","part":4,"ch":"Ch.9","topic_ref":"독점 물품세 (함정 3-2)","type":"ox","q":"독점시장에서 같은 세수를 걷는다면 종량세가 종가세보다 낫다.","choices":null,"ans":"X","explain":"독점에서는 같은 세수면 종가세가 더 낫다. [근거: 재정학 3곡 독점과 귀착 파트 함정]"},{"id":"ox-07","part":6,"ch":"Ch.12","topic_ref":"법인세 논쟁 (함정 4-1)","type":"ox","q":"현실의 법인세는 이자만 비용으로 빼 주므로 기업이 부채를 선호하게 만든다.","choices":null,"ans":"O","explain":"이자는 비용으로 공제되지만 자기자본 쪽은 공제되지 않아 부채 조달이 유리해진다. [근거: 재정학 4곡 법인세 파트 함정]"},{"id":"ox-08","part":6,"ch":"Ch.12","topic_ref":"부가가치세(VAT) (함정 4-3)","type":"ox","q":"부가가치세에서 중간 단계를 면세하면 최종 세 부담이 줄어든다.","choices":null,"ans":"X","explain":"중간 단계 면세는 세금계산서 사슬이 끊겨 오히려 세 부담이 누적된다. [근거: 재정학 4곡 부가가치세 파트 함정]"},{"id":"ox-09","part":3,"ch":"Ch.6","topic_ref":"조세지출예산제도 (함정 5-3)","type":"ox","q":"기업에 보조금을 지급하는 것은 조세지출에 해당한다.","choices":null,"ans":"X","explain":"보조금 지급은 조세지출이 아니다. 환경세 부과도 조세지출이 아니다. [근거: 재정학 5곡 조세지출 파트 함정]"},{"id":"ox-10","part":6,"ch":"Ch.12","topic_ref":"소득세: Haig-Simons 포괄적 소득 (함정 5-4)","type":"ox","q":"임금이 오를 때 소득효과가 대체효과보다 크면 노동공급곡선은 후방굴절한다.","choices":null,"ans":"O","explain":"소득효과가 더 크면 후방굴절, 더 작으면 후방굴절이 아니다. [근거: 재정학 5곡 노동공급 파트 함정]"},{"id":"ox-11","part":6,"ch":"Ch.12","topic_ref":"지출세 (N. Kaldor) (함정 6-1)","type":"ox","q":"이자소득세를 매기면 대체효과와 소득효과 모두 미래소비를 줄이므로 미래소비는 반드시 준다.","choices":null,"ans":"O","explain":"두 효과가 모두 미래소비를 줄이는 방향이라 미래소비는 반드시 준다. [근거: 재정학 6곡 이자소득세 파트 함정]"},{"id":"ox-12","part":6,"ch":"Ch.12","topic_ref":"법인세 논쟁 (함정 6-4)","type":"ox","q":"모딜리아니 밀러 정리는 기업의 최적 자본구조가 존재함을 증명한 것이다.","choices":null,"ans":"X","explain":"최적 자본구조를 증명한 것이 아니다. 대리인 문제도 없다고 가정한다. [근거: 재정학 6곡 엠엠 파트 함정]"},{"id":"ox-13","part":7,"ch":"Ch.16","topic_ref":"공채의 경제적 효과 (함정 7-1)","type":"ox","q":"국채 발행에 따른 구축효과는 경기 침체기에 더 크게 나타난다.","choices":null,"ans":"X","explain":"구축효과는 호황기에 더 크고 침체기에는 작다. [근거: 재정학 7곡 국채 파트 함정]"},{"id":"ox-14","part":7,"ch":"Ch.15","topic_ref":"자연독점과 가격설정 (함정 7-4)","type":"ox","q":"자연독점 기업에 평균비용 가격설정을 적용하면 독점의 비효율이 사라진다.","choices":null,"ans":"X","explain":"평균비용 가격설정은 적자는 없지만 과소생산이 남아 독점의 비효율을 없애지 못한다. [근거: 재정학 7곡 공공요금 파트 함정]"},{"id":"ox-15","part":7,"ch":"Ch.17","topic_ref":"보조금 유형과 효과 (함정 8-1)","type":"ox","q":"중앙정부의 교부금이 늘어나면 지방자치단체의 재정자립도는 높아진다.","choices":null,"ans":"X","explain":"교부금이 늘면 재정자립도는 낮아진다. [근거: 재정학 8곡 지방분권 파트 함정]"},{"id":"ox-16","part":7,"ch":"Ch.17","topic_ref":"보조금 유형과 효과 (함정 8-2)","type":"ox","q":"조정교부금은 지방교부세의 한 종류이다.","choices":null,"ans":"X","explain":"조정교부금은 지방교부세가 아니다. [근거: 재정학 8곡 지방교부세 파트 함정]"},{"id":"ox-17","part":1,"ch":"Ch.2","topic_ref":"후생경제학 제1정리 (함정 9-2)","type":"ox","q":"후생경제학의 제1정리는 시장균형이 효율적일 뿐 아니라 공평하다는 것까지 보장한다.","choices":null,"ans":"X","explain":"제1정리가 말하는 것은 효율이지 공평이 아니다. 제2정리도 효율이 공평을 보장한다는 뜻이 아니다. [근거: 재정학 9곡 후생정리 파트 함정]"},{"id":"ox-18","part":1,"ch":"Ch.2","topic_ref":"사회후생함수(SWF) (함정 9-4)","type":"ox","q":"모든 사람의 효용함수가 같고 한계효용이 체감하면 공리주의 사회후생함수에서도 균등분배가 최적이 될 수 있다.","choices":null,"ans":"O","explain":"효용함수가 같고 한계효용이 체감하면 공리주의도 균등분배가 될 수 있다. [근거: 재정학 9곡 사회후생함수 파트 함정]"},{"id":"ox-19","part":1,"ch":"Ch.2","topic_ref":"비대칭 정보 (함정 10-1)","type":"ox","q":"기초공제와 공동보험은 역선택을 막기 위한 장치이다.","choices":null,"ans":"X","explain":"기초공제와 공동보험은 역선택이 아니라 도덕적 해이 대책이다. [근거: 재정학 10곡 정보 파트 함정]"},{"id":"ox-20","part":2,"ch":"Ch.4","topic_ref":"공공재의 특성 (함정 10-2)","type":"ox","q":"혼잡한 무료 국도는 순수공공재이다.","choices":null,"ans":"X","explain":"혼잡하면 경합성이 생기므로 혼잡한 무료 국도는 순수공공재가 아니다. [근거: 재정학 10곡 공공재 파트 함정]"},{"id":"ox-21","part":2,"ch":"Ch.4","topic_ref":"Clarke 조세 (수요표출메커니즘) (함정 11-2)","type":"ox","q":"클라크 조세는 진실한 선호를 드러내게 하고 예산의 균형도 보장한다.","choices":null,"ans":"X","explain":"진실한 선호를 드러내게 하지만 예산이 균형을 이루지 못한다. [근거: 재정학 11곡 선호표출 파트 함정]"},{"id":"ox-22","part":2,"ch":"Ch.5","topic_ref":"투표제도 비교 (함정 11-4)","type":"ox","q":"보다 투표는 애로의 조건 가운데 무관한 대안으로부터의 독립성을 어긴다.","choices":null,"ans":"O","explain":"무관한 대안이 끼면 순위가 뒤집힐 수 있어 독립성을 어긴다. [근거: 재정학 11곡 투표 파트 함정]"},{"id":"ox-23","part":2,"ch":"Ch.3","topic_ref":"부정적 외부성 (생산) (함정 12-2)","type":"ox","q":"오염을 줄이는 기업에 주는 보조금은 장기적으로 기업 진입을 늘려 총 오염을 늘릴 수 있다.","choices":null,"ans":"O","explain":"보조금이 이윤을 높여 장기에 진입이 늘고, 그 결과 총 오염이 늘 수 있다. [근거: 재정학 12곡 외부성 해결 파트 함정]"},{"id":"ox-24","part":2,"ch":"Ch.3","topic_ref":"코즈정리 (사적 해결) (함정 12-3)","type":"ox","q":"코즈 정리에 따르면 권리를 누구에게 주든 자원배분의 효율성뿐 아니라 소득분배도 같아진다.","choices":null,"ans":"X","explain":"효율은 같아도 소득분배는 권리가 누구에게 있느냐에 따라 달라진다. [근거: 재정학 12곡 코즈 파트 함정]"},{"id":"ox-25","part":7,"ch":"Ch.14","topic_ref":"근로장려세제 (EITC) (함정 13-5)","type":"ox","q":"근로장려세제는 일하지 않는 사람도 받을 수 있다.","choices":null,"ans":"X","explain":"근로장려세제는 일해야 받을 수 있다. [근거: 재정학 13곡 근로장려세제 파트 함정]"},{"id":"ox-26","part":7,"ch":"Ch.14","topic_ref":"현금·현물·가격보조 비교 (함정 13-4)","type":"ox","q":"보조 대상 재화를 원래 보조액 이상 사던 사람에게는 상품권 같은 현물보조도 현금보조와 효과가 같다.","choices":null,"ans":"O","explain":"원래 그만큼 사던 사람에겐 상품권도 현금과 같다. [근거: 재정학 13곡 현물보조 파트 함정]"},{"id":"ox-27","part":7,"ch":"Ch.14","topic_ref":"부의 소득세(NIT) (함정 14-1)","type":"ox","q":"보충급여 방식에서는 수급자의 암묵적 한계세율이 100퍼센트가 된다.","choices":null,"ans":"O","explain":"번 만큼 급여가 깎이므로 한계세율이 100퍼센트이고 일할 유인이 준다. [근거: 재정학 14곡 사회보장 파트 함정]"},{"id":"ox-28","part":3,"ch":"Ch.6","topic_ref":"경비팽창 학설 (함정 14-5)","type":"ox","q":"전위효과는 바그너가 주장한 정부지출 팽창 이론이다.","choices":null,"ans":"X","explain":"전위효과는 바그너가 아니라 피코크와 와이즈만의 이론이다. [근거: 재정학 14곡 정부지출 파트 함정]"},{"id":"ox-29","part":3,"ch":"Ch.7","topic_ref":"B/C 비율법 (함정 15-2)","type":"ox","q":"규모가 서로 다른 사업의 우선순위도 편익비용비율로 정확히 비교할 수 있다.","choices":null,"ans":"X","explain":"규모가 다른 사업은 편익비용비율로 비교하지 못한다. [근거: 재정학 15곡 비용편익 파트 함정]"},{"id":"ox-30","part":3,"ch":"Ch.7","topic_ref":"비용·편익의 측정 (함정 15-3)","type":"ox","q":"생명의 가치를 인적자본법으로 재면 노인과 주부의 가치가 낮게 평가된다.","choices":null,"ans":"O","explain":"인적자본법은 미래소득으로 재므로 소득이 없는 노인과 주부를 낮게 평가한다. [근거: 재정학 15곡 비용편익 파트 함정]"},{"id":"calc-01","part":4,"ch":"Ch.9","topic_ref":"탄력성과 조세부담","type":"calc","q":"수요가 P = 80 − 2Q, 공급이 P = 20 + Q인 시장에서 단위당 12의 물품세를 부과한다. 소비자가 부담하는 단위당 세금은?","choices":["4","6","8","12"],"ans":3,"explain":"기울기 비율 2 대 1로 나눈다. 과세 전 Q = 20, P = 40. 과세 후 80 − 2Q = 32 + Q에서 Q = 16, P = 48. 소비자 8, 생산자 4. [근거: 재정학 3곡 전가와 귀착 파트]"},{"id":"calc-02","part":5,"ch":"Ch.10","topic_ref":"초과부담의 측정","type":"calc","q":"보상수요의 가격탄력성이 2, 세율이 10퍼센트, 거래금액이 1,000일 때 초과부담은? (초과부담 = 1/2 × 탄력성 × 세율² × 거래금액)","choices":["5","10","20","100"],"ans":2,"explain":"1/2 × 2 × 0.1² × 1,000 = 10. [근거: 재정학 2곡 초과부담 파트]"},{"id":"calc-03","part":5,"ch":"Ch.10","topic_ref":"초과부담의 측정","type":"calc","q":"다른 조건이 같을 때 세율을 10퍼센트에서 20퍼센트로 올리면 초과부담은 몇 배가 되는가?","choices":["1배","2배","4배","8배"],"ans":3,"explain":"초과부담은 세율의 제곱에 비례한다. 세율이 2배면 초과부담은 4배. [근거: 재정학 2곡 초과부담 파트]"},{"id":"calc-04","part":7,"ch":"Ch.16","topic_ref":"공채의 경제적 효과","type":"calc","q":"한계소비성향이 0.8인 경제에서 정부지출과 조세를 똑같이 100씩 늘리면 국민소득은 얼마나 변하는가? (정액세, 폐쇄경제)","choices":["변화 없음","100 증가","400 증가","500 증가"],"ans":2,"explain":"정부지출승수 1/(1 − 0.8) = 5, 조세승수 −0.8/(1 − 0.8) = −4. 500 − 400 = 100. 균형예산승수는 1. [근거: 재정학 7곡 재정정책 파트]"},{"id":"calc-05","part":2,"ch":"Ch.4","topic_ref":"공공재 적정공급 조건","type":"calc","q":"공공재에 대한 개별수요가 6명은 P = 30 − Q/6, 4명은 P = 60 − Q/2이고 한계비용이 240으로 일정하다. 사회적 최적 공급량은?","choices":["30","40","60","80"],"ans":3,"explain":"인원수를 곱해 수직합: 6(30 − Q/6) + 4(60 − Q/2) = 420 − 3Q. 420 − 3Q = 240에서 Q = 60. [근거: 재정학 10곡 공공재 계산 파트]"},{"id":"calc-06","part":2,"ch":"Ch.4","topic_ref":"Lindahl 모형","type":"calc","q":"위 문제(calc-05)의 최적 공급량에서 린달 방식으로 각자 자기 한계편익만큼 낼 때, 6명 집단과 4명 집단의 한 사람당 부담은 각각?","choices":["10과 30","20과 30","20과 40","30과 60"],"ans":2,"explain":"Q = 60을 개별수요에 넣는다. 30 − 60/6 = 20, 60 − 60/2 = 30. 검산: 6 × 20 + 4 × 30 = 240 = 한계비용. [근거: 재정학 10곡 공공재 계산 파트 · 11곡 선호표출 파트]"},{"id":"calc-07","part":2,"ch":"Ch.4","topic_ref":"공공재 적정공급 조건","type":"calc","q":"두 사람만 있는 경제에서 공공재에 대한 한계대체율이 A는 3, B는 5이다. 사무엘슨 조건을 충족하는 한계변환율은?","choices":["2","4","5","8"],"ans":4,"explain":"사무엘슨 조건은 한계대체율의 합 = 한계변환율. 3 + 5 = 8. [근거: 재정학 10곡 공공재 계산 파트]"},{"id":"calc-08","part":2,"ch":"Ch.3","topic_ref":"부정적 외부성 (생산)","type":"calc","q":"사적 한계편익이 100 − Q, 사적 한계비용이 20 + Q, 한계외부피해가 2Q이다. 최적 피구세(단위당)는?","choices":["20","40","60","80"],"ans":2,"explain":"최적 생산량: 100 − Q = 20 + Q + 2Q에서 Q = 20. 피구세는 최적 생산량에서 잰 한계외부피해 2 × 20 = 40. 지금 생산량 Q = 40에서 잰 80은 함정. [근거: 재정학 12곡 외부성 파트]"},{"id":"calc-09","part":7,"ch":"Ch.15","topic_ref":"Ramsey 가격설정","type":"calc","q":"한계비용이 같은 두 시장에서 가격차별을 하는 독점기업이 탄력성 2인 가정용에 1,200원을 받는다. 탄력성 3인 산업용의 가격은?","choices":["600원","800원","900원","1,800원"],"ans":3,"explain":"P(1 − 1/탄력성)을 두 시장에서 같게 놓는다. 1,200 × 1/2 = 600 = P × 2/3, P = 900. 탄력적인 시장이 더 싸다. [근거: 재정학 7곡 가격차별 계산 파트]"},{"id":"calc-10","part":4,"ch":"Ch.8","topic_ref":"누진도 측정","type":"calc","q":"세수함수가 T = −100 + 0.2Y일 때 소득 Y = 1,000에서 세수탄력성(한계세율 ÷ 평균세율)은?","choices":["0.5","1","1.5","2"],"ans":4,"explain":"T = 100, 평균세율 0.1, 한계세율 0.2. 0.2 ÷ 0.1 = 2로 1보다 크므로 누진세. [근거: 재정학 1곡 누진성 파트]"}]
+</script>
 <script>
 
 (function(){
@@ -2027,6 +2118,7 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
   var secMap = document.getElementById('secMap');
   var secTraps = document.getElementById('secTraps');
   var secSongs = document.getElementById('secSongs');
+  var secQuiz = document.getElementById('secQuiz');
   var secFoot = document.getElementById('secFoot');
   var parts = $$('section.part');
   var chs = $$('div.ch[data-ch]');
@@ -2106,12 +2198,14 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     var isPart = v.length === 2 && v.charAt(0) === 'p';
     var isTraps = v === 'traps';
     var isSongs = v === 'songs';
+    var isQuiz = v === 'quiz';
 
     secMap.hidden = !(isAll || isPart);
     secTraps.hidden = !(isAll || isTraps);
     secSongs.hidden = !(isAll || isSongs);
+    secQuiz.hidden = !isQuiz;
 
-    var nTp = 0, nTrap = 0, nSong = 0;
+    var nTp = 0, nTrap = 0, nSong = 0, nQuiz = 0;
 
     if (!secMap.hidden) {
       parts.forEach(function(p){
@@ -2191,6 +2285,11 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
       if (searching && !isPart && nSong === 0) secSongs.hidden = true;
     }
 
+    if (!secQuiz.hidden) {
+      nQuiz = applyQuizFilter(toks, searching);
+      if (searching && nQuiz === 0) secQuiz.hidden = true;
+    }
+
     if (state.trapCh && isTraps) {
       trapBanner.hidden = false;
       trapBannerTxt.innerHTML = '⚠ <b>' + escHtml(CH_LABEL[state.trapCh] || state.trapCh) +
@@ -2200,11 +2299,12 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     }
 
     if (searching) {
-      var total = nTp + nTrap + nSong;
+      var total = nTp + nTrap + nSong + nQuiz;
       var bits = [];
       if (isAll || isPart) bits.push('토픽 <b>' + nTp + '</b>');
       if (isAll || isTraps) bits.push('함정 <b>' + nTrap + '</b>');
       if (isAll || isSongs) bits.push('가사 <b>' + nSong + '</b>');
+      if (isQuiz) bits.push('퀴즈 <b>' + nQuiz + '</b>');
       resultMeta.innerHTML = total === 0
         ? '검색 결과 없음'
         : '검색: ' + bits.join(' · ');
@@ -2245,8 +2345,11 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
       });
     } else if (v === 'traps') {
       groups.forEach(function(g){ g.classList.add('open'); });
+    } else if (v === 'quiz') {
+      /* 퀴즈 목록은 applyQuizFilter가 표시를 관리 */
     }
     applyFilter();
+    if (v === 'quiz') scrollToEl(secQuiz);
   }
 
   function openSong(num, noScroll){
@@ -2362,6 +2465,225 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     copyText(p.text, p.label).then(function(ok){ if (ok) flashDone(btn); });
   }
 
+  /* ───── 재정학 퀴즈 40 (OX 30 · 계산 10) ───── */
+  var QUIZ = [];
+  try { QUIZ = JSON.parse(document.getElementById('quizData').textContent) || []; } catch (e) { QUIZ = []; }
+  var QUIZ_BY_ID = {};
+  QUIZ.forEach(function(q){ QUIZ_BY_ID[q.id] = q; });
+  var QUIZ_CIRC = ['①', '②', '③', '④'];
+  var QUIZ_KEY = 'jfQuiz40_v1';
+  var quizState = {};
+  try { quizState = JSON.parse(localStorage.getItem(QUIZ_KEY) || '{}') || {}; } catch (e) { quizState = {}; }
+  var quizFilter = { mode: 'all', part: 'all' };
+  var quizListEl = document.getElementById('quizList');
+  var quizEmptyEl = document.getElementById('quizEmpty');
+  var quizModeBtns = $$('#quizModeBtns button[data-qmode]');
+  var quizPartBtns = [];
+  var quizProgTxt = document.getElementById('quizProgTxt');
+  var quizFill = document.getElementById('quizFill');
+  var quizWrongCnt = document.getElementById('quizWrongCnt');
+  var quizSearchText = {};
+
+  function quizCardEl(q){ return quizListEl.querySelector('.qcard[data-qid="' + q.id + '"]'); }
+  function quizSave(){ try { localStorage.setItem(QUIZ_KEY, JSON.stringify(quizState)); } catch (e) {} }
+
+  function quizBuild(){
+    if (!quizListEl) return;
+    var html = '';
+    QUIZ.forEach(function(q, i){
+      var trapId = '', topic = q.topic_ref || '';
+      var tm = /\(함정\s*([0-9]+-[0-9]+)\)\s*$/.exec(topic);
+      if (tm) { trapId = tm[1]; topic = topic.replace(/\s*\(함정\s*[0-9]+-[0-9]+\)\s*$/, ''); }
+      var chId = 'c' + String(q.ch || '').replace(/^Ch\./, '');
+      var partId = 'p' + q.part;
+      var badges = '<button type="button" class="qb bpart" data-goquizpart="' + partId + '" title="Part ' + q.part + ' 마인드맵으로 이동">Part ' + q.part + '</button>';
+      if (document.querySelector('.ch[data-ch="' + chId + '"]')) {
+        badges += '<button type="button" class="qb bch" data-goch="' + chId + '" title="' + escHtml(CH_LABEL[chId] || q.ch) + '로 이동">' + escHtml(q.ch) + '</button>';
+      } else {
+        badges += '<span class="qb bch">' + escHtml(q.ch) + '</span>';
+      }
+      badges += '<span class="qb btopic">' + escHtml(topic) + '</span>';
+      if (trapId) {
+        badges += '<button type="button" class="qb btrap" data-gotrap="' + trapId + '" title="여기서 함정 ' + trapId + '로 이동">⚠ 함정 ' + trapId + '</button>';
+      }
+      var opts = '';
+      if (q.type === 'ox') {
+        opts = '<div class="qopts ox">' +
+          '<button type="button" class="qopt qox" data-pick="O">O</button>' +
+          '<button type="button" class="qopt qox" data-pick="X">X</button></div>';
+      } else {
+        opts = '<div class="qopts calc">';
+        (q.choices || []).forEach(function(c, ci){
+          opts += '<button type="button" class="qopt qcalc" data-pick="' + ci + '"><span class="qonum">' + (QUIZ_CIRC[ci] || (ci + 1)) + '</span><span class="qctxt">' + escHtml(c) + '</span></button>';
+        });
+        opts += '</div>';
+      }
+      html += '<article class="qcard" data-qid="' + escHtml(q.id) + '" data-type="' + q.type + '" data-part="' + q.part + '" id="q-' + escHtml(q.id) + '">' +
+        '<div class="qtop"><span class="qno">Q' + (i + 1) + '</span><span class="qtype ' + q.type + '">' + (q.type === 'ox' ? 'OX' : '계산') + '</span><div class="qbadges">' + badges + '</div></div>' +
+        '<div class="qq">' + escHtml(q.q) + '</div>' +
+        opts +
+        '<div class="qexp" hidden><div class="qres"></div><div class="qex"></div></div>' +
+        '</article>';
+      quizSearchText[q.id] = nm([q.q, q.topic_ref, q.explain, (q.choices || []).join(' ')].join(' '));
+    });
+    quizListEl.innerHTML = html;
+    QUIZ.forEach(paintQuizCard);
+  }
+
+  function paintQuizCard(q){
+    var card = quizCardEl(q);
+    if (!card) return;
+    var rec = quizState[q.id];
+    var opts = $$('.qopt', card);
+    var exp = $('.qexp', card), res = $('.qres', card), ex = $('.qex', card);
+    opts.forEach(function(b){ b.classList.remove('sel', 'cor', 'bad'); });
+    if (!rec) {
+      card.classList.remove('answered', 'ok', 'ng');
+      exp.hidden = true; res.textContent = ''; res.className = 'qres'; ex.textContent = '';
+      return;
+    }
+    var ok = !!rec.ok;
+    card.classList.add('answered');
+    card.classList.toggle('ok', ok);
+    card.classList.toggle('ng', !ok);
+    var correctPick = q.type === 'ox' ? q.ans : String(q.ans - 1);
+    opts.forEach(function(b){
+      var p = b.dataset.pick;
+      if (p === rec.pick) b.classList.add('sel');
+      if (p === correctPick) b.classList.add('cor');
+      if (p === rec.pick && !ok) b.classList.add('bad');
+    });
+    var ansTxt = q.type === 'ox' ? q.ans : ((QUIZ_CIRC[q.ans - 1] || q.ans) + ' ' + q.choices[q.ans - 1]);
+    res.className = 'qres ' + (ok ? 'ok' : 'ng');
+    res.textContent = ok ? '✓ 정답!' : ('✗ 오답 — 정답: ' + ansTxt);
+    ex.textContent = q.explain || '';
+    exp.hidden = false;
+  }
+
+  function gradeQuiz(btn){
+    var card = btn.closest('.qcard');
+    if (!card) return;
+    var qid = card.dataset.qid;
+    if (quizState[qid]) return;
+    var q = QUIZ_BY_ID[qid];
+    if (!q) return;
+    var pick = btn.dataset.pick;
+    var ok = q.type === 'ox' ? (pick === q.ans) : (Number(pick) === Number(q.ans) - 1);
+    quizState[qid] = { pick: pick, ok: ok ? 1 : 0 };
+    quizSave();
+    paintQuizCard(q);
+    syncQuizUI();
+    applyFilter();
+  }
+
+  function syncQuizUI(){
+    var n = QUIZ.length, ans = 0, cor = 0, oxN = 0, calcN = 0;
+    QUIZ.forEach(function(q){
+      if (q.type === 'ox') oxN++; else calcN++;
+      var r = quizState[q.id];
+      if (r) { ans++; if (r.ok) cor++; }
+    });
+    var wrong = ans - cor;
+    var pct = n ? Math.round(ans / n * 100) : 0;
+    if (quizProgTxt) quizProgTxt.innerHTML = '맞힌 수 <b>' + cor + '</b> / ' + n + ' · 진행률 <b>' + pct + '%</b><small>(' + ans + '/' + n + ' 풀이)</small>';
+    if (quizFill) quizFill.style.width = pct + '%';
+    if (quizWrongCnt) quizWrongCnt.textContent = String(wrong);
+    quizModeBtns.forEach(function(b){
+      var m = b.dataset.qmode, sm = b.querySelector('small');
+      if (sm && m !== 'wrong') {
+        if (m === 'all') sm.textContent = String(n);
+        else if (m === 'ox') sm.textContent = String(oxN);
+        else if (m === 'calc') sm.textContent = String(calcN);
+      }
+      b.classList.toggle('on', quizFilter.mode === m);
+    });
+    quizPartBtns.forEach(function(b){ b.classList.toggle('on', quizFilter.part === b.dataset.qpart); });
+  }
+
+  function applyQuizFilter(toks, searching){
+    var n = 0;
+    QUIZ.forEach(function(q){
+      var card = quizCardEl(q);
+      if (!card) return;
+      var rec = quizState[q.id];
+      var m = quizFilter.mode;
+      var okMode = m === 'all' ||
+        (m === 'ox' && q.type === 'ox') ||
+        (m === 'calc' && q.type === 'calc') ||
+        (m === 'wrong' && rec && !rec.ok);
+      var okPart = quizFilter.part === 'all' || String(q.part) === String(quizFilter.part);
+      var okQ = !searching || matches(quizSearchText[q.id] || '', toks);
+      var show = okMode && okPart && okQ;
+      card.hidden = !show;
+      if (show) n++;
+    });
+    if (quizEmptyEl) {
+      quizEmptyEl.hidden = n > 0;
+      if (n === 0) quizEmptyEl.textContent = searching ? '검색 결과 없음' :
+        (quizFilter.mode === 'wrong' ? '오답이 없습니다 🎉' : '조건에 맞는 문항이 없습니다.');
+    }
+    return n;
+  }
+
+  function buildQuizPartBtns(){
+    var partCounts = {};
+    QUIZ.forEach(function(q){ partCounts[q.part] = (partCounts[q.part] || 0) + 1; });
+    var host = document.getElementById('quizPartBtns');
+    if (!host) return;
+    var html = '<button type="button" class="on" data-qpart="all">파트 전체<small>' + QUIZ.length + '</small></button>';
+    for (var pp = 1; pp <= 7; pp++) {
+      html += '<button type="button" data-qpart="' + pp + '">P' + pp + '<small>' + (partCounts[pp] || 0) + '</small></button>';
+    }
+    host.innerHTML = html;
+    quizPartBtns = $$('#quizPartBtns button[data-qpart]');
+    quizPartBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        quizFilter.part = b.dataset.qpart;
+        syncQuizUI();
+        applyFilter();
+      });
+    });
+  }
+
+  function goTrapId(tid){
+    clearQuery();
+    state.view = 'traps';
+    state.trapCh = null;
+    syncViewBtns();
+    applyFilter();
+    var trEl = document.querySelector('.trap[data-trap="' + tid + '"]');
+    if (!trEl) return;
+    var g = trEl.closest('.tgroup');
+    groups.forEach(function(x){ x.classList.toggle('open', x === g); });
+    $$('.trap.flash').forEach(function(x){ x.classList.remove('flash'); });
+    trEl.classList.add('flash');
+    setTimeout(function(){ trEl.classList.remove('flash'); }, 2200);
+    scrollToEl(trEl);
+  }
+
+  quizModeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      quizFilter.mode = b.dataset.qmode;
+      syncQuizUI();
+      applyFilter();
+    });
+  });
+  var quizResetBtn = document.getElementById('quizReset');
+  if (quizResetBtn) quizResetBtn.addEventListener('click', function(){
+    var cnt = 0;
+    QUIZ.forEach(function(q){ if (quizState[q.id]) cnt++; });
+    if (!cnt) return;
+    if (!window.confirm('퀴즈 기록 ' + cnt + '문항을 모두 지울까요?')) return;
+    quizState = {};
+    quizSave();
+    QUIZ.forEach(paintQuizCard);
+    syncQuizUI();
+    applyFilter();
+  });
+  quizBuild();
+  buildQuizPartBtns();
+  syncQuizUI();
+
   /* ───── 클릭 위임 ───── */
   document.addEventListener('click', function(e){
     var t;
@@ -2372,6 +2694,8 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
       return;
     }
     if (e.target === modal) { modal.hidden = true; return; }
+
+    if ((t = e.target.closest('.qopt[data-pick]'))) { gradeQuiz(t); return; }
 
     if (body.classList.contains('hideans')) {
       var ans = e.target.closest('.ans');
@@ -2389,6 +2713,8 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     if ((t = e.target.closest('[data-goch]'))) { goChapter(t.dataset.goch); return; }
     if ((t = e.target.closest('[data-gotraps]'))) { goTraps(t.dataset.gotraps); return; }
     if ((t = e.target.closest('[data-gotrapssong]'))) { goTrapsSong(t.dataset.gotrapssong); return; }
+    if ((t = e.target.closest('[data-gotrap]'))) { goTrapId(t.dataset.gotrap); return; }
+    if ((t = e.target.closest('[data-goquizpart]'))) { clearQuery(); setView(t.dataset.goquizpart); scrollToEl(secMap); return; }
     if (e.target.closest('#clearTrapCh')) {
       state.trapCh = null;
       applyFilter();
@@ -2461,6 +2787,7 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
     var m;
     if (h === 'traps') { setView('traps'); return; }
     if (h === 'songs') { setView('songs'); return; }
+    if (h === 'quiz') { setView('quiz'); return; }
     if (/^p[1-7]$/.test(h)) { setView(h); return; }
     if ((m = /^song-(\d+)$/.exec(h))) { openSong(m[1]); return; }
     if ((m = /^ch-(c\d+)$/.exec(h))) { goChapter(m[1]); return; }
@@ -2470,7 +2797,7 @@ Modigliani: 민간투자 위축 → 미래세대 자본 감소</div><div class="
   window.addEventListener('hashchange', applyHash);
 
   /* 디버그/검증용 최소 훅 */
-  window.JF = { copyText: copyText, state: state, applyFilter: applyFilter, setView: setView, openSong: openSong };
+  window.JF = { copyText: copyText, state: state, applyFilter: applyFilter, setView: setView, openSong: openSong, goTrapId: goTrapId, getQuiz: function(){ return quizState; } };
 })();
 
 </script>
