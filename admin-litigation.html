@@ -51,6 +51,7 @@ main{max-width:980px;margin:0 auto;padding:8px 10px 90px}
 .fmc.done{border-color:#15803D;background:#F3FBF5}
 .fmc.done .nm::after{content:" ✓";color:#15803D;font-weight:900}
 .fmc.off{opacity:.22}
+.fl-short{display:none}
 .star{font:800 9.5px/1.35 -apple-system,"Noto Sans KR",sans-serif;border-radius:999px;padding:1px 5px;white-space:nowrap;background:#FFE3E3;color:#A83A31;border:1px solid #E9B7B2}
 .star.b{background:#DCE9FF;color:#1F4E99;border-color:#B9CBE8}
 .card{background:#fff;border:1.5px solid #D3D8E0;border-left:5px solid var(--blue2);border-radius:12px;padding:9px 11px;margin:9px 0;scroll-margin-top:118px}
@@ -113,6 +114,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   .fbtns button{font-size:10.5px;padding:4px 6px;letter-spacing:-.02em}
   .fbtns button small{font-size:9.5px}
   .fl-long{display:none}
+  .fl-short{display:inline}
   #q{flex:1 1 100%}
   .meta .hint{display:none}
   .fmc{flex:1 1 100%;font-size:11.5px;padding:4px 5px;gap:3px;border-radius:8px}
@@ -160,7 +162,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <body>
 <header id="top">
 <div class="bar"><div><b class="tt">⚖️ 행정소송법 핵심 압축표</b><span class="sub">전효진 기준 · 2027 세무사 1차 선택과목 · 시험 직전 10분 컷 · 전 20장</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="핵심 숫자·결론을 가려 1탭 인출 점검">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄 / PDF">🖨️ 인쇄/PDF</button></div></div>
-<div class="flt"><div class="fbtns" role="tablist" aria-label="영역 필터"><button type="button" data-f="all" class="on">전체 <small>(20)</small></button><button type="button" data-f="req">소송요건 <small>(10)</small></button><button type="button" data-f="num">숫자·<span class="fl-long">제소기간 </span>기간 <small>(5)</small></button><button type="button" data-f="eff">판결·효력 <small>(5)</small></button><button type="button" data-f="case">판례 <small>(4)</small></button><button type="button" data-f="tax">세법연결 <small>(1)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 거부처분 · 90일 · 기속력 · 증액경정)" autocomplete="off" aria-label="빠른 검색"></div>
+<div class="flt"><div class="fbtns" role="tablist" aria-label="영역 필터"><button type="button" data-f="all" class="on">전체 <small>(20)</small></button><button type="button" data-f="req">소송요건 <small>(10)</small></button><button type="button" data-f="num"><span class="fl-long">제소기간·</span>숫자<span class="fl-short">·기간</span> <small>(5)</small></button><button type="button" data-f="eff">판결·효력 <small>(5)</small></button><button type="button" data-f="case">판례 <small>(4)</small></button><button type="button" data-f="tax">세법연결 <small>(1)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 거부처분 · 90일 · 기속력 · 증액경정)" autocomplete="off" aria-label="빠른 검색"></div>
 <div class="meta"><span id="cnt">20장 표시</span><span id="prog">복습 0/20</span><span class="hint">기준 = <b>「행정소송법」 시행 2026.5.12. [법률 제21615호]</b> · 판례 = 대법원 종합법률정보에서 사건번호·판시 검색 확인분만</span></div>
 </header>
 <main>
@@ -248,7 +250,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </article>
 
 <article class="card" id="ch07" data-k="07" data-f="req num">
-<div class="chd"><span class="cno">07</span><h2>관할 &amp; 행정심판전치주의 — 임의적 전치가 원칙, 필요적 전치는 예외</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="07 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">07</span><h2>행정심판전치주의 — 임의적 전치가 원칙, 필요적 전치는 예외</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="07 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="th ans" title="탭하면 답 보기">원칙은 임의적 전치 — 다른 법률이 “재결 없이는 제소 불가”라고 정한 때만 필요적 전치, 그마저도 예외 4가지</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제18조①</b> 취소소송은 법령의 규정에 의하여 당해 처분에 대한 행정심판을 <b>제기할 수 있는 경우에도</b> 이를 거치지 아니하고 제기할 수 있다. <b>다만</b> 다른 법률에 당해 처분에 대한 <b>행정심판의 재결을 거치지 아니하면 취소소송을 제기할 수 없다</b>는 규정이 있는 때에는 그러하지 아니하다.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>필요적 전치여도 재결 없이 제소 가능(제18조②)</b> — 사유는 <b>소명</b>해야 함(④): 1. 행정심판청구가 있은 날부터 <b><span class="ans">60일</span></b>이 지나도 재결이 없는 때 2. 처분 집행·절차 속행으로 생길 <b>중대한 손해 예방</b>의 긴급한 필요 3. 법령상 행정심판기관이 <b>의결·재결을 못할 사유</b> 4. 그 밖의 정당한 사유.<br><b>행정심판을 제기함이 없이</b> 제소 가능(제18조③): 1. <b>동종사건</b>에 관하여 이미 <b>기각재결</b>이 있은 때 2. 내용상 관련·단계적 처분 중 어느 하나가 이미 재결을 거친 때 3. 행정청이 <b>사실심 변론종결 후</b> 소의 대상인 처분을 변경하여 그 변경된 처분에 관하여 소를 제기하는 때 4. 처분청이 <b>행정심판을 거칠 필요가 없다고 잘못 알린</b> 때.</p></div>
@@ -524,7 +526,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   ];
   var qlist=document.getElementById('qlist'), qres=document.getElementById('qres');
   var solved=0, correct=0;
-  function updateRes(){ qres.textContent='정답 '+correct+'/'+(solved||20); }
+  function updateRes(){ qres.textContent='정답 '+correct+'/'+QZ.length+(solved?(' ('+solved+'문제 풂)'):''); }
   updateRes();
   QZ.forEach(function(item,idx){
     var d=document.createElement('div'); d.className='qcard';
