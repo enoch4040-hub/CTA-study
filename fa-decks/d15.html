@@ -717,21 +717,21 @@ function axes3(I,ax,al=1,s=13){const P=I.P,o=P(0,0,0),q=[['x',P(ax.x[0],0,0)],['
  q.forEach(([k,p])=>{AR(o[0],o[1],p[0],p[1],C.ink,1.6,al);const n=ax[k][1];if(n)T_(n,p[0]+(k==='z'?0:8),p[1]+(k==='z'?-10:k==='y'?-4:16),{s,w:800,c:C.sub,a:k==='z'?'center':'left',al})})}
 // ───── 사고의 도구 칩 (공통/사고도구/사고도구_매트릭스.md) ─────
 // 장면 add(...) 바로 다음 줄에 tools([[번호,x,y],…]) — 슬라이드 재생기가 그 자리(1280×720 좌표, 칩 왼쪽 위)에 '⑦ 비교' 칩을 띄우고 누르면 동작 한 줄.
-const TOOLS={1:['관찰','분석','낱말 하나씩: 할 수 있다/하여야 한다 · ~만 · 이상/초과 — 바뀌면 결론이 바뀌는 낱말을 고른다'],
+const TOOLS={1:['관찰','분석','낱말 하나씩: 할 수 있다/하여야 한다 · ~만 · 이상/초과 — 바뀌면 결론이 바뀌는 낱말을 골라요'],
  2:['축소','분석','거래 하나 = 분개 한 묶음으로 쪼개고, 묶음마다 확정금액만 먼저'],
- 3:['논점 정리','분석','물음에서 거꾸로: 무엇을 묻나 → 그 숫자를 만드는 단서만 남기고 나머지는 지운다'],
- 4:['논리 구조','분석','요건(If) · 효과(Then) · 예외(Except) 세 칸으로 다시 쓴다'],
+ 3:['논점 정리','분석','물음에서 거꾸로: 무엇을 묻나 → 그 숫자를 만드는 단서만 남기고 나머지는 지워요'],
+ 4:['논리 구조','분석','요건(If) · 효과(Then) · 예외(Except) 세 칸으로 다시 써요'],
  5:['추상화','분석','사례들에 공통인 한 문장(원칙)을 먼저 — 사례는 그 원칙의 적용'],
  6:['대칭 · 구조','종합','좌우가 맞는 틀(차변 왼쪽 · 대변 오른쪽)에 놓고 빈칸으로 검산'],
  7:['비교','종합','같은 것(원리) / 다른 것(경계)을 나란히 → 갈리는 조건 한 줄'],
  8:['패턴 인식','종합','해마다 바뀌는 자리와 안 바뀌는 자리 → 출제자가 비트는 자리'],
  9:['확대','종합','목차 지도에서 지금 자리 → 앞뒤 장과 이어 보기'],
- 10:['통합','종합','확정 → 도구 → 잔여 한 흐름에 개별 규칙을 끼워 넣는다'],
- 11:['역공학','검토','정답 숫자 → 그 숫자를 만드는 분개 → 근거 줄로 거슬러 올라간다'],
- 12:['경계선 테스트','검토','극단 값(0 · 100% · 한도)을 넣어 원칙이 깨지는 지점을 찾는다'],
+ 10:['통합','종합','확정 → 도구 → 잔여 한 흐름에 개별 규칙을 끼워 넣어요'],
+ 11:['역공학','검토','정답 숫자 → 그 숫자를 만드는 분개 → 근거 줄로 거슬러 올라가요'],
+ 12:['경계선 테스트','검토','극단 값(0 · 100% · 한도)을 넣어 원칙이 깨지는 지점을 찾아요'],
  13:['변수 격리','검토','하나만 바꾸고 나머지 고정 → 바뀐 금액 = 그 변수의 효과'],
- 14:['비유 · 유추','응용','낯선 구조를 익숙한 물건(탱크 · 상자 · 계단)으로 바꿔 본다'],
- 15:['동적 시뮬레이션','응용','시간 축을 깔고 해마다 굴려 잔액 변화를 본다'],
+ 14:['비유 · 유추','응용','낯선 구조를 익숙한 물건(탱크 · 상자 · 계단)으로 바꿔 봐요'],
+ 15:['동적 시뮬레이션','응용','시간 축을 깔고 해마다 굴려 잔액 변화를 봐요'],
  16:['크로스 매핑','응용','다른 장 · 다른 법의 같은 원리에 대 보기 — 같으면 연결, 다르면 경계'],
  17:['감정이입','응용','기준 제정자 · 출제자 입장: 왜 이렇게 만들었나 / 어디를 비틀까']};
 const TOOLC={분석:'#1F4E99',종합:'#1E7B4F',검토:'#B83227',응용:'#6B3FA0'};
@@ -1231,7 +1231,7 @@ const WBP={"15_06": {"src": "data:image/webp;base64,UklGRqKuAABXRUJQVlA4IJauAAAQ
 // ▼쪽 (도구/목차맵/쪽넣기.py가 만듦)
 var WBPG={"1": "15-1", "2.1": "15-2", "2.1b": "15-2", "2.1br": "15-2", "2.2": "15-3", "2.3": "15-3", "2.3t": "15-3", "2.2r": "15-3", "2.3b": "15-2", "2.3c": "15-6", "2.3m": "15-6", "2.6": "15-7", "2.6b": "15-8", "2.6c": "15-9", "3.1": "15-10", "3.1b": "15-11", "3.1b2": "15-11", "3.1w": "15-11", "3.1c": "15-13", "4.1": "15-14", "4.1r": "15-14", "4.2": "15-15", "4.2r": "15-15", "4.2m": "15-15", "끝": "15-15"};
 var WBPQ={"2.1":{"q":"주식결제형 주식기준보상의 값은 언제의 공정가치로 못 박나?","why":"부여일(약속한 날)의 주식선택권 공정가치로 못 박고, 사람 수(가득률)만 해마다 다시 세고, 일한 만큼(가득기간) 나눠 비용.","cmp":"현금결제형은 결제일까지 매년 공정가치로 다시 잰다(부채). 시장조건은 가득률에 반영하지 않고 비시장조건은 반영.","exam":"가득 뒤에는 안 건드린다(내재가치법 예외) · 중도 청산·조건변경."},"3.1":{"q":"현금결제형은 왜 해마다 비용을 다시 맞추나?","why":"주가만큼 현금을 주기로 한 부채(공정가치) → 결제할 때까지 해마다 새 값으로 부채를 맞추고 변동을 비용.","cmp":"주식결제형은 부여일 공정가치 고정(자본).","exam":"행사분은 내재가치로 갚고, 부채·비용 조정 순서를 지킨다."}};
-var WBT={"2.1b":{"title":"2.1b 내재가치법 — 가득된 뒤에도 결제될 때까지 다시 잰다","why":"공정가치를 못 재면 <b>주가 − 행사가격</b>(내재가치)으로 잰다. 이 값은 해마다 바뀌므로 매 기말 잔액을 새로 구하고 차이를 그 해 비용으로 한다. 2024 1차 6번: 20×2 말 800개 × 5 × 2/3 = 2,667, 20×3 말 720개 × 10 × 3/3 = 7,200 → 20×3 비용 <b>4,533</b>. 20×4 말은 400개가 행사되고 남은 320개 × 20 = <b>6,400</b>(정답 ②)이다.","cmp":"<b>공정가치법</b>은 단가를 부여일에 고정하고 가득 뒤에는 건드리지 않지만, <b>내재가치법</b>은 가득된 뒤에도 행사·소멸 때까지 재측정한다. ③의 (B) 7,200은 가득 뒤 재측정을 안 한 값, ⑤의 14,400은 행사된 400개를 안 뺀 720 × 20, ④·⑤의 (A) 7,200은 누적을 그해 비용으로 본 값이다.","exam":"㉠ 비용 = 이번 잔액 − 지난 잔액 ㉡ 단가 = 그날 주가 − 행사가격 50 ㉢ 가득 뒤에도 재측정, 차이는 당기손익 ㉣ 행사분은 잔액에서 뺀다 ㉤ 물음이 그해 비용인지 기말 잔액인지 둘 다 확인."},"2.3":{"title":"2.3 주식결제형 분개 — 단가는 고정, 수량만 다시 추정","why":"종업원 용역을 받은 만큼 비용이 쌓이고, 현금이 나간 적이 없으니 상대는 <b>자본(주식선택권)</b>이다. 단가 200은 부여일에 고정하고 가득될 수량만 다시 센다. 20×1: 2,400 × 200 × 1/4 = 120,000. 20×2: 2,700 × 200 × 2/4 − 120,000 = 150,000에 조건변경 증분 2,700 × 20 × 1/3 = 18,000을 더해 <b>168,000</b>(2022 1차 14번 정답 ③).","cmp":"오답은 계산 길목의 숫자다: ① 120,000 = 지난해 비용, ⑤ 270,000 = 누적 그대로, ② 150,000 = <b>증분을 빠뜨림</b>, ④ 240,000 = 가득률 80%를 고치지 않음. 증분은 전체 4년이 아니라 변경일부터 <b>남은 3년</b>에 나눈다. 가득된 뒤 소멸해도 288,000은 환입하지 않는다 — 용역은 이미 받았다.","exam":"㉠ 단가는 부여일 공정가치 고정 ㉡ 그해 비용 = 이번 누적 − 지난 누적 ㉢ 증분공정가치는 남은 기간으로(1/3) ㉣ 종업원에게 불리한 변경은 무시 ㉤ 기말 주식선택권 잔액은 누적 288,000."},"2.3c":{"title":"2.3c 성과조건 — 비시장조건은 다시 추정, 시장조건은 다시 안 본다","why":"<b>주가 목표</b> 같은 시장조건은 부여일 공정가치에 이미 값으로 들어 있어 다시 보지 않는다. <b>점유율·이익 목표</b> 같은 비시장조건은 값에 안 들어 있으니 수량과 기간으로 다시 추정한다. 예제 03(회계사 2017): 20×1 말 3,000 × 88명 × 10개 × 1/2 = 1,320,000, 20×2 말 기간이 3년으로 늘어 3,000 × 82명 × 10개 × 2/3 = 1,640,000 → 비용 <b>320,000</b>(정답 ①).","cmp":"못 채웠을 때가 반대다: 비시장조건 미충족이면 <b>누적 비용 0</b>으로 환입, 시장조건 미충족이어도 다른 조건을 채웠으면 <b>비용을 인식</b>한다. 함정 ② 440,000은 기간만 늘리고 예상 퇴사를 12명(88명)으로 둔 값, ⑤ 1,640,000은 누적을 당기 비용으로 본 값이다.","exam":"㉠ 조건이 주가인가, 아닌가부터 ㉡ 비시장이면 수량과 <b>가득기간</b> 둘 다 수정 ㉢ 기간이 늘면 예상 퇴사자도 다시(6 × 3 = 18명) ㉣ 분모도 새 기간(2/3)으로 ㉤ 누적 − 전기 누적."},"2.6":{"title":"2.6 중도 현금청산 — 남은 비용, 자본거래, 초과분 비용의 세 토막","why":"청산하면 앞으로 받을 용역이 없으므로 <b>남은 비용을 지금 다</b> 인식한다: 6,000,000 − 4,000,000 = 2,000,000. 그다음 주식선택권을 되사는 것으로 보아 청산일 공정가치 660까지는 <b>자본거래</b>(청산손실 600,000은 자본)이고, 그보다 더 준 (700 − 660) × 10,000개 = 400,000은 <b>비용</b>이다. 당기순이익은 <b>2,400,000</b> 감소(예제 04 회계사 2024 정답 ④).","cmp":"지급액 700을 세 층으로 자른다: 600까지 = 이미 쌓은 주식선택권, 600 → 660 = 자본, 660 → 700 = 비용. ③ 2,000,000은 <b>초과결제</b>를 빠뜨린 값, ⑤ 3,000,000은 700 − 600을 모두 비용으로 본 값, ① 400,000은 <b>잔여비용</b>을 빠뜨린 값이다.","exam":"㉠ 잔여비용부터 즉시 인식 ㉡ 비교 기준은 부여일이 아니라 <b>청산일 공정가치</b> 660 ㉢ 수량은 예상이 아니라 청산일 현재 실제 수량 ㉣ 당기손익 = 잔여비용 + 초과결제 ㉤ 청산손실 600,000은 당기손익에 넣지 않는다."},"3.1b":{"title":"3.1b 현금결제형 — 부채를 공정가치로 맞추고 행사분은 내재가치로 갚는다","why":"현금을 줄 약속은 <b>부채</b>라 결제될 때까지 공정가치로 다시 잰다. 20×1 말 400 × 90명 × 100개 × 1/2 = 1,800,000, 20×2 말 420 × 87명 × 100개 = 3,654,000 → 비용 1,854,000. 50명이 행사하면 장부 420을 지우고 내재가치 <b>410</b>을 현금으로 주므로 10 × 5,000개 = 50,000을 환입한다. 보상비용 <b>1,804,000</b>(예제 06 세무사 2011 정답 ③).","cmp":"주식결제형과 수량·기간 계산은 같고 <b>단가를 매년 바꾸는 것</b>만 다르다. 함정 ④ 2,050,000은 현금지급액을 비용으로 본 값, ⑤ 3,604,000은 이미 잡은 1,800,000을 빼지 않은 값이다. 주가나 20×1년 초 공정가치는 쓰지 않는다. 남은 부채는 37명 × 100 × 420 = 1,554,000이다.","exam":"㉠ 재측정은 행사자까지 <b>모두</b> 420으로 먼저 ㉡ 현금 지급은 내재가치, 장부는 공정가치 ㉢ 차이 50,000은 보상비용에서 뺀다 ㉣ 전기 누적을 뺐는지 ㉤ 부채 잔액을 물으면 남은 37명만."},"3.1c":{"title":"3.1c 현금결제형 → 주식결제형 — 변경일 공정가치로 자본을 세운다","why":"갚을 부채가 없어지고 주식을 줄 약속이 생겼으니 <b>부채를 지우고 자본을 세운다</b>. 먼저 부채를 그날 값으로 맞춘다: 110 × 900개 × 2/5 = 39,600 → 비용 21,600. 자본은 변경일 주식선택권 공정가치로 받은 용역만큼 130 × 900개 × 2/5 = 46,800. 차이 7,200은 즉시 I/S라 당기순이익은 21,600 + 7,200 = <b>28,800</b> 감소한다(예제 07 정답 ④).","cmp":"<b>2025 1차 9번 ④</b>는 가득 뒤 변경에서 자본을 \"가득기간 <b>종료일</b>\"의 공정가치로 잰다고 바꾼 X(정답) — 언제나 <b>조건변경일</b>이다. 예제 07 함정 ② 21,600은 변경 차이 7,200을 빠뜨린 값, ⑤ 46,800은 주식선택권 전체를 비용으로 본 값이다. 변경 뒤에는 재측정하지 않고 매년 23,400씩만 비용이다.","exam":"㉠ 부채 재측정 → 자본 인식 → 차이 I/S 순서 ㉡ 기준일은 조건변경일 ㉢ 자본은 받은 용역만큼(2/5)만 ㉣ 변경 뒤 단가는 130으로 고정 ㉤ 물음이 당기손익이면 두 금액을 더했는지 확인."},"4.1":{"title":"4.1 기업 선택형 — 현금을 줘야 할 현재의무가 있나","why":"기업이 고를 수 있으면 원칙은 주식으로 갚아도 되지만, <b>현금을 지급해야 하는 현재의무</b>가 있으면 실질은 빚이다. 의무가 있으면 전액 현금결제형(대: 장기미지급비용), 없으면 전액 주식결제형(대: 주식선택권)으로 처리한다. 법으로 주식발행이 금지되거나, 현금결제 <b>관행·명백한 정책</b>이 있거나, 종업원이 현금을 요구할 때마다 들어줬다면 의무가 있다고 본다.","cmp":"종업원 선택형은 부채와 자본으로 <b>나누지만</b> 기업 선택형은 나누지 않고 <b>둘 중 하나로</b> 처리한다. 2025 1차 9번 ⑤(현재의무가 있으면 현금결제형)는 O이고 정답은 ④였다. 의무가 없어 주식결제형으로 처리하다가 현금으로 결제하면 중도 현금청산처럼 다룬다.","exam":"㉠ <b>누가</b> 고르는지 먼저 — 기업인지 종업원인지 ㉡ 선택권이 있다는 말보다 관행·정책을 본다 ㉢ 있으면 부채, 없으면 자본 — 나누지 않는다 ㉣ 결제일에 공정가치가 더 큰 방식을 골랐으면 초과분은 비용."},"4.2":{"title":"4.2 종업원 선택형 — 부채 먼저, 남는 것이 자본","why":"종업원이 현금을 고르면 거절할 수 없으므로 <b>복합금융상품</b>이다. 현금으로 받을 값 1,000주 × 400 = 400,000을 부채로 먼저 떼고, 주식으로 받을 값 1,400주 × 360 = 504,000에서 뺀 <b>104,000</b>이 자본요소다(예제 08 회계사 2016 정답 ①). 부채 몫은 매기 공정가치로 다시 재고, 자본 몫은 부여일 값을 그대로 둔다.","cmp":"2023 1차 15번 정답 ⑤: 주식으로 결제하면 부채를 <b>자본으로 직접 대체</b>하고 상환손익이 없다(O). 현금으로 결제하면 모두 부채의 상환으로 보고, 이미 인식한 자본요소는 자본에 남긴다. 같은 문제의 ① \"현금결제형은 재측정하지 않는다\" X, ② \"주식결제형도 가득 뒤 환입\" X, ③ \"내재가치법은 수정하지 않는다\" X.","exam":"㉠ 부채 = 현금 선택 시 가치, 자본 = 총액 − 부채 ㉡ 자본요소를 504,000 전부로 잡지 않는다 ㉢ 결제일에 현금 · 주식 중 무엇을 골랐나 ㉣ 문장 끝 \"재측정한다 / 하지 않는다\"를 유형과 맞춘다."}};
+var WBT={"2.1b":{"title":"2.1b 내재가치법 — 가득된 뒤에도 결제될 때까지 다시 잰다","why":"공정가치를 못 재면 <b>주가 − 행사가격</b>(내재가치)으로 잰다. 이 값은 해마다 바뀌므로 매 기말 잔액을 새로 구하고 차이를 그 해 비용으로 한다. 2024 1차 6번: 20×2 말 800개 × 5 × 2/3 = 2,667, 20×3 말 720개 × 10 × 3/3 = 7,200 → 20×3 비용 <b>4,533</b>. 20×4 말은 400개가 행사되고 남은 320개 × 20 = <b>6,400</b>(정답 ②)이다.","cmp":"<b>공정가치법</b>은 단가를 부여일에 고정하고 가득 뒤에는 건드리지 않지만, <b>내재가치법</b>은 가득된 뒤에도 행사·소멸 때까지 재측정한다. ③의 (B) 7,200은 가득 뒤 재측정을 안 한 값, ⑤의 14,400은 행사된 400개를 안 뺀 720 × 20, ④·⑤의 (A) 7,200은 누적을 그해 비용으로 본 값이다.","exam":"㉠ 비용 = 이번 잔액 − 지난 잔액 ㉡ 단가 = 그날 주가 − 행사가격 50 ㉢ 가득 뒤에도 재측정, 차이는 당기손익 ㉣ 행사분은 잔액에서 뺀다 ㉤ 물음이 그해 비용인지 기말 잔액인지 둘 다 확인하세요."},"2.3":{"title":"2.3 주식결제형 분개 — 단가는 고정, 수량만 다시 추정","why":"종업원 용역을 받은 만큼 비용이 쌓이고, 현금이 나간 적이 없으니 상대는 <b>자본(주식선택권)</b>이다. 단가 200은 부여일에 고정하고 가득될 수량만 다시 센다. 20×1: 2,400 × 200 × 1/4 = 120,000. 20×2: 2,700 × 200 × 2/4 − 120,000 = 150,000에 조건변경 증분 2,700 × 20 × 1/3 = 18,000을 더해 <b>168,000</b>(2022 1차 14번 정답 ③).","cmp":"오답은 계산 길목의 숫자다: ① 120,000 = 지난해 비용, ⑤ 270,000 = 누적 그대로, ② 150,000 = <b>증분을 빠뜨림</b>, ④ 240,000 = 가득률 80%를 고치지 않음. 증분은 전체 4년이 아니라 변경일부터 <b>남은 3년</b>에 나눈다. 가득된 뒤 소멸해도 288,000은 환입하지 않는다 — 용역은 이미 받았다.","exam":"㉠ 단가는 부여일 공정가치 고정 ㉡ 그해 비용 = 이번 누적 − 지난 누적 ㉢ 증분공정가치는 남은 기간으로(1/3) ㉣ 종업원에게 불리한 변경은 무시 ㉤ 기말 주식선택권 잔액은 누적 288,000."},"2.3c":{"title":"2.3c 성과조건 — 비시장조건은 다시 추정, 시장조건은 다시 안 본다","why":"<b>주가 목표</b> 같은 시장조건은 부여일 공정가치에 이미 값으로 들어 있어 다시 보지 않는다. <b>점유율·이익 목표</b> 같은 비시장조건은 값에 안 들어 있으니 수량과 기간으로 다시 추정한다. 예제 03(회계사 2017): 20×1 말 3,000 × 88명 × 10개 × 1/2 = 1,320,000, 20×2 말 기간이 3년으로 늘어 3,000 × 82명 × 10개 × 2/3 = 1,640,000 → 비용 <b>320,000</b>(정답 ①).","cmp":"못 채웠을 때가 반대다: 비시장조건 미충족이면 <b>누적 비용 0</b>으로 환입, 시장조건 미충족이어도 다른 조건을 채웠으면 <b>비용을 인식</b>한다. 함정 ② 440,000은 기간만 늘리고 예상 퇴사를 12명(88명)으로 둔 값, ⑤ 1,640,000은 누적을 당기 비용으로 본 값이다.","exam":"㉠ 조건이 주가인가, 아닌가부터 ㉡ 비시장이면 수량과 <b>가득기간</b> 둘 다 수정 ㉢ 기간이 늘면 예상 퇴사자도 다시(6 × 3 = 18명) ㉣ 분모도 새 기간(2/3)으로 ㉤ 누적 − 전기 누적."},"2.6":{"title":"2.6 중도 현금청산 — 남은 비용, 자본거래, 초과분 비용의 세 토막","why":"청산하면 앞으로 받을 용역이 없으므로 <b>남은 비용을 지금 다</b> 인식한다: 6,000,000 − 4,000,000 = 2,000,000. 그다음 주식선택권을 되사는 것으로 보아 청산일 공정가치 660까지는 <b>자본거래</b>(청산손실 600,000은 자본)이고, 그보다 더 준 (700 − 660) × 10,000개 = 400,000은 <b>비용</b>이다. 당기순이익은 <b>2,400,000</b> 감소(예제 04 회계사 2024 정답 ④).","cmp":"지급액 700을 세 층으로 자른다: 600까지 = 이미 쌓은 주식선택권, 600 → 660 = 자본, 660 → 700 = 비용. ③ 2,000,000은 <b>초과결제</b>를 빠뜨린 값, ⑤ 3,000,000은 700 − 600을 모두 비용으로 본 값, ① 400,000은 <b>잔여비용</b>을 빠뜨린 값이다.","exam":"㉠ 잔여비용부터 즉시 인식 ㉡ 비교 기준은 부여일이 아니라 <b>청산일 공정가치</b> 660 ㉢ 수량은 예상이 아니라 청산일 현재 실제 수량 ㉣ 당기손익 = 잔여비용 + 초과결제 ㉤ 청산손실 600,000은 당기손익에 넣지 않는다."},"3.1b":{"title":"3.1b 현금결제형 — 부채를 공정가치로 맞추고 행사분은 내재가치로 갚는다","why":"현금을 줄 약속은 <b>부채</b>라 결제될 때까지 공정가치로 다시 잰다. 20×1 말 400 × 90명 × 100개 × 1/2 = 1,800,000, 20×2 말 420 × 87명 × 100개 = 3,654,000 → 비용 1,854,000. 50명이 행사하면 장부 420을 지우고 내재가치 <b>410</b>을 현금으로 주므로 10 × 5,000개 = 50,000을 환입한다. 보상비용 <b>1,804,000</b>(예제 06 세무사 2011 정답 ③).","cmp":"주식결제형과 수량·기간 계산은 같고 <b>단가를 매년 바꾸는 것</b>만 다르다. 함정 ④ 2,050,000은 현금지급액을 비용으로 본 값, ⑤ 3,604,000은 이미 잡은 1,800,000을 빼지 않은 값이다. 주가나 20×1년 초 공정가치는 쓰지 않는다. 남은 부채는 37명 × 100 × 420 = 1,554,000이다.","exam":"㉠ 재측정은 행사자까지 <b>모두</b> 420으로 먼저 ㉡ 현금 지급은 내재가치, 장부는 공정가치 ㉢ 차이 50,000은 보상비용에서 뺀다 ㉣ 전기 누적을 뺐는지 ㉤ 부채 잔액을 물으면 남은 37명만."},"3.1c":{"title":"3.1c 현금결제형 → 주식결제형 — 변경일 공정가치로 자본을 세운다","why":"갚을 부채가 없어지고 주식을 줄 약속이 생겼으니 <b>부채를 지우고 자본을 세운다</b>. 먼저 부채를 그날 값으로 맞춘다: 110 × 900개 × 2/5 = 39,600 → 비용 21,600. 자본은 변경일 주식선택권 공정가치로 받은 용역만큼 130 × 900개 × 2/5 = 46,800. 차이 7,200은 즉시 I/S라 당기순이익은 21,600 + 7,200 = <b>28,800</b> 감소한다(예제 07 정답 ④).","cmp":"<b>2025 1차 9번 ④</b>는 가득 뒤 변경에서 자본을 \"가득기간 <b>종료일</b>\"의 공정가치로 잰다고 바꾼 X(정답) — 언제나 <b>조건변경일</b>이다. 예제 07 함정 ② 21,600은 변경 차이 7,200을 빠뜨린 값, ⑤ 46,800은 주식선택권 전체를 비용으로 본 값이다. 변경 뒤에는 재측정하지 않고 매년 23,400씩만 비용이다.","exam":"㉠ 부채 재측정 → 자본 인식 → 차이 I/S 순서 ㉡ 기준일은 조건변경일 ㉢ 자본은 받은 용역만큼(2/5)만 ㉣ 변경 뒤 단가는 130으로 고정 ㉤ 물음이 당기손익이면 두 금액을 더했는지 확인하세요."},"4.1":{"title":"4.1 기업 선택형 — 현금을 줘야 할 현재의무가 있나","why":"기업이 고를 수 있으면 원칙은 주식으로 갚아도 되지만, <b>현금을 지급해야 하는 현재의무</b>가 있으면 실질은 빚이다. 의무가 있으면 전액 현금결제형(대: 장기미지급비용), 없으면 전액 주식결제형(대: 주식선택권)으로 처리한다. 법으로 주식발행이 금지되거나, 현금결제 <b>관행·명백한 정책</b>이 있거나, 종업원이 현금을 요구할 때마다 들어줬다면 의무가 있다고 본다.","cmp":"종업원 선택형은 부채와 자본으로 <b>나누지만</b> 기업 선택형은 나누지 않고 <b>둘 중 하나로</b> 처리한다. 2025 1차 9번 ⑤(현재의무가 있으면 현금결제형)는 O이고 정답은 ④였다. 의무가 없어 주식결제형으로 처리하다가 현금으로 결제하면 중도 현금청산처럼 다룬다.","exam":"㉠ <b>누가</b> 고르는지 먼저 — 기업인지 종업원인지 ㉡ 선택권이 있다는 말보다 관행·정책을 본다 ㉢ 있으면 부채, 없으면 자본 — 나누지 않는다 ㉣ 결제일에 공정가치가 더 큰 방식을 골랐으면 초과분은 비용."},"4.2":{"title":"4.2 종업원 선택형 — 부채 먼저, 남는 것이 자본","why":"종업원이 현금을 고르면 거절할 수 없으므로 <b>복합금융상품</b>이다. 현금으로 받을 값 1,000주 × 400 = 400,000을 부채로 먼저 떼고, 주식으로 받을 값 1,400주 × 360 = 504,000에서 뺀 <b>104,000</b>이 자본요소다(예제 08 회계사 2016 정답 ①). 부채 몫은 매기 공정가치로 다시 재고, 자본 몫은 부여일 값을 그대로 둔다.","cmp":"2023 1차 15번 정답 ⑤: 주식으로 결제하면 부채를 <b>자본으로 직접 대체</b>하고 상환손익이 없다(O). 현금으로 결제하면 모두 부채의 상환으로 보고, 이미 인식한 자본요소는 자본에 남긴다. 같은 문제의 ① \"현금결제형은 재측정하지 않는다\" X, ② \"주식결제형도 가득 뒤 환입\" X, ③ \"내재가치법은 수정하지 않는다\" X.","exam":"㉠ 부채 = 현금 선택 시 가치, 자본 = 총액 − 부채 ㉡ 자본요소를 504,000 전부로 잡지 않는다 ㉢ 결제일에 현금 · 주식 중 무엇을 골랐나 ㉣ 문장 끝 \"재측정한다 / 하지 않는다\"를 유형과 맞춘다."}};
 // ▲쪽
 // 15 주식기준보상 — 원칙 장(연역) → 숫자 장: 2022 세무사 1차 회계학 14번(조건변경, 20×2 168,000 정답 ③) · 2024 6번(내재가치법, 4,533 · 6,400 정답 ②) · 설명 2023 15번(정답 ⑤) · 2025 9번(정답 ④)
 const TG=(s,x,y,col,al=1)=>{const w=TW(s,13,800)+16;RR(x,y-17,w,24,6,col,null,1,al);T_(s,x+8,y,{s:13,w:800,c:'#fff',al});return w};
@@ -1500,7 +1500,7 @@ tools([[2, 965, 86, "잔여 · 청산 · 초과결제 세 묶음"], [6, 1126, 86
 // 2.6b 조건변경 판단 분기 전부 — 워크북 15-8 표
 add(16,(t)=>{head('2.6b','조건변경 판단 분기 전부: 유리한가 불리한가 → 무엇을 바꿨나','워크북 15-8 · 02-6 (3) 계약조건변경 표 · 어떤 변경 · 취소 · 청산이든 받은 용역은 최소한 부여일 공정가치로');
  const a=[0,1,2,3,4,5,6,7,8].map(i=>seg(t,.3+i*.9,1.1+i*.9));
- LTB(40,112,[['분기 ① 가치가',190],['분기 ② 무엇을',210],['처리',560],['덱 · 기출',240]],[
+ LTB(40,112,[['분기 ① 가치가',190],['분기 ② 무엇을',210],['처리',560],['단원 · 기출',240]],[
   ['유리 (↑)','행사가격 인하','기존 비용은 기존 기간대로 + 증분 공정가치는 변경일부터 남은 기간','2.6c 예제 05 · 2022 14번'],
   ['유리 (↑)','행사수량 증가','기존 비용은 기존 기간대로 + 늘어난 몫의 공정가치는 남은 기간','—'],
   ['유리 (↑)','가득기간 축소','기존 비용을 줄어든 기간에 걸쳐 (더 빨리)','—'],
@@ -1671,20 +1671,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lq:hover{outline:.12em dashed #D9731F}
 .lk:hover,.lk:active{background:rgba(217,115,31,.13);outline:.14em solid #D9731F}
 #tlp{position:absolute;z-index:4;display:none;max-width:34em;background:#fff;color:#1F2328;border:2px solid #1F4E99;border-radius:.8em;padding:.7em .9em;font:600 1em/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#tlp b{display:block;margin-bottom:.25em}body.pnl{overflow:hidden!important}#bar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar>*:first-child{margin-left:auto}#bar>*:last-child{margin-right:auto}#bar #qbtn.on{background:#0E7C86;border-color:#0E7C86}#bar #tbtn.on{background:#A16207;border-color:#A16207}.qov{display:none;position:fixed;inset:0;z-index:80}.qov.on{display:flex;align-items:center;justify-content:center;padding:8px}.qov-bg{position:absolute;inset:0;background:rgba(10,14,20,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.qov-sheet{position:relative;display:flex;flex-direction:column;width:min(96vw,960px);max-height:calc(100dvh - 16px);background:#F6F4EF;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;border:1px solid #2B3038}.qov-h{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#12151C;color:#fff}.qov-tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.qov-tabs::-webkit-scrollbar{display:none}.qov-tab{flex:none;font:800 12.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#2B3038;color:#E5E7EB;border:1.5px solid #4B5563;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}.qov-tab.on{background:#0E7C86;border-color:#0E7C86;color:#fff}.qov-tab.w.on{background:#A16207;border-color:#A16207}.qov-x{flex:none;width:34px;height:34px;border-radius:999px;border:1.5px solid #4B5563;background:#2B3038;color:#fff;font:800 15px/1 sans-serif;cursor:pointer}.qov-b{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 10px 10px;background:#F6F4EF}.qriver{display:block;width:100%;height:auto;margin:0 auto}.qov-b .tbox{max-width:880px;margin:0 auto 10px;box-sizing:border-box;background:#F4FBF8;border:2px solid #0E7C86;border-radius:14px;padding:12px 14px;font:600 14.5px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430}.qov-b .tbox.wbp{background:#FFFBEA;border-color:#E2A800}.qov-b .tbh{font:800 15px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;margin-bottom:8px}.qov-b .wbp .tbh{color:#8A5A00}.qov-b .tbq{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F4E99;margin:2px 0 6px}.qov-b .tbi{border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14.2px;line-height:1.62}.qov-b .tbi.why{background:#E6F4F1}.qov-b .tbi.cmp{background:#FFF4E6}.qov-b .tbi.exam{background:#EBFBEE}.qov-b .tbk{display:inline-block;font:800 11.5px sans-serif;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 7px;margin:0 6px 3px 0}.qov-b .tbi.cmp .tbk{background:#D9731F}.qov-b .tbi.exam .tbk{background:#2B8A3E}.qov-b .tbi b{font-weight:800}@media (max-width:520px){.qov-b{padding:6px 6px 8px}.qov-h{padding:5px 6px 5px 8px}.qov-tab{font-size:12px;padding:7px 10px}.qov-b .tbox{padding:10px;font-size:13.6px}.qov-b .tbh{font-size:13.6px}}
+#tlp b{display:block;margin-bottom:.25em}body.pnl{overflow:hidden!important}#bar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar>*:first-child{margin-left:auto}#bar>*:last-child{margin-right:auto}#bar #qbtn.on{background:#0E7C86;border-color:#0E7C86}#bar #tbtn.on{background:#A16207;border-color:#A16207}.qov{display:none;position:fixed;inset:0;z-index:80}.qov.on{display:flex;align-items:center;justify-content:center;padding:8px}.qov-bg{position:absolute;inset:0;background:rgba(10,14,20,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.qov-sheet{position:relative;display:flex;flex-direction:column;width:min(96vw,960px);max-height:calc(100dvh - 16px);background:#F6F4EF;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;border:1px solid #2B3038}.qov-h{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#12151C;color:#fff}.qov-tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.qov-tabs::-webkit-scrollbar{display:none}.qov-tab{flex:none;font:800 12.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#2B3038;color:#E5E7EB;border:1.5px solid #4B5563;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}.qov-tab.on{background:#0E7C86;border-color:#0E7C86;color:#fff}.qov-tab.w.on{background:#A16207;border-color:#A16207}.qov-x{flex:none;width:34px;height:34px;border-radius:999px;border:1.5px solid #4B5563;background:#2B3038;color:#fff;font:800 15px/1 sans-serif;cursor:pointer}.qov-b{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 10px 10px;background:#F6F4EF}.qriver{display:block;width:100%;height:auto;margin:0 auto}.qov-b .tbox{max-width:880px;margin:0 auto 10px;box-sizing:border-box;background:#F4FBF8;border:2px solid #0E7C86;border-radius:14px;padding:12px 14px;font:600 14.5px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430}.qov-b .tbox.wbp{background:#FFFBEA;border-color:#E2A800}.qov-b .tbh{font:800 15px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;margin-bottom:8px}.qov-b .wbp .tbh{color:#8A5A00}.qov-b .tbq{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F4E99;margin:2px 0 6px}.qov-b .tbi{border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14.2px;line-height:1.62}.qov-b .tbi.why{background:#E6F4F1}.qov-b .tbi.cmp{background:#FFF4E6}.qov-b .tbi.exam{background:#EBFBEE}.qov-b .tbk{display:inline-block;font:800 11.5px sans-serif;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 7px;margin:0 6px 3px 0}.qov-b .tbi.cmp .tbk{background:#D9731F}.qov-b .tbi.exam .tbk{background:#2B8A3E}.qov-b .tbi b{font-weight:800}@media (max-width:520px){.qov-b{padding:6px 6px 8px}.qov-h{padding:5px 6px 5px 8px}.qov-tab{font-size:12px;padding:7px 10px}.qov-b .tbox{padding:10px;font-size:13.6px}.qov-b .tbh{font-size:13.6px}}#bar>*{flex:none}#bar select{flex:0 1 420px;min-width:130px}.tbh .tbs{font-weight:700;font-size:.82em;color:#5B616B;margin-left:8px}.tbt{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430;margin:0 0 8px;word-break:keep-all}.tbw{display:inline-block;font-size:11.5px;font-weight:800;color:#7A4A00;background:#FFF3BF;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}.tbi .tbk{display:table;font-size:12.5px;padding:3px 9px;margin:0 0 5px}.tbi p{margin:0 0 5px;word-break:keep-all;overflow-wrap:anywhere}.tbi p:last-child{margin-bottom:0}.tbl{list-style:none;margin:0;padding:0}.tbl li{display:flex;gap:7px;margin:0 0 5px;word-break:keep-all;overflow-wrap:anywhere}.tbl li:last-child{margin-bottom:0}.tbl i{flex:none;font-style:normal;font-weight:800;color:#2B8A3E}.tbl span{min-width:0}.qlf{cursor:pointer;outline:none}.qlf:hover rect,.qlf:focus-visible rect{stroke-width:2.6;stroke-opacity:1}#qtp{display:none;position:fixed;z-index:95;box-sizing:border-box;width:min(340px,calc(100vw - 20px));max-height:60vh;overflow:auto;background:#fff;border:2px solid #C8423A;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:10px 34px 11px 12px;font:600 13.5px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430;text-align:left;word-break:keep-all;overflow-wrap:anywhere}#qtp.on{display:block}#qtp b{display:block;font-weight:800;margin-bottom:3px}#qtp small{display:block;font-size:12px;color:#7A5A2A;margin-top:4px}#qtp button{position:absolute;right:5px;top:5px;width:26px;height:26px;border:0;border-radius:50%;background:#F3F1EA;color:#374151;font:800 13px/1 sans-serif;cursor:pointer}
 </style>`);
 const stage=document.createElement('div');stage.id='stage';document.body.insertBefore(stage,cv);stage.appendChild(cv);
 const lay=document.createElement('div');stage.appendChild(lay);
 const bar=document.createElement('div');bar.id='bar';
-bar.innerHTML='<button id="s0" aria-label="1번부터 보기" title="1번 슬라이드부터 보기">⏮ 1번</button><button class="nv" id="pv" aria-label="앞 장">◀</button><select id="pg" aria-label="장 고르기"></select><button class="nv" id="nx" aria-label="다음 장">▶</button><button id="qbtn" aria-label="물길 가지뻗기" title="물길 가지뻗기">🌊 물길</button><button id="tbtn" aria-label="수업용 3요소" title="수업용 3요소">📖 3요소</button><button id="rp">↻ 이 장면 처음부터</button><button id="ap" aria-label="쭉 보기">▶ 쭉 보기</button><button id="sd" aria-label="소리" title="소리 켜기/끄기">🔊</button><button id="vl">🙈 가리기</button><label id="spl">속도 <input id="sp" type="range" min="0.25" max="2" step="0.25" aria-label="재생 속도"> <span id="spv">1×</span></label>';
-const tln=document.createElement('div');tln.id='tln';stage.after(tln);tln.after(bar);const qov=document.createElement('div');qov.id='qov';qov.className='qov';qov.setAttribute('aria-hidden','true');qov.innerHTML='<div class="qov-bg" id="qovbg"></div><div class="qov-sheet" role="dialog" aria-modal="true" aria-label="풀이 패널"><div class="qov-h"><div class="qov-tabs" id="qovtabs"></div><button type="button" class="qov-x" id="qovx" aria-label="닫기">✕</button></div><div class="qov-b" id="qovb"></div></div>';document.body.appendChild(qov);
+bar.innerHTML='<button id="s0" aria-label="처음부터 보기" title="이 단원을 첫 슬라이드부터 봐요">⏮ 처음부터</button><button class="nv" id="pv" aria-label="이전 슬라이드" title="이전 슬라이드">◀</button><select id="pg" aria-label="슬라이드 고르기" title="보고 싶은 슬라이드를 골라요"></select><button class="nv" id="nx" aria-label="다음 슬라이드" title="다음 슬라이드">▶</button><button id="qbtn" aria-label="풀이 흐름" title="풀이 흐름을 크게 열어요">🌊 풀이 흐름</button><button id="tbtn" aria-label="핵심 정리" title="핵심 정리를 열어요">📖 핵심 정리</button><button id="rp" title="이 슬라이드의 움직임을 처음부터 다시 봐요">↻ 이 슬라이드 다시 보기</button><button id="ap" aria-label="자동 재생" title="슬라이드가 자동으로 넘어가요">▶ 자동 재생</button><button id="sd" aria-label="소리" title="소리를 켜고 꺼요">🔊</button><button id="vl" title="정답을 가리고 먼저 떠올려 봐요">🙈 정답 가리기</button><label id="spl">속도 <input id="sp" type="range" min="0.25" max="2" step="0.25" aria-label="재생 속도"> <span id="spv">1×</span></label>';
+const tln=document.createElement('div');tln.id='tln';stage.after(tln);tln.after(bar);const qov=document.createElement('div');qov.id='qov';qov.className='qov';qov.setAttribute('aria-hidden','true');qov.innerHTML='<div class="qov-bg" id="qovbg"></div><div class="qov-sheet" role="dialog" aria-modal="true" aria-label="풀이 흐름과 핵심 정리"><div class="qov-h"><div class="qov-tabs" id="qovtabs"></div><button type="button" class="qov-x" id="qovx" aria-label="닫기">✕</button></div><div class="qov-b" id="qovb"></div></div>';document.body.appendChild(qov);
 // 재생 속도 (2026-12-04 사용자: 재생속도 조절 바) — 0.25× ~ 2×, 브라우저에 기억
 let SPD=1;try{SPD=+(localStorage.getItem('fmSpd')||1)||1}catch(e){}
 setTimeout(()=>{const sp=document.getElementById('sp'),sv=document.getElementById('spv');if(!sp)return;sp.value=SPD;sv.textContent=SPD+'×';sp.oninput=()=>{SPD=+sp.value;sv.textContent=SPD+'×';try{localStorage.setItem('fmSpd',SPD)}catch(e){}};sp.onchange=()=>sp.blur()},0);
 const $=id=>document.getElementById(id),s0=$('s0'),pv=$('pv'),nx=$('nx'),pg=$('pg'),rp=$('rp'),ap=$('ap');
 // 소리 켜기/끄기 (2026-12-28): 기본 켜짐 · 버튼 하나로 끄고 켠다(브라우저에 기억). SND 는 window.SNDOFF 가 참이면 조용하다
 let SNDON=true;try{SNDON=localStorage.getItem('fmSnd')!=='0'}catch(e){}window.SNDOFF=!SNDON;
-(function(){const sd=document.getElementById('sd');if(!sd)return;const lab=()=>{sd.textContent=SNDON?'🔊':'🔇';sd.title=SNDON?'소리 끄기':'소리 켜기';sd.style.opacity=SNDON?1:.45};lab();sd.onclick=()=>{SNDON=!SNDON;window.SNDOFF=!SNDON;try{localStorage.setItem('fmSnd',SNDON?'1':'0')}catch(e){}lab();if(SNDON&&typeof SND==='function')SND('tick')}})();
+(function(){const sd=document.getElementById('sd');if(!sd)return;const lab=()=>{sd.textContent=SNDON?'🔊':'🔇';sd.title=SNDON?'소리를 꺼요':'소리를 켜요';sd.style.opacity=SNDON?1:.45};lab();sd.onclick=()=>{SNDON=!SNDON;window.SNDOFF=!SNDON;try{localStorage.setItem('fmSnd',SNDON?'1':'0')}catch(e){}lab();if(SNDON&&typeof SND==='function')SND('tick')}})();
 
 const endT=sc=>sc.o.at!=null?sc.o.at:sc.d-0.001;
 // 시점 이동은 2026-12-03 사용자 지시로 끔(기본 CAMOFF=1, 화면 고정). 다시 켜려면 window.CAMOFF=0
@@ -1828,7 +1828,7 @@ function _qsupNum(n){const S='⁰¹²³⁴⁵⁶⁷⁸⁹';return String(n).spli
 function _qhead(M,W,S){
   const f1=13.2,f2=10.0,f3=9.4;
   const y1=17;
-  const ttl='🌊 물길'+(M.no?' · '+M.no:'');
+  const ttl='🌊 풀이 흐름'+(M.no?' · '+M.no:'');
   let s='<text x="10" y="'+y1+'" font-size="'+f1+'" font-weight="800" fill="#0E7C86">'+_qesc(ttl)+'</text>';
   const tw=_qtw(ttl,f1,800)+7;
   const sub=_qtrunc(M.sub,W-20-tw-2,f2,700);
@@ -1845,13 +1845,13 @@ function _qhead(M,W,S){
   s+='<path d="M '+lx+' '+(y2+4)+' C '+(lx+3)+' '+(y2-2)+' '+(lx+9)+' '+(y2-4)+' '+(lx+17)+' '+(y2-4)+'" fill="none" stroke="#C8423A" stroke-width="2" stroke-linecap="round"/>';
   s+='<circle cx="'+(lx+17)+'" cy="'+(y2-4)+'" r="2.4" fill="#C8423A"/>';
   let tx=lx+22;
-  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">오답 가지 = 틀린 선지</text>';
-  lx=tx+_qtw('오답 가지 = 틀린 선지',f3,700)+11;
+  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">옆 가지 = 틀린 곳</text>';
+  lx=tx+_qtw('옆 가지 = 틀린 곳',f3,700)+11;
   s+='<line x1="'+lx+'" y1="'+(y2-2.5)+'" x2="'+(lx+20)+'" y2="'+(y2-2.5)+'" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>';
   s+='<path d="M '+(lx+24)+' '+(y2-6.4)+' L '+(lx+29.5)+' '+(y2-2.5)+' L '+(lx+24)+' '+(y2+1.4)+' Z" fill="#15803D"/>';
   tx=lx+33;
-  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#15803D">정답 물길(본류)</text>';
-  lx=tx+_qtw('정답 물길(본류)',f3,700)+11;
+  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#15803D">정답 풀이 흐름</text>';
+  lx=tx+_qtw('정답 풀이 흐름',f3,700)+11;
   s+='<text x="'+lx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#A0524A">작은 각주 = 계산</text>';
   return {h:Math.round(y2+8),svg:s};
 }
@@ -1882,7 +1882,7 @@ function _qbrParts(M,b){
     body=body.replace(/^○\s*참인\s*선지\s*[—–\-]?\s*/,'');
     col='#B06A2C';
   }else{
-    head='잘못 튄 계산';
+    head='왜 지웠을까?';if(b.text!=='다른 선지는 모두 오답')body='→ '+body;
     col='#A2683C';
   }
   return {head:head,body:body,note:b.note?('↳ '+b.note):'',col:col};
@@ -1891,7 +1891,7 @@ function _qbrPlan(M){
   const ord=M.brs.map(function(b,i){return i}).sort(function(a,b){return (M.brs[a].node-M.brs[b].node)||(a-b)});
   const G=[];const K={};
   ord.forEach(function(bi){
-    const b=M.brs[bi],P=_qbrParts(M,b),lab=_qkw(b);
+    const b=M.brs[bi],P=_qbrParts(M,b),lab=(P.body.charAt(0)==='→'&&b.kind==='ink'?'→ ':'')+_qkw(b);
     const key=[b.kind,b.node,lab,P.body,P.note].join('\u00a7');
     let g=K[key];
     if(!g){g={b:b,node:b.node,kind:b.kind,syms:[],label:lab,head:P.head,body:P.body,note:P.note,col:P.col,bis:[]};K[key]=g;G.push(g)}
@@ -2022,7 +2022,7 @@ function _qTree(qd,W,S){
   const H=Math.round(FT.h2+6);
 
   // ================= SVG =================
-  let s='<svg class="qriver" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="물길 '+_qesc(M.no)+'" xmlns="http://www.w3.org/2000/svg">';
+  let s='<svg class="qriver" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="풀이 흐름 '+_qesc(M.no)+'" xmlns="http://www.w3.org/2000/svg">';
   s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="14" fill="#FFFFFF"/>';
   s+='<g font-family="-apple-system,\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif">';
   s+='<rect x="0" y="0" width="'+W+'" height="'+HD.h+'" rx="14" fill="#EAF6F4"/><rect x="0" y="'+(HD.h-14)+'" width="'+W+'" height="14" fill="#EAF6F4"/>';
@@ -2105,9 +2105,10 @@ function _qTree(qd,W,S){
     s+='<g data-s="'+i+'">';
     CH[i].forEach(function(c){
       const fill=c.kind==='wrong'?'#FFF1EF':'#FFF7EC';
+      const fg=G[c.gi];s+='<g class="qlf" role="button" tabindex="0" aria-label="'+_qesc((c.badge?c.badge+' ':'')+'함정 설명 보기')+'" data-p="'+_qesc(JSON.stringify([c.badge||'',fg.label||'',fg.head||'',fg.body||'',fg.note||'',c.col]))+'">';
       s+='<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="8" fill="'+fill+'" stroke="'+c.col+'" stroke-width="1.3" stroke-opacity="0.85"/>';
       const ty0=bl(c.y+5,lhLeaf,fLeaf);
-      c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});
+      c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});s+='</g>';
     });
     s+='</g>';
   });
@@ -2145,13 +2146,22 @@ function qriverHTML(qd,W,maxH){
 }
 
 /* ---- 수업용 3요소 · 책에서 확인할 포인트 (오버레이용) ---- */
+/* ---- 핵심 정리 글: 글자는 그대로 두고 문장 · ㉠㉡㉢마다 줄만 나눈다 ---- */
+function _tbfmt(h){
+  h=String(h==null?'':h);
+  const ok=function(s){return (s.match(/<b>/g)||[]).length===(s.match(/<\/b>/g)||[]).length&&(s.match(/[(\[]/g)||[]).length===(s.match(/[)\]]/g)||[]).length};
+  const join=function(L){const o=[];let c='';L.forEach(function(x){c=c?c+' '+x:x;if(ok(c)){o.push(c);c=''}});if(c)o.push(c);return o};
+  if(/^㉠/.test(h)){const L=join(h.replace(/\s+(?=[㉡㉢㉣㉤㉥])/g,'\u0001').split('\u0001'));
+    if(L.length>1&&L.every(function(x){return /^[㉠-㉥]/.test(x)}))return '<ul class="tbl">'+L.map(function(x){return '<li><i>'+x.charAt(0)+'</i><span>'+x.slice(1).trim()+'</span></li>'}).join('')+'</ul>'}
+  return join(h.replace(/([가-힣)][.?])\s+/g,'$1\u0001').split('\u0001')).map(function(x){return '<p>'+x+'</p>'}).join('');
+}
 function _teachHTML(no,obj){
   const wb=(window.WBPG&&WBPG[no])||obj.wb||'';
   let h='<div class="tbox teach">';
-  h+='<div class="tbh">📖 '+(wb?('워크북 '+_qesc(wb)+' · '):'')+_qesc(obj.title||('슬라이드 '+no))+' — 수업용 3요소</div>';
-  if(obj.why)h+='<div class="tbi why"><span class="tbk">① 왜 이렇게 하나 — 원리</span>'+obj.why+'</div>';
-  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">② 다른 방법과의 차이 — 주의</span>'+obj.cmp+'</div>';
-  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">③ 시험장에서 놓치면 안 되는 것</span>'+obj.exam+'</div>';
+  h+='<div class="tbh">📖 핵심 정리<span class="tbs">원리 · 헷갈리는 차이 · 시험장 체크</span></div><div class="tbt">'+(wb?('<span class="tbw">워크북 '+_qesc(wb)+'</span>'):'')+_qesc(obj.title||('슬라이드 '+no))+'</div>';
+  if(obj.why)h+='<div class="tbi why"><span class="tbk">왜 이렇게 풀까?</span>'+_tbfmt(obj.why)+'</div>';
+  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">자주 헷갈리는 차이</span>'+_tbfmt(obj.cmp)+'</div>';
+  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">시험장 체크</span>'+_tbfmt(obj.exam)+'</div>';
   return h+'</div>';
 }
 function _pointHTML(no,obj){
@@ -2160,9 +2170,9 @@ function _pointHTML(no,obj){
   let h='<div class="tbox wbp">';
   h+='<div class="tbh">🔎 책에서 확인할 포인트'+(wb?(' · 📖 워크북 '+_qesc(wb)):'')+'</div>';
   if(obj.q)h+='<div class="tbq">Q. '+obj.q+'</div>';
-  if(obj.why)h+='<div class="tbi why"><b>왜(원리)</b> '+obj.why+'</div>';
-  if(obj.cmp)h+='<div class="tbi cmp"><b>주의(비교·예외)</b> '+obj.cmp+'</div>';
-  if(obj.exam)h+='<div class="tbi exam"><b>시험장 체크</b> '+obj.exam+'</div>';
+  if(obj.why)h+='<div class="tbi why"><span class="tbk">왜 이렇게 풀까?</span>'+_tbfmt(obj.why)+'</div>';
+  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">자주 헷갈리는 차이</span>'+_tbfmt(obj.cmp)+'</div>';
+  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">시험장 체크</span>'+_tbfmt(obj.exam)+'</div>';
   return h+'</div>';
 }
 
@@ -2182,13 +2192,13 @@ function renderQov(reset){
   const tabs=document.getElementById('qovtabs'),body=document.getElementById('qovb');
   if(!tabs||!body)return;
   let th='';
-  if(P.qd)th+='<button type="button" class="qov-tab q'+(QV==='q'?' on':'')+'" data-k="q">🌊 물길</button>';
-  if(P.tb||P.wp)th+='<button type="button" class="qov-tab w'+(QV==='w'?' on':'')+'" data-k="w">'+(P.tb?'📖 3요소':'📖 확인 포인트')+'</button>';
+  if(P.qd)th+='<button type="button" class="qov-tab q'+(QV==='q'?' on':'')+'" data-k="q">🌊 풀이 흐름</button>';
+  if(P.tb||P.wp)th+='<button type="button" class="qov-tab w'+(QV==='w'?' on':'')+'" data-k="w">'+(P.tb?'📖 핵심 정리':'📖 확인 포인트')+'</button>';
   tabs.innerHTML=th;
   const bs=tabs.querySelectorAll('.qov-tab');
   for(let k=0;k<bs.length;k++){(function(b){b.onclick=function(){const kk=b.getAttribute('data-k');if(kk!==QV){QV=kk;renderQov(true);renderPanel(SC[QVI],QVI)}}})(bs[k])}
   const sync=document.getElementById('qovsync');
-  if(sync)sync.textContent=(QV==='q'?'🌊 물길':(P.tb?'📖 3요소':'📖 확인 포인트'));
+  if(sync)sync.textContent=(QV==='q'?'🌊 풀이 흐름':(P.tb?'📖 핵심 정리':'📖 확인 포인트'));
   const old=reset?0:body.scrollTop;
   if(QV==='q'&&P.qd){
     const w=Math.max(300,body.clientWidth-20);
@@ -2227,14 +2237,14 @@ function renderPanel(sc,i){
     if(qb){
       qb.disabled=!!(P.hidden||!P.qd);
       qb.classList.toggle('on',QV==='q');
-      qb.title=P.qd?(P.hidden?'먼저 풀어 본 뒤 열 수 있다':'물길 가지뻗기 — 본류와 오답 가지를 패널로 연다'):'이 장면에는 QSOLVE 물길이 없다';
+      qb.title=P.qd?(P.hidden?'먼저 문제를 풀어 본 뒤에 열 수 있어요':'올바른 풀이 흐름과 오답 가지를 크게 열어요'):'이 슬라이드에는 풀이 흐름이 없어요';
     }
     if(tbn){
       const has=!!(P.tb||P.wp);
       tbn.disabled=!!(P.hidden||!has);
       tbn.classList.toggle('on',QV==='w');
-      tbn.textContent=(P.tb||!P.wp)?'📖 3요소':'📖 확인 포인트';
-      tbn.title=has?(P.hidden?'먼저 풀어 본 뒤 열 수 있다':'수업용 3요소 — 왜 · 차이 · 시험장 체크'):'이 장면에는 수업용 3요소가 없다';
+      tbn.textContent=(P.tb||!P.wp)?'📖 핵심 정리':'📖 확인 포인트';
+      tbn.title=has?(P.hidden?'먼저 문제를 풀어 본 뒤에 열 수 있어요':'원리 · 헷갈리는 차이 · 시험장 체크를 모아 봐요'):'이 슬라이드에는 핵심 정리가 없어요';
     }
     if(QV)renderQov(false);
   }catch(e){try{console.error('qpanel',e)}catch(_){}}
@@ -2249,11 +2259,24 @@ function renderPanel(sc,i){
   addEventListener('keydown',function(e){if(e.key==='Escape'&&QV){e.preventDefault();qovClose()}});
 })();
 
+// ▼함정 설명 (2026-12-29) — 풀이 흐름의 오답 가지를 누르면 그 가지의 각주(잎에 실린 data-p 그대로)를 가까이에 띄운다
+(function(){
+ const p=document.createElement('div');p.id='qtp';p.setAttribute('role','dialog');p.setAttribute('aria-label','함정 설명');document.body.appendChild(p);let on=null;
+ const off=()=>{on=null;p.classList.remove('on')};window.QTPOFF=off;
+ function open(el){let d;try{d=JSON.parse(el.getAttribute('data-p'))}catch(e){return}if(on===el){off();return}on=el;
+  p.innerHTML='<b style="color:'+_qesc(d[5])+'">'+_qesc(d[2]?(d[0]?d[0]+' ':'')+d[2]:(d[0]?d[0]+'번이 ':'')+'틀린 까닭')+'</b>'+(d[3]?'<div>'+_qesc(d[3])+'</div>':'')+(d[4]?'<small>'+_qesc(d[4])+'</small>':'')+'<button type="button" aria-label="함정 설명 닫기" title="닫기">✕</button>';
+  p.style.borderColor=d[5];p.querySelector('button').onclick=e=>{e.stopPropagation();off()};p.style.left='0';p.style.top='0';p.classList.add('on');
+  const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2))+'px';p.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+6+h<=innerHeight-8?r.bottom+6:r.top-h-6))+'px'}
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.qlf');if(el){e.stopPropagation();open(el);return}if(on&&!p.contains(e.target))off()},true);
+ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.qlf');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();open(el);return}if(on){if(e.key==='Escape')e.stopPropagation();off()}},true);
+ addEventListener('resize',off);document.addEventListener('scroll',e=>{if(on&&!p.contains(e.target))off()},true);
+})();
+
 // 칸 안만 t 시각으로: 끝 모습을 깔고, 칸을 오려 낸 자리에 t 시각 장면을 다시 그림
 function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
  base(sc,endT(sc));g.save();g.beginPath();rs.forEach(r=>g.rect(r[0],r[1],r[2],r[3]));g.clip();g.fillStyle=C.bg;g.fillRect(0,0,W,H);if(typeof LNK==='function')LNKM={};sc.f(t,sc.d);g.restore();if(typeof LNKDRAW==='function')LNKDRAW()}
 let auto=false,at=0,hold=0;
-function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
+function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 자동 재생';ap.classList.remove('on')}
 function autoRun(from){if(!auto)return;if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
  if(VEIL&&sc.o.q&&sc._rev!==2){sc._rev=2;try{go._a=1;go(cur)}catch(e){}go._a=0;if(!auto)return}// 2026-12-28: 미공개 질문은 풀이를 펼치고 버튼 UI 갱신 후 재생
  if(from>=b){autoNext();return}
@@ -2266,11 +2289,11 @@ function play(m){if(VEIL&&SC[cur].o.q&&!SC[cur]._rev){autoOff();if(raf)cancelAni
  autoOff();at=0;if(raf)cancelAnimationFrame(raf);const sc=SC[cur],a=m?m.a:0,b=m?m.b:endT(sc);let t=a,last=null;run=m||'all';mark();
  const step=now=>{if(last!=null)t+=(now-last)/1000*(m&&m.x||1)*SPD;last=now;if(t>=b){stop();return}if(m)part(sc,m,t);else{camStep(sc,t);base(sc,t)}raf=requestAnimationFrame(step)};
  raf=requestAnimationFrame(step)}
-function mark(){lay.querySelectorAll('.mv').forEach(b=>b.classList.toggle('on',run===b._m));rp.textContent=run==='all'?'■ 멈춤':'↻ 이 장면 처음부터'}
+function mark(){lay.querySelectorAll('.mv').forEach(b=>b.classList.toggle('on',run===b._m));rp.textContent=run==='all'?'■ 멈춤':'↻ 이 슬라이드 다시 보기'}
 let VEIL=/,v/.test(location.hash);try{if(!VEIL&&parent===window&&localStorage.getItem('fmVeil')==='1')VEIL=true}catch(e){}window.VEILQ=VEIL;
-function vlab(){const b=document.getElementById('vl');if(b){b.textContent=VEIL?'🙈 가리기 켬':'🙈 가리기';b.style.background=VEIL?'#FDE68A':''}}
+function vlab(){const b=document.getElementById('vl');if(b){b.textContent=VEIL?'🙈 정답 가리는 중':'🙈 정답 가리기';b.style.background=VEIL?'#FDE68A':''}}
 function veilUI(sc,i){const mk=(t,css,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='position:absolute;z-index:5;font:inherit;font-size:1.05em;font-weight:800;border-radius:.6em;border:.14em solid #0E7C86;background:#fff;color:#0E7C86;padding:.45em .9em;cursor:pointer;'+css;b.onclick=e=>{e.stopPropagation();fn()};lay.appendChild(b)};
- if(!sc._rev){lay.innerHTML='';mk(FASTQ?'▶ 풀이 보기':'🙈 떠올린 뒤 누르기 — 정답 · 풀이 보기',FASTQ?(sc._ask?'right:3%;bottom:2.5%;':'right:16%;bottom:24%;')+'font-size:1.3em;background:#0E7C86;color:#fff':'right:3%;bottom:6%',()=>{sc._rev=FASTQ?2:1;go(i)});if(sc._wide)mk(sc._big?'개념 보기':'🔍 문제 크게','left:3%;bottom:2.5%;',()=>{sc._big=!sc._big;go(i)})}
+ if(!sc._rev){lay.innerHTML='';mk(FASTQ?'▶ 풀이 보기':'🙈 떠올렸다면 눌러서 정답 · 풀이 보기',FASTQ?(sc._ask?'right:3%;bottom:2.5%;':'right:16%;bottom:24%;')+'font-size:1.3em;background:#0E7C86;color:#fff':'right:3%;bottom:6%',()=>{sc._rev=FASTQ?2:1;go(i)});if(sc._wide)mk(sc._big?'개념 보기':'🔍 문제 크게','left:3%;bottom:2.5%;',()=>{sc._big=!sc._big;go(i)})}
  else if(sc._rev===1)[['다시',1,'#C0392B'],['어려움',2,'#EA580C'],['알맞음',3,'#15803D'],['쉬움',4,'#1F4E99']].forEach((x,k)=>mk(x[0],'top:1%;font-size:.9em;padding:.3em .7em;right:'+(2+(3-k)*10)+'%;border-color:'+x[2]+';color:'+x[2],()=>{sc._rev=2;try{parent.postMessage({fm:'grade',i:i+1,g:x[1]},'*')}catch(e){}go(i)}))}
 setTimeout(()=>{const b=document.getElementById('vl');if(!b)return;if(FASTQ)['vl'].forEach(k=>{const e=document.getElementById(k);if(e)e.style.display='none'});vlab();b.onclick=()=>{VEIL=!VEIL;window.VEILQ=VEIL;try{localStorage.setItem('fmVeil',VEIL?'1':'0')}catch(e){}try{parent.postMessage({fm:'veil',v:VEIL},'*')}catch(e){}SC.forEach(s=>s._rev=0);vlab();go(cur)}},0);
 // 도구 칩이 뒤 글자를 가리면 가장 가까운 빈 자리로 옮긴다 (2026-12-09 사용자: 태그가 뒤 글자를 가림). 끝 상태 캔버스에서 어두운 픽셀(글자 · 진한 선)을 세어 판정
@@ -2288,33 +2311,35 @@ function TLFIX(){try{const sc=SC[cur];if(VEIL&&sc.o.q&&!sc._rev)return;const cv=
   for(const dy of [0,-28,28,-56,56]){const y=y0+dy;if(y<4||y+h>H-4)continue;if(free(x0,y)){const c=Math.abs(dy)*4;if(!best||c<best[2])best=[x0,y,c]}
    for(let x=40;x<=W-40-w;x+=8){const c=Math.abs(x-x0)+Math.abs(dy)*4;if(best&&c>=best[2])continue;if(free(x,y))best=[x,y,c]}}
   if(best){b.style.left=best[0]/W*100+'%';b.style.top=best[1]/H*100+'%';b._x=best[0];b._y=best[1];placed.push([best[0],best[1],w,h])}else placed.push([x0,y0,w,h])})}catch(e){}}
+// 도구 칩이 좁은 화면에서 오른쪽 밖으로 나가지 않게
+function TLIN(){const s=stage.getBoundingClientRect();if(!s.width)return;lay.querySelectorAll('.tl').forEach(b=>{const r=b.getBoundingClientRect(),d=r.right-s.right+2;if(d>0)b.style.left=Math.max(0,r.left-s.left-d)/s.width*100+'%'})}
 function go(i){i=Math.max(0,Math.min(N-1,i));camOff();if(!go._a){autoOff();at=0}if(raf)cancelAnimationFrame(raf);raf=0;run=null;if(cur!==i&&SC[cur])SC[cur]._rev=0;cur=i;const sc=SC[i];if(typeof LNK==='function')LSEL=null;base(sc,VEIL&&sc.o.q&&!sc._rev?0.05:endT(sc));
  lay.innerHTML='';(sc.o.mv||[]).forEach(m=>{(rects(m)||[[0,96,W,H-100]]).forEach((r,k)=>{const b=document.createElement('button');b.className='mv'+(m.p==='b'?' lb':m.p==='i'?' li':'');b._m=m;
    b.style.cssText=`left:${r[0]/W*100}%;top:${r[1]/H*100}%;width:${r[2]/W*100}%;height:${r[3]/H*100}%`;
-   if(k===0)b.innerHTML='<span>▶ '+(m.n||'움직임 보기')+'</span>';b.title='누르면 이 부분만 움직입니다';
+   if(k===0)b.innerHTML='<span>▶ '+(m.n||'움직임 보기')+'</span>';b.title='누르면 이 부분만 움직여요';
    b.onclick=e=>{e.stopPropagation();run===m?stop():play(m)};lay.appendChild(b)})});if(VEIL&&sc.o.q)veilUI(sc,i);const H0=FASTQ&&VEIL&&sc.o.q&&!sc._rev;/* 빠른 판: 풀기 전엔 도구 칩(풀이 귀띔)도 가림 */
  // o.lk = [[x,y,w,h,'장 번호']] — 누르면 그 번호의 장으로 (분기 그림의 결과 칸 → 갈래 카드, 카드 → 분기 그림)
- (sc.o.lk||[]).forEach(q=>{const b=document.createElement('button');b.className='lk';b.title='→ '+q[4];
+ (sc.o.lk||[]).forEach(q=>{const b=document.createElement('button');b.className='lk';b.title=q[4]+' 슬라이드로 이동해요';
   b.style.cssText=`left:${q[0]/W*100}%;top:${q[1]/H*100}%;width:${q[2]/W*100}%;height:${q[3]/H*100}%`;
   b.onclick=e=>{e.stopPropagation();const j=TITLES.findIndex(t=>t.startsWith(q[4]+'. '));if(j>=0)go(j)};lay.appendChild(b)});
  // 연결 강조: 분개 줄 · T계정 줄 · 막대 조각을 누르면 같은 키의 자리들이 함께 강조 (다시 누르면 꺼짐)
- if(!H0&&typeof LNK==='function')Object.keys(LNKM).forEach(k=>{const L=LNKM[k];if(L.length<2)return;L.forEach(q=>{if(q.nc)return;const r=q.r,b=document.createElement('button');b.className='lq';b.title='누르면 이 줄이 옮겨진 자리를 함께 보여 줍니다';
+ if(!H0&&typeof LNK==='function')Object.keys(LNKM).forEach(k=>{const L=LNKM[k];if(L.length<2)return;L.forEach(q=>{if(q.nc)return;const r=q.r,b=document.createElement('button');b.className='lq';b.title='누르면 이 줄이 옮겨 간 자리를 함께 보여 줘요';
   b.style.cssText=`left:${r[0]/W*100}%;top:${r[1]/H*100}%;width:${r[2]/W*100}%;height:${r[3]/H*100}%`;
   b.onclick=e=>{e.stopPropagation();LSEL=LSEL===k?null:k;if(LSEL&&typeof SND==='function')SND('tick');if(!raf)base(SC[cur],endT(SC[cur]))};lay.appendChild(b)})});
  tln.innerHTML='';if(!H0&&typeof TOOLS!=='undefined'){tln.innerHTML=(sc.o.tl||[]).filter(q=>TOOLS[q[0]]).map(q=>{const T=TOOLS[q[0]];return '<b style="color:'+({분석:'#8DB8FF',종합:'#7EDCA8',검토:'#FF9A8F',응용:'#CDB0FF'}[T[1]]||'#fff')+'">'+CIRC[q[0]]+' '+T[0]+'</b> '+(q[3]||T[2]).replace(/</g,'&lt;')}).join(' &nbsp;·&nbsp; ');const pop=document.createElement('div');pop.id='tlp';lay.appendChild(pop);pop.onclick=()=>pop.style.display='none';
   (sc.o.tl||[]).forEach(q=>{const T=TOOLS[q[0]];if(!T)return;const b=document.createElement('button');b.className='tl';b.style.cssText=`left:${q[1]/W*100}%;top:${q[2]/H*100}%;background:${TOOLC[T[1]]}`;
    b.textContent=CIRC[q[0]]+' '+T[0];b.title=T[2];b.onclick=e=>{e.stopPropagation();if(pop.style.display==='block'&&pop._n===q){pop.style.display='none';return}pop._n=q;
     pop.style.borderColor=TOOLC[T[1]];pop.innerHTML='<b style="color:'+TOOLC[T[1]]+'">'+CIRC[q[0]]+' '+T[0]+' · '+T[1]+'</b>'+(q[3]?q[3]+'<br><span style="color:#5B616B">'+T[2]+'</span>':T[2]);
-    pop.style.left=Math.min(b._x??q[1],W-480)/W*100+'%';pop.style.top=((b._y??q[2])+30)/H*100+'%';pop.style.display='block'};lay.appendChild(b)})}TLFIX();
+    pop.style.left=Math.min(b._x??q[1],W-480)/W*100+'%';pop.style.top=((b._y??q[2])+30)/H*100+'%';pop.style.display='block'};lay.appendChild(b)})}TLFIX();TLIN();
  pv.disabled=i===0;nx.disabled=i===N-1;pg.value=i;mark();renderPanel(sc,i);try{history.replaceState(null,'','#'+(i+1)+(VEIL?',v'+(FASTQ?'f':''):FASTQ?',f':''))}catch(e){}try{parent.postMessage({fm:'slide',i:cur+1,n:N},'*')}catch(e){}}
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);pg.onchange=()=>{go(+pg.value);pg.blur()};s0.onclick=()=>{autoOff();go(0)};rp.onclick=()=>run==='all'?stop():play(null);ap.onclick=()=>{ap.blur();autoToggle()};
-addEventListener('keydown',e=>{if(QV)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+addEventListener('keydown',e=>{if(QV)return;if(window.LMKEY&&window.LMKEY(e))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(N-1);
  else if(k==='r'||k==='R')play(null);else if(k==='p'||k==='P'||k==='k'||k==='K')autoToggle();else if(k==='Enter'){const m=(SC[cur].o.mv||[])[0];if(m)play(m)}});
 let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
-const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur);TLIN()}catch(e){}},160)};addEventListener('resize',fit);
 
 // ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에서 원본 문제/슬라이드는 그대로 두고, 그 옆(데스크톱 ≥1024px)/아래(모바일)에 🌊 물길 가지뻗기 트리를 함께 보여 준다. 기본 = 함께 보기
 ;(function(){
@@ -2347,14 +2372,29 @@ body.rvsplit.rvriver #bar{order:3}
 .rvbt{flex:none;height:25px;padding:0 9px;border:1px solid #0E7C86;border-radius:7px;background:#fff;color:#0E7C86;font:800 11.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvbt.on{background:#0E7C86;color:#fff}
 #rvm .rvh .rvbt{height:24px;padding:0 7px;font-size:11px}
+#rvm #rvLec.on{background:#0E7C86;border-color:#0E7C86;color:#fff}
+#rvm .rvlb{flex:none;display:none;align-items:center;gap:5px;height:32px;padding:0 7px;box-sizing:border-box;border-bottom:1px solid #E2DDCF;background:#EEF8F6}
+#rvm.lec .rvlb{display:flex}
+#rvm .rvlb .rvstep{flex:1;min-width:30px;text-align:center;font:800 12px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;white-space:nowrap}
+#rvm .rvlb .rvbt{height:24px;padding:0 8px;font-size:11px}
+#rvm .rvlb .rvbt:disabled{opacity:.32;cursor:default}
+#rvm.lec .rvs [data-s]{opacity:0;pointer-events:none;transition:opacity .3s ease}
+#rvm.lec .rvs [data-s].lmv{opacity:1;pointer-events:auto}
+#rvm.lec .rvs [data-s].lmcur{filter:drop-shadow(0 0 5px rgba(14,124,134,.55))}
+#rvm .rvgd{flex:none;position:relative;display:none;align-items:center;padding:3px 24px 3px 8px;box-sizing:border-box;border-bottom:1px solid #D6E2EF;background:#EEF4FB;color:#40576B;font:500 11px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:left}
+#rvm.gd .rvgd{display:flex}
+#rvm .rvgd .rvgdt{flex:1;min-width:0;word-break:keep-all}
+#rvm .rvgd .rvgdx{position:absolute;right:3px;top:3px;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:transparent;color:#6B839B;font:700 15px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none}
+#rvm .rvgd .rvgdx:hover,#rvm .rvgd .rvgdx:active{background:#D9E6F4;color:#1F3A52}
 #rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff;border-color:#0E7C86;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #rvk.on{display:block}
 @media (max-width:1023px){#rvm{border-left:0;border-top:2px solid #D9D4C7}}`;
  document.head.appendChild(css);
  const box=document.createElement('div');box.id='rvm';
- box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button></div><div class="rvb"><div class="rvs"></div></div>';
+ // ▼수업모드 (2026-12-29) — 헤더에 [🎓 수업 모드] 토글, 그 아래 단계 바
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly" title="풀이 흐름을 접고 원본 슬라이드만 봐요">원본 슬라이드</button><button type="button" class="rvbt" id="rvBig" title="풀이 흐름을 화면 가득 봐요">크게 보기</button><button type="button" class="rvbt" id="rvLec" aria-pressed="false" title="수업 모드 — 클릭할 때마다 한 단계씩 열려요">🎓 수업 모드</button><button type="button" class="rvbt" id="rvGd" aria-pressed="true" title="화면 보는 법 안내를 켜고 꺼요">? 안내</button></div><div class="rvlb" id="rvlb"><button type="button" class="rvbt" id="rvPrev" aria-label="이전 단계">◀ 이전</button><span class="rvstep" id="rvStep">0/0</span><button type="button" class="rvbt" id="rvNext" aria-label="다음 단계">다음 단계 ▶</button><button type="button" class="rvbt" id="rvAll">전체 보기</button></div><div class="rvgd" id="rvGuide" role="note"><span class="rvgdt" id="rvGdT"></span><button type="button" class="rvgdx" id="rvGdX" aria-label="안내 닫기" title="안내 닫기">×</button></div><div class="rvb"><div class="rvs"></div></div>';
  document.body.appendChild(box); // flex 자식이 되도록 body 바로 아래
- const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길 함께 보기';document.body.appendChild(back);
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 풀이 흐름 함께 보기';document.body.appendChild(back);
  const ttl=box.querySelector('.rvt'),bodyEl=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),bOnly=box.querySelector('#rvOnly'),bBig=box.querySelector('#rvBig');
  let mode='split',key='',raw=0,bad=-1;
  let rvq=-1;
@@ -2391,6 +2431,51 @@ body.rvsplit.rvriver #bar{order:3}
  function hideAll(){
    rvqSet(0);clearBody();box.classList.remove('on');back.classList.remove('on');resetStage();try{fit()}catch(e){}
  }
+ // ▼수업모드 (2026-12-29) — 상태 · 단계 적용. 기본 OFF(localStorage fa_lecture_mode) = 기존과 100% 동일
+ let LEC=false;try{LEC=localStorage.getItem('fa_lecture_mode')==='1'}catch(e){}
+ let lstep=0,lmax=0;
+ const bLec=box.querySelector('#rvLec'),bPrev=box.querySelector('#rvPrev'),bNext=box.querySelector('#rvNext'),bAll=box.querySelector('#rvAll'),stepEl=box.querySelector('#rvStep');
+ function lecMax(){let m=0;const els=slot.querySelectorAll('[data-s]');for(let i=0;i<els.length;i++){const v=+els[i].getAttribute('data-s');if(v>m)m=v}return m}
+ function lecApply(){
+   box.classList.toggle('lec',LEC);bLec.classList.toggle('on',LEC);bLec.setAttribute('aria-pressed',LEC?'true':'false');
+   if(lstep>lmax)lstep=lmax;if(lstep<0)lstep=0;
+   const els=slot.querySelectorAll('[data-s]');
+   for(let i=0;i<els.length;i++){const el=els[i],s=+el.getAttribute('data-s');el.classList.toggle('lmv',!LEC||s<=lstep);el.classList.toggle('lmcur',LEC&&s===lstep&&lstep<lmax)}
+   stepEl.textContent=lstep+'/'+lmax;
+   bPrev.disabled=!LEC||lstep<=0;bNext.disabled=!LEC||lstep>=lmax;bAll.disabled=!LEC||lstep>=lmax;
+   gdApply();
+   const ls=(LEC&&mode!=='slide')?lstep:-1;if(window.FAQ_LS!==ls){window.FAQ_LS=ls;try{if(typeof base==='function'&&typeof SC!=='undefined'&&SC[cur]&&SC[cur].o&&SC[cur].o.qd){base(SC[cur],endT(SC[cur]));if(typeof TLFIX==='function')TLFIX()}}catch(e){}}
+ }
+ function setStep(n){if(!LEC)return;lstep=Math.max(0,Math.min(lmax,n));lecApply()}
+ function lecToggle(){LEC=!LEC;try{localStorage.setItem('fa_lecture_mode',LEC?'1':'0')}catch(e){}if(LEC)lstep=0;lmax=lecMax();lecApply()}
+ bLec.onclick=e=>{e.stopPropagation();try{bLec.blur()}catch(_){}lecToggle()};
+ bPrev.onclick=e=>{e.stopPropagation();try{bPrev.blur()}catch(_){}setStep(lstep-1)};
+ bNext.onclick=e=>{e.stopPropagation();try{bNext.blur()}catch(_){}setStep(lstep+1)};
+ bAll.onclick=e=>{e.stopPropagation();try{bAll.blur()}catch(_){}setStep(lmax)};
+ // ▼안내 토글 (2026-12-29) — 물길 사용법 안내 띠. 기본 ON(localStorage fa_guide_on, '0'이면 OFF)
+ let GD=true;try{GD=localStorage.getItem('fa_guide_on')!=='0'}catch(e){}
+ const bGd=box.querySelector('#rvGd'),gdT=box.querySelector('#rvGdT'),gdX=box.querySelector('#rvGdX');
+ function gdText(){
+  if(!LEC)return (mode==='river'?'':isWide()?'왼쪽은 문제, 오른쪽은 ':'위는 문제, 아래는 ')+'올바른 풀이 흐름(물길)이에요. 초록 줄기는 정답 가는 길, 옆 가지는 함정 — 누르면 설명이 열려요.';
+  if(lstep>=lmax)return '모든 단계가 열렸어요. [◀ 이전]으로 되돌릴 수 있고, [🎓 수업 모드]를 끄면 다음 문제부터 한 번에 보여요.';
+  return '수업 모드예요. 클릭할 때마다 한 단계씩 열려요. [다음 단계 ▶]나 풀이 흐름의 빈 곳을 누르거나, Space · → 키를 쓰세요.';
+ }
+ function gdApply(){
+  box.classList.toggle('gd',GD);
+  bGd.classList.toggle('on',GD);bGd.setAttribute('aria-pressed',GD?'true':'false');
+  if(GD)gdT.textContent=gdText();
+ }
+ function gdToggle(v){GD=(v===undefined)?!GD:!!v;try{localStorage.setItem('fa_guide_on',GD?'1':'0')}catch(e){}gdApply()}
+ bGd.onclick=e=>{e.stopPropagation();try{bGd.blur()}catch(_){}gdToggle()};
+ gdX.onclick=e=>{e.stopPropagation();try{gdX.blur()}catch(_){}gdToggle(false)};
+ bodyEl.addEventListener('click',e=>{if(!LEC||mode==='slide'||!box.classList.contains('on'))return;if(lstep<lmax)setStep(lstep+1)});
+ window.LMKEY=function(e){
+   if(!LEC||mode==='slide'||!box.classList.contains('on')||!qdOf(cur))return false;
+   const k=e.key;
+   if(k==='ArrowRight'||k==='PageDown'||k===' '){if(lstep<lmax){e.preventDefault();setStep(lstep+1);return true}return false}
+   if(k==='ArrowLeft'||k==='PageUp'){if(lstep>0){e.preventDefault();setStep(lstep-1);return true}return false}
+   return false;
+ };
  function show(){
    const qd=qdOf(cur);
    if(!qd){rvqSet(0);hideAll();return}
@@ -2398,34 +2483,35 @@ body.rvsplit.rvriver #bar{order:3}
    if(mode==='slide'){
      rvqSet(0);
      box.classList.remove('on');clearBody();resetStage();
-     back.classList.add('on');placeBack();
+     lecApply();back.classList.add('on');placeBack();
      try{fit()}catch(e){}
      return;
    }
    rvqSet(1);
    back.classList.remove('on');
    box.classList.add('on');
-   bBig.classList.toggle('on',mode==='river');
+   bBig.classList.toggle('on',mode==='river');bBig.textContent=mode==='river'?'문제와 함께':'크게 보기';
    layout();
    const cs=getComputedStyle(bodyEl);
    const padX=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),padY=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
    const W=Math.max(240,Math.round(bodyEl.clientWidth-padX-2));
    const H=Math.max(200,Math.round(bodyEl.clientHeight-padY-4));
    const k=cur+'|'+W+'|'+H+'|'+mode;
-   if(k===key&&raw===qd)return;
+   if(k===key&&raw===qd){lecApply();return}
    let svg='';
    try{svg=qriverHTML(qd,W,H)}catch(e){svg=''}
    if(!svg){bad=cur;key='';hideAll();return}
-   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;
+   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;lmax=lecMax();lecApply();
  }
  const safe=()=>{try{show()}catch(e){}};
- const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)mode='split';safe();return r};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c){mode='split';lstep=0;if(window.QTPOFF)QTPOFF()}safe();return r};
  // 재생(▶ · Enter · r) → 물길 크게 상태면 함께 보기로 돌아가 슬라이드를 보여 주며 재생
  if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&mode==='river'){mode='split';safe()}return p0.apply(this,arguments)}}
  bOnly.onclick=e=>{e.stopPropagation();mode=(mode==='slide')?'split':'slide';safe()};
  bBig.onclick=e=>{e.stopPropagation();mode=(mode==='river')?'split':'river';safe()};
  back.onclick=e=>{e.stopPropagation();mode='split';if(typeof stop==='function'&&run)stop();try{back.blur()}catch(_){}safe()};
  let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+ lecApply();
  safe();
 }catch(e){}
 })();
@@ -2434,7 +2520,7 @@ body.rvsplit.rvriver #bar{order:3}
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
- SC.forEach((sc,i)=>{cap=null;try{base(sc,endT(sc))}catch(e){}TITLES[i]=cap?cap[0]+'. '+cap[1]:(i===0?'표지':'장 '+(i+1));const AQ=sc._ask&&window.ASKQ&&window.ASKQ.q&&window.ASKQ.q[i+1];if(AQ)TITLES[i]=AQ.no+'. 먼저 풀어 보기 · '+AQ.s});head=h0;
+ SC.forEach((sc,i)=>{cap=null;try{base(sc,endT(sc))}catch(e){}TITLES[i]=cap?cap[0]+'. '+cap[1]:(i===0?'표지':'슬라이드 '+(i+1));const AQ=sc._ask&&window.ASKQ&&window.ASKQ.q&&window.ASKQ.q[i+1];if(AQ)TITLES[i]=AQ.no+'. 먼저 풀어 보기 · '+AQ.s});head=h0;
  pg.innerHTML=TITLES.map((t,i)=>`<option value="${i}">${i+1}/${N} · ${t.replace(/</g,'&lt;')}${(SC[i].o.mv||[]).length?' ▶':''}</option>`).join('');
  fit();const h=parseInt((location.hash||'').slice(1));go(h>=1&&h<=N?h-1:0);
  // 점검용(도구/html2mp4 --stills): 정수 = 그 장 끝 모습, 소수 = 그 장 첫 움직임 칸의 중간

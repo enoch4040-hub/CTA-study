@@ -20,8 +20,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (max-height:740px) and (max-width:699px){#say .eq{font-size:15px;padding:4px 6px;gap:2px 4px;margin-bottom:4px}#say .tm,#say .j{font-size:12px}}
 @media (max-height:560px){#say{min-height:60px}#say .tm,#sig .lf{display:none}#sig{min-height:38px}#dots{display:none}}
 </style></head><body><div id="home"></div>
-<div id="pl"><div id="top"><button id="x">✕</button><div class="t" id="ti"></div><button id="xt">🚫 오답숨김</button><button id="vo">🔊 말</button></div><div id="sig"></div><div id="stw"><canvas id="cv" width="2000" height="1280"></canvas><div id="dark"></div></div><div id="dots"></div><div id="say"></div><div id="op"></div>
-<div id="bar"><button data-m="see">① 보기</button><button data-m="half">② 말 가리고</button><button data-m="eye">③ 눈 감기</button><button data-m="blank">④ 백지</button><button id="pv">◀</button><button id="pp">⏸</button><button id="nx">▶</button></div></div>
+<div id="pl"><div id="top"><button id="x" aria-label="닫기" title="닫기">✕</button><div class="t" id="ti"></div><button id="xt">🚫 오답 숨김</button><button id="vo">🔊 말</button></div><div id="sig"></div><div id="stw"><canvas id="cv" width="2000" height="1280"></canvas><div id="dark"></div></div><div id="dots"></div><div id="say"></div><div id="op"></div>
+<div id="bar"><button data-m="see">① 보기</button><button data-m="half">② 말 가리고</button><button data-m="eye">③ 눈 감기</button><button data-m="blank">④ 백지</button><button id="pv" aria-label="이전 장면" title="이전 장면">◀</button><button id="pp" aria-label="재생 · 멈춤" title="재생 · 멈춤">⏸</button><button id="nx" aria-label="다음 장면" title="다음 장면">▶</button></div></div>
 <script>
 const W=1000,H=640,FL=[],$=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p,ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,FN='-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',fm=n=>Math.round(n).toLocaleString('en-US');
 // 여덟 몸짓 — 어느 장이든 같은 논리는 같은 몸짓 · 같은 소리 · 같은 방향
@@ -119,14 +119,14 @@ function paint(){NARROW=innerWidth<700;const b=CF.b[bi],[ph,ta]=phase(b,bt,SHOWX
  $('#ti').textContent=(SEQ?'섞어 달리기 '+(SEQ.i+1)+'/'+SEQ.L.length+' · ':'')+CF.k+' '+CF.t+' — '+CF.p;
  $('#sig').innerHTML=sigH(b);if(ph==='sig'){$('#say').innerHTML='<div class="j">'+(bi+1)+' / '+CF.b.length+' · '+b.n+'</div>';snd('tick')}
  else if(ph==='bad'){if(run)snd('no');$('#say').innerHTML='<div class="s n">✗ '+b.x[0]+'</div>'}
- else if(key==='good'){if(run)snd(b.g);$('#say').innerHTML=mode==='half'&&!open?'<div class="s" style="opacity:.55">화면을 눌러 확인</div>':sayH(b,0)}
+ else if(key==='good'){if(run)snd(b.g);$('#say').innerHTML=mode==='half'&&!open?'<div class="s" style="opacity:.55">화면을 눌러 확인해 보세요</div>':sayH(b,0)}
  else if(!(mode==='half'&&!open)){$('#say').innerHTML=sayH(b,1);if(run&&mode==='see')speak(b.say,1.02)}}
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.2,(n-last)/1000);last=n;if(!CF||$('#pl').style.display!=='flex'||mode==='eye')return;
  if(run){const b=CF.b[bi],mx=btMax(b);if(mode==='blank'){ // 신호에서 멈춰 고르게
    }else{bt+=dt;if(mode==='half'&&!open&&phase(b,bt,false)[0]!=='sig'){bt=b.ds-.01;}if(bt>=mx){if(mode==='half'){bt=mx-.001;run=false;const k=bi;setTimeout(()=>{if(mode==='half'&&bi===k&&k<CF.b.length-1)seek(k+1)},500)}else if(FIX){const n=FIX.indexOf(bi)+1;if(n>0&&n<FIX.length)seek(FIX[n]);else{const L=FIX;FIX=null;mode='eye';btns();eyes(L)}}else if(bi<CF.b.length-1)seek(bi+1);else{bt=mx-.001;run=false;fin()}}}}
  $('#pp').textContent=run?'⏸':'▶️';paint()}
 requestAnimationFrame(loop);
-function fin(){$('#say').innerHTML='<div class="s">'+CF.b.map(b=>G[b.g][1]).join(' ')+'</div><div class="j">'+CF.b.map(b=>b.n).join(' → ')+' · 이제 ③ 눈 감기로 한 번 더</div>'}
+function fin(){$('#say').innerHTML='<div class="s">'+CF.b.map(b=>G[b.g][1]).join(' ')+'</div><div class="j">'+CF.b.map(b=>b.n).join(' → ')+' · 이제 ③ 눈 감기로 한 번 더 해 보세요</div>'}
 $('#cv').onclick=()=>{if(mode==='half'&&!open){open=true;said='';bt=CF.b[bi].ds+(SHOWX&&CF.b[bi].x?CF.b[bi].dx+.55:0);run=true}else if(mode!=='blank'){run=!run;if(!run)hush();else if(bt>=btMax(CF.b[bi])-.02)seek(0)}};
 $('#pp').onclick=()=>$('#cv').onclick();$('#pv').onclick=()=>{if(mode==='eye'||mode==='blank')return;seek(bi-1)};$('#nx').onclick=()=>{if(mode==='eye'||mode==='blank')return;seek(bi+1)};
 document.querySelectorAll('#bar [data-m]').forEach(b=>b.onclick=()=>{SEQ=null;setMode(b.dataset.m)});
@@ -135,23 +135,23 @@ const zz=ms=>new Promise(r=>setTimeout(r,ms));
 let FIX=null;// 안 떠오른 장면 목록 — ① 보기가 이 장면들만 돌고, 이어서 그 장면만 다시 눈 감기(비유를 힌트로 먼저 들려줌)
 async function eyes(only){const k=++tok,f=CF,dk=$('#dark'),L=only||f.b.map((_,i)=>i);dk.style.display='flex';$('#sig').innerHTML='';$('#say').innerHTML='';dots();dk.innerHTML='<div class="big">눈을 감으세요</div><div>신호가 들리면 3초 동안 장면을 먼저 재생하고, 소리로 맞춰 봅니다</div>';await speak('눈을 감고, '+f.p+'. ');await zz(500);
  for(let n=0;n<L.length;n++){if(k!==tok)return;const i=L[n],b=f.b[i];bi=i;dots();dk.innerHTML='<div class="o"></div><div>'+(n+1)+' / '+L.length+'</div>';await speak(b.s.replace(/<[^>]+>/g,''));if(only&&b.lf)await speak(b.lf.replace(/[^\uAC00-\uD7A3\w\s,.%]/g,' '));for(let z=0;z<3;z++){if(k!==tok)return;snd('tick');await zz(1000)}snd(b.g);await zz(420);await speak(G[b.g][2]+'! '+b.say,1);await zz(500)}
- if(k!==tok)return;const bad=new Set();dk.innerHTML='<div class="big">안 떠오른 장면을 누르세요</div><div class="rw"></div><div class="rw"><button id="gb">다 떠올랐다 → ④ 백지</button></div>';
- L.forEach(i=>{const e=document.createElement('button');e.textContent=(i+1)+' '+f.b[i].n;e.onclick=()=>{bad.has(i)?bad.delete(i):bad.add(i);e.style.background=bad.has(i)?'#8C2530':'#2A3040';$('#gb').textContent=bad.size?bad.size+'장면만 다시 보고 → 다시 눈 감기':'다 떠올랐다 → ④ 백지'};dk.querySelector('.rw').appendChild(e)});
+ if(k!==tok)return;const bad=new Set();dk.innerHTML='<div class="big">안 떠오른 장면을 누르세요</div><div class="rw"></div><div class="rw"><button id="gb">다 떠올랐어요 → ④ 백지</button></div>';
+ L.forEach(i=>{const e=document.createElement('button');e.textContent=(i+1)+' '+f.b[i].n;e.onclick=()=>{bad.has(i)?bad.delete(i):bad.add(i);e.style.background=bad.has(i)?'#8C2530':'#2A3040';$('#gb').textContent=bad.size?bad.size+'장면만 다시 보고 → 다시 눈 감기':'다 떠올랐어요 → ④ 백지'};dk.querySelector('.rw').appendChild(e)});
  $('#gb').onclick=()=>{if(!bad.size)return setMode('blank');FIX=[...bad].sort((a,b)=>a-b);mode='see';tok++;btns();dk.style.display='none';seek(FIX[0])}}
 // 백지: 신호만 보고 길을 고른다 → 틀리면 그 자리 영상이 돌고, 다른 자리 뒤에 다시 묻는다
 function blank(){const f=CF,Q=SEQ?null:f.b.map((_,i)=>i),bad=new Set();let nq=0;const k=++tok;
  const ask=()=>{if(k!==tok)return;let i;if(SEQ){if(SEQ.i>=SEQ.L.length)return done();const [ff,ii]=SEQ.L[SEQ.i];CF=ff;i=ii}else{if(!Q.length)return done();i=Q.shift()}
-  const F0=CF,b=F0.b[i];bi=i;bt=0;said='';open=false;run=false;dots();draw(cx,F0,i,'sig',0,0,{hide:1});paint();$('#say').innerHTML='<div class="j">다음 장면을 머릿속에서 먼저 움직여 보고 고르기</div>';
+  const F0=CF,b=F0.b[i];bi=i;bt=0;said='';open=false;run=false;dots();draw(cx,F0,i,'sig',0,0,{hide:1});paint();$('#say').innerHTML='<div class="j">다음 장면을 머릿속에서 먼저 움직여 본 뒤 골라 보세요</div>';
   const ot=F0.b.filter((z,j)=>j!==i),o3=ot[(i*7+nq*3)%ot.length],op=[[b.say,1,b.g],[b.x?b.x[0]:ot[(i+1)%ot.length].say,0,b.xg||'no'],[o3.say,0,o3.g]];op.sort(()=>Math.random()-.5);nq++;
   const w=$('#op');w.innerHTML='';w.style.display='flex';op.forEach(q=>{const e=document.createElement('button');e.innerHTML=q[0];e.onclick=async()=>{if(w.dataset.l)return;w.dataset.l=1;[...w.children].forEach((c,j)=>c.classList.add(op[j][1]?'ok':c===e?'no':'x'));
    if(q[1]){snd('ok')}else{snd('no');if(SEQ){SEQ.bad++;SEQ.L.splice(Math.min(SEQ.L.length,SEQ.i+4),0,[F0,i])}else{bad.add(i);Q.splice(Math.min(2,Q.length),0,i)}}await zz(q[1]?350:750);if(k!==tok){delete w.dataset.l;return}
    // 그 자리 영상: 맞으면 맞는 길만, 틀리면 틀린 길부터 다시
    open=true;said='';const t0=b.ds+(q[1]&&b.x?b.dx+.55:0),t1=q[1]?b.d-1.2:b.d;let s=performance.now();w.style.display='none';delete w.dataset.l;let sp=0;const fr=()=>{if(k!==tok)return;const t=t0+(performance.now()-s)/1000;run=true;bt=Math.min(t,t1);const [ph,ta]=phase(b,bt,true);if(ph==='good'&&ta>b.dm*.55&&!sp){sp=1;speak(b.say,1.05)}if(t<t1)requestAnimationFrame(fr);else{run=false;if(SEQ)SEQ.i++;setTimeout(ask,250)}};fr()};w.appendChild(e)})};
- const done=()=>{$('#op').style.display='none';if(SEQ){$('#say').innerHTML='<div class="s">섞어 달리기 끝 — 틀린 자리 '+SEQ.bad+'곳</div>';SEQ=null;btns();return}grade(f,!bad.size,[...bad]);snd('ok');bi=f.b.length-1;$('#say').innerHTML='<div class="s">'+(bad.size?'다시 볼 자리: '+[...bad].map(i=>f.b[i].n).join(' · '):'한 번에 다 맞힘')+'</div><div class="j">다음 복기 '+(GAP[M[f.k].lv]?GAP[M[f.k].lv]+'일 뒤':'오늘 다시')+'</div>'};ask()}
+ const done=()=>{$('#op').style.display='none';if(SEQ){$('#say').innerHTML='<div class="s">섞어 달리기가 끝났어요 — 틀린 자리 '+SEQ.bad+'곳</div>';SEQ=null;btns();return}grade(f,!bad.size,[...bad]);snd('ok');bi=f.b.length-1;$('#say').innerHTML='<div class="s">'+(bad.size?'다시 볼 자리: '+[...bad].map(i=>f.b[i].n).join(' · '):'한 번에 다 맞혔어요')+'</div><div class="j">다음 복기 '+(GAP[M[f.k].lv]?GAP[M[f.k].lv]+'일 뒤':'오늘 다시')+'</div>'};ask()}
 function show(f,i=0,m='see'){CF=f;SEQ=null;$('#home').style.display='none';$('#pl').style.display='flex';mode=m;btns();if(m==='see')seek(i);else setMode(m);try{history.replaceState(null,'','#'+f.k+'.'+(i+1))}catch(e){}}
 $('#x').onclick=()=>{tok++;hush();run=false;if(inFrame&&window.__solo){parent.postMessage({film:'x'},'*');return}$('#pl').style.display='none';$('#home').style.display='';home()};
 $('#vo').onclick=()=>{VOI=!VOI;hush();try{localStorage.setItem('flV',VOI?'1':'0')}catch(e){}vo()};const vo=()=>$('#vo').textContent=VOI?'🔊 말':'🔇 말';vo();
-$('#xt').onclick=()=>{SHOWX=!SHOWX;try{localStorage.setItem('flX',SHOWX?'1':'0')}catch(e){}xt();if(CF&&mode!=='eye'&&mode!=='blank')seek(bi)};const xt=()=>$('#xt').textContent=SHOWX?'⚠️ 오답보기':'🚫 오답숨김';xt();
+$('#xt').onclick=()=>{SHOWX=!SHOWX;try{localStorage.setItem('flX',SHOWX?'1':'0')}catch(e){}xt();if(CF&&mode!=='eye'&&mode!=='blank')seek(bi)};const xt=()=>$('#xt').textContent=SHOWX?'⚠️ 오답 보는 중':'🚫 오답 숨김';xt();
 function mix(){const L=[];const P=FL.filter(f=>!f.skip);const n=12;const pool=P.flatMap(f=>f.b.map((b,i)=>[f,i,(M[f.k]&&M[f.k].bad||[]).includes(i)?3:(b.q||[]).length?1.6:1]));while(L.length<n&&pool.length){let r=Math.random()*pool.reduce((s,q)=>s+q[2],0),j=0;while((r-=pool[j][2])>0)j++;const q=pool.splice(j,1)[0];if(L.length&&L[L.length-1][0]===q[0])continue;L.push([q[0],q[1]])}
  CF=L[0][0];SEQ={L,i:0,bad:0};$('#home').style.display='none';$('#pl').style.display='flex';mode='blank';btns();tok++;blank()}
 function home(){const h=$('#home'),P=FL.filter(f=>!f.skip),dn=P.filter(f=>due(f)).length;h.innerHTML='<h1>재무회계 영상 복기</h1><p>한 장이 한 편입니다. 장소 하나에서 갈림길마다 틀린 길로 갔다가 튕기고, 맞는 몸짓으로 움직입니다.<br>① 보기 → ② 말 가리고 → ③ 눈 감기(소리만) → ④ 백지. 틀린 자리는 그 영상이 다시 돌고 뒤에서 또 묻습니다.</p><div class="acts"></div><div class="gr"></div>';

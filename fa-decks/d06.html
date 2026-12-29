@@ -717,21 +717,21 @@ function axes3(I,ax,al=1,s=13){const P=I.P,o=P(0,0,0),q=[['x',P(ax.x[0],0,0)],['
  q.forEach(([k,p])=>{AR(o[0],o[1],p[0],p[1],C.ink,1.6,al);const n=ax[k][1];if(n)T_(n,p[0]+(k==='z'?0:8),p[1]+(k==='z'?-10:k==='y'?-4:16),{s,w:800,c:C.sub,a:k==='z'?'center':'left',al})})}
 // ───── 사고의 도구 칩 (공통/사고도구/사고도구_매트릭스.md) ─────
 // 장면 add(...) 바로 다음 줄에 tools([[번호,x,y],…]) — 슬라이드 재생기가 그 자리(1280×720 좌표, 칩 왼쪽 위)에 '⑦ 비교' 칩을 띄우고 누르면 동작 한 줄.
-const TOOLS={1:['관찰','분석','낱말 하나씩: 할 수 있다/하여야 한다 · ~만 · 이상/초과 — 바뀌면 결론이 바뀌는 낱말을 고른다'],
+const TOOLS={1:['관찰','분석','낱말 하나씩: 할 수 있다/하여야 한다 · ~만 · 이상/초과 — 바뀌면 결론이 바뀌는 낱말을 골라요'],
  2:['축소','분석','거래 하나 = 분개 한 묶음으로 쪼개고, 묶음마다 확정금액만 먼저'],
- 3:['논점 정리','분석','물음에서 거꾸로: 무엇을 묻나 → 그 숫자를 만드는 단서만 남기고 나머지는 지운다'],
- 4:['논리 구조','분석','요건(If) · 효과(Then) · 예외(Except) 세 칸으로 다시 쓴다'],
+ 3:['논점 정리','분석','물음에서 거꾸로: 무엇을 묻나 → 그 숫자를 만드는 단서만 남기고 나머지는 지워요'],
+ 4:['논리 구조','분석','요건(If) · 효과(Then) · 예외(Except) 세 칸으로 다시 써요'],
  5:['추상화','분석','사례들에 공통인 한 문장(원칙)을 먼저 — 사례는 그 원칙의 적용'],
  6:['대칭 · 구조','종합','좌우가 맞는 틀(차변 왼쪽 · 대변 오른쪽)에 놓고 빈칸으로 검산'],
  7:['비교','종합','같은 것(원리) / 다른 것(경계)을 나란히 → 갈리는 조건 한 줄'],
  8:['패턴 인식','종합','해마다 바뀌는 자리와 안 바뀌는 자리 → 출제자가 비트는 자리'],
  9:['확대','종합','목차 지도에서 지금 자리 → 앞뒤 장과 이어 보기'],
- 10:['통합','종합','확정 → 도구 → 잔여 한 흐름에 개별 규칙을 끼워 넣는다'],
- 11:['역공학','검토','정답 숫자 → 그 숫자를 만드는 분개 → 근거 줄로 거슬러 올라간다'],
- 12:['경계선 테스트','검토','극단 값(0 · 100% · 한도)을 넣어 원칙이 깨지는 지점을 찾는다'],
+ 10:['통합','종합','확정 → 도구 → 잔여 한 흐름에 개별 규칙을 끼워 넣어요'],
+ 11:['역공학','검토','정답 숫자 → 그 숫자를 만드는 분개 → 근거 줄로 거슬러 올라가요'],
+ 12:['경계선 테스트','검토','극단 값(0 · 100% · 한도)을 넣어 원칙이 깨지는 지점을 찾아요'],
  13:['변수 격리','검토','하나만 바꾸고 나머지 고정 → 바뀐 금액 = 그 변수의 효과'],
- 14:['비유 · 유추','응용','낯선 구조를 익숙한 물건(탱크 · 상자 · 계단)으로 바꿔 본다'],
- 15:['동적 시뮬레이션','응용','시간 축을 깔고 해마다 굴려 잔액 변화를 본다'],
+ 14:['비유 · 유추','응용','낯선 구조를 익숙한 물건(탱크 · 상자 · 계단)으로 바꿔 봐요'],
+ 15:['동적 시뮬레이션','응용','시간 축을 깔고 해마다 굴려 잔액 변화를 봐요'],
  16:['크로스 매핑','응용','다른 장 · 다른 법의 같은 원리에 대 보기 — 같으면 연결, 다르면 경계'],
  17:['감정이입','응용','기준 제정자 · 출제자 입장: 왜 이렇게 만들었나 / 어디를 비틀까']};
 const TOOLC={분석:'#1F4E99',종합:'#1E7B4F',검토:'#B83227',응용:'#6B3FA0'};
@@ -1230,8 +1230,8 @@ const WBP={"06_14": {"src": "data:image/webp;base64,UklGRtCsAABXRUJQVlA4IMSsAADw
 <script>
 // ▼쪽 (도구/목차맵/쪽넣기.py가 만듦)
 var WBPG={"1": "6-1 ~ 6-12", "1.2": "6-1", "1.3": "6-2", "1.3b": "6-3", "1.4": "6-4 ~ 6-5", "1.4r": "6-4 ~ 6-5", "1.4b": "6-4", "1.5": "6-6 ~ 6-7", "1.5z": "6-6 ~ 6-7", "1.5r": "6-6 ~ 6-7", "1.5.3": "6-6", "1.5.3b": "6-7", "1.5.3s": "6-7", "1.6.1": "6-8", "1.6.2": "6-8 ~ 6-12", "1.6.3": "6-9", "1.6.4": "6-9", "1.6.4z": "6-12", "1.6.4b": "6-8 ~ 6-12", "1.6.4br": "6-8 ~ 6-12", "1.6.4s": "6-8 ~ 6-12", "1.6.5": "6-9", "1.6.5b": "6-8 ~ 6-12", "2.1": "6-13", "2.1.2": "6-13", "2.1.2b": "6-15", "2.1.3": "6-13", "2.1.3r": "6-13", "2.2": "6-14", "2.2b": "6-14", "2.2br": "6-14", "2.2b2r": "6-14", "2.2c": "6-14 ~ 6-15", "2.2cr": "6-14 ~ 6-15", "3": "6-16", "3b": "6-16", "4": "6-17", "4b": "6-11", "5": "6-17", "5b": "6-17 ~ 6-18", "5br": "6-17 ~ 6-18", "6.1": "6-19", "6.2": "6-20 ~ 6-22", "6.2b": "6-20 ~ 6-22", "6.2br": "6-20 ~ 6-22", "6.2c": "6-22", "6.2c2": "6-22", "6.2c3": "6-22", "6.2d": "6-20", "6.3": "6-23 ~ 6-24", "6.3r": "6-23 ~ 6-24", "6.3b": "6-23", "6.3c": "6-23", "6.3cr": "6-23", "끝": "6-23"};
-var WBPQ={"4":{"q":"제거 시점의 장부금액에서 왜 감가상각을 \"처분일까지\" 다시 돌려야 하나?","why":"제거는 사용·처분으로 미래경제적효익이 기대되지 않을 때 — 손익 = 순매각금액 − 제거일 장부금액. 처분일까지 상각을 빠뜨리면 장부금액이 커져 손익이 왜곡된다.","cmp":"임대가 주된 사업이면 판매 목적 전환 시 재고자산으로 대체 → 그때만 판매대가가 매출수익.","exam":"빠뜨리기 쉬운 것: 처분일까지의 감가상각 · 남은 정부보조금 · 손상차손누계액 · 처분부대원가."},"6.1":{"q":"재평가모형에서 \"하나만 골라 올릴 수 없다\"는 원칙은 무엇인가?","why":"재평가일의 공정가치에서 그 뒤의 감가상각누계액·손상차손누계액을 뺀 금액을 장부금액으로 — 같은 분류 전체를 같은 날 공정가치에 맞춘다.","cmp":"원가모형은 계속 원가−상각, 재평가모형은 시세로 — 동일 자산집단 안에서는 선택을 함께한다.","exam":"재평가일, 같은 분류 전체, 변동 방향(오름·내림)과 상대계정(OCI vs I/S) 확인."},"2.1":{"q":"감가상각은 언제 시작하고, 대상금액은 무엇인가?","why":"쓸 수 있게 된 날(사용가능일)부터 — (원가 − 잔존가치)를 내용연수에 걸쳐 소비 형태에 맞게 배분한다.","cmp":"정률법은 잔존가치를 빼지 않고 장부금액 × 상각률(잔존가치는 끝의 한도).","exam":"기중취득은 월할 — 상각연도와 회계연도가 갈린다."}};
-var WBT={"1.4":{"title":"1.4 교환 — 새 자산을 무엇으로 재나","why":"<b>상업적 실질</b>이 있으면 교환은 사실상 \"판 것 + 산 것\"이다 → 내준 자산의 <b>공정가치</b>로 새 자산을 재고, 장부금액과의 차이를 처분손익으로 인식한다. 예시: 세무 건물 장부 3,600,000(원가 5,100,000 − 감가 1,500,000), 공정가치 3,800,000, 현금 400,000 받음 → 새 기계 = 3,800,000 − 400,000 = <b>3,400,000</b>, 처분이익 = 3,800,000 − 3,600,000 = <b>200,000</b>.","cmp":"상업적 실질이 <b>없으면</b> 공정가치를 쓰지 않고 <b>내준 자산의 장부금액</b>(± 현금)을 그대로 이어 간다 — 처분손익 0. 실질이 있어도 <b>받은 자산</b>의 공정가치가 더 명백하면 그 값이 기준이고, 현금을 받았으면 빼고 주었으면 더한다. 상대 회사(한국)는 반대편에서 세무 건물 FV 3,800,000을 취득원가로 잡는다(기계 장부 3,400,000 + 준 현금 400,000 → 처분손익 0).","exam":"㉠ 지문에서 \"상업적 실질이 있는가\"를 먼저 표시 ㉡ 둘 중 <b>어느 공정가치가 더 명백한가</b>(받은 자산 FV vs 내준 자산 FV) ㉢ 현금 수수의 <b>방향</b>(받으면 빼고, 주면 더한다)을 부호까지 확인."},"1.6.1":{"title":"1.6.1 정부보조금 기본 — 받은 날은 이익이 아니다","why":"보조금은 자본이 아니라 <b>수익</b>이되, 내가 메우려는 원가를 <b>비용으로 인식하는 기간에 걸쳐 체계적으로</b> 당기손익으로 녹인다. 자산차감법: 보조금을 유형자산의 <b>차감적 평가계정(대변)</b>으로 계상 → 감가상각비 400,000에서 보조금 상각 100,000을 상계(대변 감가상각비) → I/S 순비용 <b>300,000</b>; B/S은 기계 2,000,000에서 보조금 500,000을 차감한 자리에서 상각이 시작된다.","cmp":"이연수익법이면 보조금 500,000을 자산에서 빼지 않고 <b>부채(이연보조금수익)</b>로 계상 → 감가상각비는 총액 400,000, 이연보조금수익 100,000을 환입해 <b>보조금수익</b>(또는 감가상각비 상계)으로 별도 인식 → 당기순이익은 같지만 총자산·감가상각비 총액·영업이익 구성이 달라진다.","exam":"㉠ 수익 관련 보조금인지 <b>자산 관련</b> 보조금인지 먼저 구분 ㉡ 자산차감법 vs 이연수익법 중 문제가 말한 방법 표시 ㉢ \"이미 낸 비용을 보전하는 보조금\"은 조건을 지키면 수익 — 조건부면 제시된 사실을 끝까지 읽는다."},"1.6.2":{"title":"1.6.2 정부보조금(자산차감법) — 받을 때도 상각할 때도 분개 두 줄","why":"<b>자산차감법의 정부보조금은 유형자산의 차감적 평가계정(대변)</b>이다 — 감가상각누계액과 같은 편(대변)에 앉아 장부금액을 직접 줄인다(기계 2,000,000 − 보조금 500,000 = 순액 1,500,000). 보조금 상각은 <b>감가상각비 × 보조금 ÷ (원가 − 잔존가치)</b> = 400,000 × 500,000 ÷ 2,000,000 = <b>100,000</b> → 차 정부보조금 100,000 / 대 <b>감가상각비</b> 100,000. 그래서 I/S 감가상각비는 400,000 − 100,000 = <b>300,000</b>.","cmp":"<b>이연수익법</b>이면 보조금 500,000은 <b>부채(이연수익)</b>이고 기계장치·감가상각누계액은 총액 그대로(20X1 말 장부 1,600,000), 감가상각비 400,000은 총액으로 인식한 뒤 이연수익 100,000을 환입해 <b>기타수익</b>으로 → 순이익은 300,000으로 같지만 감가상각비 총액(400,000 vs 300,000)과 총자산(1,600,000 vs 1,200,000)이 다르다.","exam":"㉠ 지문 첫머리에서 <b>자산차감법 vs 이연수익법</b> 동그라미 ㉡ 보조금 상계는 \"보조금 ÷ (원가 − 잔존가치)\" 비율(500,000 ÷ 2,000,000 = 25%)을 감가상각비에 곱한다 — 보조금 전액을 그 해에 다 넣지 않는다 ㉢ 물음이 \"감가상각비\"인지 연말 B/S 순액인지 확인."},"1.6.3":{"title":"1.6.3 상환의무가 생긴 보조금 — 전진법","why":"상환의무가 생긴 해에는 <b>남은 보조금 장부금액(400,000)</b>과 <b>갚는 돈(500,000)</b>을 견준다. 차이 100,000은 지난 해에 이미 이익으로 써 버린 몫 → 회계추정의 변경으로 <b>그 해 당기손익</b>으로 처리한다(전진법, 지난 해 소급 수정 ❌). 자산차감법: 차 정부보조금 400,000 + 차 감가상각비 100,000 / 대 현금 500,000 → 장부금액을 늘려 남은 원가로 상각한다.","cmp":"<b>이연수익법</b>: 차 이연보조금수익 400,000 + 차 보조금상환손실 100,000 / 대 현금 500,000 → 부채 제거 + 기타손실. <b>자산차감법</b>: 차감적 평가계정 제거 + 감가상각비(원가 상각) → 손익 라인이 다를 뿐 <b>당기순영향은 −100,000으로 같다</b>.","exam":"㉠ 상환 시점의 <b>보조금 잔액</b>을 먼저 계산(500,000 − 100,000 = 400,000) ㉡ 잔액보다 갚는 돈이 많은지 적은지 차액만 당기손익 ㉢ 과거 기간을 소급 수정하지 않는다(전진법) ㉣ 방법별 계정: 자산차감법 = 정부보조금(자산 차감) / 이연수익법 = 이연수익(부채)."},"1.6.4":{"title":"1.6.4 시장보다 싼 정부대여금 — 400,000을 빌렸지만 진짜 빚은 294,000","why":"정부대여금은 시장이자율로 할인한 <b>현재가치 294,000</b>이 차입금(공정가치), 받은 돈 400,000과의 차이 <b>106,000</b>이 정부보조금이다. 차입금은 유효이자율법으로 294,000 → 4년 뒤 400,000까지 자란다(1년 말 이자 = 294,000 × 8% = <b>23,520</b>; 무이자라 현금 이자는 0). 보조금은 자산차감법으로 감가 400,000 ÷ 5 = 80,000에서 106,000 ÷ 5 = <b>21,200</b>을 상계 → 순 58,800.","cmp":"<b>이연수익법</b>이면 차입금 294,000·이자비용 23,520·감가상각비 80,000은 총액 그대로, 보조금 106,000은 이연수익(부채)으로 두고 21,200씩 보조금수익으로 환입 → 당기순이익은 같지만 총부채·총비용·영업이익 표시가 다르다. 저리 대여금은 \"싼 빚\"이지 공짜 돈이 아니다 — 이자비용과 보조금 상계가 짝을 이룬다.","exam":"㉠ \"무이자\"여도 이자비용은 <b>기초 차입금 장부금액 × 시장이자율</b>(현금 0) ㉡ 감가상각은 차입금 공정가치 294,000이 아니라 <b>자산 취득원가 400,000</b> 기준 ㉢ 보조금 106,000 ÷ 5년 = 21,200을 감가상각비에서 차감하는지 ㉣ 물음이 감가상각비만인지 이자비용까지 포함한 당기비용인지 확인(→ 1.6.4b)."},"1.6.4z":{"title":"1.6.4z 차변 = 대변 입체 — 차입일 분개와 끝까지 합계","why":"차입일 분개: 차 현금 400,000 / 대 <b>장기차입금 294,000</b>(시장이자율로 할인한 공정가치) + <b>정부보조금 106,000</b>(자산 차감적 평가계정). 차입금은 294,000에서 400,000까지 <b>106,000만큼 자라며</b> 그만큼이 이자비용이고, 보조금 106,000은 자산 상각에 맞춰 감가상각비를 줄인다 — 끝까지 합계도 차 = 대(현금 400,000 = 장기차입금 400,000).","cmp":"<b>이연수익법</b>이면 대변이 장기차입금 294,000 + <b>이연수익 106,000(부채)</b> — 숫자는 같지만 이연수익은 \"갚을 의무\"가 아닌 부채로, 감가상각비 상계가 아니라 보조금수익 환입으로 녹는다. 자산차감법의 정부보조금은 자산 차감이라 B/S 총자산이 106,000 작게 표시된다.","exam":"㉠ 대여금 분개에서 차변 현금은 <b>받은 돈 전액 400,000</b>, 대변은 공정가치 294,000과 차액 106,000으로 쪼갠다 ㉡ 4년 합계: 이자비용 106,000 = 차입금이 자란 몫 = 보조금 106,000 ㉢ \"무이자라 낸 이자 0\"에 낚이지 않는다."},"1.6.4b":{"title":"1.6.4b 정부대여금 숫자 — 감가 − 보조금 상계 + 차입금 이자","why":"취득가격 50,000을 두 몫으로: 차입금 <b>공정가치 32,940</b>(50,000 × 0.6209 + 500 × 3.7908 = 31,045 + 1,895) + 정부보조금 <b>17,060</b>(50,000 − 32,940, 자산차감). 20×3년 비용 세 줄: 감가상각비 50,000 ÷ 5 = 10,000 − 보조금 상계 17,060 ÷ 5 = 3,412 + 이자비용(기초 차입금 38,807 × 10% = 3,881) = <b>10,469 ①</b>.","cmp":"<b>이연수익법</b>이면 이연수익 17,060을 5년에 3,412씩 보조금수익으로 환입 → 감가상각비 10,000·이자비용 3,881은 총액 그대로, 순액 10,469는 같다. B/S은 자산차감(정부보조금)이냐 부채(이연수익)냐가 다르고, 이자비용은 현금 이자 500(액면 1%)이 아니라 <b>기초 장부금액 × 시장이자율 10%</b>다.","exam":"㉠ 물음이 \"20×3년 <b>당기비용</b>\"이면 감가·보조금 상계·이자 <b>세 줄 모두</b> ㉡ 이자비용은 기초 차입금 38,807 × 10% = 3,881(현금 500 아님) ㉢ 보조금 상계 3,412는 취득원가 50,000 기준 17,060 ÷ 5 — 차입금 공정가치 32,940 ÷ 5(6,588)로 나누면 함정."},"1.6.4br":{"title":"1.6.4br 문제 위에서 바로 (2024 1차 15번)","why":"정부대여금은 시장이자율로 할인한 공정가치 32,940이 차입금, 받은 돈 50,000과의 차이 17,060이 정부보조금(자산차감). 차입금은 유효이자율법으로 32,940 → 35,734 → 38,807 순으로 자란다. 20×3년 비용 = 감가상각비 10,000 − 보조금 상계 3,412 + 이자비용 3,881 = <b>10,469 ①</b>.","cmp":"<b>이연수익법</b>이면 이연수익 17,060을 3,412씩 보조금수익으로 환입 — I/S 순액 10,469는 같고 B/S만 달라진다(자산차감 vs 부채). 보조금 상계를 빠뜨리면 ⑤(10,000 + 20×1 이자 3,294), 이자를 현금 500으로 두면 6,588(선지 없음).","exam":"㉠ 세 줄(감가·보조금 상계·이자)을 모두 더한다 ㉡ 이자비용 = 기초 차입금 × 시장이자율(현금 500 아님) ㉢ 보조금 상계 = 17,060 ÷ 5 = 3,412(차입금 공정가치 기준 아님)."},"1.6.4s":{"title":"1.6.4s 빨리 푸는 법 — 사할차 총액법","why":"사할차 총액법: 차입금 <b>액면 50,000</b>을 그대로 두고, 해마다 낼 이자를 <b>액면 × 시장이자율 − 표시이자</b> = 50,000 × 10% − 500 = 4,500으로 본다. 보조금 = 4,500 × 연금현가 3.7908 = <b>17,059</b>. 20×3년 이자 = 표시이자 500 + 상각 3,381(= 4,500 ÷ 1.1³) → 20×3년 비용 = 감가 10,000 − 보조금 상계 3,412 + 500 + 3,381 = <b>10,469</b>.","cmp":"이자율법으로 사할차를 굴리는 길과 총액법은 같은 답을 내는 빠른 길이다(3년 연금현가 3.7908 = 1/1.1 + 1/1.1² + 1/1.1³). <b>이연수익법</b>이면 같은 보조금 17,059를 이연수익으로 두고 3,412씩 수익 환입 — 총비용 표시만 다르고 순액 10,469는 같다.","exam":"㉠ 사할차 총액법: 차입금은 액면 그대로, 이자비용은 (액면 × 시장이자율 − 표시이자) ㉡ 보조금 = 그 이자 × 연금현가 ㉢ 마지막 해 이자비용 = 상각 3,381 + 표시이자 500 = 3,881 ㉣ 보조금 상계 3,412와 표시이자 500을 구분."},"1.6.5":{"title":"1.6.5 상환면제가능 대출 · 비상각자산 보조금","why":"상환면제가능 대출은 \"갚지 않아도 된다\"는 것이 <b>확실해진 날</b>에 부채(정부차입금)를 이연보조금수익으로 바꾼다. 비상각자산(토지) 보조금은 상각할 원가가 없으므로 <b>조건(의무)을 이행하는 원가가 생기는 기간</b>에 보조금수령이익으로 인식한다 — 시간이 아니라 \"의무 이행\"이 자다.","cmp":"상각자산 보조금은 감가상각비에 맞춰 상계(자산차감법)하거나 이연수익법으로 수익 환입하지만, <b>토지</b>는 감가상각이 없어 자산차감법으로 처리할 수 없다 → 이연수익법(이연보조금수익 → 보조금수령이익)뿐이다. \"확실해진 날\"(면제 확정)과 \"의무를 이행한 날\", 두 시점을 섞지 않는다.","exam":"㉠ \"확실해진 날\" vs \"의무를 이행하는 원가가 생긴 때\"를 구분 ㉡ 토지 보조금을 감가상각으로 상각하지 않는다 ㉢ 분개 순서: 현금 / 정부차입금 → 정부차입금 / 이연보조금수익 → 이연보조금수익 / 보조금수령이익."},"1.6.5b":{"title":"1.6.5b 끝나는 날의 분개 + 틀리기 쉬운 곳","why":"끝나는 날의 분개는 세 짝이다: ① 복구충당부채 — 실제 복구비를 쓰고 장부 잔액과의 차이는 복구공사손익 ② 정부대여금 만기 — 장기차입금이 액면까지 자라고(이자비용) 액면을 현금 상환 ③ 보조금 받은 자산 처분 — 자산·감가상각누계액과 <b>남은 보조금 잔액</b>을 함께 지운다(4b).","cmp":"같은 처분이라도 <b>자산차감법</b>은 정부보조금 잔액을 자산에서 차감한 계정으로 지우고, <b>이연수익법</b>은 부채(이연수익)에서 지운다 — 처분손익 금액은 같아도 총자산·총부채 표시가 다르다. 아래 표의 네 함정: 정률법 + 보조금은 총액 상각 뒤 상계, 정부대여금 이자는 기초 장부 × 시장이자율, 복구충당부채 이자는 기초 부채 × 할인율, 4월 취득 복구원가는 감가·이자 모두 9개월.","exam":"㉠ 처분일·만기일의 <b>남은 잔액</b>을 먼저 계산 ㉡ 표 네 줄의 함정(총액 vs 순액, 현금이자 vs 유효이자) 확인 ㉢ 방법(자산차감/이연수익)에 따라 지우는 계정 위치 확인."},"4b":{"title":"4b 보조금 받은 자산의 처분 — 남은 보조금도 같이 지운다","why":"<b>자산차감법의 정부보조금은 유형자산의 차감적 평가계정(대변)</b>이다 — 감가상각누계액(150,000)과 같은 편이므로 장부금액은 500,000 − 150,000 − 35,000 = <b>315,000</b>. 보조금은 감가상각 기간에 걸쳐 상각(50,000 × 3/10 = 15,000, 감가상각비 150,000과 상계)되므로, 처분할 때 자산과 감가상각누계액뿐 아니라 <b>대변에 남은 정부보조금 잔액 35,000도 차변으로 옮겨 함께 지운다</b> → 처분손실 = 300,000 − 315,000 = 15,000 ③. (차 현금 300,000 + 감가상각누계액 150,000 + 정부보조금 35,000 + 처분손실 15,000 / 대 기계장치 500,000)","cmp":"<b>이연수익법</b>이면 보조금 50,000을 자산에서 빼지 않고 부채(이연보조금수익)로 계상 → 기계장치 500,000 − 감가상각누계액 150,000 = 장부금액 <b>350,000</b>, 감가상각비는 총액 150,000, 보조금 환입 15,000은 이연수익을 줄이며 <b>기타수익(또는 감가상각비 상계)</b>으로 별도 인식한다. 처분 시에도 이연수익 잔액 35,000은 자산 차감이 아니라 <b>부채 제거</b>로 처리 → 두 방법의 당기순이익 최종 합계(처분손실 15,000)는 같지만 총자산·감가상각비·영업이익 구성이 달라진다.","exam":"㉠ 지문 맨 앞에서 <b>자산차감법 vs 이연수익법</b> 중 무엇인지 먼저 동그라미 ㉡ 처분일(20×4.7.1)·취득일(20×1.6.30) 사이 3년 — 감가와 <b>보조금 상각 연수를 일치</b>시켜 잔액 35,000 검산(50,000 − 15,000) ㉢ 마지막 물음이 <b>처분손익(15,000)만</b>인지 <b>당기순이익 총영향(감가상각비·보조금 상각·처분손익)</b>인지 끝까지 확인 ㉣ 예제 07(연수합계법)이면 누계 500,000 × 27/55 = 245,455, 보조금 잔액 25,455, 처분이익 70,910 ②."}};
+var WBPQ={"4":{"q":"제거 시점의 장부금액에서 왜 감가상각을 \"처분일까지\" 다시 돌려야 하나?","why":"제거는 사용·처분으로 미래경제적효익이 기대되지 않을 때 — 손익 = 순매각금액 − 제거일 장부금액. 처분일까지 상각을 빠뜨리면 장부금액이 커져 손익이 왜곡된다.","cmp":"임대가 주된 사업이면 판매 목적 전환 시 재고자산으로 대체 → 그때만 판매대가가 매출수익.","exam":"빠뜨리기 쉬운 것: 처분일까지의 감가상각 · 남은 정부보조금 · 손상차손누계액 · 처분부대원가."},"6.1":{"q":"재평가모형에서 \"하나만 골라 올릴 수 없다\"는 원칙은 무엇인가?","why":"재평가일의 공정가치에서 그 뒤의 감가상각누계액·손상차손누계액을 뺀 금액을 장부금액으로 — 같은 분류 전체를 같은 날 공정가치에 맞춘다.","cmp":"원가모형은 계속 원가−상각, 재평가모형은 시세로 — 동일 자산집단 안에서는 선택을 함께한다.","exam":"재평가일, 같은 분류 전체, 변동 방향(오름·내림)과 상대계정(OCI vs I/S) 확인하세요."},"2.1":{"q":"감가상각은 언제 시작하고, 대상금액은 무엇인가?","why":"쓸 수 있게 된 날(사용가능일)부터 — (원가 − 잔존가치)를 내용연수에 걸쳐 소비 형태에 맞게 배분한다.","cmp":"정률법은 잔존가치를 빼지 않고 장부금액 × 상각률(잔존가치는 끝의 한도).","exam":"기중취득은 월할 — 상각연도와 회계연도가 갈린다."}};
+var WBT={"1.4":{"title":"1.4 교환 — 새 자산을 무엇으로 재나","why":"<b>상업적 실질</b>이 있으면 교환은 사실상 \"판 것 + 산 것\"이다 → 내준 자산의 <b>공정가치</b>로 새 자산을 재고, 장부금액과의 차이를 처분손익으로 인식한다. 예시: 세무 건물 장부 3,600,000(원가 5,100,000 − 감가 1,500,000), 공정가치 3,800,000, 현금 400,000 받음 → 새 기계 = 3,800,000 − 400,000 = <b>3,400,000</b>, 처분이익 = 3,800,000 − 3,600,000 = <b>200,000</b>.","cmp":"상업적 실질이 <b>없으면</b> 공정가치를 쓰지 않고 <b>내준 자산의 장부금액</b>(± 현금)을 그대로 이어 간다 — 처분손익 0. 실질이 있어도 <b>받은 자산</b>의 공정가치가 더 명백하면 그 값이 기준이고, 현금을 받았으면 빼고 주었으면 더한다. 상대 회사(한국)는 반대편에서 세무 건물 FV 3,800,000을 취득원가로 잡는다(기계 장부 3,400,000 + 준 현금 400,000 → 처분손익 0).","exam":"㉠ 지문에서 \"상업적 실질이 있는가\"를 먼저 표시 ㉡ 둘 중 <b>어느 공정가치가 더 명백한가</b>(받은 자산 FV vs 내준 자산 FV) ㉢ 현금 수수의 <b>방향</b>(받으면 빼고, 주면 더한다)을 부호까지 확인하세요."},"1.6.1":{"title":"1.6.1 정부보조금 기본 — 받은 날은 이익이 아니다","why":"보조금은 자본이 아니라 <b>수익</b>이되, 내가 메우려는 원가를 <b>비용으로 인식하는 기간에 걸쳐 체계적으로</b> 당기손익으로 녹인다. 자산차감법: 보조금을 유형자산의 <b>차감적 평가계정(대변)</b>으로 계상 → 감가상각비 400,000에서 보조금 상각 100,000을 상계(대변 감가상각비) → I/S 순비용 <b>300,000</b>; B/S은 기계 2,000,000에서 보조금 500,000을 차감한 자리에서 상각이 시작된다.","cmp":"이연수익법이면 보조금 500,000을 자산에서 빼지 않고 <b>부채(이연보조금수익)</b>로 계상 → 감가상각비는 총액 400,000, 이연보조금수익 100,000을 환입해 <b>보조금수익</b>(또는 감가상각비 상계)으로 별도 인식 → 당기순이익은 같지만 총자산·감가상각비 총액·영업이익 구성이 달라진다.","exam":"㉠ 수익 관련 보조금인지 <b>자산 관련</b> 보조금인지 먼저 구분 ㉡ 자산차감법 vs 이연수익법 중 문제가 말한 방법 표시 ㉢ \"이미 낸 비용을 보전하는 보조금\"은 조건을 지키면 수익 — 조건부면 제시된 사실을 끝까지 읽는다."},"1.6.2":{"title":"1.6.2 정부보조금(자산차감법) — 받을 때도 상각할 때도 분개 두 줄","why":"<b>자산차감법의 정부보조금은 유형자산의 차감적 평가계정(대변)</b>이다 — 감가상각누계액과 같은 편(대변)에 앉아 장부금액을 직접 줄인다(기계 2,000,000 − 보조금 500,000 = 순액 1,500,000). 보조금 상각은 <b>감가상각비 × 보조금 ÷ (원가 − 잔존가치)</b> = 400,000 × 500,000 ÷ 2,000,000 = <b>100,000</b> → 차 정부보조금 100,000 / 대 <b>감가상각비</b> 100,000. 그래서 I/S 감가상각비는 400,000 − 100,000 = <b>300,000</b>.","cmp":"<b>이연수익법</b>이면 보조금 500,000은 <b>부채(이연수익)</b>이고 기계장치·감가상각누계액은 총액 그대로(20X1 말 장부 1,600,000), 감가상각비 400,000은 총액으로 인식한 뒤 이연수익 100,000을 환입해 <b>기타수익</b>으로 → 순이익은 300,000으로 같지만 감가상각비 총액(400,000 vs 300,000)과 총자산(1,600,000 vs 1,200,000)이 다르다.","exam":"㉠ 지문 첫머리에서 <b>자산차감법 vs 이연수익법</b> 동그라미 ㉡ 보조금 상계는 \"보조금 ÷ (원가 − 잔존가치)\" 비율(500,000 ÷ 2,000,000 = 25%)을 감가상각비에 곱한다 — 보조금 전액을 그 해에 다 넣지 않는다 ㉢ 물음이 \"감가상각비\"인지 연말 B/S 순액인지 확인하세요."},"1.6.3":{"title":"1.6.3 상환의무가 생긴 보조금 — 전진법","why":"상환의무가 생긴 해에는 <b>남은 보조금 장부금액(400,000)</b>과 <b>갚는 돈(500,000)</b>을 견준다. 차이 100,000은 지난 해에 이미 이익으로 써 버린 몫 → 회계추정의 변경으로 <b>그 해 당기손익</b>으로 처리한다(전진법, 지난 해 소급 수정하지 않음). 자산차감법: 차 정부보조금 400,000 + 차 감가상각비 100,000 / 대 현금 500,000 → 장부금액을 늘려 남은 원가로 상각한다.","cmp":"<b>이연수익법</b>: 차 이연보조금수익 400,000 + 차 보조금상환손실 100,000 / 대 현금 500,000 → 부채 제거 + 기타손실. <b>자산차감법</b>: 차감적 평가계정 제거 + 감가상각비(원가 상각) → 손익 라인이 다를 뿐 <b>당기순영향은 −100,000으로 같다</b>.","exam":"㉠ 상환 시점의 <b>보조금 잔액</b>을 먼저 계산(500,000 − 100,000 = 400,000) ㉡ 잔액보다 갚는 돈이 많은지 적은지 차액만 당기손익 ㉢ 과거 기간을 소급 수정하지 않는다(전진법) ㉣ 방법별 계정: 자산차감법 = 정부보조금(자산 차감) / 이연수익법 = 이연수익(부채)."},"1.6.4":{"title":"1.6.4 시장보다 싼 정부대여금 — 400,000을 빌렸지만 진짜 빚은 294,000","why":"정부대여금은 시장이자율로 할인한 <b>현재가치 294,000</b>이 차입금(공정가치), 받은 돈 400,000과의 차이 <b>106,000</b>이 정부보조금이다. 차입금은 유효이자율법으로 294,000 → 4년 뒤 400,000까지 자란다(1년 말 이자 = 294,000 × 8% = <b>23,520</b>; 무이자라 현금 이자는 0). 보조금은 자산차감법으로 감가 400,000 ÷ 5 = 80,000에서 106,000 ÷ 5 = <b>21,200</b>을 상계 → 순 58,800.","cmp":"<b>이연수익법</b>이면 차입금 294,000·이자비용 23,520·감가상각비 80,000은 총액 그대로, 보조금 106,000은 이연수익(부채)으로 두고 21,200씩 보조금수익으로 환입 → 당기순이익은 같지만 총부채·총비용·영업이익 표시가 다르다. 저리 대여금은 \"싼 빚\"이지 공짜 돈이 아니다 — 이자비용과 보조금 상계가 짝을 이룬다.","exam":"㉠ \"무이자\"여도 이자비용은 <b>기초 차입금 장부금액 × 시장이자율</b>(현금 0) ㉡ 감가상각은 차입금 공정가치 294,000이 아니라 <b>자산 취득원가 400,000</b> 기준 ㉢ 보조금 106,000 ÷ 5년 = 21,200을 감가상각비에서 차감하는지 ㉣ 물음이 감가상각비만인지 이자비용까지 포함한 당기비용인지 확인(→ 1.6.4b)."},"1.6.4z":{"title":"1.6.4z 차변 = 대변 입체 — 차입일 분개와 끝까지 합계","why":"차입일 분개: 차 현금 400,000 / 대 <b>장기차입금 294,000</b>(시장이자율로 할인한 공정가치) + <b>정부보조금 106,000</b>(자산 차감적 평가계정). 차입금은 294,000에서 400,000까지 <b>106,000만큼 자라며</b> 그만큼이 이자비용이고, 보조금 106,000은 자산 상각에 맞춰 감가상각비를 줄인다 — 끝까지 합계도 차 = 대(현금 400,000 = 장기차입금 400,000).","cmp":"<b>이연수익법</b>이면 대변이 장기차입금 294,000 + <b>이연수익 106,000(부채)</b> — 숫자는 같지만 이연수익은 \"갚을 의무\"가 아닌 부채로, 감가상각비 상계가 아니라 보조금수익 환입으로 녹는다. 자산차감법의 정부보조금은 자산 차감이라 B/S 총자산이 106,000 작게 표시된다.","exam":"㉠ 대여금 분개에서 차변 현금은 <b>받은 돈 전액 400,000</b>, 대변은 공정가치 294,000과 차액 106,000으로 쪼갠다 ㉡ 4년 합계: 이자비용 106,000 = 차입금이 자란 몫 = 보조금 106,000 ㉢ \"무이자라 낸 이자 0\"에 낚이지 않는다."},"1.6.4b":{"title":"1.6.4b 정부대여금 숫자 — 감가 − 보조금 상계 + 차입금 이자","why":"취득가격 50,000을 두 몫으로: 차입금 <b>공정가치 32,940</b>(50,000 × 0.6209 + 500 × 3.7908 = 31,045 + 1,895) + 정부보조금 <b>17,060</b>(50,000 − 32,940, 자산차감). 20×3년 비용 세 줄: 감가상각비 50,000 ÷ 5 = 10,000 − 보조금 상계 17,060 ÷ 5 = 3,412 + 이자비용(기초 차입금 38,807 × 10% = 3,881) = <b>10,469 ①</b>.","cmp":"<b>이연수익법</b>이면 이연수익 17,060을 5년에 3,412씩 보조금수익으로 환입 → 감가상각비 10,000·이자비용 3,881은 총액 그대로, 순액 10,469는 같다. B/S은 자산차감(정부보조금)이냐 부채(이연수익)냐가 다르고, 이자비용은 현금 이자 500(액면 1%)이 아니라 <b>기초 장부금액 × 시장이자율 10%</b>다.","exam":"㉠ 물음이 \"20×3년 <b>당기비용</b>\"이면 감가·보조금 상계·이자 <b>세 줄 모두</b> ㉡ 이자비용은 기초 차입금 38,807 × 10% = 3,881(현금 500 아님) ㉢ 보조금 상계 3,412는 취득원가 50,000 기준 17,060 ÷ 5 — 차입금 공정가치 32,940 ÷ 5(6,588)로 나누면 함정."},"1.6.4br":{"title":"1.6.4br 문제 위에서 바로 (2024 1차 15번)","why":"정부대여금은 시장이자율로 할인한 공정가치 32,940이 차입금, 받은 돈 50,000과의 차이 17,060이 정부보조금(자산차감). 차입금은 유효이자율법으로 32,940 → 35,734 → 38,807 순으로 자란다. 20×3년 비용 = 감가상각비 10,000 − 보조금 상계 3,412 + 이자비용 3,881 = <b>10,469 ①</b>.","cmp":"<b>이연수익법</b>이면 이연수익 17,060을 3,412씩 보조금수익으로 환입 — I/S 순액 10,469는 같고 B/S만 달라진다(자산차감 vs 부채). 보조금 상계를 빠뜨리면 ⑤(10,000 + 20×1 이자 3,294), 이자를 현금 500으로 두면 6,588(선지 없음).","exam":"㉠ 세 줄(감가·보조금 상계·이자)을 모두 더한다 ㉡ 이자비용 = 기초 차입금 × 시장이자율(현금 500 아님) ㉢ 보조금 상계 = 17,060 ÷ 5 = 3,412(차입금 공정가치 기준 아님)."},"1.6.4s":{"title":"1.6.4s 빨리 푸는 법 — 사할차 총액법","why":"사할차 총액법: 차입금 <b>액면 50,000</b>을 그대로 두고, 해마다 낼 이자를 <b>액면 × 시장이자율 − 표시이자</b> = 50,000 × 10% − 500 = 4,500으로 본다. 보조금 = 4,500 × 연금현가 3.7908 = <b>17,059</b>. 20×3년 이자 = 표시이자 500 + 상각 3,381(= 4,500 ÷ 1.1³) → 20×3년 비용 = 감가 10,000 − 보조금 상계 3,412 + 500 + 3,381 = <b>10,469</b>.","cmp":"이자율법으로 사할차를 굴리는 길과 총액법은 같은 답을 내는 빠른 길이다(3년 연금현가 3.7908 = 1/1.1 + 1/1.1² + 1/1.1³). <b>이연수익법</b>이면 같은 보조금 17,059를 이연수익으로 두고 3,412씩 수익 환입 — 총비용 표시만 다르고 순액 10,469는 같다.","exam":"㉠ 사할차 총액법: 차입금은 액면 그대로, 이자비용은 (액면 × 시장이자율 − 표시이자) ㉡ 보조금 = 그 이자 × 연금현가 ㉢ 마지막 해 이자비용 = 상각 3,381 + 표시이자 500 = 3,881 ㉣ 보조금 상계 3,412와 표시이자 500을 구분."},"1.6.5":{"title":"1.6.5 상환면제가능 대출 · 비상각자산 보조금","why":"상환면제가능 대출은 \"갚지 않아도 된다\"는 것이 <b>확실해진 날</b>에 부채(정부차입금)를 이연보조금수익으로 바꾼다. 비상각자산(토지) 보조금은 상각할 원가가 없으므로 <b>조건(의무)을 이행하는 원가가 생기는 기간</b>에 보조금수령이익으로 인식한다 — 시간이 아니라 \"의무 이행\"이 자다.","cmp":"상각자산 보조금은 감가상각비에 맞춰 상계(자산차감법)하거나 이연수익법으로 수익 환입하지만, <b>토지</b>는 감가상각이 없어 자산차감법으로 처리할 수 없다 → 이연수익법(이연보조금수익 → 보조금수령이익)뿐이다. \"확실해진 날\"(면제 확정)과 \"의무를 이행한 날\", 두 시점을 섞지 않는다.","exam":"㉠ \"확실해진 날\" vs \"의무를 이행하는 원가가 생긴 때\"를 구분 ㉡ 토지 보조금을 감가상각으로 상각하지 않는다 ㉢ 분개 순서: 현금 / 정부차입금 → 정부차입금 / 이연보조금수익 → 이연보조금수익 / 보조금수령이익."},"1.6.5b":{"title":"1.6.5b 끝나는 날의 분개 + 틀리기 쉬운 곳","why":"끝나는 날의 분개는 세 짝이다: ① 복구충당부채 — 실제 복구비를 쓰고 장부 잔액과의 차이는 복구공사손익 ② 정부대여금 만기 — 장기차입금이 액면까지 자라고(이자비용) 액면을 현금 상환 ③ 보조금 받은 자산 처분 — 자산·감가상각누계액과 <b>남은 보조금 잔액</b>을 함께 지운다(4b).","cmp":"같은 처분이라도 <b>자산차감법</b>은 정부보조금 잔액을 자산에서 차감한 계정으로 지우고, <b>이연수익법</b>은 부채(이연수익)에서 지운다 — 처분손익 금액은 같아도 총자산·총부채 표시가 다르다. 아래 표의 네 함정: 정률법 + 보조금은 총액 상각 뒤 상계, 정부대여금 이자는 기초 장부 × 시장이자율, 복구충당부채 이자는 기초 부채 × 할인율, 4월 취득 복구원가는 감가·이자 모두 9개월.","exam":"㉠ 처분일·만기일의 <b>남은 잔액</b>을 먼저 계산 ㉡ 표 네 줄의 함정(총액 vs 순액, 현금이자 vs 유효이자) 확인 ㉢ 방법(자산차감/이연수익)에 따라 지우는 계정 위치 확인하세요."},"4b":{"title":"4b 보조금 받은 자산의 처분 — 남은 보조금도 같이 지운다","why":"<b>자산차감법의 정부보조금은 유형자산의 차감적 평가계정(대변)</b>이다 — 감가상각누계액(150,000)과 같은 편이므로 장부금액은 500,000 − 150,000 − 35,000 = <b>315,000</b>. 보조금은 감가상각 기간에 걸쳐 상각(50,000 × 3/10 = 15,000, 감가상각비 150,000과 상계)되므로, 처분할 때 자산과 감가상각누계액뿐 아니라 <b>대변에 남은 정부보조금 잔액 35,000도 차변으로 옮겨 함께 지운다</b> → 처분손실 = 300,000 − 315,000 = 15,000 ③. (차 현금 300,000 + 감가상각누계액 150,000 + 정부보조금 35,000 + 처분손실 15,000 / 대 기계장치 500,000)","cmp":"<b>이연수익법</b>이면 보조금 50,000을 자산에서 빼지 않고 부채(이연보조금수익)로 계상 → 기계장치 500,000 − 감가상각누계액 150,000 = 장부금액 <b>350,000</b>, 감가상각비는 총액 150,000, 보조금 환입 15,000은 이연수익을 줄이며 <b>기타수익(또는 감가상각비 상계)</b>으로 별도 인식한다. 처분 시에도 이연수익 잔액 35,000은 자산 차감이 아니라 <b>부채 제거</b>로 처리 → 두 방법의 당기순이익 최종 합계(처분손실 15,000)는 같지만 총자산·감가상각비·영업이익 구성이 달라진다.","exam":"㉠ 지문 맨 앞에서 <b>자산차감법 vs 이연수익법</b> 중 무엇인지 먼저 동그라미 ㉡ 처분일(20×4.7.1)·취득일(20×1.6.30) 사이 3년 — 감가와 <b>보조금 상각 연수를 일치</b>시켜 잔액 35,000 검산(50,000 − 15,000) ㉢ 마지막 물음이 <b>처분손익(15,000)만</b>인지 <b>당기순이익 총영향(감가상각비·보조금 상각·처분손익)</b>인지 끝까지 확인 ㉣ 예제 07(연수합계법)이면 누계 500,000 × 27/55 = 245,455, 보조금 잔액 25,455, 처분이익 70,910 ②."}};
 // ▲쪽
 // 06 유형자산 — 개념: 고정 숫자로 갈림길과 연말 변화. 숫자는 기출(2022-5·2022-10·2023-4·2024-14·2025-1·2025-5)에서 가져옴. 이자·상각은 1년 단위, 연말에 한 번
 const YL=(x,y,s,al)=>T_(s,x,y,{s:15,w:800,c:C.sub,a:'center',al});
@@ -2127,20 +2127,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lq:hover{outline:.12em dashed #D9731F}
 .lk:hover,.lk:active{background:rgba(217,115,31,.13);outline:.14em solid #D9731F}
 #tlp{position:absolute;z-index:4;display:none;max-width:34em;background:#fff;color:#1F2328;border:2px solid #1F4E99;border-radius:.8em;padding:.7em .9em;font:600 1em/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#tlp b{display:block;margin-bottom:.25em}body.pnl{overflow:hidden!important}#bar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar>*:first-child{margin-left:auto}#bar>*:last-child{margin-right:auto}#bar #qbtn.on{background:#0E7C86;border-color:#0E7C86}#bar #tbtn.on{background:#A16207;border-color:#A16207}.qov{display:none;position:fixed;inset:0;z-index:80}.qov.on{display:flex;align-items:center;justify-content:center;padding:8px}.qov-bg{position:absolute;inset:0;background:rgba(10,14,20,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.qov-sheet{position:relative;display:flex;flex-direction:column;width:min(96vw,960px);max-height:calc(100dvh - 16px);background:#F6F4EF;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;border:1px solid #2B3038}.qov-h{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#12151C;color:#fff}.qov-tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.qov-tabs::-webkit-scrollbar{display:none}.qov-tab{flex:none;font:800 12.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#2B3038;color:#E5E7EB;border:1.5px solid #4B5563;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}.qov-tab.on{background:#0E7C86;border-color:#0E7C86;color:#fff}.qov-tab.w.on{background:#A16207;border-color:#A16207}.qov-x{flex:none;width:34px;height:34px;border-radius:999px;border:1.5px solid #4B5563;background:#2B3038;color:#fff;font:800 15px/1 sans-serif;cursor:pointer}.qov-b{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 10px 10px;background:#F6F4EF}.qriver{display:block;width:100%;height:auto;margin:0 auto}.qov-b .tbox{max-width:880px;margin:0 auto 10px;box-sizing:border-box;background:#F4FBF8;border:2px solid #0E7C86;border-radius:14px;padding:12px 14px;font:600 14.5px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430}.qov-b .tbox.wbp{background:#FFFBEA;border-color:#E2A800}.qov-b .tbh{font:800 15px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;margin-bottom:8px}.qov-b .wbp .tbh{color:#8A5A00}.qov-b .tbq{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F4E99;margin:2px 0 6px}.qov-b .tbi{border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14.2px;line-height:1.62}.qov-b .tbi.why{background:#E6F4F1}.qov-b .tbi.cmp{background:#FFF4E6}.qov-b .tbi.exam{background:#EBFBEE}.qov-b .tbk{display:inline-block;font:800 11.5px sans-serif;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 7px;margin:0 6px 3px 0}.qov-b .tbi.cmp .tbk{background:#D9731F}.qov-b .tbi.exam .tbk{background:#2B8A3E}.qov-b .tbi b{font-weight:800}@media (max-width:520px){.qov-b{padding:6px 6px 8px}.qov-h{padding:5px 6px 5px 8px}.qov-tab{font-size:12px;padding:7px 10px}.qov-b .tbox{padding:10px;font-size:13.6px}.qov-b .tbh{font-size:13.6px}}
+#tlp b{display:block;margin-bottom:.25em}body.pnl{overflow:hidden!important}#bar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;scrollbar-width:none}#bar::-webkit-scrollbar{display:none}#bar>*:first-child{margin-left:auto}#bar>*:last-child{margin-right:auto}#bar #qbtn.on{background:#0E7C86;border-color:#0E7C86}#bar #tbtn.on{background:#A16207;border-color:#A16207}.qov{display:none;position:fixed;inset:0;z-index:80}.qov.on{display:flex;align-items:center;justify-content:center;padding:8px}.qov-bg{position:absolute;inset:0;background:rgba(10,14,20,.66);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.qov-sheet{position:relative;display:flex;flex-direction:column;width:min(96vw,960px);max-height:calc(100dvh - 16px);background:#F6F4EF;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;border:1px solid #2B3038}.qov-h{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:#12151C;color:#fff}.qov-tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.qov-tabs::-webkit-scrollbar{display:none}.qov-tab{flex:none;font:800 12.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#2B3038;color:#E5E7EB;border:1.5px solid #4B5563;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}.qov-tab.on{background:#0E7C86;border-color:#0E7C86;color:#fff}.qov-tab.w.on{background:#A16207;border-color:#A16207}.qov-x{flex:none;width:34px;height:34px;border-radius:999px;border:1.5px solid #4B5563;background:#2B3038;color:#fff;font:800 15px/1 sans-serif;cursor:pointer}.qov-b{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 10px 10px;background:#F6F4EF}.qriver{display:block;width:100%;height:auto;margin:0 auto}.qov-b .tbox{max-width:880px;margin:0 auto 10px;box-sizing:border-box;background:#F4FBF8;border:2px solid #0E7C86;border-radius:14px;padding:12px 14px;font:600 14.5px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430}.qov-b .tbox.wbp{background:#FFFBEA;border-color:#E2A800}.qov-b .tbh{font:800 15px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;margin-bottom:8px}.qov-b .wbp .tbh{color:#8A5A00}.qov-b .tbq{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F4E99;margin:2px 0 6px}.qov-b .tbi{border-radius:10px;padding:8px 11px;margin:6px 0;font-size:14.2px;line-height:1.62}.qov-b .tbi.why{background:#E6F4F1}.qov-b .tbi.cmp{background:#FFF4E6}.qov-b .tbi.exam{background:#EBFBEE}.qov-b .tbk{display:inline-block;font:800 11.5px sans-serif;color:#fff;background:#0E7C86;border-radius:6px;padding:2px 7px;margin:0 6px 3px 0}.qov-b .tbi.cmp .tbk{background:#D9731F}.qov-b .tbi.exam .tbk{background:#2B8A3E}.qov-b .tbi b{font-weight:800}@media (max-width:520px){.qov-b{padding:6px 6px 8px}.qov-h{padding:5px 6px 5px 8px}.qov-tab{font-size:12px;padding:7px 10px}.qov-b .tbox{padding:10px;font-size:13.6px}.qov-b .tbh{font-size:13.6px}}#bar>*{flex:none}#bar select{flex:0 1 420px;min-width:130px}.tbh .tbs{font-weight:700;font-size:.82em;color:#5B616B;margin-left:8px}.tbt{font:800 15.5px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430;margin:0 0 8px;word-break:keep-all}.tbw{display:inline-block;font-size:11.5px;font-weight:800;color:#7A4A00;background:#FFF3BF;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}.tbi .tbk{display:table;font-size:12.5px;padding:3px 9px;margin:0 0 5px}.tbi p{margin:0 0 5px;word-break:keep-all;overflow-wrap:anywhere}.tbi p:last-child{margin-bottom:0}.tbl{list-style:none;margin:0;padding:0}.tbl li{display:flex;gap:7px;margin:0 0 5px;word-break:keep-all;overflow-wrap:anywhere}.tbl li:last-child{margin-bottom:0}.tbl i{flex:none;font-style:normal;font-weight:800;color:#2B8A3E}.tbl span{min-width:0}.qlf{cursor:pointer;outline:none}.qlf:hover rect,.qlf:focus-visible rect{stroke-width:2.6;stroke-opacity:1}#qtp{display:none;position:fixed;z-index:95;box-sizing:border-box;width:min(340px,calc(100vw - 20px));max-height:60vh;overflow:auto;background:#fff;border:2px solid #C8423A;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:10px 34px 11px 12px;font:600 13.5px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2430;text-align:left;word-break:keep-all;overflow-wrap:anywhere}#qtp.on{display:block}#qtp b{display:block;font-weight:800;margin-bottom:3px}#qtp small{display:block;font-size:12px;color:#7A5A2A;margin-top:4px}#qtp button{position:absolute;right:5px;top:5px;width:26px;height:26px;border:0;border-radius:50%;background:#F3F1EA;color:#374151;font:800 13px/1 sans-serif;cursor:pointer}
 </style>`);
 const stage=document.createElement('div');stage.id='stage';document.body.insertBefore(stage,cv);stage.appendChild(cv);
 const lay=document.createElement('div');stage.appendChild(lay);
 const bar=document.createElement('div');bar.id='bar';
-bar.innerHTML='<button id="s0" aria-label="1번부터 보기" title="1번 슬라이드부터 보기">⏮ 1번</button><button class="nv" id="pv" aria-label="앞 장">◀</button><select id="pg" aria-label="장 고르기"></select><button class="nv" id="nx" aria-label="다음 장">▶</button><button id="qbtn" aria-label="물길 가지뻗기" title="물길 가지뻗기">🌊 물길</button><button id="tbtn" aria-label="수업용 3요소" title="수업용 3요소">📖 3요소</button><button id="rp">↻ 이 장면 처음부터</button><button id="ap" aria-label="쭉 보기">▶ 쭉 보기</button><button id="sd" aria-label="소리" title="소리 켜기/끄기">🔊</button><button id="vl">🙈 가리기</button><label id="spl">속도 <input id="sp" type="range" min="0.25" max="2" step="0.25" aria-label="재생 속도"> <span id="spv">1×</span></label>';
-const tln=document.createElement('div');tln.id='tln';stage.after(tln);tln.after(bar);const qov=document.createElement('div');qov.id='qov';qov.className='qov';qov.setAttribute('aria-hidden','true');qov.innerHTML='<div class="qov-bg" id="qovbg"></div><div class="qov-sheet" role="dialog" aria-modal="true" aria-label="풀이 패널"><div class="qov-h"><div class="qov-tabs" id="qovtabs"></div><button type="button" class="qov-x" id="qovx" aria-label="닫기">✕</button></div><div class="qov-b" id="qovb"></div></div>';document.body.appendChild(qov);
+bar.innerHTML='<button id="s0" aria-label="처음부터 보기" title="이 단원을 첫 슬라이드부터 봐요">⏮ 처음부터</button><button class="nv" id="pv" aria-label="이전 슬라이드" title="이전 슬라이드">◀</button><select id="pg" aria-label="슬라이드 고르기" title="보고 싶은 슬라이드를 골라요"></select><button class="nv" id="nx" aria-label="다음 슬라이드" title="다음 슬라이드">▶</button><button id="qbtn" aria-label="풀이 흐름" title="풀이 흐름을 크게 열어요">🌊 풀이 흐름</button><button id="tbtn" aria-label="핵심 정리" title="핵심 정리를 열어요">📖 핵심 정리</button><button id="rp" title="이 슬라이드의 움직임을 처음부터 다시 봐요">↻ 이 슬라이드 다시 보기</button><button id="ap" aria-label="자동 재생" title="슬라이드가 자동으로 넘어가요">▶ 자동 재생</button><button id="sd" aria-label="소리" title="소리를 켜고 꺼요">🔊</button><button id="vl" title="정답을 가리고 먼저 떠올려 봐요">🙈 정답 가리기</button><label id="spl">속도 <input id="sp" type="range" min="0.25" max="2" step="0.25" aria-label="재생 속도"> <span id="spv">1×</span></label>';
+const tln=document.createElement('div');tln.id='tln';stage.after(tln);tln.after(bar);const qov=document.createElement('div');qov.id='qov';qov.className='qov';qov.setAttribute('aria-hidden','true');qov.innerHTML='<div class="qov-bg" id="qovbg"></div><div class="qov-sheet" role="dialog" aria-modal="true" aria-label="풀이 흐름과 핵심 정리"><div class="qov-h"><div class="qov-tabs" id="qovtabs"></div><button type="button" class="qov-x" id="qovx" aria-label="닫기">✕</button></div><div class="qov-b" id="qovb"></div></div>';document.body.appendChild(qov);
 // 재생 속도 (2026-12-04 사용자: 재생속도 조절 바) — 0.25× ~ 2×, 브라우저에 기억
 let SPD=1;try{SPD=+(localStorage.getItem('fmSpd')||1)||1}catch(e){}
 setTimeout(()=>{const sp=document.getElementById('sp'),sv=document.getElementById('spv');if(!sp)return;sp.value=SPD;sv.textContent=SPD+'×';sp.oninput=()=>{SPD=+sp.value;sv.textContent=SPD+'×';try{localStorage.setItem('fmSpd',SPD)}catch(e){}};sp.onchange=()=>sp.blur()},0);
 const $=id=>document.getElementById(id),s0=$('s0'),pv=$('pv'),nx=$('nx'),pg=$('pg'),rp=$('rp'),ap=$('ap');
 // 소리 켜기/끄기 (2026-12-28): 기본 켜짐 · 버튼 하나로 끄고 켠다(브라우저에 기억). SND 는 window.SNDOFF 가 참이면 조용하다
 let SNDON=true;try{SNDON=localStorage.getItem('fmSnd')!=='0'}catch(e){}window.SNDOFF=!SNDON;
-(function(){const sd=document.getElementById('sd');if(!sd)return;const lab=()=>{sd.textContent=SNDON?'🔊':'🔇';sd.title=SNDON?'소리 끄기':'소리 켜기';sd.style.opacity=SNDON?1:.45};lab();sd.onclick=()=>{SNDON=!SNDON;window.SNDOFF=!SNDON;try{localStorage.setItem('fmSnd',SNDON?'1':'0')}catch(e){}lab();if(SNDON&&typeof SND==='function')SND('tick')}})();
+(function(){const sd=document.getElementById('sd');if(!sd)return;const lab=()=>{sd.textContent=SNDON?'🔊':'🔇';sd.title=SNDON?'소리를 꺼요':'소리를 켜요';sd.style.opacity=SNDON?1:.45};lab();sd.onclick=()=>{SNDON=!SNDON;window.SNDOFF=!SNDON;try{localStorage.setItem('fmSnd',SNDON?'1':'0')}catch(e){}lab();if(SNDON&&typeof SND==='function')SND('tick')}})();
 
 const endT=sc=>sc.o.at!=null?sc.o.at:sc.d-0.001;
 // 시점 이동은 2026-12-03 사용자 지시로 끔(기본 CAMOFF=1, 화면 고정). 다시 켜려면 window.CAMOFF=0
@@ -2284,7 +2284,7 @@ function _qsupNum(n){const S='⁰¹²³⁴⁵⁶⁷⁸⁹';return String(n).spli
 function _qhead(M,W,S){
   const f1=13.2,f2=10.0,f3=9.4;
   const y1=17;
-  const ttl='🌊 물길'+(M.no?' · '+M.no:'');
+  const ttl='🌊 풀이 흐름'+(M.no?' · '+M.no:'');
   let s='<text x="10" y="'+y1+'" font-size="'+f1+'" font-weight="800" fill="#0E7C86">'+_qesc(ttl)+'</text>';
   const tw=_qtw(ttl,f1,800)+7;
   const sub=_qtrunc(M.sub,W-20-tw-2,f2,700);
@@ -2301,13 +2301,13 @@ function _qhead(M,W,S){
   s+='<path d="M '+lx+' '+(y2+4)+' C '+(lx+3)+' '+(y2-2)+' '+(lx+9)+' '+(y2-4)+' '+(lx+17)+' '+(y2-4)+'" fill="none" stroke="#C8423A" stroke-width="2" stroke-linecap="round"/>';
   s+='<circle cx="'+(lx+17)+'" cy="'+(y2-4)+'" r="2.4" fill="#C8423A"/>';
   let tx=lx+22;
-  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">오답 가지 = 틀린 선지</text>';
-  lx=tx+_qtw('오답 가지 = 틀린 선지',f3,700)+11;
+  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">옆 가지 = 틀린 곳</text>';
+  lx=tx+_qtw('옆 가지 = 틀린 곳',f3,700)+11;
   s+='<line x1="'+lx+'" y1="'+(y2-2.5)+'" x2="'+(lx+20)+'" y2="'+(y2-2.5)+'" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>';
   s+='<path d="M '+(lx+24)+' '+(y2-6.4)+' L '+(lx+29.5)+' '+(y2-2.5)+' L '+(lx+24)+' '+(y2+1.4)+' Z" fill="#15803D"/>';
   tx=lx+33;
-  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#15803D">정답 물길(본류)</text>';
-  lx=tx+_qtw('정답 물길(본류)',f3,700)+11;
+  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#15803D">정답 풀이 흐름</text>';
+  lx=tx+_qtw('정답 풀이 흐름',f3,700)+11;
   s+='<text x="'+lx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#A0524A">작은 각주 = 계산</text>';
   return {h:Math.round(y2+8),svg:s};
 }
@@ -2338,7 +2338,7 @@ function _qbrParts(M,b){
     body=body.replace(/^○\s*참인\s*선지\s*[—–\-]?\s*/,'');
     col='#B06A2C';
   }else{
-    head='잘못 튄 계산';
+    head='왜 지웠을까?';if(b.text!=='다른 선지는 모두 오답')body='→ '+body;
     col='#A2683C';
   }
   return {head:head,body:body,note:b.note?('↳ '+b.note):'',col:col};
@@ -2347,7 +2347,7 @@ function _qbrPlan(M){
   const ord=M.brs.map(function(b,i){return i}).sort(function(a,b){return (M.brs[a].node-M.brs[b].node)||(a-b)});
   const G=[];const K={};
   ord.forEach(function(bi){
-    const b=M.brs[bi],P=_qbrParts(M,b),lab=_qkw(b);
+    const b=M.brs[bi],P=_qbrParts(M,b),lab=(P.body.charAt(0)==='→'&&b.kind==='ink'?'→ ':'')+_qkw(b);
     const key=[b.kind,b.node,lab,P.body,P.note].join('\u00a7');
     let g=K[key];
     if(!g){g={b:b,node:b.node,kind:b.kind,syms:[],label:lab,head:P.head,body:P.body,note:P.note,col:P.col,bis:[]};K[key]=g;G.push(g)}
@@ -2478,7 +2478,7 @@ function _qTree(qd,W,S){
   const H=Math.round(FT.h2+6);
 
   // ================= SVG =================
-  let s='<svg class="qriver" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="물길 '+_qesc(M.no)+'" xmlns="http://www.w3.org/2000/svg">';
+  let s='<svg class="qriver" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="풀이 흐름 '+_qesc(M.no)+'" xmlns="http://www.w3.org/2000/svg">';
   s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="14" fill="#FFFFFF"/>';
   s+='<g font-family="-apple-system,\'Apple SD Gothic Neo\',\'Noto Sans KR\',sans-serif">';
   s+='<rect x="0" y="0" width="'+W+'" height="'+HD.h+'" rx="14" fill="#EAF6F4"/><rect x="0" y="'+(HD.h-14)+'" width="'+W+'" height="14" fill="#EAF6F4"/>';
@@ -2561,9 +2561,10 @@ function _qTree(qd,W,S){
     s+='<g data-s="'+i+'">';
     CH[i].forEach(function(c){
       const fill=c.kind==='wrong'?'#FFF1EF':'#FFF7EC';
+      const fg=G[c.gi];s+='<g class="qlf" role="button" tabindex="0" aria-label="'+_qesc((c.badge?c.badge+' ':'')+'함정 설명 보기')+'" data-p="'+_qesc(JSON.stringify([c.badge||'',fg.label||'',fg.head||'',fg.body||'',fg.note||'',c.col]))+'">';
       s+='<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="8" fill="'+fill+'" stroke="'+c.col+'" stroke-width="1.3" stroke-opacity="0.85"/>';
       const ty0=bl(c.y+5,lhLeaf,fLeaf);
-      c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});
+      c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});s+='</g>';
     });
     s+='</g>';
   });
@@ -2601,13 +2602,22 @@ function qriverHTML(qd,W,maxH){
 }
 
 /* ---- 수업용 3요소 · 책에서 확인할 포인트 (오버레이용) ---- */
+/* ---- 핵심 정리 글: 글자는 그대로 두고 문장 · ㉠㉡㉢마다 줄만 나눈다 ---- */
+function _tbfmt(h){
+  h=String(h==null?'':h);
+  const ok=function(s){return (s.match(/<b>/g)||[]).length===(s.match(/<\/b>/g)||[]).length&&(s.match(/[(\[]/g)||[]).length===(s.match(/[)\]]/g)||[]).length};
+  const join=function(L){const o=[];let c='';L.forEach(function(x){c=c?c+' '+x:x;if(ok(c)){o.push(c);c=''}});if(c)o.push(c);return o};
+  if(/^㉠/.test(h)){const L=join(h.replace(/\s+(?=[㉡㉢㉣㉤㉥])/g,'\u0001').split('\u0001'));
+    if(L.length>1&&L.every(function(x){return /^[㉠-㉥]/.test(x)}))return '<ul class="tbl">'+L.map(function(x){return '<li><i>'+x.charAt(0)+'</i><span>'+x.slice(1).trim()+'</span></li>'}).join('')+'</ul>'}
+  return join(h.replace(/([가-힣)][.?])\s+/g,'$1\u0001').split('\u0001')).map(function(x){return '<p>'+x+'</p>'}).join('');
+}
 function _teachHTML(no,obj){
   const wb=(window.WBPG&&WBPG[no])||obj.wb||'';
   let h='<div class="tbox teach">';
-  h+='<div class="tbh">📖 '+(wb?('워크북 '+_qesc(wb)+' · '):'')+_qesc(obj.title||('슬라이드 '+no))+' — 수업용 3요소</div>';
-  if(obj.why)h+='<div class="tbi why"><span class="tbk">① 왜 이렇게 하나 — 원리</span>'+obj.why+'</div>';
-  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">② 다른 방법과의 차이 — 주의</span>'+obj.cmp+'</div>';
-  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">③ 시험장에서 놓치면 안 되는 것</span>'+obj.exam+'</div>';
+  h+='<div class="tbh">📖 핵심 정리<span class="tbs">원리 · 헷갈리는 차이 · 시험장 체크</span></div><div class="tbt">'+(wb?('<span class="tbw">워크북 '+_qesc(wb)+'</span>'):'')+_qesc(obj.title||('슬라이드 '+no))+'</div>';
+  if(obj.why)h+='<div class="tbi why"><span class="tbk">왜 이렇게 풀까?</span>'+_tbfmt(obj.why)+'</div>';
+  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">자주 헷갈리는 차이</span>'+_tbfmt(obj.cmp)+'</div>';
+  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">시험장 체크</span>'+_tbfmt(obj.exam)+'</div>';
   return h+'</div>';
 }
 function _pointHTML(no,obj){
@@ -2616,9 +2626,9 @@ function _pointHTML(no,obj){
   let h='<div class="tbox wbp">';
   h+='<div class="tbh">🔎 책에서 확인할 포인트'+(wb?(' · 📖 워크북 '+_qesc(wb)):'')+'</div>';
   if(obj.q)h+='<div class="tbq">Q. '+obj.q+'</div>';
-  if(obj.why)h+='<div class="tbi why"><b>왜(원리)</b> '+obj.why+'</div>';
-  if(obj.cmp)h+='<div class="tbi cmp"><b>주의(비교·예외)</b> '+obj.cmp+'</div>';
-  if(obj.exam)h+='<div class="tbi exam"><b>시험장 체크</b> '+obj.exam+'</div>';
+  if(obj.why)h+='<div class="tbi why"><span class="tbk">왜 이렇게 풀까?</span>'+_tbfmt(obj.why)+'</div>';
+  if(obj.cmp)h+='<div class="tbi cmp"><span class="tbk">자주 헷갈리는 차이</span>'+_tbfmt(obj.cmp)+'</div>';
+  if(obj.exam)h+='<div class="tbi exam"><span class="tbk">시험장 체크</span>'+_tbfmt(obj.exam)+'</div>';
   return h+'</div>';
 }
 
@@ -2638,13 +2648,13 @@ function renderQov(reset){
   const tabs=document.getElementById('qovtabs'),body=document.getElementById('qovb');
   if(!tabs||!body)return;
   let th='';
-  if(P.qd)th+='<button type="button" class="qov-tab q'+(QV==='q'?' on':'')+'" data-k="q">🌊 물길</button>';
-  if(P.tb||P.wp)th+='<button type="button" class="qov-tab w'+(QV==='w'?' on':'')+'" data-k="w">'+(P.tb?'📖 3요소':'📖 확인 포인트')+'</button>';
+  if(P.qd)th+='<button type="button" class="qov-tab q'+(QV==='q'?' on':'')+'" data-k="q">🌊 풀이 흐름</button>';
+  if(P.tb||P.wp)th+='<button type="button" class="qov-tab w'+(QV==='w'?' on':'')+'" data-k="w">'+(P.tb?'📖 핵심 정리':'📖 확인 포인트')+'</button>';
   tabs.innerHTML=th;
   const bs=tabs.querySelectorAll('.qov-tab');
   for(let k=0;k<bs.length;k++){(function(b){b.onclick=function(){const kk=b.getAttribute('data-k');if(kk!==QV){QV=kk;renderQov(true);renderPanel(SC[QVI],QVI)}}})(bs[k])}
   const sync=document.getElementById('qovsync');
-  if(sync)sync.textContent=(QV==='q'?'🌊 물길':(P.tb?'📖 3요소':'📖 확인 포인트'));
+  if(sync)sync.textContent=(QV==='q'?'🌊 풀이 흐름':(P.tb?'📖 핵심 정리':'📖 확인 포인트'));
   const old=reset?0:body.scrollTop;
   if(QV==='q'&&P.qd){
     const w=Math.max(300,body.clientWidth-20);
@@ -2683,14 +2693,14 @@ function renderPanel(sc,i){
     if(qb){
       qb.disabled=!!(P.hidden||!P.qd);
       qb.classList.toggle('on',QV==='q');
-      qb.title=P.qd?(P.hidden?'먼저 풀어 본 뒤 열 수 있다':'물길 가지뻗기 — 본류와 오답 가지를 패널로 연다'):'이 장면에는 QSOLVE 물길이 없다';
+      qb.title=P.qd?(P.hidden?'먼저 문제를 풀어 본 뒤에 열 수 있어요':'올바른 풀이 흐름과 오답 가지를 크게 열어요'):'이 슬라이드에는 풀이 흐름이 없어요';
     }
     if(tbn){
       const has=!!(P.tb||P.wp);
       tbn.disabled=!!(P.hidden||!has);
       tbn.classList.toggle('on',QV==='w');
-      tbn.textContent=(P.tb||!P.wp)?'📖 3요소':'📖 확인 포인트';
-      tbn.title=has?(P.hidden?'먼저 풀어 본 뒤 열 수 있다':'수업용 3요소 — 왜 · 차이 · 시험장 체크'):'이 장면에는 수업용 3요소가 없다';
+      tbn.textContent=(P.tb||!P.wp)?'📖 핵심 정리':'📖 확인 포인트';
+      tbn.title=has?(P.hidden?'먼저 문제를 풀어 본 뒤에 열 수 있어요':'원리 · 헷갈리는 차이 · 시험장 체크를 모아 봐요'):'이 슬라이드에는 핵심 정리가 없어요';
     }
     if(QV)renderQov(false);
   }catch(e){try{console.error('qpanel',e)}catch(_){}}
@@ -2705,11 +2715,24 @@ function renderPanel(sc,i){
   addEventListener('keydown',function(e){if(e.key==='Escape'&&QV){e.preventDefault();qovClose()}});
 })();
 
+// ▼함정 설명 (2026-12-29) — 풀이 흐름의 오답 가지를 누르면 그 가지의 각주(잎에 실린 data-p 그대로)를 가까이에 띄운다
+(function(){
+ const p=document.createElement('div');p.id='qtp';p.setAttribute('role','dialog');p.setAttribute('aria-label','함정 설명');document.body.appendChild(p);let on=null;
+ const off=()=>{on=null;p.classList.remove('on')};window.QTPOFF=off;
+ function open(el){let d;try{d=JSON.parse(el.getAttribute('data-p'))}catch(e){return}if(on===el){off();return}on=el;
+  p.innerHTML='<b style="color:'+_qesc(d[5])+'">'+_qesc(d[2]?(d[0]?d[0]+' ':'')+d[2]:(d[0]?d[0]+'번이 ':'')+'틀린 까닭')+'</b>'+(d[3]?'<div>'+_qesc(d[3])+'</div>':'')+(d[4]?'<small>'+_qesc(d[4])+'</small>':'')+'<button type="button" aria-label="함정 설명 닫기" title="닫기">✕</button>';
+  p.style.borderColor=d[5];p.querySelector('button').onclick=e=>{e.stopPropagation();off()};p.style.left='0';p.style.top='0';p.classList.add('on');
+  const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2))+'px';p.style.top=Math.max(8,Math.min(innerHeight-h-8,r.bottom+6+h<=innerHeight-8?r.bottom+6:r.top-h-6))+'px'}
+ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.qlf');if(el){e.stopPropagation();open(el);return}if(on&&!p.contains(e.target))off()},true);
+ document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.qlf');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();open(el);return}if(on){if(e.key==='Escape')e.stopPropagation();off()}},true);
+ addEventListener('resize',off);document.addEventListener('scroll',e=>{if(on&&!p.contains(e.target))off()},true);
+})();
+
 // 칸 안만 t 시각으로: 끝 모습을 깔고, 칸을 오려 낸 자리에 t 시각 장면을 다시 그림
 function part(sc,m,t){const rs=rects(m);if(!rs||m.w){base(sc,t);return}
  base(sc,endT(sc));g.save();g.beginPath();rs.forEach(r=>g.rect(r[0],r[1],r[2],r[3]));g.clip();g.fillStyle=C.bg;g.fillRect(0,0,W,H);if(typeof LNK==='function')LNKM={};sc.f(t,sc.d);g.restore();if(typeof LNKDRAW==='function')LNKDRAW()}
 let auto=false,at=0,hold=0;
-function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 쭉 보기';ap.classList.remove('on')}
+function autoOff(){auto=false;if(hold)clearTimeout(hold);hold=0;ap.textContent='▶ 자동 재생';ap.classList.remove('on')}
 function autoRun(from){if(!auto)return;if(raf)cancelAnimationFrame(raf);const sc=SC[cur],b=endT(sc);let t=from,last=null;run=null;mark();
  if(VEIL&&sc.o.q&&sc._rev!==2){sc._rev=2;try{go._a=1;go(cur)}catch(e){}go._a=0;if(!auto)return}// 2026-12-28: 미공개 질문은 풀이를 펼치고 버튼 UI 갱신 후 재생
  if(from>=b){autoNext();return}
@@ -2722,11 +2745,11 @@ function play(m){if(VEIL&&SC[cur].o.q&&!SC[cur]._rev){autoOff();if(raf)cancelAni
  autoOff();at=0;if(raf)cancelAnimationFrame(raf);const sc=SC[cur],a=m?m.a:0,b=m?m.b:endT(sc);let t=a,last=null;run=m||'all';mark();
  const step=now=>{if(last!=null)t+=(now-last)/1000*(m&&m.x||1)*SPD;last=now;if(t>=b){stop();return}if(m)part(sc,m,t);else{camStep(sc,t);base(sc,t)}raf=requestAnimationFrame(step)};
  raf=requestAnimationFrame(step)}
-function mark(){lay.querySelectorAll('.mv').forEach(b=>b.classList.toggle('on',run===b._m));rp.textContent=run==='all'?'■ 멈춤':'↻ 이 장면 처음부터'}
+function mark(){lay.querySelectorAll('.mv').forEach(b=>b.classList.toggle('on',run===b._m));rp.textContent=run==='all'?'■ 멈춤':'↻ 이 슬라이드 다시 보기'}
 let VEIL=/,v/.test(location.hash);try{if(!VEIL&&parent===window&&localStorage.getItem('fmVeil')==='1')VEIL=true}catch(e){}window.VEILQ=VEIL;
-function vlab(){const b=document.getElementById('vl');if(b){b.textContent=VEIL?'🙈 가리기 켬':'🙈 가리기';b.style.background=VEIL?'#FDE68A':''}}
+function vlab(){const b=document.getElementById('vl');if(b){b.textContent=VEIL?'🙈 정답 가리는 중':'🙈 정답 가리기';b.style.background=VEIL?'#FDE68A':''}}
 function veilUI(sc,i){const mk=(t,css,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='position:absolute;z-index:5;font:inherit;font-size:1.05em;font-weight:800;border-radius:.6em;border:.14em solid #0E7C86;background:#fff;color:#0E7C86;padding:.45em .9em;cursor:pointer;'+css;b.onclick=e=>{e.stopPropagation();fn()};lay.appendChild(b)};
- if(!sc._rev){lay.innerHTML='';mk(FASTQ?'▶ 풀이 보기':'🙈 떠올린 뒤 누르기 — 정답 · 풀이 보기',FASTQ?(sc._ask?'right:3%;bottom:2.5%;':'right:16%;bottom:24%;')+'font-size:1.3em;background:#0E7C86;color:#fff':'right:3%;bottom:6%',()=>{sc._rev=FASTQ?2:1;go(i)});if(sc._wide)mk(sc._big?'개념 보기':'🔍 문제 크게','left:3%;bottom:2.5%;',()=>{sc._big=!sc._big;go(i)})}
+ if(!sc._rev){lay.innerHTML='';mk(FASTQ?'▶ 풀이 보기':'🙈 떠올렸다면 눌러서 정답 · 풀이 보기',FASTQ?(sc._ask?'right:3%;bottom:2.5%;':'right:16%;bottom:24%;')+'font-size:1.3em;background:#0E7C86;color:#fff':'right:3%;bottom:6%',()=>{sc._rev=FASTQ?2:1;go(i)});if(sc._wide)mk(sc._big?'개념 보기':'🔍 문제 크게','left:3%;bottom:2.5%;',()=>{sc._big=!sc._big;go(i)})}
  else if(sc._rev===1)[['다시',1,'#C0392B'],['어려움',2,'#EA580C'],['알맞음',3,'#15803D'],['쉬움',4,'#1F4E99']].forEach((x,k)=>mk(x[0],'top:1%;font-size:.9em;padding:.3em .7em;right:'+(2+(3-k)*10)+'%;border-color:'+x[2]+';color:'+x[2],()=>{sc._rev=2;try{parent.postMessage({fm:'grade',i:i+1,g:x[1]},'*')}catch(e){}go(i)}))}
 setTimeout(()=>{const b=document.getElementById('vl');if(!b)return;if(FASTQ)['vl'].forEach(k=>{const e=document.getElementById(k);if(e)e.style.display='none'});vlab();b.onclick=()=>{VEIL=!VEIL;window.VEILQ=VEIL;try{localStorage.setItem('fmVeil',VEIL?'1':'0')}catch(e){}try{parent.postMessage({fm:'veil',v:VEIL},'*')}catch(e){}SC.forEach(s=>s._rev=0);vlab();go(cur)}},0);
 // 도구 칩이 뒤 글자를 가리면 가장 가까운 빈 자리로 옮긴다 (2026-12-09 사용자: 태그가 뒤 글자를 가림). 끝 상태 캔버스에서 어두운 픽셀(글자 · 진한 선)을 세어 판정
@@ -2744,33 +2767,35 @@ function TLFIX(){try{const sc=SC[cur];if(VEIL&&sc.o.q&&!sc._rev)return;const cv=
   for(const dy of [0,-28,28,-56,56]){const y=y0+dy;if(y<4||y+h>H-4)continue;if(free(x0,y)){const c=Math.abs(dy)*4;if(!best||c<best[2])best=[x0,y,c]}
    for(let x=40;x<=W-40-w;x+=8){const c=Math.abs(x-x0)+Math.abs(dy)*4;if(best&&c>=best[2])continue;if(free(x,y))best=[x,y,c]}}
   if(best){b.style.left=best[0]/W*100+'%';b.style.top=best[1]/H*100+'%';b._x=best[0];b._y=best[1];placed.push([best[0],best[1],w,h])}else placed.push([x0,y0,w,h])})}catch(e){}}
+// 도구 칩이 좁은 화면에서 오른쪽 밖으로 나가지 않게
+function TLIN(){const s=stage.getBoundingClientRect();if(!s.width)return;lay.querySelectorAll('.tl').forEach(b=>{const r=b.getBoundingClientRect(),d=r.right-s.right+2;if(d>0)b.style.left=Math.max(0,r.left-s.left-d)/s.width*100+'%'})}
 function go(i){i=Math.max(0,Math.min(N-1,i));camOff();if(!go._a){autoOff();at=0}if(raf)cancelAnimationFrame(raf);raf=0;run=null;if(cur!==i&&SC[cur])SC[cur]._rev=0;cur=i;const sc=SC[i];if(typeof LNK==='function')LSEL=null;base(sc,VEIL&&sc.o.q&&!sc._rev?0.05:endT(sc));
  lay.innerHTML='';(sc.o.mv||[]).forEach(m=>{(rects(m)||[[0,96,W,H-100]]).forEach((r,k)=>{const b=document.createElement('button');b.className='mv'+(m.p==='b'?' lb':m.p==='i'?' li':'');b._m=m;
    b.style.cssText=`left:${r[0]/W*100}%;top:${r[1]/H*100}%;width:${r[2]/W*100}%;height:${r[3]/H*100}%`;
-   if(k===0)b.innerHTML='<span>▶ '+(m.n||'움직임 보기')+'</span>';b.title='누르면 이 부분만 움직입니다';
+   if(k===0)b.innerHTML='<span>▶ '+(m.n||'움직임 보기')+'</span>';b.title='누르면 이 부분만 움직여요';
    b.onclick=e=>{e.stopPropagation();run===m?stop():play(m)};lay.appendChild(b)})});if(VEIL&&sc.o.q)veilUI(sc,i);const H0=FASTQ&&VEIL&&sc.o.q&&!sc._rev;/* 빠른 판: 풀기 전엔 도구 칩(풀이 귀띔)도 가림 */
  // o.lk = [[x,y,w,h,'장 번호']] — 누르면 그 번호의 장으로 (분기 그림의 결과 칸 → 갈래 카드, 카드 → 분기 그림)
- (sc.o.lk||[]).forEach(q=>{const b=document.createElement('button');b.className='lk';b.title='→ '+q[4];
+ (sc.o.lk||[]).forEach(q=>{const b=document.createElement('button');b.className='lk';b.title=q[4]+' 슬라이드로 이동해요';
   b.style.cssText=`left:${q[0]/W*100}%;top:${q[1]/H*100}%;width:${q[2]/W*100}%;height:${q[3]/H*100}%`;
   b.onclick=e=>{e.stopPropagation();const j=TITLES.findIndex(t=>t.startsWith(q[4]+'. '));if(j>=0)go(j)};lay.appendChild(b)});
  // 연결 강조: 분개 줄 · T계정 줄 · 막대 조각을 누르면 같은 키의 자리들이 함께 강조 (다시 누르면 꺼짐)
- if(!H0&&typeof LNK==='function')Object.keys(LNKM).forEach(k=>{const L=LNKM[k];if(L.length<2)return;L.forEach(q=>{if(q.nc)return;const r=q.r,b=document.createElement('button');b.className='lq';b.title='누르면 이 줄이 옮겨진 자리를 함께 보여 줍니다';
+ if(!H0&&typeof LNK==='function')Object.keys(LNKM).forEach(k=>{const L=LNKM[k];if(L.length<2)return;L.forEach(q=>{if(q.nc)return;const r=q.r,b=document.createElement('button');b.className='lq';b.title='누르면 이 줄이 옮겨 간 자리를 함께 보여 줘요';
   b.style.cssText=`left:${r[0]/W*100}%;top:${r[1]/H*100}%;width:${r[2]/W*100}%;height:${r[3]/H*100}%`;
   b.onclick=e=>{e.stopPropagation();LSEL=LSEL===k?null:k;if(LSEL&&typeof SND==='function')SND('tick');if(!raf)base(SC[cur],endT(SC[cur]))};lay.appendChild(b)})});
  tln.innerHTML='';if(!H0&&typeof TOOLS!=='undefined'){tln.innerHTML=(sc.o.tl||[]).filter(q=>TOOLS[q[0]]).map(q=>{const T=TOOLS[q[0]];return '<b style="color:'+({분석:'#8DB8FF',종합:'#7EDCA8',검토:'#FF9A8F',응용:'#CDB0FF'}[T[1]]||'#fff')+'">'+CIRC[q[0]]+' '+T[0]+'</b> '+(q[3]||T[2]).replace(/</g,'&lt;')}).join(' &nbsp;·&nbsp; ');const pop=document.createElement('div');pop.id='tlp';lay.appendChild(pop);pop.onclick=()=>pop.style.display='none';
   (sc.o.tl||[]).forEach(q=>{const T=TOOLS[q[0]];if(!T)return;const b=document.createElement('button');b.className='tl';b.style.cssText=`left:${q[1]/W*100}%;top:${q[2]/H*100}%;background:${TOOLC[T[1]]}`;
    b.textContent=CIRC[q[0]]+' '+T[0];b.title=T[2];b.onclick=e=>{e.stopPropagation();if(pop.style.display==='block'&&pop._n===q){pop.style.display='none';return}pop._n=q;
     pop.style.borderColor=TOOLC[T[1]];pop.innerHTML='<b style="color:'+TOOLC[T[1]]+'">'+CIRC[q[0]]+' '+T[0]+' · '+T[1]+'</b>'+(q[3]?q[3]+'<br><span style="color:#5B616B">'+T[2]+'</span>':T[2]);
-    pop.style.left=Math.min(b._x??q[1],W-480)/W*100+'%';pop.style.top=((b._y??q[2])+30)/H*100+'%';pop.style.display='block'};lay.appendChild(b)})}TLFIX();
+    pop.style.left=Math.min(b._x??q[1],W-480)/W*100+'%';pop.style.top=((b._y??q[2])+30)/H*100+'%';pop.style.display='block'};lay.appendChild(b)})}TLFIX();TLIN();
  pv.disabled=i===0;nx.disabled=i===N-1;pg.value=i;mark();renderPanel(sc,i);try{history.replaceState(null,'','#'+(i+1)+(VEIL?',v'+(FASTQ?'f':''):FASTQ?',f':''))}catch(e){}try{parent.postMessage({fm:'slide',i:cur+1,n:N},'*')}catch(e){}}
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);pg.onchange=()=>{go(+pg.value);pg.blur()};s0.onclick=()=>{autoOff();go(0)};rp.onclick=()=>run==='all'?stop():play(null);ap.onclick=()=>{ap.blur();autoToggle()};
-addEventListener('keydown',e=>{if(QV)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+addEventListener('keydown',e=>{if(QV)return;if(window.LMKEY&&window.LMKEY(e))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(N-1);
  else if(k==='r'||k==='R')play(null);else if(k==='p'||k==='P'||k==='k'||k==='K')autoToggle();else if(k==='Enter'){const m=(SC[cur].o.mv||[])[0];if(m)play(m)}});
 let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))},{passive:true});
-const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur)}catch(e){}},160)};addEventListener('resize',fit);
+const fit=()=>{stage.style.fontSize=Math.max(6,stage.clientWidth/1280*14)+'px';tln.style.width=stage.clientWidth+'px';clearTimeout(window._rpT);window._rpT=setTimeout(function(){try{renderPanel(SC[cur],cur);TLIN()}catch(e){}},160)};addEventListener('resize',fit);
 
 // ▼물길메인 (2026-12-29) — QSOLVE 장면(sc.o.qd)에서 원본 문제/슬라이드는 그대로 두고, 그 옆(데스크톱 ≥1024px)/아래(모바일)에 🌊 물길 가지뻗기 트리를 함께 보여 준다. 기본 = 함께 보기
 ;(function(){
@@ -2803,14 +2828,29 @@ body.rvsplit.rvriver #bar{order:3}
 .rvbt{flex:none;height:25px;padding:0 9px;border:1px solid #0E7C86;border-radius:7px;background:#fff;color:#0E7C86;font:800 11.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvbt.on{background:#0E7C86;color:#fff}
 #rvm .rvh .rvbt{height:24px;padding:0 7px;font-size:11px}
+#rvm #rvLec.on{background:#0E7C86;border-color:#0E7C86;color:#fff}
+#rvm .rvlb{flex:none;display:none;align-items:center;gap:5px;height:32px;padding:0 7px;box-sizing:border-box;border-bottom:1px solid #E2DDCF;background:#EEF8F6}
+#rvm.lec .rvlb{display:flex}
+#rvm .rvlb .rvstep{flex:1;min-width:30px;text-align:center;font:800 12px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;white-space:nowrap}
+#rvm .rvlb .rvbt{height:24px;padding:0 8px;font-size:11px}
+#rvm .rvlb .rvbt:disabled{opacity:.32;cursor:default}
+#rvm.lec .rvs [data-s]{opacity:0;pointer-events:none;transition:opacity .3s ease}
+#rvm.lec .rvs [data-s].lmv{opacity:1;pointer-events:auto}
+#rvm.lec .rvs [data-s].lmcur{filter:drop-shadow(0 0 5px rgba(14,124,134,.55))}
+#rvm .rvgd{flex:none;position:relative;display:none;align-items:center;padding:3px 24px 3px 8px;box-sizing:border-box;border-bottom:1px solid #D6E2EF;background:#EEF4FB;color:#40576B;font:500 11px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:left}
+#rvm.gd .rvgd{display:flex}
+#rvm .rvgd .rvgdt{flex:1;min-width:0;word-break:keep-all}
+#rvm .rvgd .rvgdx{position:absolute;right:3px;top:3px;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:transparent;color:#6B839B;font:700 15px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none}
+#rvm .rvgd .rvgdx:hover,#rvm .rvgd .rvgdx:active{background:#D9E6F4;color:#1F3A52}
 #rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff;border-color:#0E7C86;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #rvk.on{display:block}
 @media (max-width:1023px){#rvm{border-left:0;border-top:2px solid #D9D4C7}}`;
  document.head.appendChild(css);
  const box=document.createElement('div');box.id='rvm';
- box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button></div><div class="rvb"><div class="rvs"></div></div>';
+ // ▼수업모드 (2026-12-29) — 헤더에 [🎓 수업 모드] 토글, 그 아래 단계 바
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly" title="풀이 흐름을 접고 원본 슬라이드만 봐요">원본 슬라이드</button><button type="button" class="rvbt" id="rvBig" title="풀이 흐름을 화면 가득 봐요">크게 보기</button><button type="button" class="rvbt" id="rvLec" aria-pressed="false" title="수업 모드 — 클릭할 때마다 한 단계씩 열려요">🎓 수업 모드</button><button type="button" class="rvbt" id="rvGd" aria-pressed="true" title="화면 보는 법 안내를 켜고 꺼요">? 안내</button></div><div class="rvlb" id="rvlb"><button type="button" class="rvbt" id="rvPrev" aria-label="이전 단계">◀ 이전</button><span class="rvstep" id="rvStep">0/0</span><button type="button" class="rvbt" id="rvNext" aria-label="다음 단계">다음 단계 ▶</button><button type="button" class="rvbt" id="rvAll">전체 보기</button></div><div class="rvgd" id="rvGuide" role="note"><span class="rvgdt" id="rvGdT"></span><button type="button" class="rvgdx" id="rvGdX" aria-label="안내 닫기" title="안내 닫기">×</button></div><div class="rvb"><div class="rvs"></div></div>';
  document.body.appendChild(box); // flex 자식이 되도록 body 바로 아래
- const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길 함께 보기';document.body.appendChild(back);
+ const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 풀이 흐름 함께 보기';document.body.appendChild(back);
  const ttl=box.querySelector('.rvt'),bodyEl=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),bOnly=box.querySelector('#rvOnly'),bBig=box.querySelector('#rvBig');
  let mode='split',key='',raw=0,bad=-1;
  let rvq=-1;
@@ -2847,6 +2887,51 @@ body.rvsplit.rvriver #bar{order:3}
  function hideAll(){
    rvqSet(0);clearBody();box.classList.remove('on');back.classList.remove('on');resetStage();try{fit()}catch(e){}
  }
+ // ▼수업모드 (2026-12-29) — 상태 · 단계 적용. 기본 OFF(localStorage fa_lecture_mode) = 기존과 100% 동일
+ let LEC=false;try{LEC=localStorage.getItem('fa_lecture_mode')==='1'}catch(e){}
+ let lstep=0,lmax=0;
+ const bLec=box.querySelector('#rvLec'),bPrev=box.querySelector('#rvPrev'),bNext=box.querySelector('#rvNext'),bAll=box.querySelector('#rvAll'),stepEl=box.querySelector('#rvStep');
+ function lecMax(){let m=0;const els=slot.querySelectorAll('[data-s]');for(let i=0;i<els.length;i++){const v=+els[i].getAttribute('data-s');if(v>m)m=v}return m}
+ function lecApply(){
+   box.classList.toggle('lec',LEC);bLec.classList.toggle('on',LEC);bLec.setAttribute('aria-pressed',LEC?'true':'false');
+   if(lstep>lmax)lstep=lmax;if(lstep<0)lstep=0;
+   const els=slot.querySelectorAll('[data-s]');
+   for(let i=0;i<els.length;i++){const el=els[i],s=+el.getAttribute('data-s');el.classList.toggle('lmv',!LEC||s<=lstep);el.classList.toggle('lmcur',LEC&&s===lstep&&lstep<lmax)}
+   stepEl.textContent=lstep+'/'+lmax;
+   bPrev.disabled=!LEC||lstep<=0;bNext.disabled=!LEC||lstep>=lmax;bAll.disabled=!LEC||lstep>=lmax;
+   gdApply();
+   const ls=(LEC&&mode!=='slide')?lstep:-1;if(window.FAQ_LS!==ls){window.FAQ_LS=ls;try{if(typeof base==='function'&&typeof SC!=='undefined'&&SC[cur]&&SC[cur].o&&SC[cur].o.qd){base(SC[cur],endT(SC[cur]));if(typeof TLFIX==='function')TLFIX()}}catch(e){}}
+ }
+ function setStep(n){if(!LEC)return;lstep=Math.max(0,Math.min(lmax,n));lecApply()}
+ function lecToggle(){LEC=!LEC;try{localStorage.setItem('fa_lecture_mode',LEC?'1':'0')}catch(e){}if(LEC)lstep=0;lmax=lecMax();lecApply()}
+ bLec.onclick=e=>{e.stopPropagation();try{bLec.blur()}catch(_){}lecToggle()};
+ bPrev.onclick=e=>{e.stopPropagation();try{bPrev.blur()}catch(_){}setStep(lstep-1)};
+ bNext.onclick=e=>{e.stopPropagation();try{bNext.blur()}catch(_){}setStep(lstep+1)};
+ bAll.onclick=e=>{e.stopPropagation();try{bAll.blur()}catch(_){}setStep(lmax)};
+ // ▼안내 토글 (2026-12-29) — 물길 사용법 안내 띠. 기본 ON(localStorage fa_guide_on, '0'이면 OFF)
+ let GD=true;try{GD=localStorage.getItem('fa_guide_on')!=='0'}catch(e){}
+ const bGd=box.querySelector('#rvGd'),gdT=box.querySelector('#rvGdT'),gdX=box.querySelector('#rvGdX');
+ function gdText(){
+  if(!LEC)return (mode==='river'?'':isWide()?'왼쪽은 문제, 오른쪽은 ':'위는 문제, 아래는 ')+'올바른 풀이 흐름(물길)이에요. 초록 줄기는 정답 가는 길, 옆 가지는 함정 — 누르면 설명이 열려요.';
+  if(lstep>=lmax)return '모든 단계가 열렸어요. [◀ 이전]으로 되돌릴 수 있고, [🎓 수업 모드]를 끄면 다음 문제부터 한 번에 보여요.';
+  return '수업 모드예요. 클릭할 때마다 한 단계씩 열려요. [다음 단계 ▶]나 풀이 흐름의 빈 곳을 누르거나, Space · → 키를 쓰세요.';
+ }
+ function gdApply(){
+  box.classList.toggle('gd',GD);
+  bGd.classList.toggle('on',GD);bGd.setAttribute('aria-pressed',GD?'true':'false');
+  if(GD)gdT.textContent=gdText();
+ }
+ function gdToggle(v){GD=(v===undefined)?!GD:!!v;try{localStorage.setItem('fa_guide_on',GD?'1':'0')}catch(e){}gdApply()}
+ bGd.onclick=e=>{e.stopPropagation();try{bGd.blur()}catch(_){}gdToggle()};
+ gdX.onclick=e=>{e.stopPropagation();try{gdX.blur()}catch(_){}gdToggle(false)};
+ bodyEl.addEventListener('click',e=>{if(!LEC||mode==='slide'||!box.classList.contains('on'))return;if(lstep<lmax)setStep(lstep+1)});
+ window.LMKEY=function(e){
+   if(!LEC||mode==='slide'||!box.classList.contains('on')||!qdOf(cur))return false;
+   const k=e.key;
+   if(k==='ArrowRight'||k==='PageDown'||k===' '){if(lstep<lmax){e.preventDefault();setStep(lstep+1);return true}return false}
+   if(k==='ArrowLeft'||k==='PageUp'){if(lstep>0){e.preventDefault();setStep(lstep-1);return true}return false}
+   return false;
+ };
  function show(){
    const qd=qdOf(cur);
    if(!qd){rvqSet(0);hideAll();return}
@@ -2854,34 +2939,35 @@ body.rvsplit.rvriver #bar{order:3}
    if(mode==='slide'){
      rvqSet(0);
      box.classList.remove('on');clearBody();resetStage();
-     back.classList.add('on');placeBack();
+     lecApply();back.classList.add('on');placeBack();
      try{fit()}catch(e){}
      return;
    }
    rvqSet(1);
    back.classList.remove('on');
    box.classList.add('on');
-   bBig.classList.toggle('on',mode==='river');
+   bBig.classList.toggle('on',mode==='river');bBig.textContent=mode==='river'?'문제와 함께':'크게 보기';
    layout();
    const cs=getComputedStyle(bodyEl);
    const padX=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),padY=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
    const W=Math.max(240,Math.round(bodyEl.clientWidth-padX-2));
    const H=Math.max(200,Math.round(bodyEl.clientHeight-padY-4));
    const k=cur+'|'+W+'|'+H+'|'+mode;
-   if(k===key&&raw===qd)return;
+   if(k===key&&raw===qd){lecApply();return}
    let svg='';
    try{svg=qriverHTML(qd,W,H)}catch(e){svg=''}
    if(!svg){bad=cur;key='';hideAll();return}
-   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;
+   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;lmax=lecMax();lecApply();
  }
  const safe=()=>{try{show()}catch(e){}};
- const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)mode='split';safe();return r};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c){mode='split';lstep=0;if(window.QTPOFF)QTPOFF()}safe();return r};
  // 재생(▶ · Enter · r) → 물길 크게 상태면 함께 보기로 돌아가 슬라이드를 보여 주며 재생
  if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&mode==='river'){mode='split';safe()}return p0.apply(this,arguments)}}
  bOnly.onclick=e=>{e.stopPropagation();mode=(mode==='slide')?'split':'slide';safe()};
  bBig.onclick=e=>{e.stopPropagation();mode=(mode==='river')?'split':'river';safe()};
  back.onclick=e=>{e.stopPropagation();mode='split';if(typeof stop==='function'&&run)stop();try{back.blur()}catch(_){}safe()};
  let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+ lecApply();
  safe();
 }catch(e){}
 })();
@@ -2890,7 +2976,7 @@ body.rvsplit.rvriver #bar{order:3}
 function boot(){
  // 장 제목: head()가 받는 제목을 한 번 훑어 모음
  const h0=head;let cap=null;head=function(no,title){cap=[no,title];return h0.apply(this,arguments)};
- SC.forEach((sc,i)=>{cap=null;try{base(sc,endT(sc))}catch(e){}TITLES[i]=cap?cap[0]+'. '+cap[1]:(i===0?'표지':'장 '+(i+1));const AQ=sc._ask&&window.ASKQ&&window.ASKQ.q&&window.ASKQ.q[i+1];if(AQ)TITLES[i]=AQ.no+'. 먼저 풀어 보기 · '+AQ.s});head=h0;
+ SC.forEach((sc,i)=>{cap=null;try{base(sc,endT(sc))}catch(e){}TITLES[i]=cap?cap[0]+'. '+cap[1]:(i===0?'표지':'슬라이드 '+(i+1));const AQ=sc._ask&&window.ASKQ&&window.ASKQ.q&&window.ASKQ.q[i+1];if(AQ)TITLES[i]=AQ.no+'. 먼저 풀어 보기 · '+AQ.s});head=h0;
  pg.innerHTML=TITLES.map((t,i)=>`<option value="${i}">${i+1}/${N} · ${t.replace(/</g,'&lt;')}${(SC[i].o.mv||[]).length?' ▶':''}</option>`).join('');
  fit();const h=parseInt((location.hash||'').slice(1));go(h>=1&&h<=N?h-1:0);
  // 점검용(도구/html2mp4 --stills): 정수 = 그 장 끝 모습, 소수 = 그 장 첫 움직임 칸의 중간
