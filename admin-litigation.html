@@ -225,18 +225,49 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   body.hideans .ans{filter:none!important}
   .tw{overflow:visible}
 }
+
+/* ===== 학생용 안내 띠 · 초기화 확인 줄 (2026-12-29) ===== */
+#guideBtn[aria-pressed="true"]{background:#EEF3FB;border-color:#B9CBE8;color:#1F4E99}
+#uxguide{display:flex;align-items:flex-start;gap:6px;margin:6px 0 10px;padding:7px 4px 7px 11px;background:#EEF3FB;border:1px solid #B9CBE8;border-radius:10px;color:#1A2A44;font:700 13px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#uxguide[hidden],#m1ask[hidden]{display:none}
+#uxguide>div{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#uxguide b,#uxguide small{display:block}
+#uxguide small{font-size:12px;font-weight:500;color:#4A5A75}
+#uxgx{flex:0 0 40px;height:40px;margin:-3px 0;padding:0;border:0;background:none;color:#1A2A44;font-size:20px;line-height:1}
+#m1ask{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 8px;padding:8px 10px;background:#FCF2F1;border:1.5px solid #E9A9A3;border-radius:10px;font:800 13px/1.45 -apple-system,"Noto Sans KR",sans-serif;color:#7A231C}
+#m1askt{flex:1 1 220px;word-break:keep-all}
+#m1ask button{min-height:38px;padding:5px 14px}
+@media (max-width:560px){#m1askt{flex-basis:100%}}
+#m1yes{background:#C0392B;border-color:#C0392B;color:#fff}
+#m1msg{font:700 12.5px/1.45 -apple-system,"Noto Sans KR",sans-serif;color:#5B6472}
+#m1msg:not(:empty){margin:0 0 8px}
+@media print{
+  #uxguide,#guideBtn,#m1ask,#m1msg{display:none!important}
+}
 </style>
 </head>
 <body>
 <header id="top">
-<div class="bar"><div><b class="tt">⚖️ 행정소송법 핵심 압축표</b><span class="sub">전효진 기준 · 2027 세무사 1차 선택과목 · 시험 직전 10분 컷 · 전 20장 + 모고 1회 40문항</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="핵심 숫자·결론을 가려 1탭 인출 점검">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄 / PDF">🖨️ 인쇄/PDF</button></div></div>
-<div class="flt"><div class="fbtns" role="tablist" aria-label="영역 필터"><button type="button" data-f="all" class="on">전체 <small>(20)</small></button><button type="button" data-f="mogo">📝 모고 1회 <small>(40)</small></button><button type="button" data-f="req">소송요건 <small>(10)</small></button><button type="button" data-f="num"><span class="fl-long">제소기간·</span>숫자<span class="fl-short">·기간</span> <small>(5)</small></button><button type="button" data-f="eff">판결·효력 <small>(5)</small></button><button type="button" data-f="case">판례 <small>(4)</small></button><button type="button" data-f="tax">세법연결 <small>(1)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 거부처분 · 90일 · 기속력 · 증액경정)" autocomplete="off" aria-label="빠른 검색"></div>
+<div class="bar"><div><b class="tt">⚖️ 행정소송법 핵심 압축표</b><span class="sub">전효진 기준 · 2027 세무사 1차 선택과목 · 시험 직전 10분 정리 · 전 20장 + 모의고사 1회 40문항</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="핵심 숫자·결론을 가려 1탭 인출 점검">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄 / PDF">🖨️ 인쇄/PDF</button><button id="guideBtn" type="button" aria-pressed="true" title="사용법 안내 띠를 켜거나 꺼요">? 사용법</button></div></div>
+<div class="flt"><div class="fbtns" role="tablist" aria-label="영역 필터"><button type="button" data-f="all" class="on">전체 <small>(20)</small></button><button type="button" data-f="mogo">📝 모의고사 1회 <small>(40)</small></button><button type="button" data-f="req">소송요건 <small>(10)</small></button><button type="button" data-f="num"><span class="fl-long">제소기간·</span>숫자<span class="fl-short">·기간</span> <small>(5)</small></button><button type="button" data-f="eff">판결·효력 <small>(5)</small></button><button type="button" data-f="case">판례 <small>(4)</small></button><button type="button" data-f="tax">세법연결 <small>(1)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 거부처분 · 90일 · 기속력 · 증액경정)" autocomplete="off" aria-label="빠른 검색"></div>
 <div class="meta"><span id="cnt">20장 표시</span><span id="prog">복습 0/20</span><span class="hint">기준 = <b>「행정소송법」 시행 2026.5.12. [법률 제21615호]</b> · 판례 = 대법원 종합법률정보에서 사건번호·판시 검색 확인분만</span></div>
 </header>
 <main>
+<div id="uxguide" role="note" aria-label="처음 쓰는 법"><div><b>① 소송요건 6관문·압축표 훑기 → ② 모의고사 1회(40문항) 풀기 → ③ 오답만 모아보기·OX 퀴즈로 점검</b><small>모의고사는 선지를 누르면 바로 채점되고, 틀린 문제만 '오답만 모아보기'로 다시 볼 수 있어요</small></div><button type="button" id="uxgx" aria-label="사용법 안내 닫기">×</button></div>
+<script>
+(function(){
+  var K='al_guide_on', g=document.getElementById('uxguide'), b=document.getElementById('guideBtn'), on=true;
+  try{ on=localStorage.getItem(K)!=='0'; }catch(e){}
+  function paint(){ g.hidden=!on; b.setAttribute('aria-pressed',on?'true':'false'); }
+  function set(v){ on=v; paint(); try{ localStorage.setItem(K,on?'1':'0'); }catch(e){} }
+  b.addEventListener('click',function(){ set(!on); });
+  document.getElementById('uxgx').addEventListener('click',function(){ set(false); b.focus(); });
+  paint();
+})();
+</script>
 <section id="fmap">
 <div class="fmap-t">🗺️ 행정소송법 큰 지도 — 4종 소송 · 소송요건 6관문</div>
-<div class="fmap-s">칩을 누르면 그 장으로 내려간다 · 취소소송은 <b>관문 6개</b>를 차례로 통과해야 본안으로 간다</div>
+<div class="fmap-s">칩을 누르면 그 장으로 내려가요 · 취소소송은 <b>관문 6개</b>를 차례로 통과해야 본안으로 가요</div>
 <div class="fmap-leg"><b>⚡ 현행 기준</b> — 「행정소송법」 시행 <b>2026. 5. 12.</b> [법률 제21615호] · 제43조(국가 상대 당사자소송 가집행선고 금지) <b>삭제</b>(2022. 2. 24. 헌재 2020헌가12 위헌 반영) · 2026. 3. 17. 개정(법률 제21461호, 해사국제상사법원 전속, 시행 2028. 3. 1.)은 <b>2027 시험 범위 밖</b></div>
 <div class="fmap-flow"><i>소송요건 6관문 →</i> <a href="#ch02">① 처분성</a><i>›</i><a href="#ch03">② 원고적격</a><i>›</i><a href="#ch04">③ 협의의 소의 이익</a><i>›</i><a href="#ch05">④ 피고적격</a><i>›</i><a href="#ch06">⑤ 관할</a><i>›</i><a href="#ch07">⑥ 전치</a><i>+</i><a href="#ch08">제소기간</a></div>
 <div class="fmb"><div class="fmb-h"><b>1부 · 지도와 소송요건 6관문</b><span>01~08</span></div><div class="fmchips"><a class="fmc" href="#ch01" data-k="01"><b>01</b><span class="nm">4종 소송 지도</span></a><a class="fmc" href="#ch02" data-k="02"><b>02</b><span class="nm">대상적격 · 처분성</span><span class="star">★★★</span></a><a class="fmc" href="#ch03" data-k="03"><b>03</b><span class="nm">원고적격</span><span class="star">★★★</span></a><a class="fmc" href="#ch04" data-k="04"><b>04</b><span class="nm">협의의 소의 이익</span><span class="star">★★★</span></a><a class="fmc" href="#ch05" data-k="05"><b>05</b><span class="nm">피고적격 · 경정</span><span class="star">★★★</span></a><a class="fmc" href="#ch06" data-k="06"><b>06</b><span class="nm">관할</span></a><a class="fmc" href="#ch07" data-k="07"><b>07</b><span class="nm">행정심판 전치</span><span class="star">★★★</span></a><a class="fmc" href="#ch08" data-k="08"><b>08</b><span class="nm">제소기간</span><span class="star">★★★</span></a></div></div>
@@ -245,17 +276,19 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <div class="fmb"><div class="fmb-h"><b>4부 · 대표 빈출 판례</b><span>16~19 · 사건번호 검색 확인분</span></div><div class="fmchips"><a class="fmc" href="#ch16" data-k="16"><b>16</b><span class="nm">판례① 처분성·거부·재결</span><span class="star b">사건번호</span></a><a class="fmc" href="#ch17" data-k="17"><b>17</b><span class="nm">판례② 원고적격·소의 이익</span><span class="star b">사건번호</span></a><a class="fmc" href="#ch18" data-k="18"><b>18</b><span class="nm">판례③ 피고·전치·사유변경</span><span class="star b">사건번호</span></a><a class="fmc" href="#ch19" data-k="19"><b>19</b><span class="nm">판례④ 효력·집행정지·사정판결</span><span class="star b">사건번호</span></a></div></div>
 </section>
 
-<section id="mogo1" aria-label="행소법 모고 1회 40문항">
-<h2 class="m1t">📝 행소법 모고 1회 — 전효진 (40문항 · 40점 · 40분)</h2>
-<div class="m1lead">· 선지를 누르면 <b>즉시 채점</b> — 정답·해설·핵심 판례·틀린 선지 이유가 바로 뜬다 · 각 문항 오른쪽 칩을 누르면 해당 <b>압축표 장</b>으로 점프 · 답안·오답은 이 기기에 저장(localStorage)</div>
-<div class="m1bar"><span id="m1score" class="m1score">정답 0/40 · 오답 0</span><button id="m1wrong" type="button" aria-pressed="false">오답만 모아보기</button><button id="m1reset" type="button">내 답 초기화</button><span id="m1none" class="m1lead" style="display:none;margin:0">오답이 없습니다 — 40/40 🎉</span></div>
+<section id="mogo1" aria-label="행소법 모의고사 1회 40문항">
+<h2 class="m1t">📝 행소법 모의고사 1회 — 전효진 (40문항 · 40점 · 40분)</h2>
+<div class="m1lead">선지를 누르면 <b>바로 채점</b>돼요 — 정답·해설·핵심 판례·틀린 선지 이유가 바로 보여요 · 각 문항 오른쪽의 장 칩을 누르면 해당 <b>압축표 장</b>으로 이동해요 · 답안·오답은 이 기기에 자동 저장돼요</div>
+<div class="m1bar"><span id="m1score" class="m1score">정답 0/40 · 오답 0</span><button id="m1wrong" type="button" aria-pressed="false">오답만 모아보기</button><button id="m1reset" type="button">내 답 초기화</button><span id="m1none" class="m1lead" style="display:none;margin:0">오답이 없어요 — 40/40 🎉</span></div>
+<div id="m1ask" role="alertdialog" aria-labelledby="m1askt" hidden><span id="m1askt">선택한 답안을 모두 지울까요? (되돌릴 수 없어요)</span><button id="m1yes" type="button">예, 지우기</button><button id="m1no" type="button">취소</button></div>
+<div id="m1msg" role="status"></div>
 <div id="m1list"></div>
 </section>
 
 <article class="card" id="ch01" data-k="01" data-f="req">
 <div class="chd"><span class="cno">01</span><h2>4종 소송 지도 — 항고 · 당사자 · 민중 · 기관</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="01 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>소송요건 = 처분의 존재·대상적격·원고적격·피고적격·제소기간·전치·소의 이익 — <b>'처분의 위법성'은 소송요건이 아닌 본안판단사항</b> · 소의 변경(제21조) 허가 시 새 피고 소는 처음 제기 때(14④⑤ 준용)<a class="m1q" href="#mq8" data-goto-q="8">Q8</a><a class="m1q" href="#mq21" data-goto-q="21">Q21</a></div>
-<div class="th ans" title="탭하면 답 보기">행정소송은 네 가지 — 그중 항고소송만 취소 · 무효등확인 · 부작위위법확인의 3형제로 갈린다</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>소송요건 = 처분의 존재·대상적격·원고적격·피고적격·제소기간·전치·소의 이익 — <b>'처분의 위법성'은 소송요건이 아닌 본안판단사항</b> · 소의 변경(제21조) 허가 시 새 피고 소는 처음 제기 때(14④⑤ 준용)<a class="m1q" href="#mq8" data-goto-q="8">Q8</a><a class="m1q" href="#mq21" data-goto-q="21">Q21</a></div>
+<div class="th ans" title="누르면 답이 보여요">행정소송은 네 가지 — 그중 항고소송만 취소 · 무효등확인 · 부작위위법확인의 3형제로 갈린다</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제3조</b> ① <b>항고소송</b>: 행정청의 처분등이나 부작위에 대하여 제기 → <b>제4조</b> 취소소송 · 무효등 확인소송 · 부작위위법확인소송 ② <b>당사자소송</b>: 행정청의 처분등을 원인으로 하는 법률관계 그 밖의 공법상 법률관계에 관한 소송으로, 그 법률관계의 <b>한쪽 당사자를 피고</b>로 하는 소송 ③ <b>민중소송</b>: 국가·공공단체의 기관이 법률에 위반되는 행위를 한 때에 <b>자기 법률상 이익과 관계없이</b> 시정을 구하는 소송 ④ <b>기관소송</b>: 국가·공공단체 <b>기관 상호간</b> 권한의 존부·행사에 관한 다툼(헌재 관장사항은 제외)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p>한눈 비교표 ↓ · “처분등” = 처분(공권력 행사·거부와 그에 준하는 행정작용) + <b>행정심판 재결</b>(제2조①1). “행정청”에는 법령에 따라 <b>위임·위탁받은</b> 행정기관·공공단체·그 기관 또는 <b>사인</b>도 포함(제2조②).</p></div>
 <div class="tw"><table class="tbl">
@@ -266,23 +299,23 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">당사자</td><td>공법상 법률관계의 당사자</td><td>국가·공공단체 그 밖의 권리주체(39조)</td><td>법령에 정한 때 <b>불변</b>(41조)</td><td>관할 9조 준용(40조) · 가집행선고 가능(43조 삭제)</td></tr>
 <tr><td class="k">민중·기관</td><td>법률이 정한 자(45조)</td><td>—</td><td>성질에 따라(46조)</td><td><b>법률이 정한 경우에 한하여</b> · 취소/무효등확인/부작위/당사자 규정 준용(46조)</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">민중소송에서도 <b>원고 개인의 법률상 이익은 필요 없다</b>(그게 정의) — 반대로 일반 국민이 공익을 이유로 제기하는 <b>단체소송·시민소송은 법률에 근거가 없으면 불가</b>. 기관소송은 ‘국가 대 국가’가 아니라 <b>기관 상호간 권한 다툼</b>이고, 헌법재판소 관장사항(권한쟁의심판)은 제외.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">민중소송에서도 <b>원고 개인의 법률상 이익은 필요 없다</b>(그게 정의) — 반대로 일반 국민이 공익을 이유로 제기하는 <b>단체소송·시민소송은 법률에 근거가 없으면 불가</b>. 기관소송은 ‘국가 대 국가’가 아니라 <b>기관 상호간 권한 다툼</b>이고, 헌법재판소 관장사항(권한쟁의심판)은 제외.</p></div>
 </article>
 
 <article class="card" id="ch02" data-k="02" data-f="req">
 <div class="chd"><span class="cno">02</span><h2>대상적격 — 처분성 · 거부처분 3요건 · 원처분주의 · 경정처분</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="02 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>조례도 처분(무효확인 피고=지자체장 <b>95누8003</b>) · <b>인허가 의제도 별도 항고소송 대상</b>(2016두38792) · 정보공개방법 일부거부(2016두44674) · 소득금액변동통지(2002두1878 전합) · 지목변경신청 반려(2003두9015 전합) · 토지거래허가구역 지정(2006두12883) · 비처분: 사업자등록 명의 직권정정(2008두2200)·상표권 말소등록(2014두2362) · 감액처분은 <b>남은 부분의 당초처분</b>이 대상<a class="m1q" href="#mq16" data-goto-q="16">Q16</a><a class="m1q" href="#mq19" data-goto-q="19">Q19</a><a class="m1q" href="#mq20" data-goto-q="20">Q20</a><a class="m1q" href="#mq22" data-goto-q="22">Q22</a><a class="m1q" href="#mq25" data-goto-q="25">Q25</a></div>
-<div class="th ans" title="탭하면 답 보기">처분성 = “구체적 사실에 관한 법집행으로서의 공권력의 행사(또는 거부) + 대외적 법률관계 변동”</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>조례도 처분(무효확인 피고=지자체장 <b>95누8003</b>) · <b>인허가 의제도 별도 항고소송 대상</b>(2016두38792) · 정보공개방법 일부거부(2016두44674) · 소득금액변동통지(2002두1878 전합) · 지목변경신청 반려(2003두9015 전합) · 토지거래허가구역 지정(2006두12883) · 비처분: 사업자등록 명의 직권정정(2008두2200)·상표권 말소등록(2014두2362) · 감액처분은 <b>남은 부분의 당초처분</b>이 대상<a class="m1q" href="#mq16" data-goto-q="16">Q16</a><a class="m1q" href="#mq19" data-goto-q="19">Q19</a><a class="m1q" href="#mq20" data-goto-q="20">Q20</a><a class="m1q" href="#mq22" data-goto-q="22">Q22</a><a class="m1q" href="#mq25" data-goto-q="25">Q25</a></div>
+<div class="th ans" title="누르면 답이 보여요">처분성 = “구체적 사실에 관한 법집행으로서의 공권력의 행사(또는 거부) + 대외적 법률관계 변동”</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제2조①1</b> “처분등”이라 함은 행정청이 행하는 <b>구체적 사실에 관한 법집행으로서의 공권력의 행사 또는 그 거부</b>와 그 밖에 이에 준하는 행정작용(이하 “처분”) 및 <b>행정심판에 대한 재결</b>을 말한다. 판단은 추상적·일반적으로 못 하고 — <b>법령의 내용·취지, 행위의 주체·내용·형식·절차, 상대방 등 이해관계인이 입는 불이익과의 실질적 견련성, 법치행정의 원리, 행정청·이해관계인의 태도</b>를 종합해 개별 결정(<b>2008두167 전원합의체</b>). 불분명하면 상대방의 <b>인식가능성·예측가능성</b>을 중요하게 고려.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>거부처분 성립</b>(<b>2020두50324</b>): 당사자 신청에 대하여 관할 행정청이 <b>거절 의사를 대외적으로 명백히 표시</b>하면 성립. 그 후 다시 신청했는데 내용이 새 신청이면 다시 거절 = <b>새로운 거부처분</b>.<br><b>거부처분 처분성 3요건</b>(<b>2001두10936</b>): ① 신청한 행위가 공권력의 행사 또는 이에 준하는 행정작용 ② <b>거부행위가 신청인의 법률관계에 어떤 변동</b>을 일으킬 것 ③ 국민에게 <b>법규상 또는 조리상의 신청권</b>이 있을 것.</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>처분성 부정 예</b>: 내부 의사결정·기본계획(4대강 마스터플랜, <b>2010무111 전원합의체</b>), 국유토지 매각 같은 사법상 계약·공법상 계약(<b>90누9391</b>), 검사의 불기소처분(<b>2017두47465</b>).<br><b>재결취소소송 = 원처분주의</b>(제19조): 취소소송은 처분등을 대상으로 하고, <b>재결 자체에 고유한 위법이 있음을 이유로 하는 경우에 한하여</b> 재결을 대상으로 한다. 재결 고유 위법 = 재결청 <b>권한·구성</b>, <b>절차·형식</b>, <b>내용</b>의 위법(위법·부당한 <b>인용재결</b> 포함, <b>96누14661</b>). 고유 위법이 없으면 원처분 당부와 무관하게 <b>기각</b>(<b>93누16901</b>).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>처분성 부정 예</b>: 내부 의사결정·기본계획(4대강 마스터플랜, <b>2010무111 전원합의체</b>), 국유토지 매각 같은 사법상 계약·공법상 계약(<b>90누9391</b>), 검사의 불기소처분(<b>2017두47465</b>).<br><b>재결취소소송 = 원처분주의</b>(제19조): 취소소송은 처분등을 대상으로 하고, <b>재결 자체에 고유한 위법이 있음을 이유로 하는 경우에 한하여</b> 재결을 대상으로 한다. 재결 고유 위법 = 재결청 <b>권한·구성</b>, <b>절차·형식</b>, <b>내용</b>의 위법(위법·부당한 <b>인용재결</b> 포함, <b>96누14661</b>). 고유 위법이 없으면 원처분 당부와 무관하게 <b>기각</b>(<b>93누16901</b>).</p></div>
 <div class="row cmp"><span class="lb">+ 경정</span><p><b>증액경정</b> → 당초 확정세액을 포함해 <b>전체를 다시 결정</b> → 당초 처분은 <b>흡수·소멸</b>, 증액경정처분만 존재(<b>97누13139</b> · <b>91누9596</b>) → 카드 20 참고. <b>감액경정</b>은 당초 처분의 일부 취소에 그쳐 <b>당초 처분이 감액 범위에서 존속</b>하고 그것이 쟁송 대상(<b>85누599</b>).</p></div>
 </article>
 
 <article class="card" id="ch03" data-k="03" data-f="req">
 <div class="chd"><span class="cno">03</span><h2>원고적격 — 법률상 이익 · 경업자 · 경원자 · 인근주민 · 단체</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="03 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>수익처분 상대방은 원칙 소익 X · <b>공매 매수인 O(84누201) ↔ 압류등기 후 매수인 X(82누524)</b> · 압류해제신청 거부 O(2000두5333) · 상수원보호구역 인근주민 X(94누14544) · 입주예정자 X(2013두24976) · <b>약사 경업자 O(2024두34276)</b> · 경업자에게 불리한 처분 X(2019두49953) · 법인 주주·임원 X(2010두204)<a class="m1q" href="#mq7" data-goto-q="7">Q7</a><a class="m1q" href="#mq9" data-goto-q="9">Q9</a><a class="m1q" href="#mq17" data-goto-q="17">Q17</a><a class="m1q" href="#mq18" data-goto-q="18">Q18</a><a class="m1q" href="#mq35" data-goto-q="35">Q35</a></div>
-<div class="th ans" title="탭하면 답 보기">취소소송 원고적격 = 처분의 취소로 회복되는 “법률상 이익” = 법규에 의해 보호되는 개별적 · 직접적 · 구체적 이익</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>수익처분 상대방은 원칙 소익 X · <b>공매 매수인 O(84누201) ↔ 압류등기 후 매수인 X(82누524)</b> · 압류해제신청 거부 O(2000두5333) · 상수원보호구역 인근주민 X(94누14544) · 입주예정자 X(2013두24976) · <b>약사 경업자 O(2024두34276)</b> · 경업자에게 불리한 처분 X(2019두49953) · 법인 주주·임원 X(2010두204)<a class="m1q" href="#mq7" data-goto-q="7">Q7</a><a class="m1q" href="#mq9" data-goto-q="9">Q9</a><a class="m1q" href="#mq17" data-goto-q="17">Q17</a><a class="m1q" href="#mq18" data-goto-q="18">Q18</a><a class="m1q" href="#mq35" data-goto-q="35">Q35</a></div>
+<div class="th ans" title="누르면 답이 보여요">취소소송 원고적격 = 처분의 취소로 회복되는 “법률상 이익” = 법규에 의해 보호되는 개별적 · 직접적 · 구체적 이익</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제12조</b> 취소소송은 처분등의 취소를 구할 <b>법률상 이익이 있는 자</b>가 제기할 수 있다. 처분등의 효과가 <b>기간의 경과, 집행 그 밖의 사유로 소멸된 뒤에도</b> 그 취소로 인하여 <b>회복되는 법률상 이익이 있는 자</b>의 경우에도 또한 같다(제2문 = 협의의 소의 이익 → 카드 04).</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p>“법률상 보호되는 이익”은 ① 처분의 근거 법규·관련 법규에 의해 보호되는 <b>개별적·직접적·구체적 이익</b>이고, ② 공익 보호의 결과로 국민 일반이 공통적으로 가지는 <b>일반적·간접적·추상적 이익</b>·사실상 경제적 이해관계는 포함되지 않는다. 근거·관련 법규에 <b>명문이 없어도</b> 합리적 해석상 개별적 이익 보호 취지가 있으면 포함(<b>2011두33044</b>).</p></div>
 <div class="tw"><table class="tbl">
@@ -293,22 +326,22 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">인근주민<br>(환경)</td><td class="ok">한정 O</td><td>개별적·직접적·구체적 이익을 증명해야 하나, <b>환경영향평가 대상지역 안</b> 주민은 원고적격 <b>사실상 추정</b>, <b>밖</b>의 주민은 <b>수인한도를 넘는 침해 우려 증명</b>(<b>2006두14001</b>). 공장이 이미 완공돼 원상회복이 불가능해도 환경이익 침해 상태가 지속되면 소의 이익 O(<b>2012두24474</b>)</td></tr>
 <tr><td class="k">단체</td><td class="no">원칙 X</td><td>구성원 개인의 이익과 별개의 단체 고유 법률상 이익이 없으면 불가. 교수협의회·총학생회는 O, <b>노동조합은 X</b>(<b>2012두19496</b>). 공익 단체소송은 법률 근거 없으면 불가</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">“원고의 주관적 의사·감정”은 X, <b>법률상 보호되는 이익</b>인지만. <b>제35조</b>(무효등확인)도 “확인의 법률상 이익”, <b>제36조</b>(부작위위법확인)는 “처분의 신청을 한 자”로서 “부작위의 위법의 확인을 구할 법률상 이익”으로 <b>더 좁다</b>.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">“원고의 주관적 의사·감정”은 X, <b>법률상 보호되는 이익</b>인지만. <b>제35조</b>(무효등확인)도 “확인의 법률상 이익”, <b>제36조</b>(부작위위법확인)는 “처분의 신청을 한 자”로서 “부작위의 위법의 확인을 구할 법률상 이익”으로 <b>더 좁다</b>.</p></div>
 </article>
 
 <article class="card" id="ch04" data-k="04" data-f="req">
 <div class="chd"><span class="cno">04</span><h2>협의의 소의 이익 — 처분 효과 소멸 뒤에도 살아나는 3가지 예외</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="04 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span><b>파면처분을 다투던 중 정년 도래 → 소의 이익 O(85누39)</b> · 부지사전승인(97누19588)·계고처분 대집행 완료(93누14271)·진급부작위 이유 예비역편입(99두7111)·공익근무요원 소집해제(2004두4369) = 모두 소익 X<a class="m1q" href="#mq28" data-goto-q="28">Q28</a></div>
-<div class="th ans" title="탭하면 답 보기">제소 때 소의 이익이 있었어도 소송 중 처분 효과가 소멸하면 원칙적으로 소의 이익 소멸 — 예외 3가지 + 가중제재형이 산다</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span><b>파면처분을 다투던 중 정년 도래 → 소의 이익 O(85누39)</b> · 부지사전승인(97누19588)·계고처분 대집행 완료(93누14271)·진급부작위 이유 예비역편입(99두7111)·공익근무요원 소집해제(2004두4369) = 모두 소익 X<a class="m1q" href="#mq28" data-goto-q="28">Q28</a></div>
+<div class="th ans" title="누르면 답이 보여요">제소 때 소의 이익이 있었어도 소송 중 처분 효과가 소멸하면 원칙적으로 소의 이익 소멸 — 예외 3가지 + 가중제재형이 산다</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제12조 제2문</b>: 처분등의 효과가 기간의 경과·집행 그 밖의 사유로 <b>소멸된 뒤에도</b> 그 처분등의 취소로 인하여 <b>회복되는 법률상 이익</b>이 있는 자의 경우에도 같다. 판단은 개별·구체적 사정 고려(<b>2020두30450</b>).</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>예외 인정(2006두19297 전원합의체)</b>: ① 취소로 <b>회복할 수 있는 다른 권리·이익</b>이 남아 있거나 ② <b>동일한 사유로 위법한 처분이 반복될 위험</b>이 있어 위법성 확인·불분명한 법률문제 해명이 필요한 경우 ③ 선행처분과 후행처분이 <b>단계적 절차</b>로 연속해 하자 승계가 문제되는 경우. ②의 반복 위험은 반드시 <b>해당 사건의 동일 당사자 사이</b>일 필요는 없다(<b>2020두30450</b>).</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>가중제재형(2003두1684 전원합의체)</b>: 제재적 처분의 <b>제재기간이 경과</b>했어도, <b>시행규칙·조례</b>의 처분기준이 선행처분을 <b>가중사유·전제요건</b>으로 삼아 장래 후행처분을 하도록 정했다면 — 그 규칙이 법령에 근거한 이상 행정청·공무원은 이를 준수할 의무가 있고 <b>후행처분의 위험은 구체적·현실적</b> → 선행처분 취소를 구할 <b>법률상 이익 O</b>. (변경 전 94누14148 전원합의체 등을 변경)<br>“기간 경과 = 무조건 각하” X · “반복 위험은 그 당사자 사이에만” X · 환경이익 침해 상태 지속 시 완공 후에도 O(<b>2012두24474</b>).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>가중제재형(2003두1684 전원합의체)</b>: 제재적 처분의 <b>제재기간이 경과</b>했어도, <b>시행규칙·조례</b>의 처분기준이 선행처분을 <b>가중사유·전제요건</b>으로 삼아 장래 후행처분을 하도록 정했다면 — 그 규칙이 법령에 근거한 이상 행정청·공무원은 이를 준수할 의무가 있고 <b>후행처분의 위험은 구체적·현실적</b> → 선행처분 취소를 구할 <b>법률상 이익 O</b>. (변경 전 94누14148 전원합의체 등을 변경)<br>“기간 경과 = 무조건 각하” X · “반복 위험은 그 당사자 사이에만” X · 환경이익 침해 상태 지속 시 완공 후에도 O(<b>2012두24474</b>).</p></div>
 </article>
 
 <article class="card" id="ch05" data-k="05" data-f="req">
 <div class="chd"><span class="cno">05</span><h2>피고적격 · 피고경정 — 권한 위임 / 내부위임 / 대리 비교</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="05 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>조례 무효확인 피고=<b>지방자치단체의 장</b>(95누8003) · 대리기관 행사 → <b>피대리 행정청</b>(2018두43095) · 지방법무사회 공법인 피고 O(2015다34444) · 공매 대행 <b>성업공사</b>가 피고 · 중앙노동위원장·15일 · <b>피고경정은 원고 신청(제14조①, 직권 X)</b><a class="m1q" href="#mq3" data-goto-q="3">Q3</a><a class="m1q" href="#mq10" data-goto-q="10">Q10</a><a class="m1q" href="#mq13" data-goto-q="13">Q13</a><a class="m1q" href="#mq29" data-goto-q="29">Q29</a><a class="m1q" href="#mq36" data-goto-q="36">Q36</a></div>
-<div class="th ans" title="탭하면 답 보기">피고 = 처분을 “외부적으로 그 명의로” 행한 행정청 — 내부위임은 위임관청 명의로만</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>조례 무효확인 피고=<b>지방자치단체의 장</b>(95누8003) · 대리기관 행사 → <b>피대리 행정청</b>(2018두43095) · 지방법무사회 공법인 피고 O(2015다34444) · 공매 대행 <b>성업공사</b>가 피고 · 중앙노동위원장·15일 · <b>피고경정은 원고 신청(제14조①, 직권 X)</b><a class="m1q" href="#mq3" data-goto-q="3">Q3</a><a class="m1q" href="#mq10" data-goto-q="10">Q10</a><a class="m1q" href="#mq13" data-goto-q="13">Q13</a><a class="m1q" href="#mq29" data-goto-q="29">Q29</a><a class="m1q" href="#mq36" data-goto-q="36">Q36</a></div>
+<div class="th ans" title="누르면 답이 보여요">피고 = 처분을 “외부적으로 그 명의로” 행한 행정청 — 내부위임은 위임관청 명의로만</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제13조①</b> 다른 법률에 특별한 규정이 없는 한 그 <b>처분등을 행한 행정청</b>을 피고로 한다. 처분 후 그 처분에 관계되는 <b>권한이 다른 행정청에 승계</b>된 때에는 <b>승계한 행정청</b>을 피고로 한다. ② 그 행정청이 <b>없게 된 때</b>에는 처분등에 관한 사무가 귀속되는 <b>국가 또는 공공단체</b>를 피고로 한다.</p></div>
 <div class="tw"><table class="tbl">
 <tr><th>구분</th><th>권한의 위임</th><th>내부 위임</th><th>대리</th></tr>
@@ -318,31 +351,31 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">위반 효과</td><td>—</td><td class="no">자기 이름으로 행사 = <b>권한 없는 자</b>의 처분 → 위법(<b>2024두60701</b>). 다만 피고는 실제 행한 그 하급청(<b>94누2763</b>) · 명의자 기준(<b>95누14688</b>)</td><td>—</td></tr>
 </table></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>2024두60701</b>: 권한 위임은 <b>법률</b>이 허용한 경우만 — 훈령·직제에 의한 내부 위임에 불과한데 특별지방행정기관(지방고용노동청장)이 <b>자기 이름</b>으로 한 제재처분은 <b>권한 없는 자의 처분으로 위법</b>. “특별지방행정기관이라도 마찬가지.”</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>피고경정(제14조)</b>: 원고가 피고를 잘못 지정 → 법원은 <b>원고의 신청에 의하여 결정</b>으로 경정 허가(①) · 정본을 새 피고에게 송달(②) · 신청 <b>각하결정에 즉시항고</b>(③) · 경정 결정 시 새 피고에 대한 소는 <b>처음 제기한 때</b> 제기된 것으로 봄(④) · 종전 피고 소는 <b>취하</b>된 것으로 봄(⑤). <b>제소 후</b> 승계·행정청 결여 사유 생기면 법원이 당사자 신청 또는 <b>직권</b>으로 경정(⑥). 피고를 고치지 않고 방치하면 각하.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>피고경정(제14조)</b>: 원고가 피고를 잘못 지정 → 법원은 <b>원고의 신청에 의하여 결정</b>으로 경정 허가(①) · 정본을 새 피고에게 송달(②) · 신청 <b>각하결정에 즉시항고</b>(③) · 경정 결정 시 새 피고에 대한 소는 <b>처음 제기한 때</b> 제기된 것으로 봄(④) · 종전 피고 소는 <b>취하</b>된 것으로 봄(⑤). <b>제소 후</b> 승계·행정청 결여 사유 생기면 법원이 당사자 신청 또는 <b>직권</b>으로 경정(⑥). 피고를 고치지 않고 방치하면 각하.</p></div>
 </article>
 
 <article class="card" id="ch06" data-k="06" data-f="req">
 <div class="chd"><span class="cno">06</span><h2>관할 — 피고 소재지 행정법원 + 중앙부처 · 부동산 선택 관할</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="06 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>관련청구 이송은 <b>당사자 신청 또는 직권</b>(제10조①) · 본래 취소소송이 각하되면 <b>병합된 관련청구도 각하</b>(2000두697) · 당사자소송에도 제10조 준용(제44조②)<a class="m1q" href="#mq4" data-goto-q="4">Q4</a><a class="m1q" href="#mq6" data-goto-q="6">Q6</a><a class="m1q" href="#mq38" data-goto-q="38">Q38</a></div>
-<div class="th ans" title="탭하면 답 보기">제1심 = 피고 소재지 행정법원 · 중앙행정기관·부동산·특정 장소는 선택 관할</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>관련청구 이송은 <b>당사자 신청 또는 직권</b>(제10조①) · 본래 취소소송이 각하되면 <b>병합된 관련청구도 각하</b>(2000두697) · 당사자소송에도 제10조 준용(제44조②)<a class="m1q" href="#mq4" data-goto-q="4">Q4</a><a class="m1q" href="#mq6" data-goto-q="6">Q6</a><a class="m1q" href="#mq38" data-goto-q="38">Q38</a></div>
+<div class="th ans" title="누르면 답이 보여요">제1심 = 피고 소재지 행정법원 · 중앙행정기관·부동산·특정 장소는 선택 관할</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제9조①</b> 취소소송 제1심 관할법원은 <b>피고의 소재지</b>를 관할하는 <b>행정법원</b>. ② 그럼에도 다음 피고에 대해서는 <b>대법원 소재지 관할 행정법원</b>에 제기 가능: 1. <b>중앙행정기관, 중앙행정기관의 부속기관과 합의제행정기관 또는 그 장</b> 2. <b>국가의 사무를 위임 또는 위탁받은 공공단체 또는 그 장</b>. ③ <b>토지의 수용, 그 밖의 부동산 또는 특정의 장소</b>에 관계되는 처분등에 대한 취소소송은 그 <b>부동산·장소의 소재지</b> 관할 행정법원에 제기 가능.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>당사자소송(제40조)</b>: 제9조 준용. 다만 <b>국가 또는 공공단체가 피고</b>인 경우에는 <b>관계행정청의 소재지</b>를 피고의 소재지로 본다.<br><b>관련청구소송(제10조)</b>: 손해배상·부당이득반환·원상회복 등 관련 청구소송이 다른 법원에 계속 중이면 <b>취소소송 법원으로 이송</b> 가능, 사실심 <b>변론종결시까지 병합</b> 가능.</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>⚡ 2028. 3. 1. 시행 개정(법률 제21461호)</b>이 제9조④·제10조③을 신설해 <b>해사행정사건</b>은 피고 소재지 관할 <b>해사국제상사법원 전속</b>으로 바꾼다 — <b>2027 시험 범위 밖</b>(현행은 ①~③까지). 행정소송 사건이 심급을 달리하는 법원에 잘못 제기된 경우 원고의 <b>고의·중과실이 없으면</b> 민사소송법 제34조① 이송 규정 적용(제7조).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>⚡ 2028. 3. 1. 시행 개정(법률 제21461호)</b>이 제9조④·제10조③을 신설해 <b>해사행정사건</b>은 피고 소재지 관할 <b>해사국제상사법원 전속</b>으로 바꾼다 — <b>2027 시험 범위 밖</b>(현행은 ①~③까지). 행정소송 사건이 심급을 달리하는 법원에 잘못 제기된 경우 원고의 <b>고의·중과실이 없으면</b> 민사소송법 제34조① 이송 규정 적용(제7조).</p></div>
 </article>
 
 <article class="card" id="ch07" data-k="07" data-f="req num">
 <div class="chd"><span class="cno">07</span><h2>행정심판전치주의 — 임의적 전치가 원칙, 필요적 전치는 예외</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="07 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span><b>도로교통법 제142조(운전면허 취소·정지)·국가공무원법 제16조·지방공무원법 제20조의2(징계) = 필요적 전치 / 식품위생법 영업허가취소는 필요적 전치 X</b> · 전치 흠결은 소송 중 전치로 <b>치유</b>(86누29) · 헌법 제107조③<a class="m1q" href="#mq15" data-goto-q="15">Q15</a><a class="m1q" href="#mq26" data-goto-q="26">Q26</a><a class="m1q" href="#mq34" data-goto-q="34">Q34</a></div>
-<div class="th ans" title="탭하면 답 보기">원칙은 임의적 전치 — 다른 법률이 “재결 없이는 제소 불가”라고 정한 때만 필요적 전치, 그마저도 예외 4가지</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span><b>도로교통법 제142조(운전면허 취소·정지)·국가공무원법 제16조·지방공무원법 제20조의2(징계) = 필요적 전치 / 식품위생법 영업허가취소는 필요적 전치 X</b> · 전치 흠결은 소송 중 전치로 <b>치유</b>(86누29) · 헌법 제107조③<a class="m1q" href="#mq15" data-goto-q="15">Q15</a><a class="m1q" href="#mq26" data-goto-q="26">Q26</a><a class="m1q" href="#mq34" data-goto-q="34">Q34</a></div>
+<div class="th ans" title="누르면 답이 보여요">원칙은 임의적 전치 — 다른 법률이 “재결 없이는 제소 불가”라고 정한 때만 필요적 전치, 그마저도 예외 4가지</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제18조①</b> 취소소송은 법령의 규정에 의하여 당해 처분에 대한 행정심판을 <b>제기할 수 있는 경우에도</b> 이를 거치지 아니하고 제기할 수 있다. <b>다만</b> 다른 법률에 당해 처분에 대한 <b>행정심판의 재결을 거치지 아니하면 취소소송을 제기할 수 없다</b>는 규정이 있는 때에는 그러하지 아니하다.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>필요적 전치여도 재결 없이 제소 가능(제18조②)</b> — 사유는 <b>소명</b>해야 함(④): 1. 행정심판청구가 있은 날부터 <b><span class="ans">60일</span></b>이 지나도 재결이 없는 때 2. 처분 집행·절차 속행으로 생길 <b>중대한 손해 예방</b>의 긴급한 필요 3. 법령상 행정심판기관이 <b>의결·재결을 못할 사유</b> 4. 그 밖의 정당한 사유.<br><b>행정심판을 제기함이 없이</b> 제소 가능(제18조③): 1. <b>동종사건</b>에 관하여 이미 <b>기각재결</b>이 있은 때 2. 내용상 관련·단계적 처분 중 어느 하나가 이미 재결을 거친 때 3. 행정청이 <b>사실심 변론종결 후</b> 소의 대상인 처분을 변경하여 그 변경된 처분에 관하여 소를 제기하는 때 4. 처분청이 <b>행정심판을 거칠 필요가 없다고 잘못 알린</b> 때.</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>필요적 전치의 대표</b> = 국세기본법 제56조②(심사·심판), 지방세기본법 제98조③(심판청구) — 둘 다 <b>이의신청은 임의</b>. 카드 20.<br><b>산재보험</b>은 심사·재심사를 <b>거치지 않고 바로 취소소송</b> 가능(임의적 전치, <b>2002두6811</b> — 심사만 거치면 그 결정 정본 송달일부터 90일). “특별법 = 필요적 전치”가 아니다!<br>행정심판 <b>재결</b>에 대한 취소소송은 다시 전심을 거칠 필요 없음(<b>93누16901</b>).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>필요적 전치의 대표</b> = 국세기본법 제56조②(심사·심판), 지방세기본법 제98조③(심판청구) — 둘 다 <b>이의신청은 임의</b>. 카드 20.<br><b>산재보험</b>은 심사·재심사를 <b>거치지 않고 바로 취소소송</b> 가능(임의적 전치, <b>2002두6811</b> — 심사만 거치면 그 결정 정본 송달일부터 90일). “특별법 = 필요적 전치”가 아니다!<br>행정심판 <b>재결</b>에 대한 취소소송은 다시 전심을 거칠 필요 없음(<b>93누16901</b>).</p></div>
 </article>
 
 <article class="card" id="ch08" data-k="08" data-f="req num">
 <div class="chd"><span class="cno">08</span><h2>제소기간 마스터 — 안 날 <span class="ans">90일</span> / 있은 날 <span class="ans">1년</span> / <span class="ans">재결서 정본 송달일</span> <span class="ans">90일</span></h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="08 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span><b>행소법엔 오고지 규정 없음</b>(행심법 27⑤과 대비) · 행정기본법 제36조④ 이의신청 결과 통지일부터 90일 · 상대방 있는 처분은 <b>고지돼야 효력</b>(2019두38656) · 재조사결정은 후속처분 통지일부터(2007두12514 전합) · 무효확인 적법 제소 뒤 병합한 취소청구 적법(2005두3554)<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq23" data-goto-q="23">Q23</a><a class="m1q" href="#mq32" data-goto-q="32">Q32</a></div>
-<div class="th ans" title="탭하면 답 보기">취소소송 = 90일(안 날) + 1년(있은 날) · 재결 거치면 재결서 정본 송달일부터 90일 · 90일만 불변기간 · 소송 종류별 적용 여부가 킬러</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span><b>행소법엔 오고지 규정 없음</b>(행심법 27⑤과 대비) · 행정기본법 제36조④ 이의신청 결과 통지일부터 90일 · 상대방 있는 처분은 <b>고지돼야 효력</b>(2019두38656) · 재조사결정은 후속처분 통지일부터(2007두12514 전합) · 무효확인 적법 제소 뒤 병합한 취소청구 적법(2005두3554)<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq23" data-goto-q="23">Q23</a><a class="m1q" href="#mq32" data-goto-q="32">Q32</a></div>
+<div class="th ans" title="누르면 답이 보여요">취소소송 = 90일(안 날) + 1년(있은 날) · 재결 거치면 재결서 정본 송달일부터 90일 · 90일만 불변기간 · 소송 종류별 적용 여부가 킬러</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제20조①</b> 취소소송은 처분등이 있음을 <b>안 날부터 <span class="ans">90일</span></b> 이내에 제기하여야 한다. <b>다만</b> 제18조① 단서에 규정한 경우와 그 밖에 행정심판청구를 할 수 있는 경우 또는 행정청이 행정심판청구를 할 수 있다고 <b>잘못 알린 경우</b>에 행정심판청구가 있은 때의 기간은 <b><span class="ans">재결서의 정본을 송달받은 날</span>부터</b> 기산한다. <b>②</b> 취소소송은 처분등이 <b>있은 날부터 <span class="ans">1년</span></b>(① 단서의 경우는 <b><span class="ans">재결이 있은 날</span>부터 <span class="ans">1년</span></b>)을 경과하면 제기하지 못한다. <b>다만, 정당한 사유가 있는 때에는 그러하지 아니하다.</b> <b>③</b> 제1항의 기간은 <b>불변기간</b>으로 한다.</p></div>
 <div class="tw"><table class="tbl">
 <tr><th>소송</th><th>제20조 적용?</th><th>기산 · 기간</th></tr>
@@ -352,13 +385,13 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">당사자소송</td><td>41조</td><td>행소법 자체 기간 없음 — <b>법령에 제소기간이 정하여진 때</b> 그 기간은 <b>불변기간</b></td></tr>
 <tr><td class="k">행정심판<br>(참고)</td><td>행심법 27조</td><td>알게 된 날 <b><span class="ans">90일</span></b> / 있은 날 <b><span class="ans">180일</span></b>(정당한 사유 예외). <b>무효등확인심판·부작위 의무이행심판에는 적용 X</b>(⑦)</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">① “재결이 <b>있은 날</b>부터 90일” X → 기산은 <b>재결서 정본 송달받은 날</b>. ② “1년도 불변기간” X → <b>③의 불변기간은 ①(90일)만</b>; 1년은 <b>정당한 사유</b> 예외. ③ <b>60일</b>이 나오는 자리: 전치 예외(18②1) · <b>처분변경으로 인한 소의 변경 신청</b>(변경을 안 날부터 60일, 22②) · 국외에서의 소의 제기(60→90일, 5조). ④ 국세·지방세는 <b>결정 통지 받은 날부터 90일</b>로 기산이 다르다(국기 56③ · 지지 98④).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">① “재결이 <b>있은 날</b>부터 90일” X → 기산은 <b>재결서 정본 송달받은 날</b>. ② “1년도 불변기간” X → <b>③의 불변기간은 ①(90일)만</b>; 1년은 <b>정당한 사유</b> 예외. ③ <b>60일</b>이 나오는 자리: 전치 예외(18②1) · <b>처분변경으로 인한 소의 변경 신청</b>(변경을 안 날부터 60일, 22②) · 국외에서의 소의 제기(60→90일, 5조). ④ 국세·지방세는 <b>결정 통지 받은 날부터 90일</b>로 기산이 다르다(국기 56③ · 지지 98④).</p></div>
 </article>
 
 <article class="card" id="ch09" data-k="09" data-f="num">
 <div class="chd"><span class="cno">09</span><h2>숫자 총정리 — 90 · 180 · 60 · 30 · 14 · <span class="ans">1년</span>, 놓친 숫자 한 판</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="09 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>30일 — 행정기본법 제36조① <b>이의신청</b> · <b>15일 — 노동위원회법 제27조 중앙노동위원회 처분 소송 제소기간</b> · 행소법은 제소기간 오고지 규정 없음<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq36" data-goto-q="36">Q36</a></div>
-<div class="th ans" title="탭하면 답 보기">숫자만 따로 모으면 이 표 하나 — 90 / 1년 / 60 / 30 / 14 / 180</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>30일 — 행정기본법 제36조① <b>이의신청</b> · <b>15일 — 노동위원회법 제27조 중앙노동위원회 처분 소송 제소기간</b> · 행소법은 제소기간 오고지 규정 없음<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq36" data-goto-q="36">Q36</a></div>
+<div class="th ans" title="누르면 답이 보여요">숫자만 따로 모으면 이 표 하나 — 90 / 1년 / 60 / 30 / 14 / 180</div>
 <div class="tw"><table class="tbl">
 <tr><th>숫자</th><th>나오는 자리</th></tr>
 <tr><td class="k"><span class="ans">90일</span></td><td>① 취소소송 제소: 처분이 있음을 <b>안 날</b> · 재결서 정본 <b>송달받은 날</b>(20①) ② 국세: 심사·심판 <b>결정 통지 받은 날</b>부터 행정소송(국기 56③) ③ 지방세: 심판 <b>결정 통지 받은 날</b>부터 행정소송(지지 98④) ④ 행정심판 청구: 알게 된 날(행심법 27①) ⑤ 국외에서의 소의 제기(<b><span class="ans">60일</span> → <span class="ans">90일</span></b>, 5조) ⑥ 국세 심사·심판 청구(국기 61①·68①) ⑦ 지방세 이의신청·심판청구(지방세기본법)</td></tr>
@@ -369,13 +402,13 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k"><span class="ans">180일</span></td><td>행정심판 청구: 처분이 <b>있었던 날</b>부터 <span class="ans">180일</span>(행심법 27③; 정당한 사유 예외)</td></tr>
 <tr><td class="k">숫자 아님</td><td>제34조 간접강제: 법원이 정한 <b>상당한 기간</b> 내 이행 안 하면 <b>지연기간에 따라</b> 일정 배상·즉시 손해배상 명령</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">행정심판의 <b>90일/180일</b>은 <b>무효등확인심판·부작위 의무이행심판</b>에는 적용되지 않는다(행심법 27⑦). 행정소송의 <b>1년</b>은 “불변기간”이 아니고 <b>정당한 사유</b> 단서가 붙지만, <b>90일</b>은 불변기간(20③). 국세·지방세의 90일도 불변기간(국기 56⑥·지지 98⑦).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">행정심판의 <b>90일/180일</b>은 <b>무효등확인심판·부작위 의무이행심판</b>에는 적용되지 않는다(행심법 27⑦). 행정소송의 <b>1년</b>은 “불변기간”이 아니고 <b>정당한 사유</b> 단서가 붙지만, <b>90일</b>은 불변기간(20③). 국세·지방세의 90일도 불변기간(국기 56⑥·지지 98⑦).</p></div>
 </article>
 
 <article class="card" id="ch10" data-k="10" data-f="eff">
 <div class="chd"><span class="cno">10</span><h2>가처분 vs 집행정지 — 민사 가처분 준용 불가, 그 자리를 채우는 게 제23조</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="10 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span><b>집행정지는 소송 당사자만 신청 + '법률상 이익' 필요(2000무17)</b> · 무효등확인소송에도 제23조 준용(38①), 부작위위법확인에는 미준용<a class="m1q" href="#mq30" data-goto-q="30">Q30</a></div>
-<div class="th ans" title="탭하면 답 보기">집행불정지 원칙(23①) → 예외가 집행정지 · 요건은 회복하기 어려운 손해 + 긴급한 필요 + 공공복리 중대 영향 없음(+ 본안 승소가능성)</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span><b>집행정지는 소송 당사자만 신청 + '법률상 이익' 필요(2000무17)</b> · 무효등확인소송에도 제23조 준용(38①), 부작위위법확인에는 미준용<a class="m1q" href="#mq30" data-goto-q="30">Q30</a></div>
+<div class="th ans" title="누르면 답이 보여요">집행불정지 원칙(23①) → 예외가 집행정지 · 요건은 회복하기 어려운 손해 + 긴급한 필요 + 공공복리 중대 영향 없음(+ 본안 승소가능성)</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제23조①</b> 취소소송의 제기는 처분등의 효력·집행·절차 속행에 <b>영향을 주지 아니한다</b>. <b>②</b> 취소소송이 제기된 경우 처분등·집행·절차 속행으로 생길 <b>회복하기 어려운 손해를 예방하기 위한 긴급한 필요</b>가 인정될 때 → 본안이 계속되고 있는 법원이 당사자 신청 또는 직권으로 결정으로 <b>집행정지</b>. <b>다만 처분의 효력정지는 집행·절차속행 정지로 목적을 달성할 수 있는 경우 허용되지 않는다.</b> <b>③</b> 집행정지는 <b>공공복리에 중대한 영향을 미칠 우려가 있을 때</b> 허용되지 않는다. <b>④</b> 이유에 대한 <b>소명</b>. <b>⑤</b> 결정·기각 결정에 <b>즉시항고</b>(결정에 대한 즉시항고에는 결정 집행을 정지하는 효력 <b>없음</b>). <b>⑥</b> 제30조① 준용. <b>제24조</b>: 확정 후 공공복리에 중대한 영향·정지사유 소멸 → 결정으로 취소 가능.</p></div>
 <div class="tw"><table class="tbl">
 <tr><th></th><th>가처분</th><th>집행정지</th></tr>
@@ -384,38 +417,38 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">요건</td><td>—</td><td>① <b>회복하기 어려운 손해</b> 우려 ② 그 예방을 위한 <b>긴급한 필요</b> ③ <b>공공복리 중대 영향 없음</b> ④ 본안 승소가능성(없음이 <b>소극적 요건</b>)</td></tr>
 <tr><td class="k">소명책임</td><td>—</td><td>신청인: 손해 우려·긴급 필요 / <b>행정청</b>: 공공복리 중대 영향</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>“회복하기 어려운 손해”</b> = 특별한 사정이 없는 한 <b>금전으로 보상할 수 없는 손해</b> — 금전보상이 불능이거나, 금전보상으로는 사회관념상 당사자가 <b>참고 견디기 현저히 곤란한 유형·무형의 손해</b>(<b>2010무111 전원합의체</b>). 수용보상금으로 전보되는 재산상 손해는 해당 X(4대강 사업 주민 사례). <b>처분 자체의 적법 여부는 집행정지 심판 대상이 아니다</b>. 본안 승소가능성 정도도 판단 요소(<b>2010무48</b>). 공공복리 영향은 절대기준이 아니라 신청인 손해와 <b>비교·형량</b>해 상대적·개별 판단.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>“회복하기 어려운 손해”</b> = 특별한 사정이 없는 한 <b>금전으로 보상할 수 없는 손해</b> — 금전보상이 불능이거나, 금전보상으로는 사회관념상 당사자가 <b>참고 견디기 현저히 곤란한 유형·무형의 손해</b>(<b>2010무111 전원합의체</b>). 수용보상금으로 전보되는 재산상 손해는 해당 X(4대강 사업 주민 사례). <b>처분 자체의 적법 여부는 집행정지 심판 대상이 아니다</b>. 본안 승소가능성 정도도 판단 요소(<b>2010무48</b>). 공공복리 영향은 절대기준이 아니라 신청인 손해와 <b>비교·형량</b>해 상대적·개별 판단.</p></div>
 </article>
 
 <article class="card" id="ch11" data-k="11" data-f="eff">
 <div class="chd"><span class="cno">11</span><h2>심리 — 처분사유 추가·변경(기본적 사실관계 동일성) · 위법판단 기준시 · 증명책임</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="11 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="th ans" title="탭하면 답 보기">처분사유 추가·변경은 “기본적 사실관계 동일성” 범위에서만 — 그 밖은 상대방의 명시적 동의가 있어야 · 위법 여부는 처분 당시 기준</div>
+<div class="th ans" title="누르면 답이 보여요">처분사유 추가·변경은 “기본적 사실관계 동일성” 범위에서만 — 그 밖은 상대방의 명시적 동의가 있어야 · 위법 여부는 처분 당시 기준</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>법 조문 없다 — 판례 법리</b>: 항고소송에서 처분청이 당초 처분의 근거로 삼은 사유와 <b>기본적 사실관계의 동일성이 인정되지 않는 별개의 사유</b>를 주장하는 것은 원칙적으로 허용되지 않는다(처분사유 추가·변경 제한 법리).</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>기본적 사실관계 동일성</b> = 처분사유를 법률적으로 평가하기 <b>이전의 구체적 사실</b>에 착안해, 그 기초가 되는 <b>사회적 사실관계</b>가 기본적인 점에서 동일한지(<b>2005두10446</b>). 처분 당시 제시한 구체적 사실을 바꾸지 않고 <b>근거 법령만 추가·변경</b>하거나 사유를 구체적으로 표시하는 것 = 새 사유 아님. <b>그러나</b> 사회적 사실관계가 같아도 <b>규범적 평가·근거 법령 변경</b>으로 처분 내용을 바꿀 필요(예: 기속행위 → 재량행위)가 있으면, 처분을 취소한 뒤 다시 처분해야 하고 <b>당초 내용 그대로 두고 근거 법령만 추가·변경은 불가</b>(<b>2023두61349</b>).</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>예외(2023두61349)</b>: 거부처분 항고소송에서 기본적 사실관계가 다른 사유를 추가·변경했더라도, <b>처분상대방이 그 실체적 당부를 소송에서 심리·판단받는 것에 명시적으로 동의</b>하면 법원은 예외적으로 허용 가능. 동의 없이(또는 의견 없이 방치하고 석명권도 없이) 심리·판단해 거부처분 적법 판단 = <b>직권심리주의 한계 일탈</b>.<br><b>재처분의 “새로운 사유”</b>인지도 기본적 사실관계 동일성으로 판단 — 종전 처분 후 발생한 새 사실이나 당시 이미 존재했지만 명기하지 않은 사유 구분(<b>2011두14401</b>).<br><b>위법판단 기준시 = 처분 당시</b>의 법령과 사실 상태(<b>2019다264700</b>, <b>2007두3930</b>); 신청에 따른 처분도 같다. <b>증명책임</b>: 처분의 적법성은 <b>피고 행정청</b>이 증명(명문 규정 없음, 판례·통설). <b>제26조 직권심리</b>: 법원은 필요하면 <b>직권으로 증거조사</b>를 하고 당사자가 주장하지 아니한 사실에 대하여도 판단할 수 있다. <b>제25조</b>: 행정심판기록 제출명령.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>예외(2023두61349)</b>: 거부처분 항고소송에서 기본적 사실관계가 다른 사유를 추가·변경했더라도, <b>처분상대방이 그 실체적 당부를 소송에서 심리·판단받는 것에 명시적으로 동의</b>하면 법원은 예외적으로 허용 가능. 동의 없이(또는 의견 없이 방치하고 석명권도 없이) 심리·판단해 거부처분 적법 판단 = <b>직권심리주의 한계 일탈</b>.<br><b>재처분의 “새로운 사유”</b>인지도 기본적 사실관계 동일성으로 판단 — 종전 처분 후 발생한 새 사실이나 당시 이미 존재했지만 명기하지 않은 사유 구분(<b>2011두14401</b>).<br><b>위법판단 기준시 = 처분 당시</b>의 법령과 사실 상태(<b>2019다264700</b>, <b>2007두3930</b>); 신청에 따른 처분도 같다. <b>증명책임</b>: 처분의 적법성은 <b>피고 행정청</b>이 증명(명문 규정 없음, 판례·통설). <b>제26조 직권심리</b>: 법원은 필요하면 <b>직권으로 증거조사</b>를 하고 당사자가 주장하지 아니한 사실에 대하여도 판단할 수 있다. <b>제25조</b>: 행정심판기록 제출명령.</p></div>
 </article>
 
 <article class="card" id="ch12" data-k="12" data-f="eff">
 <div class="chd"><span class="cno">12</span><h2>판결의 종류 · 사정판결 — 위법해도 현저히 공공복리에 반하면 기각 + 주문에 위법 명시</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="12 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>재량권 일탈·남용이 없으면 본안에서 <b>청구 기각</b>(각하 X) · 국회의원 징계는 헌법 64④ 소송 불가 ↔ <b>지방의회 의원 징계는 소송 대상</b>(93누7341)<a class="m1q" href="#mq2" data-goto-q="2">Q2</a><a class="m1q" href="#mq31" data-goto-q="31">Q31</a></div>
-<div class="th ans" title="탭하면 답 보기">청구 이유 있으면 원칙 취소 — 예외가 사정판결(제28조): 기각하되 주문에 위법함을 명시하고 손해 배상 청구 병합 허용</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>재량권 일탈·남용이 없으면 본안에서 <b>청구 기각</b>(각하 X) · 국회의원 징계는 헌법 64④ 소송 불가 ↔ <b>지방의회 의원 징계는 소송 대상</b>(93누7341)<a class="m1q" href="#mq2" data-goto-q="2">Q2</a><a class="m1q" href="#mq31" data-goto-q="31">Q31</a></div>
+<div class="th ans" title="누르면 답이 보여요">청구 이유 있으면 원칙 취소 — 예외가 사정판결(제28조): 기각하되 주문에 위법함을 명시하고 손해 배상 청구 병합 허용</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제27조</b> 행정청의 <b>재량에 속하는 처분</b>이라도 <b>재량권의 한계를 넘거나 그 남용</b>이 있는 때에는 법원은 이를 취소할 수 있다.<br><b>제28조①</b> 원고의 청구가 이유 있다고 인정하는 경우에도 처분등을 <b>취소하는 것이 현저히 공공복리에 적합하지 아니하다</b>고 인정하는 때에는 법원은 원고의 청구를 <b>기각</b>할 수 있다. 이 경우 법원은 그 <b>판결의 주문에서 그 처분등이 위법함을 명시</b>하여야 한다. <b>②</b> 이 판결을 함에는 미리 원고가 그로 인하여 입게 될 <b>손해의 정도와 배상방법 그 밖의 사정을 조사</b>하여야 한다. <b>③</b> 원고는 피고인 행정청이 속하는 국가·공공단체를 상대로 <b>손해배상, 제해시설의 설치 그 밖에 적당한 구제방법의 청구</b>를 그 취소소송등이 계속된 법원에 <b>병합</b>하여 제기할 수 있다.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>사정판결 6요소(2015두4167)</b>: ① 처분에 이르기까지의 경과·상대방의 관여 정도 ② 위법사유의 내용·발생원인·전체에서 차지하는 비중 ③ 처분을 취소할 경우 예상되는 결과 — 새로운 법률관계·사실상태 형성, 다수 이해관계인의 신뢰 보호 등 <b>존속시킬 공익상 필요성</b> ④ 처분의 위법으로 상대방이 입은 권익 침해 내용 ⑤ 행정청의 보완조치 등으로 위법상태 해소·피해 전보 가능 여부 ⑥ 처분 후 처분청이 위법상태 해소를 위해 취한 조치·적극성과 상대방의 태도.</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">사정판결은 <b>극히 예외적 · 엄격한 요건</b> 아래 제한적(<b>94누4660</b>). <b>당사자의 명백한 주장이 없어도 법원이 직권으로</b> 할 수 있다(<b>90누9032</b> — 일건 기록상 사실 기초). <b>당연무효인 처분</b>을 대상으로 하는 소송에서는 <b>사정판결 불가</b>(존치시킬 효력이 있는 처분이 없으므로, <b>95누5509</b>). 사정판결은 “위법하지만 취소하지 않는다”일 뿐 <b>적법을 인정하는 것 아님</b>. <b>제32조</b>: 사정판결로 기각되거나 행정청이 처분을 취소·변경해 청구가 각하·기각된 경우 <b>소송비용은 피고 부담</b>.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">사정판결은 <b>극히 예외적 · 엄격한 요건</b> 아래 제한적(<b>94누4660</b>). <b>당사자의 명백한 주장이 없어도 법원이 직권으로</b> 할 수 있다(<b>90누9032</b> — 일건 기록상 사실 기초). <b>당연무효인 처분</b>을 대상으로 하는 소송에서는 <b>사정판결 불가</b>(존치시킬 효력이 있는 처분이 없으므로, <b>95누5509</b>). 사정판결은 “위법하지만 취소하지 않는다”일 뿐 <b>적법을 인정하는 것 아님</b>. <b>제32조</b>: 사정판결로 기각되거나 행정청이 처분을 취소·변경해 청구가 각하·기각된 경우 <b>소송비용은 피고 부담</b>.</p></div>
 </article>
 
 <article class="card" id="ch13" data-k="13" data-f="eff">
 <div class="chd"><span class="cno">13</span><h2>판결의 효력 — 제3자 효력 · 기속력 · 형성력 · 기판력 + 간접강제</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="13 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="th ans" title="탭하면 답 보기">취소 확정판결 = 제3자에게도 효력(29조) + 기속력(30조) + 형성력 / 거부처분은 재처분 의무 → 안 지키면 간접강제(34조)</div>
+<div class="th ans" title="누르면 답이 보여요">취소 확정판결 = 제3자에게도 효력(29조) + 기속력(30조) + 형성력 / 거부처분은 재처분 의무 → 안 지키면 간접강제(34조)</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제29조①</b> 처분등을 취소하는 확정판결은 <b>제3자에 대하여도 효력</b>이 있다. ② 집행정지 결정·그 취소결정에 준용.<br><b>제30조①</b> 처분등을 취소하는 확정판결은 그 사건에 관하여 <b>당사자인 행정청과 그 밖의 관계행정청을 기속</b>한다. <b>②</b> 판결에 의하여 취소되는 처분이 <b>당사자의 신청을 거부하는 것</b>을 내용으로 하는 경우 그 처분을 행한 행정청은 <b>판결의 취지에 따라 다시 이전의 신청에 대한 처분</b>을 하여야 한다. <b>③</b> 신청에 따른 처분이 <b>절차의 위법</b>을 이유로 취소되는 경우에도 준용.<br><b>제34조①</b> 행정청이 제30조②의 처분을 하지 아니하는 때에는 <b>제1심 수소법원</b>이 당사자의 신청에 의하여 <b>결정</b>으로 <b>상당한 기간</b>을 정하고, 그 기간 내 이행하지 아니하면 <b>지연기간에 따라 일정한 배상</b>을 할 것을 명하거나 <b>즉시 손해배상</b>할 것을 명할 수 있다(간접강제). ② 제33조와 민사집행법 제262조 준용.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>효력 4형제</b>: ① <b>기속력</b> — 행정청(당사자 + 관계행정청)을 구속, 거부처분 취소 시 <b>재처분 의무</b> ② <b>형성력</b> — 취소로 법률관계가 변동, 제3자에게도 미침(29조) ③ <b>기판력</b> — 후소에서 같은 판단 구속(당사자·법원) ④ <b>집행력</b> — 이행·급여 소송. ☞ “형성력·기판력”은 <b>행소법에 명문 용어가 없다</b>(학설·판례).</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>간접강제 대상</b> = 거부처분 <b>취소</b>판결(+ 부작위위법확인은 제38조②가 제34조를 준용 → 가능). <b>무효확인 판결은 간접강제 불가</b>(제38조①이 제30조②는 준용하지만 제34조는 준용하지 않음, <b>98무37</b>).<br>기속력에 반하는 <b>새 거부처분은 당연무효</b> → “재처분 안 한 것과 같다” → 간접강제 요건 충족(<b>2002무22</b>, <b>2018무672</b> — 지연기간 1일 5만원 배상 결정 유지).<br>종전 처분 후 <b>새로운 사유</b>(기본적 사실관계 상이·법령 개정)로 다시 거부하는 것은 재처분으로 가능(<b>97두22</b>, <b>2011두14401</b>).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>간접강제 대상</b> = 거부처분 <b>취소</b>판결(+ 부작위위법확인은 제38조②가 제34조를 준용 → 가능). <b>무효확인 판결은 간접강제 불가</b>(제38조①이 제30조②는 준용하지만 제34조는 준용하지 않음, <b>98무37</b>).<br>기속력에 반하는 <b>새 거부처분은 당연무효</b> → “재처분 안 한 것과 같다” → 간접강제 요건 충족(<b>2002무22</b>, <b>2018무672</b> — 지연기간 1일 5만원 배상 결정 유지).<br>종전 처분 후 <b>새로운 사유</b>(기본적 사실관계 상이·법령 개정)로 다시 거부하는 것은 재처분으로 가능(<b>97두22</b>, <b>2011두14401</b>).</p></div>
 </article>
 
 <article class="card" id="ch14" data-k="14" data-f="req eff">
 <div class="chd"><span class="cno">14</span><h2>무효등확인소송 · 부작위위법확인소송 — 제소기간과 간접강제가 갈린다</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="14 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>무효확인소에는 <b>취소 구하는 취지 포함</b> → 취소사유까지 심리 · 과세처분 취소·무효확인 소송물 동일(2020두46073) · 무효확인+취소는 <b>주위적·예비적 병합만</b>(선택적 병합 불허, 97누6889)<a class="m1q" href="#mq5" data-goto-q="5">Q5</a><a class="m1q" href="#mq11" data-goto-q="11">Q11</a></div>
-<div class="th ans" title="탭하면 답 보기">무효등확인 = 제소기간 없음 / 부작위위법확인 = 제소기간 있고 간접강제 가능 · 둘 다 확인소송이지만 수단이 다르다</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>무효확인소에는 <b>취소 구하는 취지 포함</b> → 취소사유까지 심리 · 과세처분 취소·무효확인 소송물 동일(2020두46073) · 무효확인+취소는 <b>주위적·예비적 병합만</b>(선택적 병합 불허, 97누6889)<a class="m1q" href="#mq5" data-goto-q="5">Q5</a><a class="m1q" href="#mq11" data-goto-q="11">Q11</a></div>
+<div class="th ans" title="누르면 답이 보여요">무효등확인 = 제소기간 없음 / 부작위위법확인 = 제소기간 있고 간접강제 가능 · 둘 다 확인소송이지만 수단이 다르다</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제35조</b> 무효등 확인소송은 처분등의 <b>효력 유무 또는 존재 여부의 확인</b>을 구할 법률상 이익이 있는 자가 제기할 수 있다. <b>제36조</b> 부작위위법확인소송은 <b>처분의 신청을 한 자</b>로서 부작위의 위법의 확인을 구할 법률상 이익이 있는 자만 제기할 수 있다. <b>제37조</b> 소의 변경(21조) 준용.</p></div>
 <div class="tw"><table class="tbl">
 <tr><th>항목</th><th>무효등확인소송</th><th>부작위위법확인소송</th></tr>
@@ -425,22 +458,22 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">준용</td><td>38①: 9,10,13~17,<b>19</b>,22~26,29~31,33</td><td>38②: 9,10,13~<b>19</b>,<b>20</b>,25~27,29~31,33,<b>34</b></td></tr>
 <tr><td class="k">간접강제</td><td class="no">불가(98무37)</td><td class="ok">가능(38② → 34조)</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">① <b>거부처분이 있으면 부작위위법확인소송 불허</b>(거부처분과 부작위는 구별, <b>90누9391</b>) → 거부처분 취소소송. ② 부작위위법확인은 <b>법규상·조리상 신청권</b>이 없으면 부적법(<b>99두11455</b>). ③ <b>무효 판단 = 중대·명백설</b>: 법규의 중요한 부분을 위반한 <b>중대</b>한 하자로서 <b>객관적으로 명백</b>해야 함 — 법규의 목적·의미·기능을 <b>목적론적으로</b>, 구체적 사안의 특수성을 <b>합리적으로</b> 고찰(<b>94누4615 전원합의체</b>). 헌재 결정 취지에 어긋나게 부과한 것은 명백(<b>2017두30122</b>).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">① <b>거부처분이 있으면 부작위위법확인소송 불허</b>(거부처분과 부작위는 구별, <b>90누9391</b>) → 거부처분 취소소송. ② 부작위위법확인은 <b>법규상·조리상 신청권</b>이 없으면 부적법(<b>99두11455</b>). ③ <b>무효 판단 = 중대·명백설</b>: 법규의 중요한 부분을 위반한 <b>중대</b>한 하자로서 <b>객관적으로 명백</b>해야 함 — 법규의 목적·의미·기능을 <b>목적론적으로</b>, 구체적 사안의 특수성을 <b>합리적으로</b> 고찰(<b>94누4615 전원합의체</b>). 헌재 결정 취지에 어긋나게 부과한 것은 명백(<b>2017두30122</b>).</p></div>
 </article>
 
 <article class="card" id="ch15" data-k="15" data-f="req num">
-<div class="chd"><span class="cno">15</span><h2>당사자소송 · 민중소송 · 기관소송 + ⚡ 현행 법령 메모(제43조 삭제)</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="15 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>제3조 4종 중 <b>민중소송</b>만 다툴 수 있는 유형(적극적 형성소송·예방적 부작위소송·무하자재량행사청구소송 X) · 소의 변경(제21조) 시 새 피고 소는 처음 제기 때<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq33" data-goto-q="33">Q33</a></div>
-<div class="th ans" title="탭하면 답 보기">당사자소송 = 대등한 공법상 법률관계 · 민중·기관소송 = 법률이 정한 경우·정한 자만 · 2026.5.12. 제43조 삭제</div>
+<div class="chd"><span class="cno">15</span><h2>당사자소송 · 민중소송 · 기관소송 + ⚡ 현행 법령 기준(제43조 삭제)</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="15 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>제3조 4종 중 <b>민중소송</b>만 다툴 수 있는 유형(적극적 형성소송·예방적 부작위소송·무하자재량행사청구소송 X) · 소의 변경(제21조) 시 새 피고 소는 처음 제기 때<a class="m1q" href="#mq21" data-goto-q="21">Q21</a><a class="m1q" href="#mq33" data-goto-q="33">Q33</a></div>
+<div class="th ans" title="누르면 답이 보여요">당사자소송 = 대등한 공법상 법률관계 · 민중·기관소송 = 법률이 정한 경우·정한 자만 · 2026.5.12. 제43조 삭제</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>제39조</b> 당사자소송은 <b>국가·공공단체 그 밖의 권리주체</b>를 피고로 한다. <b>제40조</b> 제9조 준용 — 다만 국가·공공단체가 피고이면 <b>관계행정청의 소재지</b>를 피고 소재지로 본다. <b>제41조</b> 법령에 제소기간이 정하여져 있는 때 그 기간은 <b>불변기간</b>. <b>제44조①</b> 14~17, <b>22조</b>, 25,26, <b>30조①</b>, 32,33 준용 · ② 제10조 준용. <b>제45조</b> 민중·기관소송은 <b>법률이 정한 경우에 법률에 정한 자</b>에 한하여 제기. <b>제46조</b> 성질에 반하지 않는 한 취소소송 / 무효등확인·부작위위법확인 / 당사자소송 규정을 각각 준용.</p></div>
 <div class="row cmp"><span class="lb">🔀 비교</span><p><b>⚡ 현행 「행정소송법」 = 시행 2026. 5. 12. [법률 제21615호]</b><br>① <b>제43조 삭제</b>(2026.5.12.): 국가를 상대로 하는 당사자소송에 <b>가집행선고를 할 수 없도록</b> 한 규정이 헌법재판소 <b>2020헌가12</b>(2022.2.24.)에서 위헌 결정 → 이제 <b>국가 상대 당사자소송도 가집행선고 가능</b>.<br>② <b>2026. 3. 17. 개정(법률 제21461호, 시행 2028. 3. 1.)</b>: 해사행정사건을 해사국제상사법원에 전속(제9조④·제10조③) — <b>2027 시험 범위 밖</b>, 참고만.</p></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기">당사자소송의 제소기간은 <b>행소법이 정하는 게 아니라 개별 법령</b>이 정한다 — “당사자소송은 제소기간이 없다”도 틀리고 “당사자소송은 90일”도 틀림(법령에 정한 때 <b>불변</b>). 당사자소송에는 <b>취소소송의 특칙(집행정지 23조, 사정판결 28조, 제3자 효력 29조)이 준용되지 않는다</b> — 준용 목록(44①) 확인. 민중·기관소송은 “별도 소송절차”가 아니라 성질에 맞는 규정을 <b>준용</b>(46조).</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요">당사자소송의 제소기간은 <b>행소법이 정하는 게 아니라 개별 법령</b>이 정한다 — “당사자소송은 제소기간이 없다”도 틀리고 “당사자소송은 90일”도 틀림(법령에 정한 때 <b>불변</b>). 당사자소송에는 <b>취소소송의 특칙(집행정지 23조, 사정판결 28조, 제3자 효력 29조)이 준용되지 않는다</b> — 준용 목록(44①) 확인. 민중·기관소송은 “별도 소송절차”가 아니라 성질에 맞는 규정을 <b>준용</b>(46조).</p></div>
 </article>
 
 <article class="card" id="ch16" data-k="16" data-f="case">
 <div class="chd"><span class="cno">16</span><h2>대표 빈출 판례 ① — 처분성 · 거부처분 · 재결</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="16 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>인권위 성희롱결정(2005두487)·소득금액변동통지(2002두1878)·지목변경신청 반려(2003두9015)·토지거래허가구역 지정(2006두12883)·표준약관 사용권장(2008두23184)·지방의회 의장 불신임(94두23) = 처분 O / <b>부적법 청구를 각하 안 한 인용재결도 고유 위법(99두2970)</b> · 고발조치 X(94누13794)<a class="m1q" href="#mq16" data-goto-q="16">Q16</a><a class="m1q" href="#mq19" data-goto-q="19">Q19</a><a class="m1q" href="#mq22" data-goto-q="22">Q22</a><a class="m1q" href="#mq31" data-goto-q="31">Q31</a><a class="m1q" href="#mq40" data-goto-q="40">Q40</a></div>
-<div class="th ans" title="탭하면 답 보기">[사건번호 — 핵심 판시 1문장] · 사건번호는 대법원 종합법률정보에서 검색 확인된 것만</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>인권위 성희롱결정(2005두487)·소득금액변동통지(2002두1878)·지목변경신청 반려(2003두9015)·토지거래허가구역 지정(2006두12883)·표준약관 사용권장(2008두23184)·지방의회 의장 불신임(94두23) = 처분 O / <b>부적법 청구를 각하 안 한 인용재결도 고유 위법(99두2970)</b> · 고발조치 X(94누13794)<a class="m1q" href="#mq16" data-goto-q="16">Q16</a><a class="m1q" href="#mq19" data-goto-q="19">Q19</a><a class="m1q" href="#mq22" data-goto-q="22">Q22</a><a class="m1q" href="#mq31" data-goto-q="31">Q31</a><a class="m1q" href="#mq40" data-goto-q="40">Q40</a></div>
+<div class="th ans" title="누르면 답이 보여요">[사건번호 — 핵심 판시 1문장] · 사건번호는 대법원 종합법률정보에서 검색 확인된 것만</div>
 <div class="cse"><span class="cn">2008두167</span><p>(전원합의체) 처분성은 추상적·일반적으로 정할 수 없고 <b>법령의 내용·취지, 행위의 주체·내용·형식·절차, 이해관계인의 불이익과의 실질적 견련성, 법치행정의 원리, 행정청·이해관계인의 태도</b> 등을 종합해 개별 결정 — 불분명하면 상대방의 <b>인식가능성·예측가능성</b> 중시.</p></div>
 <div class="cse"><span class="cn">2020두50324</span><p>거부처분은 관할 행정청이 <b>거절 의사를 대외적으로 명백히 표시</b>하면 성립하고, 그 후 내용이 <b>새로운 신청</b>이면 다시 거절한 것은 <b>새 거부처분</b>이다.</p></div>
 <div class="cse"><span class="cn">2001두10936</span><p>거부처분의 처분성 3요건 — ① 신청행위가 공권력 행사 또는 이에 준하는 행정작용 ② 거부로 <b>신청인의 법률관계에 변동</b> ③ <b>법규상·조리상 신청권</b>.</p></div>
@@ -453,8 +486,8 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 
 <article class="card" id="ch17" data-k="17" data-f="case">
 <div class="chd"><span class="cno">17</span><h2>대표 빈출 판례 ② — 원고적격 · 협의의 소의 이익</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="17 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>기존 약국 개설자 O(2024두34276) · 경업자에게 불리한 처분 X(2019두49953) · 생태·자연도 인근주민 X(2011두29052) · 수녀원 X(2010두2005) · 입주예정자 X(2013두24976) · 압류해제신청 거부 O(2000두5333) · 도시계획입안 신청권 O(2003두1806) · 파면 후 정년→소익 O(85누39)<a class="m1q" href="#mq7" data-goto-q="7">Q7</a><a class="m1q" href="#mq9" data-goto-q="9">Q9</a><a class="m1q" href="#mq17" data-goto-q="17">Q17</a><a class="m1q" href="#mq18" data-goto-q="18">Q18</a><a class="m1q" href="#mq28" data-goto-q="28">Q28</a><a class="m1q" href="#mq35" data-goto-q="35">Q35</a></div>
-<div class="th ans" title="탭하면 답 보기">환경이익은 대상지역 안 = 추정 / 밖 = 증명 · 경원자는 자기 거부처분에도 소익 · 제재기간 경과 후에도 가중제재 위험이면 소익</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>기존 약국 개설자 O(2024두34276) · 경업자에게 불리한 처분 X(2019두49953) · 생태·자연도 인근주민 X(2011두29052) · 수녀원 X(2010두2005) · 입주예정자 X(2013두24976) · 압류해제신청 거부 O(2000두5333) · 도시계획입안 신청권 O(2003두1806) · 파면 후 정년→소익 O(85누39)<a class="m1q" href="#mq7" data-goto-q="7">Q7</a><a class="m1q" href="#mq9" data-goto-q="9">Q9</a><a class="m1q" href="#mq17" data-goto-q="17">Q17</a><a class="m1q" href="#mq18" data-goto-q="18">Q18</a><a class="m1q" href="#mq28" data-goto-q="28">Q28</a><a class="m1q" href="#mq35" data-goto-q="35">Q35</a></div>
+<div class="th ans" title="누르면 답이 보여요">환경이익은 대상지역 안 = 추정 / 밖 = 증명 · 경원자는 자기 거부처분에도 소익 · 제재기간 경과 후에도 가중제재 위험이면 소익</div>
 <div class="cse"><span class="cn">2006두14001</span><p>법률상 보호되는 이익 = 개별적·직접적·구체적 이익(공익보호의 반사적 이익 X) · 환경영향평가 <b>대상지역 안</b> 주민은 침해 <b>추정</b>, <b>밖</b> 주민은 <b>수인한도를 넘는 침해 우려를 증명</b>해야 원고적격.</p></div>
 <div class="cse"><span class="cn">2012두24474</span><p>환경영향평가 대상지역 주민 원고적격 O — 공장이 이미 완공돼 원상회복이 불가능해도 <b>환경상 이익 침해 상태가 지속</b>되면 취소 구할 법률상 이익이 있다.</p></div>
 <div class="cse"><span class="cn">91누13274</span><p>경원관계에서 허가를 받지 못한 자도 상대방에 대한 허가처분의 취소를 구할 <b>원고적격</b>이 있고, 다만 취소로 <b>회복되는 이익</b>이 없으면 소의 이익도 없다.</p></div>
@@ -467,8 +500,8 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 
 <article class="card" id="ch18" data-k="18" data-f="case">
 <div class="chd"><span class="cno">18</span><h2>대표 빈출 판례 ③ — 피고적격 · 전치 · 처분사유 추가·변경</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="18 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="m1b"><span class="tag">⚡ 모고1회</span>수용재결 불복 피고=위원회, 이의재결 고유 위법이면 <b>중앙토지수용위원회</b>(2008두1504) · 대리기관(2018두43095) · 지방법무사회(2015다34444) · 조례 무효확인 피고=지자체장(95누8003) · 전치 흠결 치유(86누29)<a class="m1q" href="#mq3" data-goto-q="3">Q3</a><a class="m1q" href="#mq10" data-goto-q="10">Q10</a><a class="m1q" href="#mq29" data-goto-q="29">Q29</a><a class="m1q" href="#mq34" data-goto-q="34">Q34</a></div>
-<div class="th ans" title="탭하면 답 보기">내부위임 = 위임청 이름으로만 · 산재는 임의적 전치 · 기본적 사실관계 동일성은 ‘사회적 사실관계’ 기준</div>
+<div class="m1b"><span class="tag">⚡ 모의고사 1회</span>수용재결 불복 피고=위원회, 이의재결 고유 위법이면 <b>중앙토지수용위원회</b>(2008두1504) · 대리기관(2018두43095) · 지방법무사회(2015다34444) · 조례 무효확인 피고=지자체장(95누8003) · 전치 흠결 치유(86누29)<a class="m1q" href="#mq3" data-goto-q="3">Q3</a><a class="m1q" href="#mq10" data-goto-q="10">Q10</a><a class="m1q" href="#mq29" data-goto-q="29">Q29</a><a class="m1q" href="#mq34" data-goto-q="34">Q34</a></div>
+<div class="th ans" title="누르면 답이 보여요">내부위임 = 위임청 이름으로만 · 산재는 임의적 전치 · 기본적 사실관계 동일성은 ‘사회적 사실관계’ 기준</div>
 <div class="cse"><span class="cn">91누520</span><p>내부위임의 경우 수임관청이 위임관청의 이름으로 권한을 행사했다면 처분청은 <b>위임관청</b> → 피고도 위임관청.</p></div>
 <div class="cse"><span class="cn">94누2763</span><p>내부위임을 받은 하급행정청이 <b>권한 없이</b> 행정처분을 한 경우에도 실제로 그 처분을 행한 <b>하급행정청</b>이 피고.</p></div>
 <div class="cse"><span class="cn">95누14688</span><p>취소·무효확인 소송은 처분을 <b>외부적으로 그 명의로 행한 행정청</b>이 피고 — 상급청 지시·통보에 의한 것이라도 같다.</p></div>
@@ -481,7 +514,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 
 <article class="card" id="ch19" data-k="19" data-f="case">
 <div class="chd"><span class="cno">19</span><h2>대표 빈출 판례 ④ — 효력 · 사정판결 · 집행정지 · 재량 · 기준시</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="19 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="th ans" title="탭하면 답 보기">기속력 위반 재거부 = 당연무효 → 간접강제 · 무효확인은 간접강제 X · 사정판결은 직권 가능하되 당연무효엔 불가 · 처분 당시 기준</div>
+<div class="th ans" title="누르면 답이 보여요">기속력 위반 재거부 = 당연무효 → 간접강제 · 무효확인은 간접강제 X · 사정판결은 직권 가능하되 당연무효엔 불가 · 처분 당시 기준</div>
 <div class="cse"><span class="cn">94누4615</span><p>(전원합의체) 당연무효 = 법규의 중요한 부분을 위반한 <b>중대</b>하고 <b>객관적으로 명백</b>한 하자 — 법규의 목적·의미·기능을 목적론적으로, 구체적 사안의 특수성을 합리적으로 고찰.</p></div>
 <div class="cse"><span class="cn">2017두30122</span><p>헌법불합치 결정 취지에 따라 부과해야 함이 명백한데도 위반해 부과한 처분은 하자가 <b>중대·명백</b> → 당연무효.</p></div>
 <div class="cse"><span class="cn">94누4660</span><p>사정판결은 극히 예외적으로, <b>엄격한 요건</b> 아래 제한적으로 — 취소 필요와 취소로 생길 공공복리 반하는 사태를 비교·교량.</p></div>
@@ -502,7 +535,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 
 <article class="card" id="ch20" data-k="20" data-f="tax num">
 <div class="chd"><span class="cno">20</span><h2>세법(국세기본법 · 지방세기본법)과의 연결 — 세무사 선택과목 킬러 포인트</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" aria-label="20 복습 완료"><span>☐ 복습 완료</span></label></div>
-<div class="th ans" title="탭하면 답 보기">국세는 “필요적 전치 + 결정 통지일부터 90일”, 증액경정은 “흡수설” — 행정소송법과 다른 기산점·전치 구조가 그대로 출제된다</div>
+<div class="th ans" title="누르면 답이 보여요">국세는 “필요적 전치 + 결정 통지일부터 90일”, 증액경정은 “흡수설” — 행정소송법과 다른 기산점·전치 구조가 그대로 출제된다</div>
 <div class="row eq"><span class="lb">⚖ 핵심</span><p><b>국세기본법 제56조②</b> 제55조에 규정된 위법한 처분에 대한 행정소송은 「행정소송법」 제18조① <b>본문</b>, 제2항 및 제3항에도 불구하고 이 법에 따른 <b>심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면</b> 제기할 수 없다(필요적 전치). <b>③</b> 그 행정소송은 「행정소송법」 제20조에도 불구하고 <b>심사청구 또는 심판청구에 대한 결정의 통지를 받은 날부터 <span class="ans">90일</span></b> 이내에 제기(결정기간 내 통지 못 받으면 그 기간이 지난 날부터 제소 가능). <b>④</b> 재조사 결정에 따른 처분청의 처분에 대한 소는 심사·심판을 거치지 않고 처분 결과 통지일부터 <span class="ans">90일</span>. <b>⑥</b> ③의 기간은 <b>불변기간</b>.</p></div>
 <div class="tw"><table class="tbl">
 <tr><th></th><th>국세 (국세기본법)</th><th>지방세 (지방세기본법)</th></tr>
@@ -512,16 +545,16 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 <tr><td class="k">제소기간</td><td>결정 통지 받은 날부터 <b><span class="ans">90일</span></b> · 불변(56⑥)</td><td>결정 통지 받은 날부터 <b><span class="ans">90일</span></b> · 불변(98⑦)</td></tr>
 <tr><td class="k">그 밖</td><td>심사·심판 <b>중복 불가</b>(55⑨) · 결정서에 <span class="ans">90일</span> 불복 안내(60조)</td><td>감사원법 심사청구 거치면 심판청구 거친 것으로 봄(98⑥)</td></tr>
 </table></div>
-<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="탭하면 답 보기"><b>증액경정처분 흡수설</b>: 증액경정은 당초 확정세액을 포함해 전체로서 다시 결정 → <b>당초 처분은 흡수·소멸</b>, 증액경정처분만 존재(<b>97누13139</b>, <b>91누9596</b>). 국세기본법 <b>제22조의2</b> 시행 후에도 흡수 → 원칙적으로 <b>증액경정처분만 심판대상</b>, 납세의무자는 그 소에서 <b>당초 신고·결정의 위법사유도 함께 주장</b> 가능(<b>2006두17390</b>). 반대로 <b>감액경정</b>은 당초 처분이 감액 범위에서 존속 → <b>당초 처분</b>이 쟁송 대상(<b>85누599</b>).<br>산재보험은 <b>임의적 전치</b>(<b>2002두6811</b>) — “필요적 전치 = 특별법 전부” X. 국세는 「행소법」 제20조가 통째로 대체되어 <b>결정 통지일</b>이 기산점이고 행소법의 ‘있은 날부터 1년’ 제한 문언은 적용되지 않는다.</p></div>
+<div class="row exam"><span class="lb">⚠ 함정</span><p class="ans" title="누르면 답이 보여요"><b>증액경정처분 흡수설</b>: 증액경정은 당초 확정세액을 포함해 전체로서 다시 결정 → <b>당초 처분은 흡수·소멸</b>, 증액경정처분만 존재(<b>97누13139</b>, <b>91누9596</b>). 국세기본법 <b>제22조의2</b> 시행 후에도 흡수 → 원칙적으로 <b>증액경정처분만 심판대상</b>, 납세의무자는 그 소에서 <b>당초 신고·결정의 위법사유도 함께 주장</b> 가능(<b>2006두17390</b>). 반대로 <b>감액경정</b>은 당초 처분이 감액 범위에서 존속 → <b>당초 처분</b>이 쟁송 대상(<b>85누599</b>).<br>산재보험은 <b>임의적 전치</b>(<b>2002두6811</b>) — “필요적 전치 = 특별법 전부” X. 국세는 「행소법」 제20조가 통째로 대체되어 <b>결정 통지일</b>이 기산점이고 행소법의 ‘있은 날부터 1년’ 제한 문언은 적용되지 않는다.</p></div>
 </article>
 
 <section id="quiz" aria-label="OX·숫자 미니 퀴즈">
 <h2>🧠 OX · 숫자 미니 퀴즈 <small style="font-weight:800;font-size:12px;color:#7440BF">(20문항)</small></h2>
-<div class="qlead">버튼을 누르면 즉시 정오와 해설이 뜬다 · 맞힌 문항은 저장되지 않으며 <b id="qres" class="qres">정답 0/20</b></div>
+<div class="qlead">버튼을 누르면 바로 정답·오답과 해설이 보여요 · 이 퀴즈의 풀이 기록은 저장되지 않아요 · <b id="qres" class="qres">정답 0/20</b></div>
 <div id="qlist"></div>
 </section>
 
-<p id="foot"><b>※ 기준</b>: 국가법령정보센터 현행 「행정소송법」(시행 2026. 5. 12., 법률 제21615호) · 「행정심판법」(시행 2023. 3. 21.) · 「국세기본법」·「지방세기본법」(시행 2026. 10. 2.) 원문 대조. <b>판례</b>: 대법원 종합법률정보에서 사건번호·판시사항이 확인된 것만 수록(선고일은 적지 않음 — 사건번호로 검색해 확인). <b>2027 세무사 1차 선택과목(행정소송법·전효진 기준)</b> 시험장 직전 10분용 압축표. <b>📝 모고 1회 40문항·해설</b> = 나무경영아카데미 전효진 「행소법 모고 1회」 문제지·정답해설지 판독 반영(개인정보 없음) · 문항별 압축표 장 점프·채점·오답은 이 기기에 저장. · <a href="index.html" style="color:#1F4E99">← 학습자료 허브</a></p>
+<p id="foot"><b>※ 기준</b>: 국가법령정보센터 현행 「행정소송법」(시행 2026. 5. 12., 법률 제21615호) · 「행정심판법」(시행 2023. 3. 21.) · 「국세기본법」·「지방세기본법」(시행 2026. 10. 2.) 원문 대조. <b>판례</b>: 대법원 종합법률정보에서 사건번호·판시사항이 확인된 것만 수록(선고일은 적지 않음 — 사건번호로 검색해 확인). <b>2027 세무사 1차 선택과목(행정소송법·전효진 기준)</b> 시험장 직전 10분용 압축표. <b>📝 모의고사 1회 40문항·해설</b> = 나무경영아카데미 전효진 「행소법 모의고사 1회」 문제지·정답해설지 판독 반영(개인정보 없음) · 문항별 압축표 장 이동·채점·오답은 이 기기에 저장. · <a href="index.html" style="color:#1F4E99">← 학습자료 허브</a></p>
 </main>
 <script>
 (function(){
@@ -568,7 +601,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
     cards.forEach(function(c){ var m=match(c); c.classList.toggle('off',!m); if(m){ n++; ok[c.dataset.k]=1; } });
     chips.forEach(function(a){ a.classList.toggle('off',!ok[a.dataset.k]); });
     var fmap=document.getElementById('fmap'), m1=document.getElementById('mogo1');
-    if(F==='mogo'){ fmap.classList.add('off'); m1.classList.add('on'); cnt.textContent='모고 1회 40문항'; }
+    if(F==='mogo'){ fmap.classList.add('off'); m1.classList.add('on'); cnt.textContent='모의고사 1회 40문항'; }
     else { fmap.classList.remove('off'); m1.classList.remove('on'); cnt.textContent=n+'장 표시'; }
     if(typeof window.M1Filter==='function') window.M1Filter(F==='mogo'?T:[]);
   }
@@ -598,26 +631,26 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   printBtn.addEventListener('click',function(){ window.print(); });
 
   var QZ=[
-    {q:'행정소송법상 취소소송은 원칙적으로 행정심판 재결을 거치지 않고 제기할 수 있다.', o:['O','X'], a:0, e:'맞다. 제18조① 본문 — 행정심판을 제기할 수 있는 경우에도 거치지 않고 제기할 수 있다(임의적 전치). 다른 법률이 “재결 없이는 제기 불가”라고 정한 때만 필요적 전치.'},
-    {q:'필요적 전치인 경우에도 행정심판청구가 있은 날부터 60일이 지나도 재결이 없으면 재결 없이 취소소송을 제기할 수 있다.', o:['O','X'], a:0, e:'맞다. 제18조②1 · 사유는 소명해야 한다(④). 그 밖에 중대한 손해 예방의 긴급한 필요, 의결·재결 불능, 그 밖의 정당한 사유.'},
+    {q:'행정소송법상 취소소송은 원칙적으로 행정심판 재결을 거치지 않고 제기할 수 있다.', o:['O','X'], a:0, e:'맞아요. 제18조① 본문 — 행정심판을 제기할 수 있는 경우에도 거치지 않고 제기할 수 있다(임의적 전치). 다른 법률이 “재결 없이는 제기 불가”라고 정한 때만 필요적 전치.'},
+    {q:'필요적 전치인 경우에도 행정심판청구가 있은 날부터 60일이 지나도 재결이 없으면 재결 없이 취소소송을 제기할 수 있다.', o:['O','X'], a:0, e:'맞아요. 제18조②1 · 사유는 소명해야 한다(④). 그 밖에 중대한 손해 예방의 긴급한 필요, 의결·재결 불능, 그 밖의 정당한 사유.'},
     {q:'취소소송은 처분등이 있음을 안 날부터 ( )일 이내에 제기하여야 한다.', o:['30일','60일','90일','180일'], a:2, e:'90일(제20조①). 불변기간(③). 행정심판청구가 있은 때는 재결서 정본을 송달받은 날부터 기산.'},
     {q:'취소소송은 처분등이 있은 날부터 ( )을/를 경과하면 제기하지 못한다(정당한 사유가 있는 때는 예외).', o:['6월','1년','2년','3년'], a:1, e:'1년(제20조②). 제20조① 단서의 경우는 재결이 있은 날부터 1년. 90일과 달리 “정당한 사유” 단서가 붙는다.'},
-    {q:'행정심판을 거친 경우 취소소송의 제소기간은 “재결이 있은 날”부터 90일이다.', o:['O','X'], a:1, e:'틀리다. 기산점은 재결서의 정본을 “송달받은 날”부터 90일(제20조① 단서). “재결이 있은 날”은 ②의 1년 기산점 쪽이다.'},
-    {q:'무효등확인소송에는 취소소송의 제소기간 규정이 준용되지 않아 제소기간 제한이 없다.', o:['O','X'], a:0, e:'맞다. 제38조①의 준용 목록(9,10,13~17,19,22~26,29~31,33)에 제20조가 없다.'},
-    {q:'부작위위법확인소송에는 제소기간 규정이 준용된다.', o:['O','X'], a:0, e:'맞다. 제38조②의 준용 목록에 제20조(그리고 제34조 간접강제)가 들어 있다.'},
-    {q:'재결취소소송에서는 재결의 고유한 위법뿐 아니라 원처분의 위법까지 함께 이유로 삼을 수 있다.', o:['O','X'], a:1, e:'틀리다. 제19조 원처분주의 — 재결 자체에 고유한 위법이 있음을 이유로 하는 경우에 한한다(96누14661).'},
-    {q:'거부처분이 있는 뒤에도 그 거부를 이유로 부작위위법확인소송을 제기할 수 있다.', o:['O','X'], a:1, e:'틀리다. 거부처분과 부작위는 구별되고, 거부처분이 있으면 부작위위법확인소송은 허용되지 않는다(90누9391).'},
-    {q:'집행정지 결정에 대한 즉시항고에는 결정의 집행을 정지하는 효력이 있다.', o:['O','X'], a:1, e:'틀리다. 제23조⑤ — 즉시항고할 수 있으나, 집행정지 결정에 대한 즉시항고에는 결정의 집행을 정지하는 효력이 없다.'},
-    {q:'항고소송에서 행정소송법 제8조②에 따라 민사소송법의 가처분 규정을 준용할 수 있다.', o:['O','X'], a:1, e:'틀리다. 항고소송에서는 민사 가처분 규정이 준용되지 않는다(92마54). 집행정지(제23조)가 그 기능을 대신한다.'},
-    {q:'당연무효인 행정처분을 대상으로 한 소송에서도 사정판결을 할 수 있다.', o:['O','X'], a:1, e:'틀리다. 당연무효 처분은 존치시킬 효력이 있는 처분이 없으므로 사정판결을 할 수 없다(95누5509).'},
-    {q:'사정판결은 당사자가 명백히 주장하지 않아도 법원이 직권으로 할 수 있다.', o:['O','X'], a:0, e:'맞다. 90누9032 — 일건 기록에 나타난 사실을 기초로 직권 사정판결 가능. 다만 주문에서 위법함을 명시해야 한다(제28조①).'},
-    {q:'거부처분에 대한 무효확인 판결이 확정된 경우에도 간접강제를 신청할 수 있다.', o:['O','X'], a:1, e:'틀리다. 간접강제 대상은 거부처분 “취소”판결뿐 — 무효확인 판결에는 제34조가 준용되지 않는다(98무37).'},
-    {q:'국세기본법상 행정소송은 심사청구 또는 심판청구의 결정을 거치지 않아도 제기할 수 있다.', o:['O','X'], a:1, e:'틀리다. 국세기본법 제56조② — 심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 제기할 수 없다(필요적 전치).'},
+    {q:'행정심판을 거친 경우 취소소송의 제소기간은 “재결이 있은 날”부터 90일이다.', o:['O','X'], a:1, e:'틀려요. 기산점은 재결서의 정본을 “송달받은 날”부터 90일(제20조① 단서). “재결이 있은 날”은 ②의 1년 기산점 쪽이다.'},
+    {q:'무효등확인소송에는 취소소송의 제소기간 규정이 준용되지 않아 제소기간 제한이 없다.', o:['O','X'], a:0, e:'맞아요. 제38조①의 준용 목록(9,10,13~17,19,22~26,29~31,33)에 제20조가 없다.'},
+    {q:'부작위위법확인소송에는 제소기간 규정이 준용된다.', o:['O','X'], a:0, e:'맞아요. 제38조②의 준용 목록에 제20조(그리고 제34조 간접강제)가 들어 있다.'},
+    {q:'재결취소소송에서는 재결의 고유한 위법뿐 아니라 원처분의 위법까지 함께 이유로 삼을 수 있다.', o:['O','X'], a:1, e:'틀려요. 제19조 원처분주의 — 재결 자체에 고유한 위법이 있음을 이유로 하는 경우에 한한다(96누14661).'},
+    {q:'거부처분이 있는 뒤에도 그 거부를 이유로 부작위위법확인소송을 제기할 수 있다.', o:['O','X'], a:1, e:'틀려요. 거부처분과 부작위는 구별되고, 거부처분이 있으면 부작위위법확인소송은 허용되지 않는다(90누9391).'},
+    {q:'집행정지 결정에 대한 즉시항고에는 결정의 집행을 정지하는 효력이 있다.', o:['O','X'], a:1, e:'틀려요. 제23조⑤ — 즉시항고할 수 있으나, 집행정지 결정에 대한 즉시항고에는 결정의 집행을 정지하는 효력이 없다.'},
+    {q:'항고소송에서 행정소송법 제8조②에 따라 민사소송법의 가처분 규정을 준용할 수 있다.', o:['O','X'], a:1, e:'틀려요. 항고소송에서는 민사 가처분 규정이 준용되지 않는다(92마54). 집행정지(제23조)가 그 기능을 대신한다.'},
+    {q:'당연무효인 행정처분을 대상으로 한 소송에서도 사정판결을 할 수 있다.', o:['O','X'], a:1, e:'틀려요. 당연무효 처분은 존치시킬 효력이 있는 처분이 없으므로 사정판결을 할 수 없다(95누5509).'},
+    {q:'사정판결은 당사자가 명백히 주장하지 않아도 법원이 직권으로 할 수 있다.', o:['O','X'], a:0, e:'맞아요. 90누9032 — 일건 기록에 나타난 사실을 기초로 직권 사정판결 가능. 다만 주문에서 위법함을 명시해야 한다(제28조①).'},
+    {q:'거부처분에 대한 무효확인 판결이 확정된 경우에도 간접강제를 신청할 수 있다.', o:['O','X'], a:1, e:'틀려요. 간접강제 대상은 거부처분 “취소”판결뿐 — 무효확인 판결에는 제34조가 준용되지 않는다(98무37).'},
+    {q:'국세기본법상 행정소송은 심사청구 또는 심판청구의 결정을 거치지 않아도 제기할 수 있다.', o:['O','X'], a:1, e:'틀려요. 국세기본법 제56조② — 심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 제기할 수 없다(필요적 전치).'},
     {q:'국세기본법이 정한 행정소송 제소기간은 심사청구·심판청구에 대한 결정의 통지를 받은 날부터 ( )일이다.', o:['30일','60일','90일','180일'], a:2, e:'90일(국세기본법 제56조③). 「행정소송법」 제20조에도 불구하고 결정 통지일이 기산점이고, 불변기간(⑥).'},
-    {q:'증액경정처분이 있으면 당초 과세처분은 증액경정처분에 흡수되어 소멸하고, 증액경정처분만 쟁송 대상이 된다.', o:['O','X'], a:0, e:'맞다. 97누13139·91누9596 — 국세기본법 제22조의2 시행 후에도 흡수(2006두17390), 당초 신고·결정의 위법사유도 함께 주장 가능.'},
+    {q:'증액경정처분이 있으면 당초 과세처분은 증액경정처분에 흡수되어 소멸하고, 증액경정처분만 쟁송 대상이 된다.', o:['O','X'], a:0, e:'맞아요. 97누13139·91누9596 — 국세기본법 제22조의2 시행 후에도 흡수(2006두17390), 당초 신고·결정의 위법사유도 함께 주장 가능.'},
     {q:'행정심판은 처분이 있음을 알게 된 날부터 ( )일 이내에 청구하여야 한다.', o:['30일','60일','90일','180일'], a:2, e:'90일(행정심판법 제27조①). 처분이 있었던 날부터는 180일(③). 무효등확인심판·부작위 의무이행심판에는 적용되지 않는다(⑦).'},
     {q:'행정심판은 처분이 있었던 날부터 ( )일이 지나면 청구하지 못한다(정당한 사유가 있는 때는 예외).', o:['90일','120일','180일','1년'], a:2, e:'180일(행정심판법 제27조③).'},
-    {q:'지방세기본법상 지방세 부과처분에 대한 행정소송은 2021. 1. 1.부터 심판청구와 그 결정을 거치지 않으면 제기할 수 없다.', o:['O','X'], a:0, e:'맞다. 지방세기본법 제98조③(2019.12.31. 신설, 부칙에 따라 2021.1.1. 시행) — 제소기간은 결정 통지 받은 날부터 90일(④).'}
+    {q:'지방세기본법상 지방세 부과처분에 대한 행정소송은 2021. 1. 1.부터 심판청구와 그 결정을 거치지 않으면 제기할 수 없다.', o:['O','X'], a:0, e:'맞아요. 지방세기본법 제98조③(2019.12.31. 신설, 부칙에 따라 2021.1.1. 시행) — 제소기간은 결정 통지 받은 날부터 90일(④).'}
   ];
   var qlist=document.getElementById('qlist'), qres=document.getElementById('qres');
   var solved=0, correct=0;
@@ -779,7 +812,11 @@ body.hideans .ans:not(.on)::selection{background:transparent}
       e.d.classList.toggle('hide', !vis); if(vis) shown++;
     });
     var bad=0; DATA.forEach(function(it){ if(st.a.hasOwnProperty(it.n) && st.a[it.n]!==it.a) bad++; });
-    noneEl.style.display=(wrongOnly && bad===0)?'':'none';
+    var ansd=0; DATA.forEach(function(it){ if(st.a.hasOwnProperty(it.n)) ansd++; });
+    if(wrongOnly && bad===0){
+      noneEl.textContent = ansd===0 ? '아직 푼 문제가 없어요 — 먼저 모의고사를 풀어 보세요' : (ansd>=DATA.length ? '오답이 없어요 — 40/40 🎉' : '지금까지 푼 문제는 모두 맞혔어요 — 남은 '+(DATA.length-ansd)+'문항도 풀어 보세요');
+      noneEl.style.display='';
+    } else noneEl.style.display='none';
   }
   window.M1Filter=function(terms){ T=(terms||[]).map(function(x){return x.toLowerCase();}); applyFilter(); };
   wrongBtn.addEventListener('click',function(){
@@ -787,10 +824,24 @@ body.hideans .ans:not(.on)::selection{background:transparent}
     wrongBtn.textContent=wrongOnly?'전체 40문항 보기':'오답만 모아보기';
     applyFilter();
   });
+  var askEl=document.getElementById('m1ask'), yesBtn=document.getElementById('m1yes'), noBtn=document.getElementById('m1no'), msgEl=document.getElementById('m1msg'), msgT=0;
+  function closeAsk(){ if(askEl.hidden) return; askEl.hidden=true; resetBtn.focus(); }
   resetBtn.addEventListener('click',function(){
+    clearTimeout(msgT); msgEl.textContent='';
+    if(!Object.keys(st.a).length){
+      askEl.hidden=true; msgEl.textContent='아직 지울 답안이 없어요';
+      msgT=setTimeout(function(){ msgEl.textContent=''; },2500);
+      return;
+    }
+    askEl.hidden=false; noBtn.focus();
+  });
+  noBtn.addEventListener('click',closeAsk);
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closeAsk(); });
+  yesBtn.addEventListener('click',function(){
     st.a={}; save();
     DATA.forEach(function(it){ paint(it.n); });
     refreshScore(); applyFilter();
+    closeAsk();
   });
 
   // card → question jump
