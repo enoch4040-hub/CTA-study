@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAFAF8">
+<meta name="description" content="쓸 수 있는 세법학 핵심 빈출 30논점 — 2차 답안 현출 보드(①~⑤ 한 줄 뼈대·키워드 가리기·암기 완료 체크·인쇄)와 백지 논술 드릴(키워드 대조 점수·간격 복습). 2027 세무사 1차 세법학.">
+<title>✍️ 쓸세 2차 답안 현출 · 백지 논술 드릴 — 2027 세무사 1차 세법학</title>
+<style>
+:root{
+  --bg:#FAFAF8; --sheet:#FFFFFF; --ink:#18181B; --ink2:#52525B; --muted:#71717A; --faint:#A1A1AA;
+  --line:#E8E6E1; --line2:#F0EFEA; --accent:#C83E2B; --blue:#1F4E99; --blue2:#2F6FD0; --green:#15803D;
+  --amber-bg:#FBF3E0; --amber-fg:#8A5A00; --amber-bd:#EBD5A3;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word}
+button,input,textarea{font-family:inherit}
+b,strong{font-weight:700}
+h1,h2,h3,h4,p{margin:0}
+
+/* ── 헤더: 2줄 고정 ── */
+#top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line)}
+.hwrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hrow1{display:flex;align-items:center;gap:10px;height:48px}
+.hrow1 .title{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.acts{margin-left:auto;display:flex;align-items:center;gap:2px}
+.tbtn{appearance:none;-webkit-appearance:none;background:none;border:0;padding:6px 8px;margin:0;
+  font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;border-radius:6px;white-space:nowrap;line-height:1.4}
+.tbtn:hover{color:var(--ink);background:#F4F3EF}
+.tbtn[aria-pressed="true"]{color:var(--ink);background:#F0EFEA}
+#blurBtn[aria-pressed="true"]{color:#5B2AA8;background:#F0E9FD}
+.tbtn:focus-visible,.tab:focus-visible,.chip:focus-visible,.btn:focus-visible,.seg button:focus-visible,.linkbtn:focus-visible,.kw:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hrow2{display:flex;align-items:stretch;gap:14px;height:40px}
+.tabs{display:flex;align-items:stretch;gap:22px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;height:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:0;margin:0 0 -1px;
+  font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;height:100%;letter-spacing:-.01em}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+body[data-mode="c"] #blurBtn,body[data-mode="c"] #printBtn{display:none}
+
+main{max-width:1000px;margin:0 auto;padding:0 16px 70px}
+
+/* ── 3초 사용법 안내 띠 ── */
+#uxguide{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;padding:9px 8px 9px 14px;
+  background:#EEF3FB;border:1px solid #B9CBE8;border-radius:10px;color:#1A2A44;font-size:13px;line-height:1.55}
+#uxguide>div{flex:1 1 auto;min-width:0}
+#uxguide b{display:block;font-weight:700}
+#uxguide small{display:block;margin-top:2px;font-size:12px;color:#4A5A75;line-height:1.55}
+#uxgx{flex:0 0 auto;width:26px;height:26px;margin:-1px 0 0;border:1px solid #B9CBE8;border-radius:999px;background:#fff;color:#1A2A44;
+  font-size:15px;line-height:1;cursor:pointer;padding:0}
+#uxgx:hover{background:#E3ECF9}
+
+/* ── 섹션 머리 ── */
+.shead{padding:20px 0 8px}
+.shead h1{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.shead p{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.55}
+
+/* ── 도구줄(검색·칩) ── */
+.toolbar{margin:6px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.searchbox{display:flex;align-items:center;gap:8px;background:#FAFAF8;border:1.5px solid #D9D6CF;border-radius:10px;padding:0 11px}
+.searchbox .ic{font-size:14px;color:var(--faint);flex:none}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:14.5px;font-weight:500;padding:9px 0;-webkit-appearance:none;appearance:none}
+.searchbox input::placeholder{color:#9B9AA1}
+.searchbox:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(47,111,208,.12)}
+.fgroup{display:flex;align-items:flex-start;gap:6px;margin-top:9px}
+.flab{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--faint);padding:7px 0 0;width:30px;letter-spacing:.02em}
+.frow{display:flex;gap:5px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.frow::-webkit-scrollbar{display:none}
+.chip{flex:none;appearance:none;-webkit-appearance:none;border:1.5px solid #D9D6CF;background:#fff;color:var(--ink2);
+  font-size:12.5px;font-weight:700;line-height:1.2;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:#B6B2A8;color:var(--ink)}
+.chip .n{margin-left:3px;font-family:var(--mono);font-size:11px;font-weight:700;opacity:.65}
+.chip.on{background:#18181B;border-color:#18181B;color:#fff}
+.chip.on .n{opacity:.8}
+.chip.rev.on{background:#8A5A00;border-color:#8A5A00}
+.legend{margin:9px 2px 0;font-size:11.5px;line-height:1.6;color:var(--faint);word-break:keep-all}
+.legend b{color:var(--muted);font-weight:700}
+
+.resline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 3px 8px}
+#res{font-size:12.5px;color:var(--muted);font-weight:600}
+.dstat{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.dstat b{color:var(--ink);font-weight:800}
+.pbar{display:inline-block;width:70px;height:5px;border-radius:4px;background:#E8E6E1;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .25s ease}
+
+/* ── B: 논점 카드 ── */
+#bList{display:grid;gap:11px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 13px;break-inside:avoid;page-break-inside:avoid}
+.card.done{background:#FCFCFA;border-color:#DDDAD3}
+.card.done .ctitle{color:var(--muted)}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:5px}
+.taxchip{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;border-radius:5px;padding:1px 7px;border:1px solid transparent;white-space:nowrap}
+.t-국기{color:#37439B;background:#EEF0FB;border-color:#C9D0F1}
+.t-법인{color:#1F4E99;background:#E8F0FE;border-color:#BBD2F5}
+.t-소득{color:#14683A;background:#E6F4EC;border-color:#B7DEC7}
+.t-부가{color:#0F6B63;background:#E2F3F0;border-color:#AEDCD5}
+.t-상증{color:#5B2AA8;background:#F0E9FD;border-color:#D3C1F4}
+.t-개소{color:#9A4A07;background:#FCF0E2;border-color:#EFD2B0}
+.t-조특{color:#A3185A;background:#FBE8F0;border-color:#F0BCD3}
+.t-지방{color:#3F4C5E;background:#EDF1F6;border-color:#CBD5E1}
+.imp{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;border-radius:5px;padding:1px 7px;white-space:nowrap;border:1px solid transparent}
+.imp.S{color:#B42318;background:#FBEAE7;border-color:#F0C6BE}
+.imp.B{color:#52525B;background:#F4F4F5;border-color:#D4D4D8}
+.useb{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;border-radius:5px;padding:1px 7px;white-space:nowrap;color:#52525B;background:#FAFAF8;border:1px dashed #CFCCC4}
+.revb{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;border-radius:5px;padding:1px 7px;white-space:nowrap;color:var(--amber-fg);background:var(--amber-bg);border:1px solid var(--amber-bd)}
+.rankno{font-family:var(--mono);font-size:10.5px;color:var(--faint);font-weight:700;margin-left:2px}
+.doneck{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap;padding:2px 0}
+.doneck input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.doneck i{display:inline-block;width:15px;height:15px;border:1.5px solid #B9B7B1;border-radius:4px;background:#fff;position:relative}
+.doneck input:checked + i{background:var(--green);border-color:var(--green)}
+.doneck input:checked + i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.doneck input:focus-visible + i{outline:2px solid var(--ink);outline-offset:2px}
+.doneck.sel{color:var(--green)}
+.ctitle{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin:2px 0 3px}
+.why{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+.why b{color:var(--faint);font-weight:700;margin-right:7px}
+.qbox{font-size:13px;line-height:1.55;color:var(--ink2);background:#FAFAF8;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;margin:0 0 10px}
+.qlab{display:inline-block;font-size:11px;font-weight:800;color:var(--blue);background:#E8F0FE;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.sk{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.sk li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px;line-height:1.6}
+.sk li p{margin:0;color:var(--ink)}
+.sb{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.5;text-align:center;border-radius:5px;padding:1px 0;white-space:nowrap;border:1px solid transparent}
+.sb.s1{color:#B42318;background:#FBEAE7;border-color:#F0C6BE}
+.sb.s2{color:#1F4E99;background:#E8F0FE;border-color:#BBD2F5}
+.sb.s3{color:#5B2AA8;background:#F0E9FD;border-color:#D3C1F4}
+.sb.s4{color:#14683A;background:#E6F4EC;border-color:#B7DEC7}
+.sb.s5{color:#3F3F46;background:#F0EFEA;border-color:#D9D6CF}
+.kwrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0}
+.kwlab{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.02em;margin-right:2px}
+.kw{appearance:none;-webkit-appearance:none;display:inline-block;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.35;
+  color:#3F3F46;background:#F4F3EF;border:1px solid #E2DFD8;border-radius:999px;padding:4px 10px;white-space:nowrap;cursor:default}
+button.kw{cursor:default}
+#bList.blurred .kw.hid:not(.rev){filter:blur(4.5px);opacity:.5;cursor:pointer;user-select:none;-webkit-user-select:none}
+#bList.blurred .kw.hid:not(.rev):hover{opacity:.65}
+#bList.blurred .kw.hid.rev{filter:none;opacity:1;background:#FFF7E6;border-color:var(--amber-bd);color:#7A5200}
+.revbox{margin:10px 0 0;padding:8px 11px;background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:8px;font-size:12.5px;line-height:1.58;color:#5A4A12}
+.revbox b{color:var(--amber-fg);font-weight:800;margin-right:4px}
+details.ans{margin-top:9px;border-top:1px dashed var(--line);padding-top:2px}
+details.ans summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--blue);padding:5px 0;list-style:none;display:flex;align-items:center;gap:6px}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸";font-size:11px;display:inline-block;transition:transform .12s}
+details.ans[open] summary::before{transform:rotate(90deg)}
+.ansbody{margin-top:4px;padding:10px 12px;background:#FAFAF8;border:1px solid var(--line2);border-radius:8px}
+.ansbody .malab{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.ma{font-size:13.5px;line-height:1.7;color:var(--ink)}
+.metas{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.metas span{font-size:11.5px;line-height:1.45;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.metas b{color:var(--ink2);font-weight:700;margin-right:2px}
+.metas small{font-size:10.5px;color:var(--faint)}
+
+.empty{margin:14px 0;padding:18px;border:1.5px dashed #D4D0C6;border-radius:12px;font-size:13px;color:var(--muted);text-align:center;line-height:1.6}
+
+/* ── C: 백지 논술 드릴 ── */
+.csum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.cchip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink2);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.cchip b{font-weight:800;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+.cchip.due{background:#EEF3FB;border-color:#B9CBE8;color:#1A2A44}
+.cchip.due b{color:#1F4E99}
+.cchip.donec{background:#E6F4EC;border-color:#B7DEC7;color:#14532D}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.seg{display:inline-flex;align-items:center;gap:2px;background:#F2F1ED;border:1px solid #E4E2DC;border-radius:8px;padding:2px}
+.seg button{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--muted);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#18181B;color:#fff;font-weight:700}
+.linkbtn{appearance:none;-webkit-appearance:none;background:none;border:0;margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:5px 2px}
+.linkbtn:hover{color:var(--accent)}
+.rask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;padding:9px 12px;background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:8px;font-size:12.5px;color:#5A4A12}
+.rask span{flex:1 1 auto;min-width:0}
+.rask button{appearance:none;-webkit-appearance:none;background:#fff;border:1px solid #D9C58A;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;color:#5A4A12;cursor:pointer;white-space:nowrap}
+.rask button.rask-yes{background:#8A5A00;border-color:#8A5A00;color:#fff}
+
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px 16px}
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:8px}
+.qcount{font-size:12px;font-weight:700;color:var(--muted);font-family:var(--mono);margin-right:4px}
+.qcount b{color:var(--ink);font-weight:800}
+.qstate{font-size:11.5px;font-weight:700;color:var(--muted);background:#FAFAF8;border:1px dashed #D4D0C6;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.qstate.due{color:#1F4E99;background:#EEF3FB;border-color:#B9CBE8;border-style:solid}
+.qstate.done{color:#15803D;background:#E9F6EE;border-color:#A7D8BA;border-style:solid}
+.timerbtn{margin-left:auto;appearance:none;-webkit-appearance:none;border:1.5px solid #D9D6CF;background:#fff;color:var(--ink2);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.timerbtn:hover{border-color:#B6B2A8;color:var(--ink)}
+.timerbtn.on{background:#18181B;border-color:#18181B;color:#fff;font-family:var(--mono)}
+.question{font-size:17px;font-weight:800;line-height:1.62;letter-spacing:-.01em;margin:6px 0 14px;color:var(--ink)}
+.anslab{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 5px}
+.anslab small{font-weight:500;color:var(--faint);font-size:11.5px}
+#ansIn{display:block;width:100%;min-height:104px;resize:vertical;border:1.5px solid #C9D0D9;border-radius:10px;padding:10px 12px;background:#FCFCFB;
+  font-size:14.5px;line-height:1.65;color:var(--ink);outline:none}
+#ansIn::placeholder{color:#A1A1AA}
+#ansIn:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(47,111,208,.12);background:#fff}
+#ansIn[readonly]{background:#F7F6F3;color:var(--ink2)}
+.qacts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid #C9D0D9;background:#fff;color:var(--ink);
+  border-radius:10px;padding:10px 16px;font-size:14px;font-weight:800;line-height:1.3;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(.98)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:#18181B;border-color:#18181B;color:#fff}
+.btn.again{background:#FFF7E2;border-color:#E0B44A;color:#7A5200}
+.btn.good{background:#E9F6EE;border-color:#2F7A58;color:#14532D}
+.btn.sel{box-shadow:0 0 0 2px rgba(24,24,27,.25) inset}
+.timerhint{font-size:12.5px;color:#7A5200;font-weight:600}
+
+#revealBox{margin-top:14px}
+.scorebox{background:#F3F7FF;border:1px solid #C5D7F5;border-radius:10px;padding:10px 12px 11px}
+.scTop{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.scTop b{font-size:15.5px;font-weight:800;color:#1A2A44;letter-spacing:-.01em}
+.scTop span{font-size:12px;color:#4A5A75}
+.scbar{height:7px;border-radius:5px;background:#DCE6F7;overflow:hidden;margin:8px 0 9px}
+.scbar i{display:block;height:100%;background:#2F6FD0;border-radius:5px;transition:width .3s ease}
+.scorebox .kwrow{margin-top:7px}
+.scorebox .kwlab{color:#4A5A75}
+.kw.hit{background:#E9F6EE;border-color:#A7D8BA;color:#14532D;font-weight:700}
+.kw.miss{background:#fff;border-color:#D4D4D8;color:var(--muted)}
+.ansblock{margin-top:12px}
+.ansblock h4{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--muted);margin:0 0 5px}
+.ansblock .ma{background:#FAFAF8;border:1px solid var(--line2);border-radius:9px;padding:10px 12px}
+.revbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nextrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.schedmsg{font-size:12.5px;font-weight:600;color:var(--muted)}
+
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--faint)}
+.foot p{margin:0 0 4px}
+
+/* ── 모바일 ── */
+@media(max-width:680px){
+  .hwrap{padding:0 12px}
+  .hrow1{height:44px;gap:6px}
+  .hrow1 .title{font-size:15.5px}
+  .lg{display:none}
+  .tbtn{padding:6px 5px;font-size:12.5px}
+  .hrow2{gap:8px;height:38px}
+  .tabs{gap:16px}
+  .tab{font-size:13px}
+  main{padding:0 12px 56px}
+  #uxguide{margin:10px 0 0;padding:8px 7px 8px 11px;font-size:12.5px}
+  #uxguide small{font-size:11.5px}
+  .shead{padding:16px 0 6px}
+  .shead h1{font-size:18px}
+  .shead p{font-size:12.5px}
+  .toolbar{padding:10px 10px 9px}
+  .flab{width:26px;font-size:11px}
+  .ctitle{font-size:16px}
+  .sk li{grid-template-columns:56px minmax(0,1fr);gap:6px;font-size:13px;line-height:1.58}
+  .sb{font-size:11px}
+  .card{padding:13px 12px 12px}
+  .qcard{padding:13px 12px 14px}
+  .question{font-size:16px}
+  .linkbtn{margin-left:0}
+  .legt{display:none}
+}
+@media(max-width:420px){
+  .doneck{margin-left:0}
+  .dstat{margin-left:0}
+}
+
+/* ── 인쇄 ── */
+@media print{
+  @page{size:A4;margin:9mm 9mm}
+  html,body{background:#fff}
+  body{font-size:9px}
+  #top,#uxguide,.toolbar,.resline,.shead p,#bEmpty,.empty,#cMode,.doneck,.kwlab,.revbtns,.nextrow,.timerbtn,.btn,.linkbtn,.rask,.csum,.crow,.foot{display:none!important}
+  main{max-width:none;padding:0}
+  #bMode{display:block!important}
+  #bMode[hidden]{display:block!important}
+  #bList{display:block!important}
+  .card{display:block!important;border:0;border-top:1px solid #999;border-radius:0;padding:4px 0 5px;margin:0}
+  .card[hidden]{display:block!important}
+  .card.done{background:#fff}
+  .chead{margin-bottom:2px;gap:3px 4px}
+  .taxchip,.imp,.useb,.revb,.rankno{font-size:7.6px;padding:0 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ctitle{font-size:10.4px;margin:0 0 1px}
+  .why{font-size:8.2px;margin:0 0 2px}
+  .qbox{display:none!important}
+  .sk{gap:0}
+  .sk li{grid-template-columns:40px minmax(0,1fr);gap:4px;font-size:8.4px;line-height:1.4}
+  .sb{font-size:7.8px;padding:0 2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kwrow{margin-top:3px;gap:3px}
+  .kw{font-size:7.6px;padding:0 5px;filter:none!important;opacity:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #bList.blurred .kw.hid{filter:none!important;opacity:1!important}
+  .revbox{margin-top:3px;padding:2px 5px;font-size:7.8px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.ans{display:none!important}
+  #bList:not([data-empty])::before{content:"✍️ 쓸세 핵심 빈출 30논점 — 2차 답안 현출 보드";display:block;font-size:12px;font-weight:800;margin:0 0 4px}
+}
+</style>
+</head>
+<body data-mode="b">
+
+<header id="top">
+  <div class="hwrap">
+    <div class="hrow1">
+      <div class="title">✍️ 쓸세 답안 현출 · 백지 드릴</div>
+      <div class="acts">
+        <button type="button" class="tbtn" id="blurBtn" aria-pressed="false" title="가려진 핵심 키워드를 흐리게 가려요. 흐린 단어를 누르면 하나씩 보여요.">🙈 <span class="lg">키워드 </span>가리기</button>
+        <button type="button" class="tbtn" id="printBtn" title="30논점 답안 현출 보드를 인쇄하거나 PDF로 저장해요">🖨 <span class="lg">한 장 </span>인쇄</button>
+        <button type="button" class="tbtn" id="guideBtn" aria-pressed="true" title="사용법 안내 띠를 켜거나 꺼요">? 사용법</button>
+      </div>
+    </div>
+    <div class="hrow2">
+      <div class="tabs" role="tablist" aria-label="연습 방식">
+        <button type="button" class="tab on" id="tabB" role="tab" aria-selected="true" data-mode="b">📋 2차 답안 현출</button>
+        <button type="button" class="tab" id="tabC" role="tab" aria-selected="false" data-mode="c">✍️ 백지 논술 드릴</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="uxguide" role="note" aria-label="3초 사용법">
+    <div><b id="guideMain"></b><small id="guideSub"></small></div>
+    <button type="button" id="uxgx" aria-label="사용법 안내 닫기" title="안내를 닫아요 (위 ? 사용법 버튼으로 다시 열 수 있어요)">×</button>
+  </div>
+
+  <!-- ══════ B: 2차 답안 현출 보드 ══════ -->
+  <section id="bMode" aria-label="2차 답안 현출 보드">
+    <div class="shead">
+      <h1>📋 2차 답안 현출 보드</h1>
+      <p>『쓸 수 있는 세법학』에서 뽑은 핵심 빈출 30논점을 <b>① 쟁점 → ② 조문 → ③ 판례 → ④ 포섭 → ⑤ 결어</b> 한 줄 뼈대로 외워요.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="searchbox">
+        <span class="ic" aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="논점·키워드·조문 검색 — 예: 배당가산, 가업상속, 제45조의2" aria-label="논점 검색" autocomplete="off">
+      </div>
+      <div class="fgroup">
+        <span class="flab">세목</span>
+        <div class="frow" id="taxChips" role="group" aria-label="세목 필터"></div>
+      </div>
+      <div class="fgroup">
+        <span class="flab">활용</span>
+        <div class="frow" id="useChips" role="group" aria-label="활용·개정 필터"></div>
+      </div>
+      <p class="legend" id="legendText"></p>
+    </div>
+
+    <div class="resline">
+      <span id="res" aria-live="polite"></span>
+      <span class="dstat">✅ 암기 완료 <b id="doneN">0</b> / 30 <span class="pbar" aria-hidden="true"><i id="pfill"></i></span></span>
+    </div>
+
+    <div id="bList"></div>
+    <p class="empty" id="bEmpty" hidden>조건에 맞는 논점이 없어요 — 다른 검색어를 넣거나 <b>전체</b>를 눌러 보세요.</p>
+  </section>
+
+  <!-- ══════ C: 백지 논술 드릴 ══════ -->
+  <section id="cMode" aria-label="백지 논술 드릴" hidden>
+    <div class="shead">
+      <h1>✍️ 백지 논술 드릴</h1>
+      <p>문제만 보고 5분 동안 쟁점·조문·판례·결어를 떠올려 써 본 뒤, 정답·키워드와 대조해요. 기억나요를 누르면 간격을 늘려 가며 다시 보여 드려요.</p>
+    </div>
+
+    <div class="csum" aria-live="polite">
+      <span class="cchip due" id="dueChip"></span>
+      <span class="cchip" id="newChip"></span>
+      <span class="cchip donec" id="doneChip"></span>
+    </div>
+    <div class="crow">
+      <div class="seg" id="orderSeg" role="group" aria-label="문제 순서">
+        <button type="button" data-order="due" class="on" aria-pressed="true">복습 큐 우선</button>
+        <button type="button" data-order="score" aria-pressed="false">출제 확률순</button>
+        <button type="button" data-order="random" aria-pressed="false">랜덤</button>
+      </div>
+      <button type="button" class="linkbtn" id="resetDrill">내 복습 기록 지우기</button>
+    </div>
+    <div class="rask" id="resetAsk" hidden>
+      <span>복습 기록을 모두 지울까요? 되돌릴 수 없어요.</span>
+      <button type="button" id="resetYes" class="rask-yes">예, 지우기</button>
+      <button type="button" id="resetNo">취소</button>
+    </div>
+
+    <div id="drill"></div>
+  </section>
+
+  <footer class="foot">
+    <p>※ 『쓸 수 있는 세법학』 1·2권에서 뽑은 핵심 빈출 30논점입니다. 문제와 ④ 포섭은 연습용으로 새로 만든 사례이며, 판례 사건번호는 논문 자료에서 확인된 5개 논점만 적었고 나머지는 쓸세에 번호가 없어 '미확인'으로 두었어요.</p>
+    <p>※ ⚠ 2027 개정 확인 7논점은 2027년 시험 기준으로 법이 바뀌었거나 시행일 확인이 필요한 논점이에요. 시험 공고를 꼭 확인해 주세요.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var ITEMS = [{"id":"소득-01","tax":"소득","title":"사업소득의 사업성 — 영리성·독립성·계속·반복성","importance":"S","question":"甲이 3년 동안 여러 사람에게 돈을 빌려주고 이자를 받았다. 이 소득이 이자소득인지 사업소득인지 판단기준을 들어 논하시오.","issue":"명칭이나 등록이 아니라 활동의 실질로 사업성을 판단하는가","outline":[{"step":"① 쟁점","line":"甲의 활동이 사업소득의 사업성을 갖추었는지가 문제된다."},{"step":"② 조문","line":"사업소득은 영리를 목적으로 자기의 계산과 책임 하에 계속적·반복적으로 하는 활동으로 얻는 소득이다(소득세법 제19조 제1항 제21호)."},{"step":"③ 판례","line":"판례는 거래의 형식·명칭·외관에 구애되지 않고 규모·횟수·태양·상대방에 비추어 영리성·독립성·계속반복성을 사회통념으로 판단하며, 전후 사정도 참작한다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"3년간 여러 상대방에게 되풀이 = 계속·반복성, 자기 자금과 위험 부담 = 독립성, 이자 수취 = 영리성에 대응한다."},{"step":"⑤ 결어","line":"세 요건을 갖추면 사업소득, 일시적·우발적이면 다른 소득으로 본다."}],"keywords":["영리성","독립성(자기 계산과 책임)","계속·반복성","형식·명칭·외관 불문","사회통념","전후 사정 참작"],"keywords_hidden":["영리성","독립성","계속·반복성","사회통념"],"model_answer":"사업소득이란 영리를 목적으로 자기의 계산과 책임 하에 계속적·반복적으로 하는 활동에서 얻는 소득이다. 사업성은 거래의 형식·명칭·외관이 아니라 실질에 따라 판단한다. 거래의 규모·횟수·태양·상대방 등에 비추어 영리성, 독립성, 계속·반복성이 있는지를 사회통념에 따라 보되, 그 활동의 전후 사정까지 참작한다. 甲이 여러 사람에게 되풀이하여 자금을 대여하고 위험을 스스로 부담하였다면 사업소득에 해당한다. 반대로 대여가 일시적이면 이자소득에 해당한다.","source_ref":{"book":"1","page":114,"book_page":114,"node_id":"1/114/0","more_nodes":["1/110/1"],"semap":"소득세법/논점20/행4","보라칸":[]},"law_refs":["소득세법 19"],"cases":[],"style":"문장뼈대","use":"C","rank":1,"score_2nd":0.696,"rev_check":null},{"id":"상증-01","tax":"상증","title":"명의신탁재산의 증여의제","importance":"S","question":"甲이 자기 비상장주식을 친구 乙 이름으로 명의개서하였다. 과세관청이 증여세를 부과할 수 있는지, 납세의무자는 누구인지 논하시오.","issue":"실질은 신탁인데도 조세회피 목적이 있으면 증여로 의제하는가","outline":[{"step":"① 쟁점","line":"명의신탁 주식에 증여의제를 적용할 요건과 납세의무자가 문제된다."},{"step":"② 조문","line":"권리의 이전·행사에 등기등이 필요한 재산(토지·건물 제외)의 실제소유자와 명의자가 다르면 국세기본법 제14조에도 불구하고 실제소유자가 명의자에게 증여한 것으로 본다(상증세법 제45조의2 제1항). 타인 명의 등기등은 조세 회피 목적이 추정된다(제3항)."},{"step":"③ 판례","line":"판례 취지: 당사자의 합의나 의사소통으로 명의를 옮긴 경우에 적용하고, 명의자 의사와 무관한 일방적 도용이면 적용하지 않으며 도용의 증명책임은 명의자에게 있다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"명의개서가 필요한 주식 + 소유자 甲과 명의자 乙의 불일치 + 합의 = 의제 요건, 회피 목적 없음은 납세자가 추정을 깨야 한다."},{"step":"⑤ 결어","line":"추정을 깨지 못하면 증여세를 과세하고, 납세의무자는 실제소유자 甲이다."}],"keywords":["등기등이 필요한 재산","토지·건물 제외","실제소유자와 명의자의 불일치","합의 또는 의사소통","조세 회피 목적 추정","실제소유자 납세의무"],"keywords_hidden":["토지·건물 제외","합의","조세 회피 목적","실제소유자"],"model_answer":"권리의 이전이나 행사에 등기등이 필요한 재산의 실제소유자와 명의자가 다르면 실질과세원칙에도 불구하고 실제소유자가 명의자에게 증여한 것으로 본다. 명의신탁을 이용한 조세회피를 막기 위한 규정이며 토지와 건물은 제외한다. 타인 명의로 등기등을 하면 조세 회피 목적이 있는 것으로 추정한다. 다만 명의자의 의사와 관계없이 명의가 도용되었다면 적용할 수 없다. 사안의 주식은 합의로 乙에게 명의개서되었으므로, 甲이 회피 목적이 없었음을 밝히지 못하면 甲이 증여세 납세의무를 진다.","source_ref":{"book":"1","page":180,"book_page":180,"node_id":"1/180/0","more_nodes":[],"semap":"상속세 및 증여세법/논점66/행4","보라칸":["판정2_5.json:1/0180#0","판정2_5.json:1/0180#1","판정_4.json:1/0180#0","판정_4.json:1/0180#1"]},"law_refs":["상속세및증여세법 45의2","상속세및증여세법 4의2"],"cases":[],"style":"문장뼈대","use":"C","rank":2,"score_2nd":0.65,"rev_check":null},{"id":"국기-01","tax":"국기","title":"신의성실의 원칙 — 과세관청과 납세자","importance":"S","question":"세무서가 비과세라고 공적으로 회신하여 甲이 신고하지 않았는데, 뒤에 과세처분을 하였다. 처분이 신의성실의 원칙에 어긋나는지 논하시오.","issue":"공적 견해표명을 믿은 신뢰를 합법성의 원칙보다 앞세울 수 있는가","outline":[{"step":"① 쟁점","line":"공적 견해에 반하는 처분에 신의칙을 적용할 수 있는지가 문제된다."},{"step":"② 조문","line":"납세자가 의무를 이행할 때와 세무공무원이 직무를 수행할 때에는 신의에 따라 성실하게 하여야 한다(국세기본법 제15조)."},{"step":"③ 판례","line":"판례 요건: ① 공적 견해표명 ② 귀책사유 없는 신뢰 ③ 신뢰에 따른 행위 ④ 견해에 반하는 처분과 불이익. 사정이 사후에 바뀌면 그 견해는 신뢰 대상이 아니다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"정식 회신 = 공적 견해표명, 허위 자료가 없음 = 귀책 없음, 무신고 = 신뢰에 따른 행위, 과세처분 = 불이익에 대응한다."},{"step":"⑤ 결어","line":"네 요건을 갖추면 처분은 위법하여 취소된다. 일반적 상담이나 통정에 의한 견해표명이면 보호되지 않는다."}],"keywords":["공적 견해표명","귀책사유 없는 신뢰","신뢰에 따른 행위","반하는 처분과 불이익","합법성의 원칙과 비교","사정변경","심한 배신행위(납세자)"],"keywords_hidden":["공적 견해표명","귀책사유","합법성의 원칙","심한 배신행위"],"model_answer":"신의성실의 원칙은 납세자와 세무공무원 모두에게 적용된다. 과세관청에 적용하려면 공적 견해표명, 납세자의 귀책사유 없는 신뢰, 그 신뢰에 따른 행위, 견해에 반하는 처분과 납세자의 불이익이 있어야 한다. 이 원칙은 합법성의 원칙을 희생하므로 신뢰를 보호할 가치가 더 클 때에만 제한적으로 적용한다. 사안의 회신이 공적 견해이고 甲에게 귀책사유가 없다면 처분은 위법하다. 납세자에게 적용할 때에는 객관적 모순과 심한 배신행위, 과세관청의 보호가치 있는 신뢰가 필요하다.","source_ref":{"book":"1","page":20,"book_page":20,"node_id":"1/20/0","more_nodes":[],"semap":"국세기본법/논점8/행3","보라칸":["판정2_1.json:1/0020#0","판정2_1.json:1/0020#1"]},"law_refs":["국세기본법 15"],"cases":[],"style":"문장뼈대","use":"C","rank":3,"score_2nd":0.646,"rev_check":null},{"id":"상증-02","tax":"상증","title":"상속세 납부의무와 연대납세의무","importance":"S","question":"공동상속인 중 乙이 상속세를 내지 않자 세무서가 丙에게 乙의 몫까지 고지하였다. 丙이 책임지는 범위를 논하시오.","issue":"각자의 납부의무와 연대납부의무의 한도는 어디까지인가","outline":[{"step":"① 쟁점","line":"다른 상속인의 상속세에 대한 연대납부의무와 그 한도가 문제된다."},{"step":"② 조문","line":"상속인·수유자는 각자가 받았거나 받을 재산 비율로 계산한 상속세를 납부하고(상증세법 제3조의2 제1항), 받았거나 받을 재산을 한도로 연대하여 납부한다(같은 조 제3항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문의 한도로 결론을 낸다."},{"step":"④ 포섭","line":"丙이 받은 자산(가산되는 사전증여재산 포함) − 부채 − 자기 상속세 − 그 증여재산의 증여세 = 연대납부 한도에 대응한다."},{"step":"⑤ 결어","line":"丙은 순수하게 받은 재산의 한도에서만 乙의 상속세를 연대하여 낸다."}],"keywords":["각자 받은 재산 비율","받았거나 받을 재산 한도","연대납부","유산과세형","사전증여재산 포함","영리법인 수유자 특칙"],"keywords_hidden":["비율","한도","연대","유산과세형"],"model_answer":"우리 상속세는 피상속인의 유산 전체를 기준으로 세액을 계산한다. 상속인과 수유자는 각자가 받았거나 받을 재산의 비율에 따라 계산한 금액을 납부할 의무가 있다. 나아가 각자가 받았거나 받을 재산을 한도로 연대하여 납부할 의무를 진다. 이 한도는 받은 자산에서 부채와 자신이 부담한 상속세, 가산된 사전증여재산의 증여세를 뺀 순재산으로 계산한다. 따라서 丙에 대한 고지는 이 한도 안에서만 적법하다. 다만 영리법인인 수유자는 제외되고, 그 주주인 상속인 등에게 지분상당액의 납부의무가 있다.","source_ref":{"book":"1","page":153,"book_page":153,"node_id":"1/153/3","more_nodes":["1/153/0"],"semap":"상속세 및 증여세법/논점2/행1","보라칸":[]},"law_refs":["상속세및증여세법 3의2"],"cases":[],"style":"문장뼈대","use":"B","rank":4,"score_2nd":0.62,"rev_check":"상증세법 제3조의2 제2항은 2025. 12. 23. 개정분(특별연고자·수유자가 영리법인이고 주주에 상속인의 배우자가 있는 경우 포함)이 현행 — 쓸세 153쪽에 반영되어 있음"},{"id":"상증-03","tax":"상증","title":"저가양수·고가양도에 따른 이익의 증여","importance":"S","question":"甲이 특수관계 없는 乙에게서 시가 20억원 토지를 10억원에 샀다. 증여세 과세 여부와 증여재산가액을 논하시오.","issue":"특수관계 유무에 따라 요건과 기준금액이 어떻게 달라지는가","outline":[{"step":"① 쟁점","line":"비특수관계인 사이의 저가양수가 증여세 대상인지가 문제된다."},{"step":"② 조문","line":"특수관계인 간에는 차액이 시가의 30%와 3억원 중 적은 금액 이상이면 과세하고(상증세법 제35조 제1항, 시행령 제26조 제2항), 비특수관계인 간에는 거래의 관행상 정당한 사유가 없고 차액이 시가의 30% 이상이어야 한다(제35조 제2항, 시행령 제26조 제3항)."},{"step":"③ 판례","line":"판례 취지: 비특수관계인은 이해가 대립하는 것이 보통이므로 정당한 사유가 없다는 점은 과세관청이 증명한다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"차액 10억원 ≥ 시가 30%인 6억원 = 금액 요건, 정당한 사유 부존재 = 과세관청 증명사항에 대응한다."},{"step":"⑤ 결어","line":"정당한 사유가 없으면 차액 10억원에서 3억원을 뺀 7억원이 증여재산가액이다."}],"keywords":["특수관계인 여부","시가와 대가의 차액","시가의 30%","3억원","거래 관행상 정당한 사유","과세관청 증명책임"],"keywords_hidden":["30%","3억원","정당한 사유","과세관청"],"model_answer":"재산을 시가보다 낮게 양수하거나 높게 양도하여 얻은 이익은 증여재산가액이 된다. 특수관계인 간 거래는 차액이 시가의 30%와 3억원 중 적은 금액 이상이면 과세하고 그 기준금액을 뺀다. 특수관계인이 아니면 거래의 관행상 정당한 사유가 없어야 하고 차액이 시가의 30% 이상이어야 하며 3억원을 뺀다. 정당한 사유가 없다는 점은 과세관청이 증명한다. 사안은 차액 10억원이 6억원을 넘으므로, 정당한 사유가 없다면 7억원이 증여재산가액이 된다.","source_ref":{"book":"1","page":174,"book_page":174,"node_id":"1/174/0","more_nodes":[],"semap":"상속세 및 증여세법/논점48/행1","보라칸":["판정2_5.json:1/0174#0","판정2_5.json:1/0174#1","판정_4.json:1/0174#0"]},"law_refs":["상속세및증여세법 35","상속세및증여세법시행령 26"],"cases":[],"style":"문장뼈대","use":"B","rank":5,"score_2nd":0.59,"rev_check":"제35조 제3항의 2026. 12. 22. 개정은 2028. 1. 1. 시행(법률 제22150호 부칙 제1조 제2호) — 2027년 시험에는 종전 규정"},{"id":"소득-02","tax":"소득","title":"기타소득 — 사례금과 인적용역 대가, 위약금","importance":"S","question":"甲이 분쟁 해결을 도와준 뒤 乙에게서 거액을 받았다. 이 금액이 사례금인지 인적용역 대가인지 구분하시오.","issue":"역무 대가의 성격을 벗어난 금품을 사례금으로 볼 것인가","outline":[{"step":"① 쟁점","line":"지급받은 금품이 사례금인지 일시적 인적용역의 대가인지가 문제된다."},{"step":"② 조문","line":"사례금은 소득세법 제21조 제1항 제17호, 인적용역의 일시적 제공 대가는 같은 항 제19호, 계약의 위약·해약으로 받는 위약금·배상금은 제10호의 기타소득이다."},{"step":"③ 판례","line":"판례: 사례금은 사무처리나 역무 제공에 관한 사례의 뜻으로 지급되는 금품이며, 수수의 동기·목적, 상대방과의 관계, 금액 등을 종합하여 판단한다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"전문 지식 활용의 대가로 볼 수 없을 만큼 큰 금액 + 감사의 동기 = 사례금에 대응한다."},{"step":"⑤ 결어","line":"용역 대가의 성격을 벗어났다면 사례금이고, 인적용역에 인정되는 필요경비 특칙은 적용되지 않는다."}],"keywords":["사례의 뜻","동기·목적","상대방과의 관계","금액","종합 판단","인적용역 대가의 성격을 벗어남","필요경비 특칙"],"keywords_hidden":["사례의 뜻","동기·목적","금액","필요경비 특칙"],"model_answer":"사례금이란 사무처리나 역무의 제공 등과 관련하여 사례의 뜻으로 지급되는 금품을 말한다. 사례금인지 여부는 금품을 주고받은 동기와 목적, 상대방과의 관계, 금액 등을 종합하여 판단한다. 용역 제공과 관련하여 얻은 소득이라도 용역 대가의 성격을 벗어났다면 인적용역의 대가로 보지 않는다. 사안의 금액이 甲의 전문 지식이나 역무에 비추어 지나치게 크고 감사의 뜻으로 지급되었다면 사례금에 해당한다. 이 경우 인적용역에 적용되는 필요경비 특칙은 적용할 수 없다.","source_ref":{"book":"1","page":120,"book_page":120,"node_id":"1/120/4","more_nodes":["1/120/3"],"semap":null,"보라칸":["판정2_3.json:1/0120#0","판정2_3.json:1/0120#1","판정_2.json:1/0120#0","판정_2.json:1/0120#1"]},"law_refs":["소득세법 21","소득세법시행령 41"],"cases":[],"style":"문장뼈대","use":"C","rank":6,"score_2nd":0.583,"rev_check":null},{"id":"소득-03","tax":"소득","title":"배당소득 이중과세 조정 — 배당가산과 배당세액공제","importance":"S","question":"거주자 甲이 2027년에 내국법인에서 받은 배당에 배당가산을 적용하기 위한 요건과 조정 방법을 설명하시오.","issue":"어떤 배당에 얼마를 가산하여 이중과세를 조정하는가","outline":[{"step":"① 쟁점","line":"배당가산의 요건과 조정 구조가 문제된다."},{"step":"② 조문","line":"배당소득금액은 총수입금액으로 하되, 일정한 배당은 그 배당소득의 100분의 11을 더한다(소득세법 제17조 제3항). 더한 금액은 산출세액에서 공제한다(제56조 제1항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"내국법인에서 받음 + 법인세가 과세된 소득이 재원 + 종합과세되어 기본세율 적용 = 세 요건에 하나씩 대응한다."},{"step":"⑤ 결어","line":"세 요건을 갖춘 배당에만 11%를 가산하고, 같은 금액을 배당세액공제로 뺀다."}],"keywords":["내국법인 배당","법인세가 과세된 재원","종합과세·기본세율 적용분","100분의 11 가산","배당세액공제","비교산출세액 한도"],"keywords_hidden":["내국법인","법인세가 과세된 재원","기본세율","11%"],"model_answer":"배당은 법인세가 과세된 소득을 재원으로 하므로 주주에게 다시 소득세를 매기면 이중과세가 된다. 이를 조정하려고 배당소득금액에 귀속법인세를 가산한 뒤 산출세액에서 공제한다. 가산하려면 내국법인에서 받은 배당이고, 법인세가 과세된 소득이 재원이며, 종합과세되어 기본세율이 적용되는 배당이어야 한다. 2027년 이후 지급받는 배당에는 배당소득의 11%를 가산한다. 외국법인의 배당이나 법인세가 과세되지 않은 재원의 배당은 제외된다. 공제액은 산출세액에서 비교산출세액을 뺀 금액을 한도로 한다.","source_ref":{"book":"1","page":104,"book_page":104,"node_id":"1/104/7","more_nodes":["1/104/8","1/104/9","1/44/4"],"semap":"소득세법/논점9/행4","보라칸":["판정2_3.json:1/0104#0","판정2_3.json:1/0104#1","판정2_3.json:1/0104#2","판정_2.json:1/0104#0","판정_2.json:1/0104#1","판정_2.json:1/0104#2"]},"law_refs":["소득세법 17","소득세법 56"],"cases":[],"style":"문장뼈대","use":"A","rank":7,"score_2nd":0.501,"rev_check":"쓸세 44·104쪽의 가산율 10%는 구법 — 2027. 1. 1.부터 11%(소득세법 제17조 제3항, 법률 제21221호 부칙 제1조 제2호·제14조: 2026. 12. 31. 이전 지급분은 종전 규정)"},{"id":"상증-04","tax":"상증","title":"가업상속공제 — 요건·한도·사후관리","importance":"S","question":"25년간 제조업을 경영한 甲이 사망하여 아들 乙이 회사를 상속하였다. 가업상속공제의 요건과 한도, 추징 사유를 논하시오.","issue":"피상속인·상속인 요건과 5년 사후관리를 모두 지켰는가","outline":[{"step":"① 쟁점","line":"가업상속공제의 요건·한도와 사후관리가 문제된다."},{"step":"② 조문","line":"2027. 6. 30.까지 상속이 개시되면 피상속인이 10년 이상 계속 경영한 중소·중견기업에 대하여 10년·20년·30년 이상에 따라 300억·400억·600억원을 한도로 공제한다(상증세법 제18조의2 제1항). 사후관리는 5년이다(제5항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"25년 경영 = 한도 400억원, 최대주주로 40% 이상 지분을 보유 = 피상속인 요건, 18세 이상·2년 이상 종사·임원과 대표 취임 = 상속인 요건에 대응한다."},{"step":"⑤ 결어","line":"요건을 갖추면 400억원까지 공제하되, 5년 안에 자산 40% 이상 처분·가업 미종사·지분 감소·고용과 급여 유지 미달이면 추징한다."}],"keywords":["10년 이상 계속 경영","중소·중견기업","300억·400억·600억원","상속인 2년 이상 종사","5년 사후관리","자산 40% 이상 처분","정규직 수·총급여 90%"],"keywords_hidden":["10년","400억원","5년","40%","90%"],"model_answer":"가업상속공제는 가업 승계 때 상속세 부담을 덜어 기술과 경영 노하우의 이전을 돕는 제도이다. 피상속인이 10년 이상 계속 경영한 중소기업 또는 일정한 중견기업이어야 하고, 피상속인의 지분과 대표이사 재직 요건, 상속인의 나이·종사·취임 요건을 모두 갖추어야 한다. 甲은 25년간 경영하였으므로 한도는 400억원이다. 상속개시일부터 5년 안에 정당한 사유 없이 가업용 자산을 40% 이상 처분하거나 가업에 종사하지 않게 되는 등의 사유가 생기면 상속세와 이자상당액을 추징한다.","source_ref":{"book":"1","page":160,"book_page":160,"node_id":"1/160/4","more_nodes":[],"semap":"상속세 및 증여세법/논점10/행8","보라칸":["판정2_4.json:1/0160#0","판정2_4.json:1/0160#1","판정2_4.json:1/0160#2","판정2_4.json:1/0160#3","판정2_4.json:1/0160#4","판정2_4.json:1/0160#5"]},"law_refs":["상속세및증여세법 18의2","상속세및증여세법시행령 15"],"cases":[],"style":"문장뼈대","use":"A","rank":8,"score_2nd":0.493,"rev_check":"2027. 7. 1. 이후 상속분부터 크게 바뀜(법률 제22150호 부칙 제1조 제1호·제2조): 20년 이상 경영, 한도 = 경영 연수 × 20억원(50년 이상 1,000억원), 사후관리 10년(20년 이상 30년 미만 경영은 가산). 2차 시험의 기준 시행일을 공고로 확인할 것"},{"id":"부가-01","tax":"부가","title":"주택 임대용역의 면세와 겸용주택","importance":"S","question":"甲이 1층 상가, 2층 주택인 건물을 통째로 임대하였다. 부가가치세가 면제되는 범위를 논하시오.","issue":"공부가 아니라 실제 사용 용도로 주택 임대인지를 판단하는가","outline":[{"step":"① 쟁점","line":"임대용역 중 면세되는 주택 임대의 범위가 문제된다."},{"step":"② 조문","line":"주택과 이에 부수되는 토지의 임대용역은 부가가치세를 면제한다(부가가치세법 제26조 제1항 제12호). 주택은 상시주거용으로 사용하는 건물이며 사업을 위한 주거용은 제외한다(시행령 제41조 제1항 제1호)."},{"step":"③ 판례","line":"판례 취지: 면세되는 주택 임대인지는 최종 임차인이 실제로 사용한 용도를 기준으로 판단한다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"주택 면적과 상가 면적을 비교: 주택이 크면 전부 주택, 같거나 작으면 주택 부분만 주택에 대응한다."},{"step":"⑤ 결어","line":"주택 면적이 상가 면적보다 크지 않으면 2층 부분만 면세되고 상가 임대는 과세된다."}],"keywords":["상시주거용","사업을 위한 주거용 제외","실제 사용 용도","주택 면적과 사업용 면적 비교","부수토지","세부담의 역진성 완화"],"keywords_hidden":["상시주거용","실제 사용 용도","면적 비교"],"model_answer":"주택과 그 부수토지의 임대용역은 주거생활의 안정을 위하여 면세한다. 주택이란 상시주거용으로 사용하는 건물을 말하고, 사업을 위한 주거용은 제외한다. 주택 임대인지는 공부상 용도가 아니라 임차인이 실제로 사용한 용도에 따라 판단한다. 주택과 사업용 건물이 함께 있으면 주택 면적이 더 큰 때에는 전부를 주택으로 보고, 그렇지 않으면 주택 부분만 주택으로 본다. 따라서 甲의 건물은 두 면적을 비교하여 면세 범위를 정한다.","source_ref":{"book":"2","page":14,"book_page":202,"node_id":"2/14/2","more_nodes":["2/14/6"],"semap":"부가가치세법/논점18/행3","보라칸":["판정_4.json:2/0014#0","판정_4.json:2/0014#1","판정_4.json:2/0014#2"]},"law_refs":["부가가치세법 26","부가가치세법시행령 41"],"cases":[],"style":"문장뼈대","use":"C","rank":9,"score_2nd":0.489,"rev_check":null},{"id":"부가-02","tax":"부가","title":"재화의 공급으로 보지 않는 사업양도","importance":"S","question":"음식점을 운영하던 甲이 종업원과 시설을 모두 乙에게 넘기면서 미수금만 제외하였다. 부가가치세가 과세되는지 논하시오.","issue":"모든 권리·의무를 포괄 승계하여 경영주체만 바뀌었는가","outline":[{"step":"① 쟁점","line":"일부 채권을 뺀 사업 이전이 사업양도에 해당하는지가 문제된다."},{"step":"② 조문","line":"사업장별로 그 사업에 관한 모든 권리와 의무를 포괄적으로 승계시키는 사업양도는 재화의 공급으로 보지 않는다(부가가치세법 제10조 제9항 제2호, 시행령 제23조). 미수금·미지급금 등은 빼도 포괄승계로 본다."},{"step":"③ 판례","line":"판례: 물적·인적 시설과 권리의무를 포괄 양도하여 사업의 동일성을 유지하면서 경영주체만 바꾸는 것이며, 그 사업은 유기적 결합체이어야 한다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"종업원·시설 전부 이전 = 인적·물적 시설의 포괄승계, 미수금 제외 = 허용되는 예외에 대응한다."},{"step":"⑤ 결어","line":"사업양도에 해당하여 과세하지 않는다. 다만 양수인이 대리납부하면 재화의 공급으로 본다."}],"keywords":["사업장별","모든 권리·의무의 포괄 승계","사업의 동일성","경영주체만 교체","유기적 결합체","미수금·미지급금 제외 가능","양수인 대리납부"],"keywords_hidden":["포괄 승계","동일성","경영주체","대리납부"],"model_answer":"사업장별로 사업에 관한 모든 권리와 의무를 포괄적으로 승계시키는 사업양도는 재화의 공급으로 보지 않는다. 양수인이 환급받을 세액을 먼저 부담하는 불필요한 자금 압박을 막기 위해서이다. 판례에 따르면 물적·인적 시설과 권리의무를 포괄적으로 양도하여 사업의 동일성을 유지하면서 경영주체만 교체되어야 한다. 미수금과 미지급금을 제외하여도 포괄승계로 본다. 사안은 종업원과 시설이 모두 이전되었으므로 사업양도에 해당한다. 다만 양수인이 부가가치세를 대리납부한 때에는 재화의 공급으로 본다.","source_ref":{"book":"2","page":9,"book_page":197,"node_id":"2/9/4","more_nodes":[],"semap":"부가가치세법/논점10/행3","보라칸":["판정2_5.json:2/0009#0","판정2_5.json:2/0009#1","판정_4.json:2/0009#0"]},"law_refs":["부가가치세법 10","부가가치세법시행령 23","부가가치세법 52"],"cases":[],"style":"문장뼈대","use":"C","rank":10,"score_2nd":0.471,"rev_check":null},{"id":"개소-01","tax":"개소","title":"조건부면세와 용도변경 시 징수","importance":"S","question":"렌터카 회사가 조건부면세로 산 승용차를 한 법인에 1년 동안 빌려주었다. 개별소비세 문제를 논하시오.","issue":"정해진 용도를 벗어난 때 누구에게 얼마를 징수하는가","outline":[{"step":"① 쟁점","line":"장기대여가 조건부면세의 배제 사유인지와 징수 방법이 문제된다."},{"step":"② 조문","line":"자동차대여사업용 승용차는 면세하되, 구입일부터 3년 이내에 동일인·동일 법인에 대여한 기간의 합이 6개월을 넘으면 제외한다(개별소비세법 제18조 제1항 제3호 라목). 이때 반입자가 면제받은 세액 전액을 신고·납부한다(같은 조 제4항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"렌터카 회사 = 반입자, 한 법인에 1년 대여 = 6개월 초과에 대응한다."},{"step":"⑤ 결어","line":"렌터카 회사는 6개월을 넘은 날이 속하는 분기의 다음 달 25일까지 면제세액 전액을 납부하여야 한다."}],"keywords":["특수 용도 사용 조건","반입사실 증명","반출자 징수","반입자 신고·납부","3년 이내 6개월 초과 대여","면제세액 전액","분기의 다음 달 25일"],"keywords_hidden":["반입자","6개월","전액","25일"],"model_answer":"조건부면세는 과세물품을 국가 시책과 관련된 특수한 용도에 사용할 것을 조건으로 개별소비세를 면제하는 제도이다. 반입사실을 증명하지 못하면 반출자에게서, 반입 뒤 용도를 변경하는 등의 사유가 생기면 반입자에게서 세액을 걷는다. 자동차대여사업용 승용차는 구입일부터 3년 이내에 동일인이나 동일 법인에 대여한 기간의 합이 6개월을 넘으면 면세 대상에서 제외된다. 사안은 한 법인에 1년간 대여하였으므로, 렌터카 회사는 6개월을 넘은 날이 속하는 분기의 다음 달 25일까지 면제세액 전액을 납부하여야 한다.","source_ref":{"book":"2","page":48,"book_page":236,"node_id":"2/48/0","more_nodes":["2/48/2","2/48/4"],"semap":"개별소비세법/논점19/행3","보라칸":["판정2_6.json:2/0048#0","판정2_6.json:2/0048#1","판정2_6.json:2/0048#2","판정2_6.json:2/0048#3","판정_5.json:2/0048#0","판정_5.json:2/0048#1"]},"law_refs":["개별소비세법 18"],"cases":[],"style":"문장뼈대","use":"C","rank":11,"score_2nd":0.465,"rev_check":null},{"id":"개소-02","tax":"개소","title":"미납세반출의 취지·대상·사후관리","importance":"S","question":"제조업자 甲이 국내 박람회에 출품하려고 과세물품을 제조장에서 반출하였다. 과세 여부와 사후관리를 논하시오.","issue":"소비를 위한 반출이 아닐 때 과세를 유보하는 요건은 무엇인가","outline":[{"step":"① 쟁점","line":"박람회 출품용 반출에 개별소비세를 매기는지가 문제된다."},{"step":"② 조문","line":"국내 박람회등에 출품하기 위하여 제조장에서 반출하는 물품은 개별소비세를 징수하지 않는다(개별소비세법 제14조 제1항 제2호). 반입 또는 용도 제공을 증명하지 못하면 반출자 등에게서 징수한다(같은 조 제2항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"국내 박람회 출품 = 법정 대상, 승인신청·반입신고·반입증명 = 사후관리 요건에 대응한다."},{"step":"⑤ 결어","line":"절차를 지키면 과세가 유보되고, 증명하지 못하면 甲에게서 징수한다."}],"keywords":["과세 유보","소비 목적이 아닌 반출","국내 박람회 출품","승인 신청","반입 증명","반입 장소를 제조장으로 의제","멸실 승인"],"keywords_hidden":["유보","반입 증명","반출자"],"model_answer":"미납세반출은 과세물품이 반출될 때 개별소비세의 과세를 일시적으로 유보하였다가 과세 사유가 생길 때 과세하는 제도이다. 수출물품의 자금부담을 덜고 소비를 목적으로 하지 않는 반출에 과세하지 않으려는 취지이다. 국내 박람회 출품을 위한 제조장 반출은 법이 정한 대상이다. 다만 반입 사실이나 정해진 용도로 제공한 사실을 증명하지 않으면 반출자에게서 세액을 징수한다. 미납세반출의 경우 반입 장소를 제조장으로 보고 반입자를 제조자로 본다. 따라서 甲은 승인과 반입증명 절차를 지켜야 과세 유보를 받는다.","source_ref":{"book":"2","page":44,"book_page":232,"node_id":"2/44/0","more_nodes":["2/44/1","2/44/2","2/44/4"],"semap":"개별소비세법/논점15/행8","보라칸":["판정2_6.json:2/0044#0","판정2_6.json:2/0044#1","판정2_6.json:2/0044#2","판정_5.json:2/0044#0","판정_5.json:2/0044#1","판정_5.json:2/0044#2"]},"law_refs":["개별소비세법 14"],"cases":[],"style":"문장뼈대","use":"B","rank":12,"score_2nd":0.45,"rev_check":null},{"id":"부가-03","tax":"부가","title":"토지 관련 매입세액 불공제","importance":"S","question":"甲이 건물이 있는 토지를 사서 건물을 철거하고 토지만 사용하였다. 건물 취득과 철거에 든 매입세액을 공제할 수 있는지 논하시오.","issue":"매입세액이 토지의 취득원가를 이루는 자본적 지출인가","outline":[{"step":"① 쟁점","line":"건물 취득·철거 비용이 토지 관련 매입세액인지가 문제된다."},{"step":"② 조문","line":"대통령령으로 정하는 토지에 관련된 매입세액은 공제하지 않는다(부가가치세법 제39조 제1항 제7호). 건축물이 있는 토지를 취득하여 철거하고 토지만 사용하는 경우의 취득·철거 비용이 포함된다(시행령 제80조 제2호)."},{"step":"③ 판례","line":"쓸세의 불공제 서술(26쪽)은 면세재화인 토지에서는 매출세액이 생기지 않기 때문이라고 설명한다. 이 쟁점의 사건번호는 미확인."},{"step":"④ 포섭","line":"건물 철거 + 토지만 사용 = 시행령 제80조 제2호의 사실에 그대로 대응한다."},{"step":"⑤ 결어","line":"건물 취득과 철거 비용의 매입세액은 모두 공제하지 않는다."}],"keywords":["토지 조성 등을 위한 자본적 지출","토지의 취득·형질변경","철거한 건축물의 취득·철거 비용","토지만 사용","토지의 취득원가","토지 공급은 면세"],"keywords_hidden":["자본적 지출","철거","취득원가","면세"],"model_answer":"토지의 공급은 면세되어 매출세액이 생기지 않으므로, 토지에 관련된 매입세액도 공제하지 않는다. 토지에 관련된 매입세액이란 토지의 조성 등을 위한 자본적 지출에 관련된 매입세액을 말한다. 건축물이 있는 토지를 취득하여 건축물을 철거하고 토지만 사용하면, 철거한 건축물의 취득 비용과 철거 비용에 관련된 매입세액이 여기에 포함된다. 사안에서 甲은 건물을 철거하고 토지만 사용하였다. 따라서 해당 매입세액은 매출세액에서 공제할 수 없다.","source_ref":{"book":"2","page":26,"book_page":214,"node_id":"2/26/10","more_nodes":["2/26/0"],"semap":"부가가치세법/논점30/행2","보라칸":["판정2_6.json:2/0026#0"]},"law_refs":["부가가치세법 39","부가가치세법시행령 80"],"cases":[],"style":"문장뼈대","use":"C","rank":13,"score_2nd":0.449,"rev_check":null},{"id":"법인-01","tax":"법인","title":"적격합병의 요건과 과세이연","importance":"S","question":"A법인이 B법인을 흡수합병하였다. 적격합병의 요건과 이를 갖춘 때 B법인의 양도손익 과세를 논하시오.","issue":"조직 개편일 뿐이어서 과세를 미룰 실질이 있는가","outline":[{"step":"① 쟁점","line":"적격합병 요건과 피합병법인의 양도손익 과세가 문제된다."},{"step":"② 조문","line":"사업목적성, 지분의 연속성, 사업의 계속성, 고용승계의 네 요건을 갖추면 양도가액을 순자산 장부가액으로 보아 양도손익이 없는 것으로 할 수 있다(법인세법 제44조 제2항)."},{"step":"③ 판례","line":"2022두53921: 적격합병과 이월공제의 요건을 갖추면 피합병법인의 고용창출투자세액공제 이월액을 승계할 수 있다(논문 자료에서 확인 — 쓸세에는 번호 없음)."},{"step":"④ 포섭","line":"1년 이상 사업 = 사업목적성, 합병대가 중 주식 80% 이상·배정·보유 = 지분 연속성, 승계사업 계속 = 사업 계속성, 근로자 80% 승계·유지 = 고용승계에 대응한다."},{"step":"⑤ 결어","line":"네 요건을 갖추면 과세를 이연하고, 부득이한 사유가 있으면 일부 요건을 갖추지 못해도 적격으로 본다."}],"keywords":["1년 이상 사업","합병대가의 80% 이상 주식","지분 보유","승계사업 계속","근로자 80% 승계","순자산 장부가액","부득이한 사유"],"keywords_hidden":["1년","80%","승계사업","순자산 장부가액"],"model_answer":"합병으로 해산하는 피합병법인은 자산을 합병법인에 양도한 것으로 보아 양도손익을 과세한다. 다만 합병이 형식적인 조직 개편에 불과하면 구조조정을 지원하기 위하여 과세를 미룬다. 합병등기일 현재 1년 이상 사업을 계속한 내국법인 간의 합병이고, 합병대가 중 주식이 80% 이상이며, 승계사업을 계속하고, 근로자의 80% 이상을 승계·유지하여야 한다. 이 요건을 갖추면 양도가액을 순자산 장부가액으로 보아 양도손익이 없는 것으로 할 수 있다. 부득이한 사유가 있으면 지분·사업·고용 요건을 갖추지 못해도 적격합병으로 본다.","source_ref":{"book":"1","page":90,"book_page":90,"node_id":"1/90/0","more_nodes":["1/90/1","1/90/2"],"semap":"법인세법/논점70/행11","보라칸":["판정2_2.json:1/0090#0","판정2_2.json:1/0090#1","판정2_2.json:1/0090#2","판정2_2.json:1/0090#3","판정_2.json:1/0090#0","판정_2.json:1/0090#1"]},"law_refs":["법인세법 44"],"cases":[{"no":"2022두53921","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"}],"style":"문장뼈대","use":"A","rank":14,"score_2nd":0.432,"rev_check":null},{"id":"법인-02","tax":"법인","title":"횡령금의 사외유출과 상여처분","importance":"S","question":"A법인의 대표이사 甲이 회사 자금을 빼돌렸다. 소득처분을 논하고, 직원 乙이 횡령한 경우와 비교하시오.","issue":"횡령한 사람의 의사를 법인의 의사와 같게 볼 수 있는가","outline":[{"step":"① 쟁점","line":"횡령금이 곧바로 사외유출되었는지, 회수할 채권이 사내에 남아 있는지가 문제된다."},{"step":"② 조문","line":"익금에 산입한 금액은 귀속자에 따라 상여·배당·기타사외유출·사내유보 등으로 처분하고(법인세법 제67조), 사외에 유출된 것이 분명하고 귀속자가 임원·직원이면 상여로 한다(시행령 제106조 제1항 제1호 나목)."},{"step":"③ 판례","line":"판례 취지: 실질적 경영자의 횡령은 처음부터 회수를 전제로 하지 않아 사외유출이고, 의사가 동일시되지 않는 직원의 횡령은 회수 채권이 남아 곧바로 사외유출로 보지 않는다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"대표이사 甲 = 의사 동일성 있음 → 사외유출, 직원 乙 = 의사 동일성 없음 → 채권 보유에 대응한다."},{"step":"⑤ 결어","line":"甲의 횡령금은 상여로 처분하고, 乙의 횡령금은 회수를 포기하기 전까지 사외유출로 보지 않는다."}],"keywords":["실질적 경영자","의사의 동일성","회수를 전제로 하지 않음","사외유출","상여 처분","손해배상채권","채권 회수 포기"],"keywords_hidden":["의사의 동일성","회수","사외유출","상여"],"model_answer":"익금에 산입한 금액이 사외에 유출되면 그 귀속자에 따라 소득처분을 한다. 법인의 실질적 경영자가 자금을 횡령하면 그 의사를 법인의 의사와 같게 볼 수 있고 처음부터 회수를 전제로 하지 않으므로 사외유출에 해당한다. 반면 일반 직원의 횡령은 법인의 의사와 같게 볼 수 없어 법인이 손해배상채권을 가진다. 따라서 대표이사 甲의 횡령금은 상여로 처분한다. 직원 乙의 횡령금은 회수가 가능한 동안 사내에 채권으로 남고, 법인이 회수를 임의로 포기한 때에 근로소득 등으로 과세할 수 있다.","source_ref":{"book":"1","page":48,"book_page":48,"node_id":"1/48/2","more_nodes":["1/48/3","1/46/6"],"semap":"소득세법/논점1/행2","보라칸":["판정2_2.json:1/0048#0"]},"law_refs":["법인세법 67","법인세법시행령 106"],"cases":[],"style":"문장뼈대","use":"C","rank":15,"score_2nd":0.427,"rev_check":"2027. 1. 1. 이후 처분분부터, 법인세가 무신고이면 소득처분된 금액의 소득세·법인세에도 7년(역외거래 10년) 제척기간이 적용됨(국세기본법 제26조의2 제2항 제1호 후단, 법률 제22143호 부칙 제3조)"},{"id":"상증-05","tax":"상증","title":"연부연납의 요건과 허가의 기속성","importance":"S","question":"상속세 3억원을 한 번에 내기 어려운 甲이 연부연납을 신청하였으나 세무서가 재량이라며 거부하였다. 적법한지 논하시오.","issue":"요건을 갖춘 신청을 과세관청이 재량으로 거부할 수 있는가","outline":[{"step":"① 쟁점","line":"연부연납의 요건과 허가의 성질이 문제된다."},{"step":"② 조문","line":"납부세액이 2천만원을 초과하고 납세의무자가 신청하며 담보를 제공하면 연부연납을 허가할 수 있다(상증세법 제71조 제1항). 일반 상속재산은 허가일부터 10년, 각 회분은 1천만원을 초과하여야 한다(같은 조 제2항)."},{"step":"③ 판례","line":"판례 취지: 요건이 법에 구체적으로 정해져 있어 요건을 갖추면 허가하여야 하는 기속행위이고, 과세관청의 재량이 개입할 여지가 없다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"3억원 = 2천만원 초과, 담보 제공·기한 내 신청 = 나머지 요건에 대응한다."},{"step":"⑤ 결어","line":"요건을 모두 갖추었다면 거부처분은 위법하다."}],"keywords":["납부세액 2천만원 초과","신청","납세담보","상속세 10년","회분 1천만원 초과","기속행위","허가 취소·변경 사유"],"keywords_hidden":["2천만원","담보","10년","기속"],"model_answer":"연부연납은 상속세나 증여세를 한 번에 내기 어려운 납세자에게 기한의 이익을 주어 자금 부담을 덜어 주는 제도이다. 납부세액이 2천만원을 초과하고, 신고기한 등 정해진 기한까지 신청하며, 납세담보를 제공하여야 한다. 일반 상속재산은 허가일부터 10년의 범위에서 각 회분이 1천만원을 넘도록 나누어 낸다. 허가 요건은 법에 구체적으로 정해져 있으므로 요건을 갖춘 신청은 허가하여야 하는 기속행위이다. 甲이 담보를 제공하고 기한 안에 신청하였다면 재량을 이유로 한 거부처분은 위법하다.","source_ref":{"book":"1","page":164,"book_page":164,"node_id":"1/164/0","more_nodes":[],"semap":"상속세 및 증여세법/논점25/행6","보라칸":["판정2_4.json:1/0164#0","판정2_4.json:1/0164#1","판정2_4.json:1/0164#2","판정2_4.json:1/0164#3","판정2_4.json:1/0164#4","판정_3.json:1/0164#0"]},"law_refs":["상속세및증여세법 71"],"cases":[],"style":"문장뼈대","use":"B","rank":16,"score_2nd":0.418,"rev_check":null},{"id":"부가-04","tax":"부가","title":"신탁재산과 부가가치세 납세의무자","importance":"S","question":"위탁자 甲이 부동산을 신탁한 뒤 수탁자 乙이 그 부동산을 팔았다. 부가가치세 납세의무자와 보충적 책임을 논하시오.","issue":"원칙인 수탁자와 예외인 위탁자를 무엇으로 가르는가","outline":[{"step":"① 쟁점","line":"신탁재산을 공급한 때 누가 납세의무자인지가 문제된다."},{"step":"② 조문","line":"신탁재산과 관련된 재화·용역의 공급은 수탁자가 신탁재산별로 납세의무를 진다(부가가치세법 제3조 제2항). 위탁자 명의로 공급하거나 위탁자가 신탁재산을 실질적으로 지배·통제하는 등의 경우에는 위탁자가 납세의무자이다(같은 조 제3항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"乙 명의의 매도 = 원칙, 甲의 실질적 지배·통제 = 예외 사유에 대응한다."},{"step":"⑤ 결어","line":"원칙적으로 乙이 납세의무자이다. 부족하면 수익자가 제2차 납세의무를, 위탁자가 납세의무자인 때에는 수탁자가 물적납세의무를 진다."}],"keywords":["수탁자 원칙","신탁재산별 납세의무","위탁자 명의 공급","실질적 지배·통제","수익자 제2차 납세의무","수탁자 물적납세의무"],"keywords_hidden":["수탁자","위탁자 명의","지배·통제","물적납세의무"],"model_answer":"신탁재산과 관련된 재화나 용역을 공급하는 때에는 수탁자가 신탁재산별로 각각 별도의 납세의무자가 된다. 다만 위탁자 명의로 공급하거나 위탁자가 신탁재산을 실질적으로 지배·통제하는 경우 등에는 위탁자가 납세의무를 진다. 사안에서 수탁자 乙이 자기 이름으로 팔았고 예외 사유가 없다면 乙이 납세의무자이다. 신탁재산으로 충당하여도 부족하면 수익자가 지급받은 수익 등을 한도로 제2차 납세의무를 진다. 위탁자가 납세의무자인데 체납하면 수탁자가 신탁재산으로 물적납세의무를 진다.","source_ref":{"book":"2","page":4,"book_page":192,"node_id":"2/4/2","more_nodes":["2/4/3","2/4/4","2/4/6"],"semap":"부가가치세법/논점7/행2","보라칸":["판정_4.json:2/0004#0"]},"law_refs":["부가가치세법 3","부가가치세법 3의2"],"cases":[],"style":"문장뼈대","use":"B","rank":17,"score_2nd":0.418,"rev_check":null},{"id":"소득-04","tax":"소득","title":"근로소득의 의의 — 근로와의 대가관계","importance":"S","question":"회사가 직원에게 준 복지포인트가 근로소득인지 근로소득의 의의를 들어 논하시오.","issue":"지급 명칭과 관계없이 근로와 대가관계가 있는가","outline":[{"step":"① 쟁점","line":"복지포인트가 근로를 제공하고 받은 급여인지가 문제된다."},{"step":"② 조문","line":"근로소득은 근로를 제공함으로써 받는 봉급·급료·보수·임금·상여·수당과 이와 유사한 성질의 급여를 말한다(소득세법 제20조 제1항 제1호)."},{"step":"③ 판례","line":"2024두34122: 복지포인트는 근로와 대가관계가 있는 경제적 이익으로 근로소득에 해당한다(논문 자료에서 확인 — 쓸세에는 번호 없음)."},{"step":"④ 포섭","line":"재직 중인 직원에게 지급 = 근로 제공, 물품 구입에 사용 = 경제적 이익에 대응한다."},{"step":"⑤ 결어","line":"명칭이 복지포인트여도 근로소득으로 과세한다."}],"keywords":["종속적 지위","근로의 대가관계","지급 방법·명칭 불문","유사한 성질의 급여","경제적 이익","복지포인트"],"keywords_hidden":["종속적 지위","대가관계","명칭"],"model_answer":"근로소득은 종속적 지위에서 근로를 제공하고 그 대가로 받는 모든 경제적 이익을 말한다. 지급 방법이나 명칭은 묻지 않으며, 봉급이나 상여와 유사한 성질의 급여도 포함한다. 따라서 근로와 대가관계가 있는지가 핵심이다. 대법원은 선택적 복지제도의 복지포인트가 근로와 대가관계가 있는 경제적 이익이라고 보아 근로소득에 해당한다고 하였다. 사안의 복지포인트도 재직하는 직원에게 근로를 전제로 지급되었으므로, 비과세로 정해진 항목이 아닌 한 근로소득으로 과세한다.","source_ref":{"book":"1","page":115,"book_page":115,"node_id":"1/115/1","more_nodes":["1/115/2"],"semap":"소득세법/논점22/행1","보라칸":["판정_2.json:1/0115#0"]},"law_refs":["소득세법 20"],"cases":[{"no":"2024두34122","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"}],"style":"문장뼈대","use":"A","rank":18,"score_2nd":0.414,"rev_check":null},{"id":"국기-02","tax":"국기","title":"사업양수인과 과점주주의 제2차 납세의무","importance":"S","question":"체납자 甲의 배우자 乙이 甲의 사업장을 모두 넘겨받았다. 乙이 甲의 부가가치세를 책임지는 요건과 한도를 논하시오.","issue":"본래 납세자가 아닌 사람에게 보충적 책임을 지울 요건을 갖추었는가","outline":[{"step":"① 쟁점","line":"사업양수인 乙의 제2차 납세의무 요건과 한도가 문제된다."},{"step":"② 조문","line":"양도일 이전에 양도인의 납세의무가 확정된 그 사업에 관한 국세를 양도인의 재산으로 충당하여도 부족하면 사업양수인이 양수한 재산의 가액을 한도로 책임진다(국세기본법 제41조). 양수인은 특수관계인이거나 조세회피 목적으로 양수한 자이다(시행령 제22조)."},{"step":"③ 판례","line":"2024두47074: 제2차 납세의무자인 과점주주에게 납부통지 전에 별도의 과세예고통지는 필요하지 않다(논문 자료에서 확인 — 쓸세에는 번호 없음)."},{"step":"④ 포섭","line":"배우자 = 특수관계인, 사업장 전부 = 포괄승계, 양도 전 확정된 부가가치세 = 그 사업에 관한 국세에 대응한다."},{"step":"⑤ 결어","line":"甲의 재산으로 부족한 금액에 대하여 양수한 재산의 가액을 한도로 책임진다."}],"keywords":["양도일 이전 확정","그 사업에 관한 국세","징수부족액","포괄 승계","특수관계인 또는 조세회피 목적","양수한 재산의 가액 한도","보충성"],"keywords_hidden":["확정","그 사업","특수관계인","양수한 재산"],"model_answer":"제2차 납세의무는 본래 납세자의 재산으로 충당하여도 부족할 때 일정한 관계에 있는 자가 보충적으로 지는 의무이다. 사업양수인은 양도일 이전에 양도인의 납세의무가 확정된 그 사업에 관한 국세에 대하여 책임진다. 양수인은 사업에 관한 권리와 의무를 포괄적으로 승계한 자로서 양도인의 특수관계인이거나 조세회피를 목적으로 양수한 자여야 한다. 乙은 배우자로서 특수관계인이고 사업장을 모두 승계하였다. 따라서 甲의 재산으로 충당하고 부족한 금액에 대하여 양수한 재산의 가액을 한도로 책임진다.","source_ref":{"book":"1","page":28,"book_page":28,"node_id":"1/28/9","more_nodes":["1/28/7","1/28/5"],"semap":"국세기본법/논점17/행2","보라칸":["판정2_1.json:1/0028#0","판정_1.json:1/0028#0","판정_1.json:1/0028#1"]},"law_refs":["국세기본법 41","국세기본법시행령 22","국세기본법시행령 23","국세기본법 39"],"cases":[{"no":"2024두47074","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"}],"style":"문장뼈대","use":"A","rank":19,"score_2nd":0.396,"rev_check":null},{"id":"법인-03","tax":"법인","title":"외국법인의 의의와 실질적 관리장소","importance":"S","question":"해외에 본점을 둔 X법인의 주요 의사결정이 모두 서울에서 이루어진다. X법인의 법인세 납세의무 범위를 논하시오.","issue":"본점이 외국에 있어도 실질적 관리장소가 국내이면 내국법인인가","outline":[{"step":"① 쟁점","line":"X법인이 외국법인인지 내국법인인지가 문제된다."},{"step":"② 조문","line":"내국법인은 본점·주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인이고(법인세법 제2조 제1호), 외국법인은 본점 또는 주사무소가 외국에 있고 실질적 관리장소가 국내에 있지 않은 단체이다(같은 조 제3호)."},{"step":"③ 판례","line":"쓸세에 실질적 관리장소의 판단기준 판례 서술 없음 — 사건번호 미확인."},{"step":"④ 포섭","line":"해외 본점 = 외국 소재, 서울의 주요 의사결정 = 실질적 관리장소 국내에 대응한다."},{"step":"⑤ 결어","line":"X법인은 내국법인에 해당하여 국내외 모든 소득에 납세의무를 진다."}],"keywords":["본점·주사무소","실질적 관리장소","내국법인","국내외 모든 소득","외국법인","국내원천소득"],"keywords_hidden":["실질적 관리장소","국내외","국내원천소득"],"model_answer":"내국법인은 본점, 주사무소 또는 사업의 실질적 관리장소가 국내에 있는 법인이다. 외국법인은 본점이나 주사무소가 외국에 있는 단체로서 실질적 관리장소가 국내에 있지 않은 경우만 해당한다. 영리 내국법인은 국내외 모든 소득에, 외국법인은 국내원천소득에 납세의무를 진다. X법인은 본점이 외국에 있지만 주요 의사결정이 서울에서 이루어지므로 실질적 관리장소가 국내에 있다고 볼 수 있다. 따라서 X법인은 내국법인으로서 국내외 모든 소득에 대하여 법인세를 납부하여야 한다.","source_ref":{"book":"1","page":94,"book_page":94,"node_id":"1/94/0","more_nodes":["1/44/1"],"semap":"법인세법/논점70/행27","보라칸":["판정2_2.json:1/0094#0","판정2_2.json:1/0094#1","판정2_2.json:1/0094#2","판정2_2.json:1/0094#3","판정2_2.json:1/0094#4","판정_2.json:1/0094#0"]},"law_refs":["법인세법 2"],"cases":[],"style":"문장뼈대","use":"B","rank":20,"score_2nd":0.391,"rev_check":null},{"id":"상증-06","tax":"상증","title":"상속재산 재분할과 증여재산 반환","importance":"S","question":"상속등기를 마친 뒤 형제가 다시 협의하여 甲이 자기 상속분보다 많이 가져갔다. 증여세 과세 여부를 논하시오.","issue":"상속분이 확정된 뒤의 재분할을 증여로 볼 것인가","outline":[{"step":"① 쟁점","line":"확정된 상속분을 넘는 재분할이 증여인지가 문제된다."},{"step":"② 조문","line":"등기등으로 상속분이 확정된 뒤 협의분할로 당초 상속분을 초과하여 취득한 재산은 증여로 본다. 다만 상속세 신고기한까지 분할하거나 정당한 사유가 있으면 과세하지 않는다(상증세법 제4조 제3항). 증여재산의 반환은 같은 조 제4항이 정한다."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"상속등기 = 상속분 확정, 甲의 초과 취득 = 감소한 형제로부터의 증여에 대응한다."},{"step":"⑤ 결어","line":"신고기한이 지난 뒤 정당한 사유 없이 재분할하였다면 甲에게 증여세를 부과한다."}],"keywords":["상속분의 확정","당초 상속분 초과","상속분이 감소한 상속인","상속세 신고기한","무효·취소 등 정당한 사유","금전은 반환 특례 제외"],"keywords_hidden":["확정","초과","신고기한","정당한 사유"],"model_answer":"최초의 협의분할로 법정상속분을 넘겨 취득하여도 상속에 의한 취득이므로 증여로 보지 않는다. 그러나 등기등으로 각 상속인의 상속분이 확정된 뒤 다시 분할하여 당초 상속분을 초과해 취득하면, 상속분이 감소한 상속인에게서 증여받은 것으로 본다. 다만 상속세 신고기한까지 분할하였거나 당초 분할에 무효·취소 등 정당한 사유가 있으면 과세하지 않는다. 사안은 등기 뒤 재분할이므로, 신고기한이 지났고 정당한 사유가 없다면 甲에게 증여세가 과세된다.","source_ref":{"book":"1","page":169,"book_page":169,"node_id":"1/169/5","more_nodes":["1/169/6"],"semap":"상속세 및 증여세법/논점36/행3","보라칸":["판정2_5.json:1/0169#0","판정2_5.json:1/0169#1","판정2_5.json:1/0169#2","판정2_5.json:1/0169#3","판정2_5.json:1/0169#4","판정_3.json:1/0169#0"]},"law_refs":["상속세및증여세법 4"],"cases":[],"style":"문장뼈대","use":"C","rank":21,"score_2nd":0.38,"rev_check":null},{"id":"개소-03","tax":"개소","title":"수출·군납 면세와 용도증명","importance":"S","question":"甲이 수출한다고 면세 승인을 받아 과세물품을 반출하였으나 용도증명서류를 내지 못하였다. 개별소비세를 논하시오.","issue":"면세 용도로 제공한 사실을 증명하지 못하면 누가 부담하는가","outline":[{"step":"① 쟁점","line":"용도증명을 하지 못한 면세 반출의 과세가 문제된다."},{"step":"② 조문","line":"수출하는 물품과 주한외국군에 납품하는 물품은 개별소비세를 면제하되(개별소비세법 제15조 제1항), 정해진 용도로 제공한 사실을 증명하지 않으면 반출자 등에게서 징수한다(같은 조 제2항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"수출 목적 반출 = 면세 대상, 증명서류 미제출 = 징수 사유에 대응한다."},{"step":"⑤ 결어","line":"반출자 甲에게서 개별소비세를 징수한다. 군납 물품을 5년 안에 양수하거나 소지한 자가 있으면 그 자에게서 징수한다."}],"keywords":["소비지국 과세원칙","수출","주한외국군 납품","용도증명","반출자 징수","5년 이내 양수·소지","멸실 승인"],"keywords_hidden":["소비지국","용도증명","반출자","5년"],"model_answer":"수출하는 물품과 주한외국군에 납품하는 물품에는 개별소비세를 면제한다. 소비지국 과세원칙을 실현하고 국제 관례를 존중하기 위해서이다. 면세를 받으려면 승인을 받아 반출하고, 정해진 기한까지 용도증명서류를 제출하여야 한다. 정해진 용도로 제공한 사실을 증명하지 않으면 반출자에게서 세액을 징수한다. 甲은 수출 사실을 증명하지 못하였으므로 면제받은 개별소비세를 부담한다. 다만 반입되기 전에 재해 등으로 멸실되어 승인을 받은 경우에는 징수하지 않는다.","source_ref":{"book":"2","page":45,"book_page":233,"node_id":"2/45/1","more_nodes":["2/45/3"],"semap":"개별소비세법/논점16/행2","보라칸":["판정2_6.json:2/0045#0","판정2_6.json:2/0045#1","판정_5.json:2/0045#0","판정_5.json:2/0045#1"]},"law_refs":["개별소비세법 15","개별소비세법 14"],"cases":[],"style":"문장뼈대","use":"B","rank":22,"score_2nd":0.375,"rev_check":null},{"id":"상증-07","tax":"상증","title":"부담부증여와 채무 인수의 추정","importance":"S","question":"甲이 담보대출이 있는 아파트를 아들 乙에게 증여하면서 대출을 떠안게 하였다. 증여세와 양도소득세 문제를 논하시오.","issue":"직계존비속 사이의 채무 인수를 인정할 수 있는가","outline":[{"step":"① 쟁점","line":"아들이 떠안은 채무를 증여재산에서 뺄 수 있는지가 문제된다."},{"step":"② 조문","line":"증여세 과세가액은 증여재산에 담보된 채무로서 수증자가 인수한 금액을 뺀다(상증세법 제47조 제1항). 배우자·직계존비속 간에는 채무가 인수되지 않은 것으로 추정하되 객관적으로 인정되면 뺀다(같은 조 제3항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"금융회사 대출 + 乙의 상환 = 객관적으로 인정되는 채무 인수에 대응한다."},{"step":"⑤ 결어","line":"채무 인수가 증명되면 乙은 나머지에 증여세를, 甲은 채무 부분에 양도소득세를 부담한다."}],"keywords":["수증자가 인수한 채무","과세가액에서 차감","직계존비속 간 인수되지 않은 것으로 추정","객관적으로 인정","채무 부분은 양도","증여자 양도소득세"],"keywords_hidden":["인수","추정","객관적","양도"],"model_answer":"부담부증여란 수증자가 증여자의 채무를 부담하는 조건으로 받는 증여이다. 증여재산에 담보된 채무로서 수증자가 인수한 금액은 증여세 과세가액에서 뺀다. 다만 배우자나 직계존비속 사이에서는 채무가 인수되지 않은 것으로 추정하고, 금융회사 채무처럼 객관적으로 인정되는 경우에만 뺀다. 乙이 대출을 실제로 인수한 사실이 증명되면 채무를 뺀 금액에 증여세를 과세한다. 채무 부분은 유상으로 이전된 것으로 보아 甲에게 양도소득세를 과세한다(소득세법 제88조 제1호).","source_ref":{"book":"1","page":170,"book_page":170,"node_id":"1/170/3","more_nodes":[],"semap":"상속세 및 증여세법/논점40/행2","보라칸":["판정2_5.json:1/0170#0","판정2_5.json:1/0170#1","판정2_5.json:1/0170#2","판정2_5.json:1/0170#3","판정2_5.json:1/0170#4","판정_3.json:1/0170#0"]},"law_refs":["상속세및증여세법 47","소득세법 88","상속세및증여세법시행령 36"],"cases":[],"style":"문장뼈대","use":"C","rank":23,"score_2nd":0.342,"rev_check":null},{"id":"지방-01","tax":"지방","title":"취득세의 취득시기와 계약 해제","importance":"S","question":"甲이 토지 잔금을 모두 치렀으나 등기 전에 계약을 해제하였다. 취득세 납세의무가 있는지 논하시오.","issue":"잔금을 치른 뒤 계약이 해제되면 취득으로 보는가","outline":[{"step":"① 쟁점","line":"잔금 지급 뒤 등기 전에 해제된 거래가 취득인지가 문제된다."},{"step":"② 조문","line":"유상승계취득은 사실상의 잔금지급일에 취득한 것으로 본다. 다만 등기·등록하지 않고 화해조서·공정증서·계약해제신고서 등으로 취득일부터 60일 이내에 해제된 사실이 입증되면 취득한 것으로 보지 않는다(지방세법 시행령 제20조 제2항)."},{"step":"③ 판례","line":"쓸세에 계약 무효·취소·해제별 정리(69쪽)는 있으나 사건번호는 미확인."},{"step":"④ 포섭","line":"잔금 완납 = 취득시기 도래, 미등기 + 60일 이내 해제 입증 = 취득 배제에 대응한다."},{"step":"⑤ 결어","line":"60일 이내에 법정 서류로 입증하면 납세의무가 없고, 등기한 뒤에는 원칙적으로 취득으로 본다."}],"keywords":["사실상의 잔금지급일","계약상 잔금지급일","계약일부터 60일이 경과한 날","등기·등록하지 않음","60일 이내 해제 입증","등기 뒤 해제"],"keywords_hidden":["사실상의 잔금지급일","60일","등기"],"model_answer":"유상으로 승계취득한 경우에는 사실상의 잔금지급일에 취득한 것으로 본다. 이를 확인할 수 없으면 계약상 잔금지급일을, 그 날이 명시되지 않으면 계약일부터 60일이 경과한 날을 취득일로 한다. 다만 등기나 등록을 하지 않고, 화해조서나 공정증서, 계약해제신고서 등으로 취득일부터 60일 이내에 계약이 해제된 사실이 입증되면 취득한 것으로 보지 않는다. 甲은 등기 전에 해제하였으므로 60일 이내에 법정 서류로 입증하면 취득세 납세의무가 없다. 입증하지 못하면 잔금지급일에 취득한 것으로 본다.","source_ref":{"book":"2","page":69,"book_page":257,"node_id":"2/69/4","more_nodes":["2/69/1","2/69/2"],"semap":"지방세법/논점17/행3","보라칸":["판정2_7.json:2/0069#0","판정2_7.json:2/0069#1","판정2_7.json:2/0069#2","판정2_7.json:2/0069#3","판정_5.json:2/0069#0","판정_5.json:2/0069#1"]},"law_refs":["지방세법시행령 20"],"cases":[],"style":"문장뼈대","use":"C","rank":24,"score_2nd":0.332,"rev_check":null},{"id":"상증-08","tax":"상증","title":"비상장주식의 보충적 평가","importance":"S","question":"시가를 알 수 없는 비상장법인 주식을 상속받았다. 평가방법과 순자산가치로만 평가하는 경우를 설명하시오.","issue":"순손익가치와 순자산가치를 어떻게 섞고 언제 순자산가치만 쓰는가","outline":[{"step":"① 쟁점","line":"시가가 없는 비상장주식의 평가방법이 문제된다."},{"step":"② 조문","line":"1주당 순손익가치와 순자산가치를 3과 2의 비율(부동산과다보유법인은 2와 3)로 가중평균하되, 순자산가치의 80%를 하한으로 한다(상증세법 제63조 제1항 제1호 나목, 시행령 제54조 제1항)."},{"step":"③ 판례","line":"2025두33647: 일시 보유하는 자기주식은 자산성이 있어 다른 주식과 1주당 가액이 같아야 한다(논문 자료에서 확인 — 쓸세에는 번호 없음)."},{"step":"④ 포섭","line":"일반 법인 = 3:2, 부동산과다보유법인 = 2:3, 청산·사업개시 3년 미만·휴폐업 = 순자산가치에 대응한다."},{"step":"⑤ 결어","line":"시가가 없으면 가중평균액과 순자산가치 80% 중 큰 금액으로 평가한다."}],"keywords":["시가 우선","순손익가치","순자산가치","3과 2의 비율","2와 3의 비율","순자산가치의 80%","사업개시 후 3년 미만"],"keywords_hidden":["3과 2","2와 3","80%","3년"],"model_answer":"비상장주식도 시가로 평가하는 것이 원칙이고, 시가를 산정하기 어려우면 보충적 평가방법을 쓴다. 1주당 순손익가치와 순자산가치를 3과 2의 비율로 가중평균하며, 부동산과다보유법인은 2와 3의 비율로 한다. 가중평균한 가액이 순자산가치의 80%보다 낮으면 순자산가치의 80%로 평가한다. 청산절차가 진행 중이거나 사업개시 후 3년 미만인 법인 등은 계속기업의 수익력을 반영하기 어려우므로 순자산가치로 평가한다. 최대주주의 주식은 20%를 할증하되 중소기업 등은 제외한다.","source_ref":{"book":"1","page":187,"book_page":187,"node_id":"1/187/0","more_nodes":["1/187/1"],"semap":"상속세 및 증여세법/논점74/행1","보라칸":["판정2_5.json:1/0187#0","판정2_5.json:1/0187#1","판정_4.json:1/0187#0"]},"law_refs":["상속세및증여세법 63","상속세및증여세법시행령 54"],"cases":[{"no":"2025두33647","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"}],"style":"문장뼈대","use":"A","rank":25,"score_2nd":0.307,"rev_check":"제63조 제1항·제3항~제7항의 2026. 12. 22. 개정은 2028. 1. 1. 시행(법률 제22150호 부칙 제1조 제2호) — 2027년 시험에는 종전 규정"},{"id":"부가-05","tax":"부가","title":"수정세금계산서의 사유와 작성일","importance":"S","question":"甲이 물건을 판 뒤 계약이 해제되었고, 다른 거래에서는 공급가액을 착오로 잘못 적었다. 수정세금계산서를 각각 어떻게 발급하는지 설명하시오.","issue":"새로 생긴 사유인지 처음부터 잘못된 것인지에 따라 작성일이 달라지는가","outline":[{"step":"① 쟁점","line":"계약 해제와 착오 기재의 수정세금계산서 발급방법이 문제된다."},{"step":"② 조문","line":"기재사항을 착오로 잘못 적거나 발급 뒤 사유가 생기면 수정세금계산서를 발급할 수 있다(부가가치세법 제32조 제7항). 계약 해제는 해제일을 작성일로 하고, 착오 기재는 처음 내용을 음의 표시로 발급한 뒤 바르게 다시 발급한다(시행령 제70조 제1항 제2호·제5호)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"계약 해제 = 뒤에 생긴 사유 → 해제일, 착오 기재 = 처음부터 잘못 → 처음 작성일에 대응한다."},{"step":"⑤ 결어","line":"해제 건은 해제일로, 착오 건은 처음 작성일로 발급하며, 경정할 것을 미리 안 경우의 착오 정정은 제외된다."}],"keywords":["환입된 날","계약해제일","증감 사유가 발생한 날","처음 작성일","음의 표시","경정할 것을 미리 안 경우 제외","필요적 기재사항"],"keywords_hidden":["계약해제일","처음 작성일","음의 표시","경정"],"model_answer":"세금계산서를 발급한 뒤 기재사항에 잘못이 있거나 일정한 사유가 생기면 수정세금계산서를 발급할 수 있다. 재화의 환입, 계약의 해제, 공급가액의 증감처럼 뒤에 생긴 사유는 그 사유가 발생한 날을 작성일로 적는다. 필요적 기재사항을 착오로 잘못 적은 경우처럼 처음부터 잘못된 때에는 처음 세금계산서의 내용을 음의 표시로 발급하고 바르게 다시 작성한다. 따라서 해제 건은 계약해제일을, 착오 건은 처음 작성일을 적는다. 다만 세무조사 통지 등으로 경정할 것을 미리 알고 있었다면 착오를 이유로 발급할 수 없다.","source_ref":{"book":"2","page":23,"book_page":211,"node_id":"2/23/2","more_nodes":["2/23/3","2/22/5"],"semap":"부가가치세법/논점27/행2","보라칸":["판정_4.json:2/0023#0","판정_4.json:2/0023#1"]},"law_refs":["부가가치세법 32","부가가치세법시행령 70"],"cases":[],"style":"문장뼈대","use":"B","rank":26,"score_2nd":0.298,"rev_check":null},{"id":"법인-04","tax":"법인","title":"사실과 다른 회계처리로 인한 경정 세액공제","importance":"S","question":"A법인이 분식회계로 법인세를 과다 납부한 뒤 경정청구하여 감액경정을 받았다. 환급 방법을 논하시오.","issue":"왜 바로 환급하지 않고 매년 20%씩 공제하는가","outline":[{"step":"① 쟁점","line":"분식회계로 과다 납부한 세액의 환급 방법이 문제된다."},{"step":"② 조문","line":"사업보고서·감사보고서에 수익·자산을 과다 계상하거나 손비·부채를 과소 계상하고 경고·주의 등의 조치를 받은 법인이 경정을 받으면, 환급하지 않고 경정일이 속하는 사업연도부터 과다 납부세액의 20%를 한도로 공제하고 남은 금액은 이월한다(법인세법 제58조의3 제1항)."},{"step":"③ 판례","line":"쓸세 서술: 분식회계를 한 납세자의 경정청구에 신의칙을 적용하지 않는다. (사건번호 미확인 — 쓸세에 번호가 적혀 있지 않음)"},{"step":"④ 포섭","line":"가공 매출 = 수익 과다 계상, 감리 조치 = 경고·주의 등에 대응한다."},{"step":"⑤ 결어","line":"A법인은 환급받지 못하고 매년 20% 한도로 공제받는다."}],"keywords":["수익·자산 과다 계상","손비·부채 과소 계상","경고·주의 등의 조치","즉시 환급 배제","20% 한도","이월공제","해산 시 정산"],"keywords_hidden":["경고·주의","20%","이월"],"model_answer":"과다 납부한 세액은 경정하면 환급하는 것이 원칙이다. 그러나 사실과 다른 회계처리로 과다 납부한 세액은 기업회계의 투명성을 높이기 위하여 즉시 환급하지 않는다. 사업보고서나 감사보고서에서 수익 또는 자산을 과다 계상하거나 손비 또는 부채를 과소 계상하고, 경고·주의 등의 조치를 받았어야 한다. 이 요건을 갖춘 법인이 경정청구로 경정을 받으면 경정일이 속하는 사업연도부터 과다 납부세액의 20%를 한도로 법인세액에서 공제하고 남은 금액은 이월한다. 따라서 A법인은 환급 대신 세액공제를 받는다.","source_ref":{"book":"1","page":84,"book_page":84,"node_id":"1/84/0","more_nodes":["1/84/1"],"semap":"법인세법/논점66/행2","보라칸":[]},"law_refs":["법인세법 58의3"],"cases":[],"style":"문장뼈대","use":"B","rank":27,"score_2nd":0.297,"rev_check":null},{"id":"국기-03","tax":"국기","title":"후발적 사유로 인한 경정청구","importance":"B","question":"甲이 횡령금에 소득세를 낸 뒤 형사재판 중에 피해 회사에 돈을 돌려주었다. 후발적 경정청구를 할 수 있는지 논하시오.","issue":"위법소득의 반환이 후발적 경정청구 사유인가","outline":[{"step":"① 쟁점","line":"횡령금 반환이 과세 근거를 무너뜨리는 후발적 사유인지가 문제된다."},{"step":"② 조문","line":"거래·행위가 판결로 다른 것으로 확정되는 등의 사유가 생기면 안 날부터 3개월 이내에 경정을 청구할 수 있고(국세기본법 제45조의2 제2항), 계약의 해제 등 유사한 사유도 포함한다(시행령 제25조의2)."},{"step":"③ 판례","line":"2014두5514: 뇌물 등 위법소득의 몰수·추징은 후발적 사유이다. 2021두35346: 횡령금을 피해법인에 지급한 것은 특별한 사정이 없는 한 후발적 사유가 아니다(논문 자료에서 확인 — 쓸세에는 번호 없음)."},{"step":"④ 포섭","line":"몰수·추징 = 강제로 경제적 이익 상실, 횡령금 반환 = 당사자 의사에 좌우되는 행위에 대응한다."},{"step":"⑤ 결어","line":"특별한 사정이 없는 한 甲의 경정청구는 받아들일 수 없다."}],"keywords":["안 날부터 3개월","판결에 의한 확정","계약의 해제·취소","몰수·추징","경제적 이익 상실가능성의 현실화","당사자 의사에 좌우","법령 해석 변경은 제외"],"keywords_hidden":["3개월","몰수·추징","의사"],"model_answer":"후발적 경정청구는 신고나 결정 뒤에 과세의 근거가 된 사정이 바뀐 경우 납세자의 권리를 구제하는 제도이다. 판결로 거래나 행위가 다른 것으로 확정되거나 계약이 해제되는 등의 사유가 생기면, 그 사유를 안 날부터 3개월 이내에 청구할 수 있다. 위법소득이 몰수·추징되면 소득에 내재한 경제적 이익의 상실가능성이 현실화된 것이므로 후발적 사유에 해당한다. 그러나 횡령금을 피해법인에 돌려주는 것은 당사자의 의사에 좌우되므로 특별한 사정이 없는 한 후발적 사유가 아니다. 따라서 甲의 청구는 받아들일 수 없다.","source_ref":{"book":"1","page":31,"book_page":31,"node_id":"1/31/5","more_nodes":["1/32/4"],"semap":"국세기본법/논점30/행3","보라칸":["판정2_1.json:1/0031#0","판정2_1.json:1/0031#1","판정2_1.json:1/0031#2","판정2_1.json:1/0031#3","판정_1.json:1/0031#0","판정_1.json:1/0031#1"]},"law_refs":["국세기본법 45의2","국세기본법시행령 25의2"],"cases":[{"no":"2014두5514","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"},{"no":"2021두35346","source":"공통/출제예감_논문/issues.json (쓸세에는 번호 없음)"}],"style":"문장뼈대","use":"A","rank":28,"score_2nd":0.282,"rev_check":null},{"id":"조특-01","tax":"조특","title":"지주회사 설립·전환 주식 현물출자 과세특례","importance":"B","question":"내국인 주주 甲이 보유 주식을 현물출자하여 지주회사를 세웠다. 양도차익 과세를 미루는 요건과 효과를 논하시오.","issue":"현물출자가 지배구조 개편일 뿐이어서 과세를 미룰 수 있는가","outline":[{"step":"① 쟁점","line":"현물출자로 생긴 양도차익의 과세이연이 문제된다."},{"step":"② 조문","line":"내국법인의 내국인 주주가 2028. 12. 31.까지 요건을 갖추어 주식을 현물출자하여 지주회사를 설립·전환하면 지주회사 주식을 처분할 때까지 과세를 이연받을 수 있다(조세특례제한법 제38조의2 제1항)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"현물출자로 받은 주식을 사업연도 종료일까지 보유 = 지분의 연속성, 자회사가 종료일까지 사업 계속 = 사업의 계속성에 대응한다."},{"step":"⑤ 결어","line":"두 요건을 갖추면 甲의 양도차익은 지주회사 주식을 처분할 때 과세한다. 상속·증여도 처분에 포함된다."}],"keywords":["내국인 주주","주식 현물출자","지주회사 설립·전환","사업연도 종료일까지 보유","자회사의 사업 계속","처분할 때까지 이연","상속·증여 포함"],"keywords_hidden":["종료일","사업 계속","처분할 때"],"model_answer":"지주회사 과세특례는 기업의 지배구조를 투명하고 효율적으로 바꾸는 것을 지원하기 위한 제도이다. 내국법인의 내국인 주주가 주식을 현물출자하여 지주회사를 새로 설립하거나 기존 법인을 지주회사로 전환하는 경우에 적용한다. 지주회사와 일정한 주주가 현물출자로 취득한 주식을 현물출자일이 속하는 사업연도의 종료일까지 보유하고, 자회사가 그때까지 사업을 계속하여야 한다. 요건을 갖추면 양도차익에 대한 소득세나 법인세를 지주회사 주식을 처분할 때까지 이연받는다. 상속하거나 증여하는 경우도 처분에 포함된다.","source_ref":{"book":"2","page":102,"book_page":290,"node_id":"2/102/0","more_nodes":[],"semap":"조세특례제한법/논점44/행1","보라칸":["판정2_8.json:2/0102#0","판정2_8.json:2/0102#1","판정2_8.json:2/0102#2","판정2_8.json:2/0102#3","판정2_8.json:2/0102#4","판정_6.json:2/0102#0"]},"law_refs":["조세특례제한법 38의2"],"cases":[],"style":"문장뼈대","use":"B","rank":29,"score_2nd":0.271,"rev_check":"적용기한은 현행 제38조의2 제1항에서 2028. 12. 31.(2025. 12. 23., 2026. 12. 22. 개정 이력 있음) — 쓸세 102쪽에는 기한이 적혀 있지 않음"},{"id":"부가-06","tax":"부가","title":"국외사업자의 용역 공급과 대리납부","importance":"B","question":"면세사업자 甲이 국내사업장이 없는 외국법인에서 컨설팅 용역을 공급받았다. 부가가치세를 누가 어떻게 내는지 논하시오.","issue":"징수하기 어려운 국외사업자 대신 공급받는 자가 내는가","outline":[{"step":"① 쟁점","line":"국외사업자의 용역에 대한 부가가치세 납부방법이 문제된다."},{"step":"② 조문","line":"국외사업자에게서 국내에서 용역·권리를 공급받는 자는 대가를 지급하는 때에 부가가치세를 징수하여 납부한다. 과세사업에 제공하는 경우는 제외하되 매입세액이 공제되지 않는 용역은 포함한다(부가가치세법 제52조 제1항·제2항). 전자적 용역은 간편사업자등록 특례가 있다(제53조의2)."},{"step":"③ 판례","line":"쓸세에 관련 판례 서술 없음 — 조문으로 답한다."},{"step":"④ 포섭","line":"국내사업장 없는 외국법인 = 국외사업자, 면세사업에 사용 = 과세사업 제공이 아님에 대응한다."},{"step":"⑤ 결어","line":"甲이 대리납부의무를 지고, 이행하지 않으면 가산세를 부담한다."}],"keywords":["소비지국 과세원칙","국외사업자","과세사업 제공분 제외","매입세액 불공제 용역 포함","대가 지급 시 징수","전자적 용역","간편사업자등록"],"keywords_hidden":["소비지국","과세사업","대가를 지급하는 때","간편사업자등록"],"model_answer":"대리납부는 국외사업자에게서 용역 등을 공급받는 자가 부가가치세를 대신 징수하여 내는 제도이다. 소비지국 과세원칙에 따라 국내사업자와의 과세형평을 맞추고, 국외사업자에게서 직접 걷기 어려운 점을 해결하기 위한 것이다. 공급받은 용역을 과세사업에 제공하면 제외되지만, 면세사업에 쓰거나 매입세액이 공제되지 않는 경우에는 대리납부하여야 한다. 甲은 면세사업자이므로 대가를 지급하는 때에 부가가치세를 징수하여 신고·납부하여야 한다. 한편 국외사업자가 전자적 용역을 국내에 제공하면 간편사업자등록을 하고 직접 납부한다.","source_ref":{"book":"2","page":30,"book_page":218,"node_id":"2/30/0","more_nodes":["2/30/1","2/30/3","2/30/6"],"semap":"부가가치세법/논점38/행13","보라칸":["판정2_6.json:2/0030#0","판정2_6.json:2/0030#1","판정2_6.json:2/0030#2","판정_4.json:2/0030#0","판정_4.json:2/0030#1","판정_4.json:2/0030#2"]},"law_refs":["부가가치세법 52","부가가치세법 53의2"],"cases":[],"style":"문장뼈대","use":"B","rank":30,"score_2nd":0.265,"rev_check":null}];
+var TAX_ORDER = ['국기','법인','소득','부가','상증','개소','조특','지방'];
+var USE_LABEL = {A:'보강 A', B:'한 줄 B', C:'백지 C'};
+var ITEM_BY_ID = {};
+ITEMS.forEach(function(it){ ITEM_BY_ID[it.id] = it; });
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function storeGet(k, fb){ try{ var v = localStorage.getItem(k); return v==null ? fb : v; }catch(e){ return fb; } }
+function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+/* ══════════ 공통: 키워드 가리기 판정 ══════════ */
+function nk(s){ return String(s).toLowerCase().replace(/[\s·ㆍ.,;:'"()\[\]{}\/%\-—–~!?…]+/g, ''); }
+function numericBoundaryHit(hay, needle){
+  var i = -1;
+  while((i = hay.indexOf(needle, i + 1)) !== -1){
+    var b = i > 0 ? hay.charAt(i - 1) : '';
+    var a = hay.charAt(i + needle.length);
+    if(!/[0-9]/.test(b) && !/[0-9]/.test(a)) return true;
+  }
+  return false;
+}
+function hiddenHit(kwNorm, hidNorm){
+  if(!hidNorm) return false;
+  if(/^[0-9]+$/.test(hidNorm)) return numericBoundaryHit(kwNorm, hidNorm);
+  return kwNorm.indexOf(hidNorm) !== -1 || hidNorm.indexOf(kwNorm) !== -1;
+}
+function isHiddenKw(it, k){
+  var a = nk(k);
+  for(var i = 0; i < it.keywords_hidden.length; i++){
+    if(hiddenHit(a, nk(it.keywords_hidden[i]))) return true;
+  }
+  return false;
+}
+function hiddenExtras(it){
+  return it.keywords_hidden.filter(function(h){
+    var b = nk(h);
+    return !it.keywords.some(function(k){ return hiddenHit(nk(k), b); });
+  });
+}
+
+/* ══════════ 공통: 조각 HTML ══════════ */
+function outlineHtml(it){
+  return '<ol class="sk">' + it.outline.map(function(o, i){
+    return '<li><span class="sb s' + (i + 1) + '">' + esc(o.step) + '</span><p>' + esc(o.line) + '</p></li>';
+  }).join('') + '</ol>';
+}
+function kwButtonsHtml(it){
+  var kws = it.keywords.map(function(k){ return {t:k, h:isHiddenKw(it, k)}; });
+  hiddenExtras(it).forEach(function(h){ kws.push({t:h, h:true, x:true}); });
+  return kws.map(function(x){
+    var cls = 'kw' + (x.h ? ' hid' : '');
+    var tip = x.h ? '가려진 키워드 — 눌러서 확인해요' : '키워드';
+    return '<button type="button" class="' + cls + '" title="' + tip + '">' + esc(x.t) + '</button>';
+  }).join('');
+}
+function metaHtml(it){
+  var parts = [];
+  if(it.law_refs && it.law_refs.length){
+    parts.push('<span><b>조문</b>' + esc(it.law_refs.join(' · ')) + '</span>');
+  }
+  if(it.cases && it.cases.length){
+    parts.push('<span><b>판례</b>' + esc(it.cases.map(function(c){ return c.no; }).join(' · ')) + ' <small>(논문 자료에서 확인 · 쓸세에는 번호 없음)</small></span>');
+  } else {
+    parts.push('<span><b>판례</b>사건번호 미확인 (쓸세에 번호 없음)</span>');
+  }
+  var sr = it.source_ref || {};
+  parts.push('<span><b>출처</b>쓸세 ' + esc(sr.book) + '권 ' + esc(sr.page) + '쪽</span>');
+  return '<div class="metas">' + parts.join('') + '</div>';
+}
+function revBoxHtml(it){
+  if(!it.rev_check) return '';
+  return '<div class="revbox"><b>⚠ 2027 개정 확인</b>' + esc(it.rev_check) + '</div>';
+}
+
+/* ══════════ 3초 사용법 안내 띠 ══════════ */
+var GUIDE = {
+  b: {
+    main: '3초 사용법 · ① 세목 칩으로 논점 고르기 → ② ①~⑤ 한 줄 뼈대와 핵심 키워드로 답안 현출 연습 → ③ 🙈 키워드 가리기로 가려진 단어를 하나씩 떠올려 확인',
+    sub: '🙈 키워드 가리기를 켜면 꼭 외워야 할 단어가 흐려져요. 흐린 단어를 누르면 하나씩 보여요. ✅ 암기 완료는 이 기기에 저장되고, 모범 답안은 눌러서 펼쳐요.'
+  },
+  c: {
+    main: '3초 사용법 · ① 복습 큐 우선으로 오늘 복습할 논점부터 시작 → ② 문제만 보고 5분 동안 쟁점·조문·판례·결어를 써 보기 → ③ 정답·키워드 대조하기로 내가 쓴 키워드가 몇 개 맞았는지 확인',
+    sub: '헷갈려요를 누르면 내일 다시 나와요. 기억나요를 누르면 1일 → 3일 → 7일 → 14일 간격으로 다시 보고, 끝나면 완료로 바뀌어요. 적은 답은 어디에도 보내지 않아요.'
+  }
+};
+var guideOn = storeGet('taxWriteGuideOn', '1') !== '0';
+var gEl = $('uxguide'), gBtn = $('guideBtn'), gx = $('uxgx'), gMain = $('guideMain'), gSub = $('guideSub');
+function paintGuide(){
+  gEl.hidden = !guideOn;
+  gBtn.setAttribute('aria-pressed', guideOn ? 'true' : 'false');
+  var g = GUIDE[document.body.dataset.mode] || GUIDE.b;
+  gMain.textContent = g.main; gSub.textContent = g.sub;
+}
+function setGuide(v){ guideOn = v; paintGuide(); storeSet('taxWriteGuideOn', guideOn ? '1' : '0'); }
+gBtn.addEventListener('click', function(){ setGuide(!guideOn); });
+gx.addEventListener('click', function(){ setGuide(false); });
+
+/* ══════════ 모드 전환 ══════════ */
+var mode = 'b';
+var tabB = $('tabB'), tabC = $('tabC'), bMode = $('bMode'), cMode = $('cMode');
+function setMode(m){
+  mode = m;
+  document.body.dataset.mode = m;
+  tabB.classList.toggle('on', m === 'b'); tabC.classList.toggle('on', m === 'c');
+  tabB.setAttribute('aria-selected', m === 'b' ? 'true' : 'false');
+  tabC.setAttribute('aria-selected', m === 'c' ? 'true' : 'false');
+  bMode.hidden = m !== 'b'; cMode.hidden = m !== 'c';
+  paintGuide();
+  if(m === 'c' && !cStarted){ cStarted = true; startDrill(); }
+}
+tabB.addEventListener('click', function(){ setMode('b'); });
+tabC.addEventListener('click', function(){ setMode('c'); });
+
+/* ══════════ B: 2차 답안 현출 보드 ══════════ */
+var state = { tax: 'all', use: 'all', q: '' };
+var bList = $('bList'), $q = $('q'), $res = $('res'), $bEmpty = $('bEmpty');
+var blurOn = false, blurBtn = $('blurBtn'), printBtn = $('printBtn');
+var doneMap = {};
+try{
+  var dv = JSON.parse(storeGet('taxWriteDone_v1', '{}'));
+  if(dv && typeof dv === 'object') doneMap = dv;
+}catch(e){ doneMap = {}; }
+function saveDone(){ storeSet('taxWriteDone_v1', JSON.stringify(doneMap)); }
+
+function buildBChips(){
+  var taxCount = {};
+  ITEMS.forEach(function(it){ taxCount[it.tax] = (taxCount[it.tax] || 0) + 1; });
+  var taxHtml = '<button type="button" class="chip on" data-tax="all" aria-pressed="true">전체<span class="n">' + ITEMS.length + '</span></button>';
+  TAX_ORDER.forEach(function(t){
+    taxHtml += '<button type="button" class="chip" data-tax="' + esc(t) + '" aria-pressed="false">' + esc(t) + '<span class="n">' + (taxCount[t] || 0) + '</span></button>';
+  });
+  $('taxChips').innerHTML = taxHtml;
+
+  var revN = ITEMS.filter(function(it){ return !!it.rev_check; }).length;
+  var useN = {A:0, B:0, C:0};
+  ITEMS.forEach(function(it){ useN[it.use] = (useN[it.use] || 0) + 1; });
+  var useHtml = '<button type="button" class="chip on" data-use="all" aria-pressed="true">전체<span class="n">' + ITEMS.length + '</span></button>'
+    + '<button type="button" class="chip rev" data-use="rev" aria-pressed="false">⚠ 2027 개정 확인<span class="n">' + revN + '</span></button>'
+    + '<button type="button" class="chip" data-use="A" aria-pressed="false">우선 보강 A<span class="n">' + useN.A + '</span></button>'
+    + '<button type="button" class="chip" data-use="B" aria-pressed="false">한 줄 현출 B<span class="n">' + useN.B + '</span></button>'
+    + '<button type="button" class="chip" data-use="C" aria-pressed="false">백지 논술 C<span class="n">' + useN.C + '</span></button>';
+  $('useChips').innerHTML = useHtml;
+
+  $('legendText').innerHTML = '<b>중요도</b> S = 시험장 필수 · B = 여유 있을 때　<b>활용</b> 보강 A = 세법학 20·SBC 보강 후보 · 한 줄 B = 한 줄 현출 연습 · 백지 C = 사례 논술 연습'
+    + '<span class="legt"><br><b>세목 약칭</b> 국기=국세기본법 · 법인=법인세법 · 소득=소득세법 · 부가=부가가치세법 · 상증=상속세및증여세법 · 개소=개별소비세법 · 조특=조세특례제한법 · 지방=지방세법</span>';
+}
+buildBChips();
+
+function cardHtml(it){
+  var checked = !!doneMap[it.id];
+  return '<article class="card' + (checked ? ' done' : '') + '" data-id="' + esc(it.id) + '">'
+    + '<div class="chead">'
+      + '<span class="taxchip t-' + esc(it.tax) + '">' + esc(it.tax) + '</span>'
+      + '<span class="imp ' + esc(it.importance) + '" title="2차 세법학 출제 중요도">' + (it.importance === 'S' ? 'S급 필수' : 'B급 여유') + '</span>'
+      + '<span class="useb" title="활용: A 보강 후보 · B 한 줄 현출 · C 백지 논술">' + USE_LABEL[it.use] + '</span>'
+      + (it.rev_check ? '<span class="revb">⚠ 2027 개정 확인</span>' : '')
+      + '<span class="rankno">#' + it.rank + '</span>'
+      + '<label class="doneck' + (checked ? ' sel' : '') + '" title="외운 논점은 체크해 두세요. 이 기기에 저장돼요."><input type="checkbox" class="donebox"' + (checked ? ' checked' : '') + ' aria-label="' + esc(it.title) + ' 암기 완료"><i></i><span>암기 완료</span></label>'
+    + '</div>'
+    + '<h3 class="ctitle">' + esc(it.title) + '</h3>'
+    + '<p class="why"><b>핵심 질문</b>' + esc(it.issue) + '</p>'
+    + '<p class="qbox"><span class="qlab">문제</span>' + esc(it.question) + '</p>'
+    + outlineHtml(it)
+    + '<div class="kwrow"><span class="kwlab">핵심 키워드</span>' + kwButtonsHtml(it) + '</div>'
+    + revBoxHtml(it)
+    + '<details class="ans"><summary>모범 답안 보기</summary><div class="ansbody">'
+      + '<div class="malab">모범 답안</div><p class="ma">' + esc(it.model_answer) + '</p>'
+      + metaHtml(it)
+    + '</div></details>'
+    + '</article>';
+}
+function renderB(){
+  bList.innerHTML = ITEMS.map(cardHtml).join('');
+  applyBFilters();
+  updateDoneStat();
+}
+function matchB(it){
+  if(state.tax !== 'all' && it.tax !== state.tax) return false;
+  if(state.use === 'rev' && !it.rev_check) return false;
+  if((state.use === 'A' || state.use === 'B' || state.use === 'C') && it.use !== state.use) return false;
+  if(state.q){
+    var hay = [it.id, it.tax, it.title, it.question, it.issue, it.keywords.join(' '), (it.keywords_hidden || []).join(' '),
+      (it.law_refs || []).join(' '), it.outline.map(function(o){ return o.line; }).join(' '), it.model_answer].join(' ').toLowerCase();
+    var toks = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    for(var i = 0; i < toks.length; i++){
+      if(hay.indexOf(toks[i]) === -1) return false;
+    }
+  }
+  return true;
+}
+function applyBFilters(){
+  var shown = 0;
+  Array.prototype.forEach.call(bList.children, function(card){
+    var ok = matchB(ITEM_BY_ID[card.dataset.id]);
+    card.hidden = !ok;
+    if(ok) shown++;
+  });
+  var filtered = state.tax !== 'all' || state.use !== 'all' || !!state.q.trim();
+  $res.textContent = !filtered ? ('전체 ' + ITEMS.length + '개 논점을 보고 있어요')
+    : (shown ? ('조건에 맞는 논점 ' + shown + '개를 찾았어요') : '조건에 맞는 논점이 없어요');
+  $bEmpty.hidden = shown !== 0;
+  bList.dataset.empty = shown ? '' : '1';
+}
+function updateDoneStat(){
+  var n = ITEMS.filter(function(it){ return !!doneMap[it.id]; }).length;
+  $('doneN').textContent = n;
+  $('pfill').style.width = Math.round(n / ITEMS.length * 100) + '%';
+}
+$('taxChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if(!b) return;
+  state.tax = b.dataset.tax;
+  Array.prototype.forEach.call(this.children, function(x){
+    var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  applyBFilters();
+});
+$('useChips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if(!b) return;
+  state.use = b.dataset.use;
+  Array.prototype.forEach.call(this.children, function(x){
+    var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  applyBFilters();
+});
+$q.addEventListener('input', function(){ state.q = $q.value; applyBFilters(); });
+
+bList.addEventListener('change', function(e){
+  if(!e.target.classList.contains('donebox')) return;
+  var card = e.target.closest('.card'); var id = card.dataset.id;
+  if(e.target.checked) doneMap[id] = 1; else delete doneMap[id];
+  card.classList.toggle('done', e.target.checked);
+  var lab = e.target.closest('.doneck'); if(lab) lab.classList.toggle('sel', e.target.checked);
+  saveDone(); updateDoneStat();
+});
+bList.addEventListener('click', function(e){
+  var kw = e.target.closest('button.kw');
+  if(!kw) return;
+  if(!blurOn || !kw.classList.contains('hid')) return;
+  kw.classList.toggle('rev');
+});
+function paintBlur(){
+  bList.classList.toggle('blurred', blurOn);
+  Array.prototype.forEach.call(bList.querySelectorAll('button.kw.rev'), function(k){ k.classList.remove('rev'); });
+  blurBtn.setAttribute('aria-pressed', blurOn ? 'true' : 'false');
+}
+blurBtn.addEventListener('click', function(){ blurOn = !blurOn; paintBlur(); });
+printBtn.addEventListener('click', function(){ window.print(); });
+
+/* ══════════ C: 백지 논술 드릴 ══════════ */
+var STOP = {'것으로':1,'것을':1,'것이':1,'것은':1,'않은':1,'있는':1,'없는':1,'위한':1,'대한':1,'관한':1,'따른':1,'의한':1,'통한':1,'이내':1,'이상':1,'미만':1,'초과':1};
+var PART = ['에게서','에게','으로부터','으로','에서','보다','처럼','까지','부터','로서','로','을','를','은','는','이','가','와','과','의','도','만','에','나','란'];
+var END = ['하는','되는','되면','되고','하지','하며','하여','하여야','할','한','된','이고','이며','되지','인'];
+function normText(s){ return String(s).toLowerCase().replace(/[\s·ㆍ.,;:'"()\[\]{}\/%\-—–~!?…]+/g, ''); }
+function stemKo(t){
+  var all = END.concat(PART);
+  for(var i = 0; i < all.length; i++){
+    var s = all[i];
+    if(t.length - s.length >= 2 && t.slice(-s.length) === s) return t.slice(0, -s.length);
+  }
+  return t;
+}
+function kwVariants(kw){
+  var out = {};
+  function add(x){
+    var n = normText(x);
+    if(n.length >= 2 && !STOP[n]) out[n] = 1;
+  }
+  add(kw);
+  kw.split(/[\s·ㆍ/,()]+/).forEach(function(p){ if(p){ add(p); add(stemKo(p)); } });
+  var m = kw.match(/\(([^)]+)\)/);
+  if(m) m[1].split(/[\s·ㆍ/,]+/).forEach(function(p){ if(p){ add(p); add(stemKo(p)); } });
+  (kw.match(/\d+(?:\.\d+)?(?:%|년|개월|일|억원|억|천만원|만원|원|분기|회|차)/g) || []).forEach(add);
+  (kw.match(/\d{2,}(?:\.\d+)?/g) || []).forEach(add);
+  var mo = kw.match(/(\d+)과\s*(\d+)/); if(mo) add(mo[1] + mo[2]);
+  return Object.keys(out);
+}
+function kwHit(kw, hay){
+  var vs = kwVariants(kw);
+  for(var i = 0; i < vs.length; i++){
+    var v = vs[i];
+    if(/^[0-9]+$/.test(v)){ if(numericBoundaryHit(hay, v)) return true; }
+    else if(hay.indexOf(v) !== -1) return true;
+  }
+  return false;
+}
+function scoreKeywords(it, text){
+  var hay = normText(text);
+  var hits = it.keywords.map(function(k){ return {k:k, hit: hay.length > 0 && kwHit(k, hay)}; });
+  var n = hits.filter(function(h){ return h.hit; }).length;
+  return {hits:hits, n:n, total:it.keywords.length, empty: hay.length === 0};
+}
+
+var drill = {};
+try{
+  var dr = JSON.parse(storeGet('taxWriteDrill_v1', '{}'));
+  if(dr && typeof dr === 'object' && !Array.isArray(dr)) drill = dr;
+}catch(e){ drill = {}; }
+function saveDrill(){ storeSet('taxWriteDrill_v1', JSON.stringify(drill)); }
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStr(){ return ymd(new Date()); }
+function addDays(n){ var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + n); return ymd(d); }
+function fmtDue(ds){
+  if(ds === todayStr()) return '오늘';
+  if(ds === addDays(1)) return '내일';
+  var p = String(ds).split('-');
+  return (+p[1]) + '월 ' + (+p[2]) + '일';
+}
+function drillStats(){
+  var s = {due:0, fresh:0, done:0, later:0}, t = todayStr();
+  ITEMS.forEach(function(it){
+    var r = drill[it.id];
+    if(!r) s.fresh++;
+    else if(r.stage >= 5) s.done++;
+    else if(r.due && r.due <= t) s.due++;
+    else s.later++;
+  });
+  return s;
+}
+function updateCStats(){
+  var s = drillStats();
+  $('dueChip').innerHTML = '📅 오늘 복습할 논점 <b>' + s.due + '</b>개';
+  $('newChip').innerHTML = '🆕 아직 안 본 논점 <b>' + s.fresh + '</b>개';
+  $('doneChip').innerHTML = '✅ 완료 <b>' + s.done + '</b>개';
+}
+
+var order = 'due';
+var deck = [], pos = 0, curId = null, revealed = false, reviewed = false, cStarted = false;
+var timerId = null, timerRunning = false, timerLeft = 0;
+
+function bucketOf(it){
+  var r = drill[it.id];
+  if(!r) return 1;
+  if(r.stage >= 5) return 3;
+  if(r.due && r.due <= todayStr()) return 0;
+  return 2;
+}
+function buildDeck(){
+  var arr = ITEMS.slice();
+  if(order === 'random'){
+    for(var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  if(order === 'score'){
+    return arr.sort(function(a, b){ return (b.score_2nd - a.score_2nd) || (a.rank - b.rank); });
+  }
+  return arr.sort(function(a, b){
+    var ba = bucketOf(a), bb = bucketOf(b);
+    if(ba !== bb) return ba - bb;
+    var ra = drill[a.id], rb = drill[b.id];
+    if(ba === 0){
+      if(ra.due !== rb.due) return ra.due < rb.due ? -1 : 1;
+      return (ra.stage || 0) - (rb.stage || 0) || (b.score_2nd - a.score_2nd);
+    }
+    if(ba === 2){
+      if(ra.due !== rb.due) return ra.due < rb.due ? -1 : 1;
+    }
+    return (b.score_2nd - a.score_2nd) || (a.rank - b.rank);
+  });
+}
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  timerRunning = false; timerLeft = 0;
+  var b = $('timerBtn');
+  if(b){ b.textContent = '⏱ 5분 타이머 시작'; b.classList.remove('on'); }
+  var m = $('timerMsg'); if(m) m.textContent = '';
+}
+function toggleTimer(){
+  var b = $('timerBtn'), m = $('timerMsg');
+  if(!b) return;
+  if(timerRunning){ stopTimer(); return; }
+  timerRunning = true; timerLeft = 300;
+  b.classList.add('on'); b.textContent = '⏱ 05:00';
+  if(m) m.textContent = '';
+  timerId = setInterval(function(){
+    timerLeft--;
+    var mm = Math.floor(timerLeft / 60), ss = timerLeft % 60;
+    if(timerLeft <= 0){
+      clearInterval(timerId); timerId = null; timerRunning = false;
+      b.classList.remove('on'); b.textContent = '⏱ 5분 지남';
+      if(m) m.textContent = '⏰ 5분이 지났어요. 이제 대조해 볼까요?';
+      return;
+    }
+    b.textContent = '⏱ ' + pad2(mm) + ':' + pad2(ss);
+  }, 1000);
+}
+
+function stateLabel(it){
+  var r = drill[it.id];
+  if(!r) return {t:'새 문제', c:''};
+  if(r.stage >= 5) return {t:'완료한 문제 · 다시 풀어 보기', c:'done'};
+  if(r.due && r.due <= todayStr()) return {t: (r.stage === 0 ? '다시 보기' : '오늘 복습'), c:'due'};
+  return {t:'다음 복습 ' + fmtDue(r.due), c:''};
+}
+function showCurrent(notice){
+  curId = deck[pos].id; revealed = false; reviewed = false;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  timerRunning = false; timerLeft = 0;
+  var it = ITEM_BY_ID[curId];
+  var st = stateLabel(it);
+  var html = '<article class="qcard" data-id="' + esc(it.id) + '">'
+    + '<div class="qtop">'
+      + '<span class="qcount">문제 <b>' + (pos + 1) + '</b> / ' + deck.length + '</span>'
+      + '<span class="taxchip t-' + esc(it.tax) + '">' + esc(it.tax) + '</span>'
+      + '<span class="imp ' + esc(it.importance) + '">' + (it.importance === 'S' ? 'S급 필수' : 'B급 여유') + '</span>'
+      + '<span class="qstate ' + st.c + '">' + esc(st.t) + '</span>'
+      + '<button type="button" class="timerbtn" id="timerBtn" title="5분 동안 머릿속으로 답안을 떠올려 보세요">⏱ 5분 타이머 시작</button>'
+    + '</div>'
+    + '<h2 class="question">' + esc(it.question) + '</h2>'
+    + '<label class="anslab" for="ansIn">떠올린 키워드 적어 보기 <small>머릿속으로만 떠올려도 괜찮아요</small></label>'
+    + '<textarea id="ansIn" autocomplete="off" spellcheck="false" placeholder="예: 영리성 · 독립성 · 계속·반복성 · 소득세법 제19조 · 사회통념 …"></textarea>'
+    + '<div class="qacts">'
+      + '<button type="button" class="btn primary" id="revealBtn">정답·키워드 대조하기</button>'
+      + '<span class="timerhint" id="timerMsg">' + esc(notice || '') + '</span>'
+    + '</div>'
+    + '<div id="revealBox" hidden></div>'
+    + '</article>';
+  var drillEl = $('drill');
+  drillEl.innerHTML = html;
+  updateCStats();
+}
+
+function doReveal(){
+  if(revealed || !curId) return;
+  revealed = true;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  timerRunning = false;
+  var it = ITEM_BY_ID[curId];
+  var ta = $('ansIn'), rb = $('revealBox');
+  var txt = ta ? ta.value : '';
+  if(ta) ta.readOnly = true;
+  var sc = scoreKeywords(it, txt);
+  var top, bar = '';
+  if(sc.empty){
+    top = '<div class="scTop"><b>아래 키워드와 하나씩 맞춰 보세요</b><span>적은 답이 없어도 괜찮아요 — 머릿속으로 떠올린 내용을 키워드와 비교해 보세요.</span></div>';
+  } else {
+    var pct = Math.round(sc.n / sc.total * 100);
+    bar = '<div class="scbar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+    if(sc.n === 0){
+      top = '<div class="scTop"><b>0 / ' + sc.total + ' 키워드 포함</b><span>아직 겹치는 키워드가 없어요. 아래 모범 답안에서 빠진 키워드를 챙겨 보세요.</span></div>';
+    } else if(sc.n === sc.total){
+      top = '<div class="scTop"><b>' + sc.n + ' / ' + sc.total + ' 키워드 포함! 🎉</b><span>모든 핵심 키워드를 떠올렸어요.</span></div>';
+    } else {
+      top = '<div class="scTop"><b>' + sc.n + ' / ' + sc.total + ' 키워드 포함!</b><span>아래에서 빠진 키워드를 확인해 보세요.</span></div>';
+    }
+  }
+  var chips = sc.hits.map(function(h){
+    return '<span class="kw ' + (h.hit ? 'hit' : 'miss') + '">' + (h.hit ? '✓ ' : '') + esc(h.k) + '</span>';
+  }).join('');
+  var legend = sc.empty ? '<span class="kwlab">핵심 키워드</span>' : '<span class="kwlab">✓ 표시 = 내가 적은 답에 들어 있음</span>';
+
+  var html = '<div class="scorebox">' + top + bar + '<div class="kwrow">' + legend + chips + '</div></div>'
+    + '<h3 class="ctitle" style="margin-top:14px">' + esc(it.title) + '</h3>'
+    + '<p class="why"><b>핵심 질문</b>' + esc(it.issue) + '</p>'
+    + revBoxHtml(it)
+    + '<div class="ansblock"><h4>모범 답안</h4><p class="ma">' + esc(it.model_answer) + '</p></div>'
+    + '<div class="ansblock"><h4>①~⑤ 답안 뼈대</h4>' + outlineHtml(it) + '</div>'
+    + metaHtml(it)
+    + '<div class="revbtns">'
+      + '<button type="button" class="btn again" id="againBtn">😵 헷갈려요 · 다시 보기</button>'
+      + '<button type="button" class="btn good" id="goodBtn">😊 기억나요 · 완료</button>'
+    + '</div>'
+    + '<div class="nextrow"><span class="schedmsg" id="schedMsg">오늘 얼마나 기억났는지 골라 주세요 — 고른 대로 다음 복습 날짜를 정해 둘게요.</span>'
+      + '<button type="button" class="btn primary" id="nextBtn" hidden>다음 문제 →</button></div>';
+
+  rb.innerHTML = html;
+  rb.hidden = false;
+  var rv = $('revealBtn'); if(rv){ rv.disabled = true; }
+  var tb = $('timerBtn'); if(tb){ tb.classList.remove('on'); tb.textContent = '⏱ 5분 타이머'; tb.disabled = true; }
+  updateCStats();
+}
+
+function doReview(kind){
+  if(!revealed || reviewed || !curId) return;
+  reviewed = true;
+  var r = drill[curId] || {stage:0, seen:0, good:0, again:0};
+  r.seen = (r.seen || 0) + 1; r.last = todayStr();
+  var msg;
+  if(kind === 'again'){
+    r.stage = 0; r.again = (r.again || 0) + 1; r.due = addDays(1);
+    msg = '내일 다시 볼게요. 내일 복습 목록에 올라와요.';
+  } else {
+    r.good = (r.good || 0) + 1;
+    r.stage = (r.stage || 0) + 1;
+    if(r.stage >= 5){ r.stage = 5; r.due = null; msg = '완료! 이제 복습 목록에서 빠져요.'; }
+    else {
+      var iv = [1, 3, 7, 14][r.stage - 1];
+      r.due = addDays(iv);
+      msg = (iv === 1 ? '내일' : iv === 3 ? '3일 뒤' : iv === 7 ? '일주일 뒤' : '2주일 뒤') + '에 다시 볼게요 (' + fmtDue(r.due) + ').';
+    }
+  }
+  drill[curId] = r; saveDrill();
+  var ab = $('againBtn'), gb = $('goodBtn'), sm = $('schedMsg'), nb = $('nextBtn');
+  if(ab){ ab.disabled = true; if(kind === 'again') ab.classList.add('sel'); }
+  if(gb){ gb.disabled = true; if(kind === 'good') gb.classList.add('sel'); }
+  if(sm) sm.textContent = msg;
+  if(nb) nb.hidden = false;
+  updateCStats();
+}
+
+function nextQuestion(){
+  pos++;
+  if(pos >= deck.length){
+    deck = buildDeck(); pos = 0;
+    showCurrent('한 바퀴 다 돌았어요 — 처음 문제부터 다시 시작할게요.');
+    return;
+  }
+  showCurrent();
+}
+
+function startDrill(){
+  deck = buildDeck(); pos = 0;
+  showCurrent();
+  updateCStats();
+}
+
+$('drill').addEventListener('click', function(e){
+  var t = e.target.closest('button');
+  if(!t) return;
+  if(t.id === 'revealBtn') doReveal();
+  else if(t.id === 'timerBtn') toggleTimer();
+  else if(t.id === 'againBtn') doReview('again');
+  else if(t.id === 'goodBtn') doReview('good');
+  else if(t.id === 'nextBtn') nextQuestion();
+});
+$('orderSeg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  order = b.dataset.order;
+  Array.prototype.forEach.call(this.children, function(x){
+    var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  deck = buildDeck(); pos = 0;
+  showCurrent();
+});
+$('resetDrill').addEventListener('click', function(){ $('resetAsk').hidden = false; });
+$('resetNo').addEventListener('click', function(){ $('resetAsk').hidden = true; });
+$('resetYes').addEventListener('click', function(){
+  drill = {}; saveDrill(); $('resetAsk').hidden = true;
+  deck = buildDeck(); pos = 0;
+  showCurrent('복습 기록을 모두 지웠어요.');
+});
+
+/* ══════════ 시작 ══════════ */
+renderB();
+paintGuide();
+paintBlur();
+updateCStats();
+})();
+</script>
+</body>
+</html>
