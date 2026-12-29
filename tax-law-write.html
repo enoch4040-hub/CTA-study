@@ -98,6 +98,9 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 70px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 13px;break-inside:avoid;page-break-inside:avoid}
 .card.done{background:#FCFCFA;border-color:#DDDAD3}
 .card.done .ctitle{color:var(--muted)}
+@keyframes dlHl{0%{box-shadow:0 0 0 6px rgba(37,99,235,.5);border-color:#2563EB}70%{box-shadow:0 0 0 4px rgba(37,99,235,.35);border-color:#2563EB}100%{box-shadow:0 0 0 0 rgba(37,99,235,0);border-color:var(--line)}}
+.card.dl-hl{animation:dlHl 2.6s ease-out both}
+@media(prefers-reduced-motion:reduce){.card.dl-hl{animation:none;box-shadow:0 0 0 4px rgba(37,99,235,.4);border-color:#2563EB}}
 .chead{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:5px}
 .taxchip{display:inline-block;font-size:11px;font-weight:800;line-height:1.5;border-radius:5px;padding:1px 7px;border:1px solid transparent;white-space:nowrap}
 .t-국기{color:#37439B;background:#EEF0FB;border-color:#C9D0F1}
@@ -274,6 +277,7 @@ details.ans[open] summary::before{transform:rotate(90deg)}
   .card{display:block!important;border:0;border-top:1px solid #999;border-radius:0;padding:4px 0 5px;margin:0}
   .card[hidden]{display:block!important}
   .card.done{background:#fff}
+  .card.dl-hl{animation:none!important;box-shadow:none!important;border-color:#999!important}
   .chead{margin-bottom:2px;gap:3px 4px}
   .taxchip,.imp,.useb,.revb,.rankno{font-size:7.6px;padding:0 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ctitle{font-size:10.4px;margin:0 0 1px}
@@ -641,6 +645,57 @@ function paintBlur(){
 blurBtn.addEventListener('click', function(){ blurOn = !blurOn; paintBlur(); });
 printBtn.addEventListener('click', function(){ window.print(); });
 
+/* ══════════ 딥링크: #논점ID · ?topic=논점ID ══════════ */
+var dlTimer = null;
+function resetBFilterUI(){
+  state.tax = 'all'; state.use = 'all'; state.q = ''; $q.value = '';
+  ['taxChips', 'useChips'].forEach(function(id){
+    Array.prototype.forEach.call($(id).children, function(x, i){
+      var on = i === 0;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+function deepLinkId(){
+  var raw = '';
+  if(location.hash && location.hash.length > 1){
+    raw = location.hash.slice(1);
+    try{ raw = decodeURIComponent(raw); }catch(e){}
+  }
+  if(!raw){
+    var m = String(location.search || '').match(/[?&](?:topic|id)=([^&]*)/);
+    if(m){
+      try{ raw = decodeURIComponent(m[1].replace(/\+/g, ' ')); }catch(e){ raw = m[1]; }
+    }
+  }
+  raw = String(raw || '').trim();
+  if(raw.charAt(0) === '#') raw = raw.slice(1);
+  return raw;
+}
+function applyDeepLink(){
+  var id = deepLinkId();
+  if(!id || !ITEM_BY_ID[id]) return;
+  if(mode !== 'b') setMode('b');
+  resetBFilterUI();
+  applyBFilters();
+  var card = null;
+  for(var i = 0; i < bList.children.length; i++){
+    if(bList.children[i].dataset.id === id){ card = bList.children[i]; break; }
+  }
+  if(!card || card.hidden) return;
+  if(dlTimer){ clearTimeout(dlTimer); dlTimer = null; }
+  Array.prototype.forEach.call(bList.querySelectorAll('.card.dl-hl'), function(c){ c.classList.remove('dl-hl'); });
+  card.classList.add('dl-hl');
+  dlTimer = setTimeout(function(){ card.classList.remove('dl-hl'); dlTimer = null; }, 2800);
+  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+  if(card.scrollIntoView){
+    try{ card.scrollIntoView({behavior:'smooth', block:'center'}); }
+    catch(e){ card.scrollIntoView(); }
+  }
+}
+window.addEventListener('hashchange', applyDeepLink);
+
 /* ══════════ C: 백지 논술 드릴 ══════════ */
 var STOP = {'것으로':1,'것을':1,'것이':1,'것은':1,'않은':1,'있는':1,'없는':1,'위한':1,'대한':1,'관한':1,'따른':1,'의한':1,'통한':1,'이내':1,'이상':1,'미만':1,'초과':1};
 var PART = ['에게서','에게','으로부터','으로','에서','보다','처럼','까지','부터','로서','로','을','를','은','는','이','가','와','과','의','도','만','에','나','란'];
@@ -943,6 +998,7 @@ renderB();
 paintGuide();
 paintBlur();
 updateCStats();
+applyDeepLink();
 })();
 </script>
 </body>
