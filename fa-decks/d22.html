@@ -988,8 +988,52 @@ function QCON(o,X,Y,sc,D,t,lg,BX){const L=o.con;if(!L||!L.length)return;const c=
 // 빠른 판에서만(#장,vf): 처음엔 문제 + 개념, 누르면 풀이. 개념 상자는 그 자리에서 풀이 논리로 바뀜
 const FASTQ=typeof location!=='undefined'&&/,[a-z]*f/.test(location.hash);
 function FASTP(o,RW){const rx=W-40-RW;RR(rx,108,RW,592,12,'#fff',C.line,1.4);T_((o.con||[]).length?'개념만 보고 풀어 보기':'먼저 풀어 보기',rx+RW/2,380,{s:22,w:800,c:C.sub,a:'center'});T_('다 풀었으면 ▶ 풀이 보기',rx+RW/2,414,{s:15,w:700,c:C.sub,a:'center'})}
-function QSOLVE(o){WBSEQ(o,16);const st={},st2={},A=window.ATT&&ATT[o.key],AD=A?5.2:0,RT=o.rt==null?QRT:o.rt;add((o.dur||16)+AD+RT,(tR,d)=>{const t0=tR-RT,t=t0-AD;if(tR<RT){const D=WBP[o.key];QMODE=1;head(o.no,'문제 위에서 바로 — 먼저 풀어 보기',FASTQ?String(o.key).replace(/^Q(\d+)_(\d+).*$/,'$1 1차 $2번'):String(o.sub||'').replace(/\s*·\s*정답.*$/,''));if(!D)return;const RW=o.rw||560,mw=W-80-(RW+16),mh=588-(FASTQ?0:o.conh||0),sc=Math.min(mw/D.w,mh/D.h),X=40,Y=112;RR(X-4,Y-4,D.w*sc+8,D.h*sc+8,8,'#fff',C.line,1.2);if(D.im)g.drawImage(D.im,X,Y,D.w*sc,D.h*sc);if(FASTQ){if(o.conh)QCON(o,X,Y,sc,D,99,0,[W-40-RW,108,RW,592]);else{QCON(o,X,Y,sc,D,99);FASTP(o,RW)}}else QREAD(o,X,Y,sc,D,RW,tR,RT);return}
- const vq=window.VEILQ&&!A&&t<=.06;QMODE=1;head(o.no,vq?'문제 위에서 바로 — 먼저 풀어 보기':o.title,vq?String(o.sub||'').replace(/\s*·\s*정답.*$/,''):o.sub);const D=WBP[o.key];if(!D)return;
+// 2026-12-29: 물길 흡수 모드(window.FAQ_RV=1) — 왼쪽 슬라이드의 [출제자가 선지를 만든 방법] 박스를 없애고 문제 원문을 폭 100%로 키운다. 개념은 아래 한 줄 띠로 압축
+function _qclay(o,bw){
+  const L=o.con||[];if(!L.length)return null;
+  const sz=13,lh=17.6,pad=9,chipW=TW('개념',13,800)+18;
+  const items=[];let x=pad+chipW+8,y=0;const maxX=bw-pad;
+  L.forEach(function(q,i){
+    const word='ㄱㄴㄷㄹㅁㅂ'[i]+' '+q.w+' ',wd=TW(word,sz,800),desc=String(q.t||''),tw=TW(desc,sz,700);
+    if(x>pad+chipW+8&&x+wd+tw>maxX){y++;x=pad+chipW+8}
+    if(x+wd+tw<=maxX){items.push({i:i,x:x,y:y,word:word,desc:desc});x+=wd+tw+14}
+    else{
+      const lines=TWRAP(desc,Math.max(140,maxX-x-wd),sz,700);
+      lines.forEach(function(ln,j){items.push({i:i,x:x,y:y+j,word:j===0?word:'',desc:ln})});
+      y+=lines.length-1;x=pad+chipW+8;
+    }
+  });
+  return {n:y+1,items:items,sz:sz,lh:lh,pad:pad,chipW:chipW};
+}
+function QCONS(o,bx,by,bw,t,draw){
+  const L=o.con;const A=_qclay(o,bw);if(!A)return 0;
+  const h=Math.round(A.pad+13+(A.n-1)*A.lh+6);
+  if(!draw)return h;
+  const c=C.pur,a0=seg(t,.1,.5);if(a0<=0)return h;
+  RR(bx,by,bw,h,10,'#F8F5FF',c,1.2,a0);
+  TG('개념',bx+A.pad,by+A.pad+13,c,a0);
+  A.items.forEach(function(it){
+    const q=L[it.i],a=seg(t,q.a,q.a+.5);if(a<=0)return;
+    const yy=by+A.pad+13+it.y*A.lh;
+    if(it.word)T_(it.word,bx+it.x,yy,{s:A.sz,w:800,c:c,al:a});
+    T_(it.desc,bx+it.x+(it.word?TW(it.word,A.sz,800):0),yy,{s:A.sz,w:700,c:C.ink,al:a});
+  });
+  return h;
+}
+function QSOLVE(o){WBSEQ(o,16);const st={},st2={},A=window.ATT&&ATT[o.key],AD=A?5.2:0,RT=o.rt==null?QRT:o.rt;add((o.dur||16)+AD+RT,(tR,d)=>{const t0=tR-RT,t=t0-AD;if(tR<RT){const D=WBP[o.key];QMODE=1;head(o.no,'문제 위에서 바로 — 먼저 풀어 보기',FASTQ?String(o.key).replace(/^Q(\d+)_(\d+).*$/,'$1 1차 $2번'):String(o.sub||'').replace(/\s*·\s*정답.*$/,''));if(!D)return;
+ if(window.FAQ_RV){const sc2=Math.min((W-80)/D.w,556/D.h),X2=40+(W-80-D.w*sc2)/2,Y2=112;RR(X2-4,Y2-4,D.w*sc2+8,D.h*sc2+8,8,'#fff',C.line,1.2);if(D.im)g.drawImage(D.im,X2,Y2,D.w*sc2,D.h*sc2);QTIMER(X2,Y2,D.w*sc2,tR,RT);T_('⏱ 먼저 직접 풀어 보기 — 다 풀었으면 ▶',W/2,Math.min(706,Y2+D.h*sc2+34),{s:15,w:800,c:C.sub,a:'center'});return}
+ const RW=o.rw||560,mw=W-80-(RW+16),mh=588-(FASTQ?0:o.conh||0),sc=Math.min(mw/D.w,mh/D.h),X=40,Y=112;RR(X-4,Y-4,D.w*sc+8,D.h*sc+8,8,'#fff',C.line,1.2);if(D.im)g.drawImage(D.im,X,Y,D.w*sc,D.h*sc);if(FASTQ){if(o.conh)QCON(o,X,Y,sc,D,99,0,[W-40-RW,108,RW,592]);else{QCON(o,X,Y,sc,D,99);FASTP(o,RW)}}else QREAD(o,X,Y,sc,D,RW,tR,RT);return}
+ const vq=window.VEILQ&&!A&&t<=.06;QMODE=1;head(o.no,vq?'문제 위에서 바로 — 먼저 풀어 보기':o.title,vq?String(o.sub||'').replace(/\s*·\s*정답.*$/,''):(window.FAQ_LS>=0&&window.FAQ_LS<(o.steps||[]).length?String(o.sub||'').replace(/\s*·\s*정답.*$/,''):o.sub));const D=WBP[o.key];if(!D)return;
+ if(window.FAQ_RV&&!(window.VEILQ&&t<=.06)){
+  const bw=W-80,bx=40,Hb=(o.con&&o.con.length)?QCONS(o,0,0,bw,99,0):0,ih=588-Hb-(Hb?8:0);
+  const sc2=Math.min(bw/D.w,ih/D.h),X2=40+(bw-D.w*sc2)/2,Y2=112;
+  RR(X2-4,Y2-4,D.w*sc2+8,D.h*sc2+8,8,'#fff',C.line,1.2);if(D.im)g.drawImage(D.im,X2,Y2,D.w*sc2,D.h*sc2);
+  if(A)ATTDRAW(X2,Y2,sc2,D,A,t0,AD);
+  if(!(A&&t0<AD)){const LS=(typeof window.FAQ_LS==='number')?window.FAQ_LS:-1;INKO_=o.ink;(o.ink||[]).forEach(q=>{let k_=-1;(o.steps||[]).forEach((z,j)=>{if(z.a<=q.a+.05)k_=j});if(LS>=0&&k_>=0&&k_+1>LS)return;const p_=seg(t,q.a,q.a+(q.dur||.9));WBINK(X2,Y2,sc2,D,q,p_);INKNO(X2,Y2,sc2,D,q,p_,k_)})}
+  if(Hb)QCONS(o,bx,700-Hb,bw,t,1);
+  const sl2=[].concat((o.steps||[]).map(q=>[q.a,'tick']),(o.ink||[]).map(q=>{const kk=q.snd||(q.k==='x'?'no':(q.k==='b'||q.k==='o')?'ok':(q.k==='u'?'tick':null));return kk?[q.a,kk]:null}).filter(Boolean));SNDAT(st,t,sl2);if(o.tl)tools(o.tl);
+  return
+ }
  const RW=o.rw||560,mw=W-80-(RW+16),mh=588-(FASTQ?0:o.conh||0),sc=Math.min(mw/D.w,mh/D.h),X=40,Y=112;RR(X-4,Y-4,D.w*sc+8,D.h*sc+8,8,'#fff',C.line,1.2);if(D.im)g.drawImage(D.im,X,Y,D.w*sc,D.h*sc);
  if(A){ATTDRAW(X,Y,sc,D,A,t0,AD);if(t0<AD){ATTPANEL(A,t0,RW);SNDAT(st2,t0,[[.2,'tick'],[1.5,'tick'],[2.6,'tick'],[3.9,'ok']]);return}}
  INKO_=o.ink;(o.ink||[]).forEach(q=>{const p_=seg(t,q.a,q.a+(q.dur||.9));WBINK(X,Y,sc,D,q,p_);let k_=-1;(o.steps||[]).forEach((z,j)=>{if(z.a<=q.a+.05)k_=j});INKNO(X,Y,sc,D,q,p_,k_)});const FL=FASTQ&&!o.conh&&(o.con||[]).length&&o.logic;if(!(FASTQ&&o.conh))QCON(o,X,Y,sc,D,t,FL);
@@ -1935,7 +1979,13 @@ function _qmodel(qd){
     }
   });
   const nMid=Math.max(0,nodes.length-1);
-  brs.forEach(function(b){b.node=Math.min(nMid,b.origin+1)});
+  // 2026-12-29: 오답 가지는 '지우는 단계'가 아니라 그 앞의 '사고의 분기점(갈림 마디)'에 단다 — 지움 단계에서 태어난 오답은 갈림 마디로 거슬러 올라간다
+  function isElim(i){const t=steps[i]?steps[i].t:'';return i>=0&&i<steps.length-1&&/지움|지운다|지운 |지워/.test(t)&&/[①-⑤]/.test(t);}
+  brs.forEach(function(b){
+    const o=b.origin||0;let k=o;
+    if(b.kind==='wrong'&&isElim(o)&&o>0&&!isElim(o-1)){k=o-1;b.viaElim=1}
+    b.node=Math.min(nMid,k+1);
+  });
   const con=(qd.con||[]).map(function(c){return String(c.w||'')}).filter(Boolean);
   return {ans:ans,corr:corr,nodes:nodes,steps:steps,brs:brs,mk:String(qd.mk||''),con:con,sub:String(qd.sub||''),no:String(qd.no||'')};
 }
@@ -1949,21 +1999,27 @@ function _qhead(M,W,S){
   let s='<text x="10" y="'+y1+'" font-size="'+f1+'" font-weight="800" fill="#0E7C86">'+_qesc(ttl)+'</text>';
   const tw=_qtw(ttl,f1,800)+7;
   const sub=_qtrunc(M.sub,W-20-tw-2,f2,700);
-  if(sub)s+='<text x="'+(10+tw).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(sub)+'</text>';
+  if(sub){const am=sub.match(/정답\s*[①-⑤]/);
+    if(am&&am.index>0){
+      const pre=sub.slice(0,am.index),ans=sub.slice(am.index),px=10+tw;
+      s+='<text x="'+px.toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(pre)+'</text>';
+      s+='<g data-s="'+M.nodes.length+'"><text x="'+(px+_qtw(pre,f2,700)).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(ans)+'</text></g>';
+    }else s+='<text x="'+(10+tw).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(sub)+'</text>';
+  }
   // 범례
   const y2=y1+Math.round(f2*1.25);
   let lx=12;
   s+='<path d="M '+lx+' '+(y2+4)+' C '+(lx+3)+' '+(y2-2)+' '+(lx+9)+' '+(y2-4)+' '+(lx+17)+' '+(y2-4)+'" fill="none" stroke="#C8423A" stroke-width="2" stroke-linecap="round"/>';
   s+='<circle cx="'+(lx+17)+'" cy="'+(y2-4)+'" r="2.4" fill="#C8423A"/>';
   let tx=lx+22;
-  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">오답 가지</text>';
-  lx=tx+_qtw('오답 가지',f3,700)+11;
+  s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#B0453D">오답 가지 = 틀린 선지</text>';
+  lx=tx+_qtw('오답 가지 = 틀린 선지',f3,700)+11;
   s+='<line x1="'+lx+'" y1="'+(y2-2.5)+'" x2="'+(lx+20)+'" y2="'+(y2-2.5)+'" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>';
   s+='<path d="M '+(lx+24)+' '+(y2-6.4)+' L '+(lx+29.5)+' '+(y2-2.5)+' L '+(lx+24)+' '+(y2+1.4)+' Z" fill="#15803D"/>';
   tx=lx+33;
   s+='<text x="'+tx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#15803D">정답 물길(본류)</text>';
   lx=tx+_qtw('정답 물길(본류)',f3,700)+11;
-  s+='<text x="'+lx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#A0524A">¹²³ = 갈라진 까닭(작은 각주)</text>';
+  s+='<text x="'+lx+'" y="'+(y2+3.4)+'" font-size="'+f3+'" font-weight="700" fill="#A0524A">작은 각주 = 계산</text>';
   return {h:Math.round(y2+8),svg:s};
 }
 function _qfoot(M,W,S,top){
@@ -1983,40 +2039,40 @@ function _qfoot(M,W,S,top){
   });
   return {h:y-top,svg:s,h2:y};
 }
-/* ---- 선지 각주 문구 ---- */
+/* ---- 선지 각주 문구 (2026-12-29: 선지 번호는 가지 끝에, 각주는 긴 계산·보조만 작게) ---- */
 function _qbrParts(M,b){
-  const origin=(M.nodes[b.node]&&M.nodes[b.node].short||'')+'에서 갈라짐';
   let head='',body=String(b.text||''),col='#B0453D';
   if(b.kind==='wrong'){
-    head='함정 선지 '+(b.sym||'')+' · '+origin;
+    head='';
   }else if(b.kind==='ref'){
-    head='참 선지 '+(b.sym||'')+' · 고르면 오답 · '+origin;
+    head='○ 참 · 고르면 오답';
     body=body.replace(/^○\s*참인\s*선지\s*[—–\-]?\s*/,'');
     col='#B06A2C';
   }else{
-    head='잘못 튄 계산 · '+origin;
+    head='잘못 튄 계산';
     col='#A2683C';
   }
   return {head:head,body:body,note:b.note?('↳ '+b.note):'',col:col};
 }
 function _qbrPlan(M){
   const ord=M.brs.map(function(b,i){return i}).sort(function(a,b){return (M.brs[a].node-M.brs[b].node)||(a-b)});
-  const num={};ord.forEach(function(bi,k){num[bi]=k+1});
   const G=[];const K={};
   ord.forEach(function(bi){
-    const b=M.brs[bi],P=_qbrParts(M,b);
-    const key=[b.kind,b.sym||'',P.head,P.body,P.note,b.node].join('\u00a7');
-    let g=K[key];if(!g){g={b:b,node:b.node,P:P,bis:[],nums:[]};K[key]=g;G.push(g)}
-    g.bis.push(bi);g.nums.push(num[bi]);
+    const b=M.brs[bi],P=_qbrParts(M,b),lab=_qkw(b);
+    const key=[b.kind,b.node,lab,P.body,P.note].join('\u00a7');
+    let g=K[key];
+    if(!g){g={b:b,node:b.node,kind:b.kind,syms:[],label:lab,head:P.head,body:P.body,note:P.note,col:P.col,bis:[]};K[key]=g;G.push(g)}
+    if(b.sym&&g.syms.indexOf(b.sym)<0)g.syms.push(b.sym);
+    g.bis.push(bi);
   });
-  return {ord:ord,num:num,G:G};
+  return {ord:ord,G:G};
 }
 /* 가지 끝 짧은 핵심어 — 앞말(· — → : 괄호)에서 끊는다 */
 function _qkw(b){
   let t=String(b.text||'');
   if(b.kind==='ref')t=t.replace(/^○\s*참인\s*선지\s*[—–\-]?\s*/,'');
   t=t.replace(/\s+/g,' ').trim();
-  const marks=[' · ',' — ',' → ',': ',' (','（'];
+  const marks=[' — ',' → ',': ',' (','（','· '];
   let cut=-1;
   marks.forEach(function(mk){const i=t.indexOf(mk);if(i>=3&&(cut<0||i<cut))cut=i});
   if(cut>0)t=t.slice(0,cut);
@@ -2065,21 +2121,21 @@ function _qTree(qd,W,S){
     ND.push({i:i,nd:nd,x:x,w:w,h:Math.round(yy),lines:lines,slines:slines,corrL:corrL,tagY:tagY,ty:ty,sy:sy,sh:sh,py:py,cy:cy,corrInline:corrInline});
   });
 
-  // ---- 가지(오답) 묶음 · 좌우 배치 ----
+  // ---- 가지(오답) 묶음 · 좌우 배치 — [선지 번호] 핵심어 (같은 마디·같은 말이면 합친다) ----
   const O=_qbrPlan(M);
   const byN=ND.map(function(){return []});
-  O.ord.forEach(function(bi){byN[M.brs[bi].node].push(bi)});
+  O.G.forEach(function(g,gi){byN[g.node].push(gi)});
   const CH=ND.map(function(){return []});
   let flip=0;
   byN.forEach(function(list,ni){
-    list.forEach(function(bi){
-      const b=M.brs[bi],P=_qbrParts(M,b);
+    list.forEach(function(gi){
+      const g=O.G[gi];
       const side=(flip%2===0)?'L':'R';flip++;
-      const sup=_qsupNum(O.num[bi]);
-      const txt=sup+' '+_qkw(b);
-      const lines=_qlines(txt,chipW-11,fLeaf,800,2);
+      const badge=g.syms.join('·');
+      const txt=(badge?badge+' ':'')+g.label;
+      const lines=_qlines(txt,chipW-11,fLeaf,800,3);
       const h=Math.round(5+lines.length*lhLeaf+5);
-      CH[ni].push({bi:bi,side:side,sup:sup,lines:lines,h:h,col:P.col,kind:b.kind});
+      CH[ni].push({gi:gi,side:side,badge:badge,lines:lines,h:h,col:g.col,kind:g.kind});
     });
   });
 
@@ -2110,21 +2166,21 @@ function _qTree(qd,W,S){
   const G=O.G,k=G.length;
   const ncol=(k>=2&&W>=340)?2:1;
   const colGap=9,fw=ncol===2?Math.floor((W-2*PAD-colGap)/2):(W-2*PAD);
-  const SUPW=Math.max(11,_qtw('⁰¹²³⁴⁵⁶⁷⁸⁹',fBF,800)*0+_qtw('¹²³',fBF,800)+3);
+  const SUPW=Math.max(11,_qtw('①·⑤',fBF,800)+3);
   const ENT=[];const colY=[0,0];
   for(let oi=0;oi<k;oi++){
-    const g=G[oi],P=g.P;
-    const sup=g.nums.map(_qsupNum).join('');
+    const g=G[oi];
+    const sup=g.syms.length?g.syms.join('·'):'·';
     const sw=Math.max(SUPW,_qtw(sup,fBF,800)+3);
     const tww=fw-sw-2;
-    const hl=_qwrap(P.head,tww,fBF,800);
-    const bd=_qwrap(P.body,tww,fBR,700);
-    const nl=P.note?_qwrap(P.note,tww,fBN,700):[];
+    const hl=g.head?_qwrap(g.head,tww,fBF,800):[];
+    const bd=_qwrap(g.body,tww,fBR,700);
+    const nl=g.note?_qwrap(g.note,tww,fBN,700):[];
     const eh=hl.length*lhBF+bd.length*lhBR+(nl.length?nl.length*lhBN+1:0)+4;
     let ci=0;
     if(ncol===2)ci=(colY[0]<=colY[1])?0:1;
     const ex=PAD+ci*(fw+colGap);
-    ENT.push({ci:ci,x:ex,sup:sup,sw:sw,txx:ex+sw,hl:hl,bd:bd,nl:nl,y:colY[ci],h:eh,col:P.col});
+    ENT.push({ci:ci,x:ex,sup:sup,sw:sw,txx:ex+sw,hl:hl,bd:bd,nl:nl,y:colY[ci],h:eh,col:g.col});
     colY[ci]+=eh;
   }
   const ftTop=treeEnd+6;
@@ -2139,17 +2195,18 @@ function _qTree(qd,W,S){
   s+='<rect x="0" y="0" width="'+W+'" height="'+HD.h+'" rx="14" fill="#EAF6F4"/><rect x="0" y="'+(HD.h-14)+'" width="'+W+'" height="14" fill="#EAF6F4"/>';
   s+=HD.svg;
 
-  // 1) 본류: 굵은 초록 줄기 (마디 뒤를 관통) + 화살표
-  const gTop=ND[0].y+10,gBot=ND[N-1].y+Math.min(ND[N-1].h-8,40);
-  s+='<line x1="'+cx+'" y1="'+gTop+'" x2="'+cx+'" y2="'+gBot+'" stroke="#15803D" stroke-width="'+(Math.round(7*S*10)/10)+'" stroke-linecap="round"/>';
+  // 1) 본류: 굵은 초록 줄기 (마디 뒤를 관통) + 화살표 — 수업 모드: 마디 사이 구간마다 끊어 도착 마디(data-s=i+1)와 함께 켠다
   for(let i=0;i<N-1;i++){
+    const ly1=ND[i].y+ND[i].h/2,ly2=ND[i+1].y+ND[i+1].h/2;
+    s+='<g data-s="'+(i+1)+'"><line x1="'+cx+'" y1="'+ly1+'" x2="'+cx+'" y2="'+ly2+'" stroke="#15803D" stroke-width="'+(Math.round(7*S*10)/10)+'" stroke-linecap="round"/>';
     const gy=(ND[i].y+ND[i].h+ND[i+1].y)/2;
-    s+='<path d="M '+(cx-5.6)+' '+(gy-4.2)+' L '+(cx+5.6)+' '+(gy-4.2)+' L '+cx+' '+(gy+5.4)+' Z" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/>';
+    s+='<path d="M '+(cx-5.6)+' '+(gy-4.2)+' L '+(cx+5.6)+' '+(gy-4.2)+' L '+cx+' '+(gy+5.4)+' Z" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/></g>';
   }
 
-  // 2) 가지 곡선 (마디 좌우 가장자리 → 옆의 오답 잎) — 마디 뒤에 깔림
+  // 2) 가지 곡선 (마디 좌우 가장자리 → 옆의 오답 잎) — 마디 뒤에 깔림 · 수업 모드: 그 분기점 마디(data-s=i)와 함께 켠다
   ND.forEach(function(nd,i){
     const chips=CH[i];if(!chips.length)return;
+    s+='<g data-s="'+i+'">';
     chips.forEach(function(c,ci){
       const isL=(c.side==='L');
       const sy=nd.y+Math.min(nd.h*0.5,Math.max(14,nd.h*0.32))+(chips.length>1?(ci%2?6:-6):0);
@@ -2160,10 +2217,12 @@ function _qTree(qd,W,S){
       s+='<path d="M '+sx+' '+sy+' C '+(sx+dx*0.5).toFixed(1)+' '+sy+' '+(ex-dx*0.42).toFixed(1)+' '+ey+' '+ex+' '+ey+'" fill="none" stroke="'+c.col+'" stroke-width="2" stroke-linecap="round" stroke-opacity="0.9"/>';
       s+='<circle cx="'+sx+'" cy="'+sy+'" r="3.4" fill="'+c.col+'"/>';
     });
+    s+='</g>';
   });
 
-  // 3) 마디 카드
-  ND.forEach(function(nd){
+  // 3) 마디 카드 — 수업 모드: 마디 i(data-s=i)를 한 단계씩
+  ND.forEach(function(nd,ni){
+    s+='<g data-s="'+ni+'">';
     const nd0=nd.nd;
     const bg=nd0.kind==='ans'?'#EBFBEE':nd0.kind==='start'?'#F0FAF8':nd0.kind==='cond'?'#EEF5FF':'#F7F9FC';
     const bd=nd0.kind==='ans'?'#2B8A3E':nd0.kind==='start'?'#0E7C86':nd0.kind==='cond'?'#1F4E99':'#5B616B';
@@ -2204,20 +2263,25 @@ function _qTree(qd,W,S){
         }
       }
     }
+    s+='</g>';
   });
 
-  // 4) 오답 잎: 가지 끝 짧은 핵심어 + 첨자 ¹²³
+  // 4) 오답 잎: 가지 끝 [선지 번호] 핵심어 — 수업 모드: 그 분기점 마디(data-s=i)와 함께 켠다
   ND.forEach(function(nd,i){
+    if(!CH[i].length)return;
+    s+='<g data-s="'+i+'">';
     CH[i].forEach(function(c){
       const fill=c.kind==='wrong'?'#FFF1EF':'#FFF7EC';
       s+='<rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="8" fill="'+fill+'" stroke="'+c.col+'" stroke-width="1.3" stroke-opacity="0.85"/>';
       const ty0=bl(c.y+5,lhLeaf,fLeaf);
       c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});
     });
+    s+='</g>';
   });
 
-  // 5) 작은 첨자 각주 (9.5~10.5px)
+  // 5) 작은 각주 (9.5~10.5px) — 긴 계산·보조만 · 수업 모드 마지막 단계
   if(k){
+    s+='<g data-s="'+N+'">';
     s+='<line x1="'+PAD+'" y1="'+(ftTop)+'" x2="'+(W-PAD)+'" y2="'+(ftTop)+'" stroke="#E2DDCF" stroke-width="1"/>';
     ENT.forEach(function(e){
       const ey=ftTop+e.y+4;
@@ -2229,8 +2293,9 @@ function _qTree(qd,W,S){
       yy+=e.bd.length*lhBR;
       e.nl.forEach(function(ln,j){s+='<text x="'+e.txx+'" y="'+bl(yy+j*lhBN,lhBN,fBN)+'" font-size="'+fBN+'" font-weight="700" fill="#9A7A55">'+_qesc(ln)+'</text>'});
     });
+    s+='</g>';
   }
-  s+=FT.svg;
+  s+='<g data-s="'+N+'">'+FT.svg+'</g>';
   s+='</g></svg>';
   return {h:H,svg:s};
 }
@@ -2458,7 +2523,10 @@ body.rvsplit.rvriver #bar{order:3}
  document.body.appendChild(box); // flex 자식이 되도록 body 바로 아래
  const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길 함께 보기';document.body.appendChild(back);
  const ttl=box.querySelector('.rvt'),bodyEl=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),bOnly=box.querySelector('#rvOnly'),bBig=box.querySelector('#rvBig');
- let mode='split',key='',raw=0,bad=-1; // mode: 'split'(기본·문제+물길) | 'slide'(원본만) | 'river'(물길 크게)
+ let mode='split',key='',raw=0,bad=-1;
+ let rvq=-1;
+ function rvqSet(v){v=v?1:0;if(rvq===v)return;rvq=v;window.FAQ_RV=v;
+  try{if(typeof base==='function'&&typeof SC!=='undefined'&&SC[cur]&&SC[cur].o&&SC[cur].o.qd){base(SC[cur],endT(SC[cur]));if(typeof TLFIX==='function')TLFIX()}}catch(e){}} // mode: 'split'(기본·문제+물길) | 'slide'(원본만) | 'river'(물길 크게)
 
  const qdOf=i=>{const sc=SC[i];if(!sc||!sc.o||!sc.o.qd||bad===i)return null;
   try{if(typeof _qparts==='function'){const p=_qparts(sc,i);if(p&&p.hidden)return null;if(p&&p.qd)return p.qd}}catch(e){}return sc.o.qd};
@@ -2488,18 +2556,20 @@ body.rvsplit.rvriver #bar{order:3}
    back.style.cssText='right:10px;bottom:'+Math.round(b.height+8)+'px;height:32px;';
  }
  function hideAll(){
-   clearBody();box.classList.remove('on');back.classList.remove('on');resetStage();try{fit()}catch(e){}
+   rvqSet(0);clearBody();box.classList.remove('on');back.classList.remove('on');resetStage();try{fit()}catch(e){}
  }
  function show(){
    const qd=qdOf(cur);
-   if(!qd){hideAll();return}
+   if(!qd){rvqSet(0);hideAll();return}
    if(innerWidth<80||innerHeight<80)return;
    if(mode==='slide'){
+     rvqSet(0);
      box.classList.remove('on');clearBody();resetStage();
      back.classList.add('on');placeBack();
      try{fit()}catch(e){}
      return;
    }
+   rvqSet(1);
    back.classList.remove('on');
    box.classList.add('on');
    bBig.classList.toggle('on',mode==='river');
