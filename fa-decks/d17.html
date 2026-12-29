@@ -2058,7 +2058,13 @@ function _qhead(M,W,S){
   let s='<text x="10" y="'+y1+'" font-size="'+f1+'" font-weight="800" fill="#0E7C86">'+_qesc(ttl)+'</text>';
   const tw=_qtw(ttl,f1,800)+7;
   const sub=_qtrunc(M.sub,W-20-tw-2,f2,700);
-  if(sub)s+='<text x="'+(10+tw).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(sub)+'</text>';
+  if(sub){const am=sub.match(/정답\s*[①-⑤]/);
+    if(am&&am.index>0){
+      const pre=sub.slice(0,am.index),ans=sub.slice(am.index),px=10+tw;
+      s+='<text x="'+px.toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(pre)+'</text>';
+      s+='<g data-s="'+M.nodes.length+'"><text x="'+(px+_qtw(pre,f2,700)).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(ans)+'</text></g>';
+    }else s+='<text x="'+(10+tw).toFixed(1)+'" y="'+y1+'" font-size="'+f2+'" font-weight="700" fill="#5B616B">'+_qesc(sub)+'</text>';
+  }
   // 범례
   const y2=y1+Math.round(f2*1.25);
   let lx=12;
@@ -2248,15 +2254,16 @@ function _qTree(qd,W,S){
   s+='<rect x="0" y="0" width="'+W+'" height="'+HD.h+'" rx="14" fill="#EAF6F4"/><rect x="0" y="'+(HD.h-14)+'" width="'+W+'" height="14" fill="#EAF6F4"/>';
   s+=HD.svg;
 
-  // 1) 본류: 굵은 초록 줄기 (마디 뒤를 관통) + 화살표
-  const gTop=ND[0].y+10,gBot=ND[N-1].y+Math.min(ND[N-1].h-8,40);
-  s+='<line x1="'+cx+'" y1="'+gTop+'" x2="'+cx+'" y2="'+gBot+'" stroke="#15803D" stroke-width="'+(Math.round(7*S*10)/10)+'" stroke-linecap="round"/>';
+  // 1) 본류: 굵은 초록 줄기 (마디 뒤를 관통) + 화살표 — 수업 모드: 마디 사이 구간마다 끊어 도착 마디(data-s=i+1)와 함께 켠다
   for(let i=0;i<N-1;i++){
+    const ly1=ND[i].y+ND[i].h/2,ly2=ND[i+1].y+ND[i+1].h/2;
+    s+='<g data-s="'+(i+1)+'"><line x1="'+cx+'" y1="'+ly1+'" x2="'+cx+'" y2="'+ly2+'" stroke="#15803D" stroke-width="'+(Math.round(7*S*10)/10)+'" stroke-linecap="round"/>';
     const gy=(ND[i].y+ND[i].h+ND[i+1].y)/2;
-    s+='<path d="M '+(cx-5.6)+' '+(gy-4.2)+' L '+(cx+5.6)+' '+(gy-4.2)+' L '+cx+' '+(gy+5.4)+' Z" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/>';
+    s+='<path d="M '+(cx-5.6)+' '+(gy-4.2)+' L '+(cx+5.6)+' '+(gy-4.2)+' L '+cx+' '+(gy+5.4)+' Z" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/></g>';
   }
 
-  // 2) 가지 곡선 (마디 좌우 가장자리 → 옆의 오답 잎) — 마디 뒤에 깔림
+  // 2) 가지 곡선 (마디 좌우 가장자리 → 옆의 오답 잎) — 마디 뒤에 깔림 · 수업 모드 마지막 단계(N)
+  s+='<g data-s="'+N+'">';
   ND.forEach(function(nd,i){
     const chips=CH[i];if(!chips.length)return;
     chips.forEach(function(c,ci){
@@ -2270,9 +2277,11 @@ function _qTree(qd,W,S){
       s+='<circle cx="'+sx+'" cy="'+sy+'" r="3.4" fill="'+c.col+'"/>';
     });
   });
+  s+='</g>';
 
-  // 3) 마디 카드
-  ND.forEach(function(nd){
+  // 3) 마디 카드 — 수업 모드: 마디 i(data-s=i)를 한 단계씩
+  ND.forEach(function(nd,ni){
+    s+='<g data-s="'+ni+'">';
     const nd0=nd.nd;
     const bg=nd0.kind==='ans'?'#EBFBEE':nd0.kind==='start'?'#F0FAF8':nd0.kind==='cond'?'#EEF5FF':'#F7F9FC';
     const bd=nd0.kind==='ans'?'#2B8A3E':nd0.kind==='start'?'#0E7C86':nd0.kind==='cond'?'#1F4E99':'#5B616B';
@@ -2313,9 +2322,11 @@ function _qTree(qd,W,S){
         }
       }
     }
+    s+='</g>';
   });
 
-  // 4) 오답 잎: 가지 끝 짧은 핵심어 + 첨자 ¹²³
+  // 4) 오답 잎: 가지 끝 짧은 핵심어 + 첨자 ¹²³ — 수업 모드 마지막 단계
+  s+='<g data-s="'+N+'">';
   ND.forEach(function(nd,i){
     CH[i].forEach(function(c){
       const fill=c.kind==='wrong'?'#FFF1EF':'#FFF7EC';
@@ -2324,9 +2335,11 @@ function _qTree(qd,W,S){
       c.lines.forEach(function(ln,j){s+='<text x="'+(c.x+6)+'" y="'+(ty0+j*lhLeaf)+'" font-size="'+fLeaf+'" font-weight="800" fill="'+(j===0?c.col:'#5B4750')+'">'+_qesc(ln)+'</text>'});
     });
   });
+  s+='</g>';
 
-  // 5) 작은 첨자 각주 (9.5~10.5px)
+  // 5) 작은 첨자 각주 (9.5~10.5px) — 수업 모드 마지막 단계
   if(k){
+    s+='<g data-s="'+N+'">';
     s+='<line x1="'+PAD+'" y1="'+(ftTop)+'" x2="'+(W-PAD)+'" y2="'+(ftTop)+'" stroke="#E2DDCF" stroke-width="1"/>';
     ENT.forEach(function(e){
       const ey=ftTop+e.y+4;
@@ -2338,8 +2351,9 @@ function _qTree(qd,W,S){
       yy+=e.bd.length*lhBR;
       e.nl.forEach(function(ln,j){s+='<text x="'+e.txx+'" y="'+bl(yy+j*lhBN,lhBN,fBN)+'" font-size="'+fBN+'" font-weight="700" fill="#9A7A55">'+_qesc(ln)+'</text>'});
     });
+    s+='</g>';
   }
-  s+=FT.svg;
+  s+='<g data-s="'+N+'">'+FT.svg+'</g>';
   s+='</g></svg>';
   return {h:H,svg:s};
 }
@@ -2519,7 +2533,7 @@ function go(i){i=Math.max(0,Math.min(N-1,i));camOff();if(!go._a){autoOff();at=0}
     pop.style.left=Math.min(b._x??q[1],W-480)/W*100+'%';pop.style.top=((b._y??q[2])+30)/H*100+'%';pop.style.display='block'};lay.appendChild(b)})}TLFIX();
  pv.disabled=i===0;nx.disabled=i===N-1;pg.value=i;mark();renderPanel(sc,i);try{history.replaceState(null,'','#'+(i+1)+(VEIL?',v'+(FASTQ?'f':''):FASTQ?',f':''))}catch(e){}try{parent.postMessage({fm:'slide',i:cur+1,n:N},'*')}catch(e){}}
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);pg.onchange=()=>{go(+pg.value);pg.blur()};s0.onclick=()=>{autoOff();go(0)};rp.onclick=()=>run==='all'?stop():play(null);ap.onclick=()=>{ap.blur();autoToggle()};
-addEventListener('keydown',e=>{if(QV)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+addEventListener('keydown',e=>{if(QV)return;if(window.LMKEY&&window.LMKEY(e))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(N-1);
  else if(k==='r'||k==='R')play(null);else if(k==='p'||k==='P'||k==='k'||k==='K')autoToggle();else if(k==='Enter'){const m=(SC[cur].o.mv||[])[0];if(m)play(m)}});
 let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
@@ -2558,12 +2572,22 @@ body.rvsplit.rvriver #bar{order:3}
 .rvbt{flex:none;height:25px;padding:0 9px;border:1px solid #0E7C86;border-radius:7px;background:#fff;color:#0E7C86;font:800 11.5px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
 .rvbt.on{background:#0E7C86;color:#fff}
 #rvm .rvh .rvbt{height:24px;padding:0 7px;font-size:11px}
+#rvm #rvLec.on{background:#0E7C86;border-color:#0E7C86;color:#fff}
+#rvm .rvlb{flex:none;display:none;align-items:center;gap:5px;height:32px;padding:0 7px;box-sizing:border-box;border-bottom:1px solid #E2DDCF;background:#EEF8F6}
+#rvm.lec .rvlb{display:flex}
+#rvm .rvlb .rvstep{flex:1;min-width:30px;text-align:center;font:800 12px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#0E7C86;white-space:nowrap}
+#rvm .rvlb .rvbt{height:24px;padding:0 8px;font-size:11px}
+#rvm .rvlb .rvbt:disabled{opacity:.32;cursor:default}
+#rvm.lec .rvs [data-s]{opacity:0;pointer-events:none;transition:opacity .3s ease}
+#rvm.lec .rvs [data-s].lmv{opacity:1;pointer-events:auto}
+#rvm.lec .rvs [data-s].lmcur{filter:drop-shadow(0 0 5px rgba(14,124,134,.55))}
 #rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff;border-color:#0E7C86;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #rvk.on{display:block}
 @media (max-width:1023px){#rvm{border-left:0;border-top:2px solid #D9D4C7}}`;
  document.head.appendChild(css);
  const box=document.createElement('div');box.id='rvm';
- box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button></div><div class="rvb"><div class="rvs"></div></div>';
+ // ▼수업모드 (2026-12-29) — 헤더에 [🎓 수업 모드] 토글, 그 아래 단계 바
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button><button type="button" class="rvbt" id="rvLec" aria-pressed="false" title="수업 모드 — 클릭할 때마다 한 단계씩 켠다">🎓 수업 모드</button></div><div class="rvlb" id="rvlb"><button type="button" class="rvbt" id="rvPrev" aria-label="이전 단계">◀ 이전</button><span class="rvstep" id="rvStep">0/0</span><button type="button" class="rvbt" id="rvNext" aria-label="다음 단계">다음 단계 ▶</button><button type="button" class="rvbt" id="rvAll">전체 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
  document.body.appendChild(box); // flex 자식이 되도록 body 바로 아래
  const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길 함께 보기';document.body.appendChild(back);
  const ttl=box.querySelector('.rvt'),bodyEl=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),bOnly=box.querySelector('#rvOnly'),bBig=box.querySelector('#rvBig');
@@ -2599,6 +2623,33 @@ body.rvsplit.rvriver #bar{order:3}
  function hideAll(){
    clearBody();box.classList.remove('on');back.classList.remove('on');resetStage();try{fit()}catch(e){}
  }
+ // ▼수업모드 (2026-12-29) — 상태 · 단계 적용. 기본 OFF(localStorage fa_lecture_mode) = 기존과 100% 동일
+ let LEC=false;try{LEC=localStorage.getItem('fa_lecture_mode')==='1'}catch(e){}
+ let lstep=0,lmax=0;
+ const bLec=box.querySelector('#rvLec'),bPrev=box.querySelector('#rvPrev'),bNext=box.querySelector('#rvNext'),bAll=box.querySelector('#rvAll'),stepEl=box.querySelector('#rvStep');
+ function lecMax(){let m=0;const els=slot.querySelectorAll('[data-s]');for(let i=0;i<els.length;i++){const v=+els[i].getAttribute('data-s');if(v>m)m=v}return m}
+ function lecApply(){
+   box.classList.toggle('lec',LEC);bLec.classList.toggle('on',LEC);bLec.setAttribute('aria-pressed',LEC?'true':'false');
+   if(lstep>lmax)lstep=lmax;if(lstep<0)lstep=0;
+   const els=slot.querySelectorAll('[data-s]');
+   for(let i=0;i<els.length;i++){const el=els[i],s=+el.getAttribute('data-s');el.classList.toggle('lmv',!LEC||s<=lstep);el.classList.toggle('lmcur',LEC&&s===lstep&&lstep<lmax)}
+   stepEl.textContent=lstep+'/'+lmax;
+   bPrev.disabled=!LEC||lstep<=0;bNext.disabled=!LEC||lstep>=lmax;bAll.disabled=!LEC||lstep>=lmax;
+ }
+ function setStep(n){if(!LEC)return;lstep=Math.max(0,Math.min(lmax,n));lecApply()}
+ function lecToggle(){LEC=!LEC;try{localStorage.setItem('fa_lecture_mode',LEC?'1':'0')}catch(e){}if(LEC)lstep=0;lmax=lecMax();lecApply()}
+ bLec.onclick=e=>{e.stopPropagation();try{bLec.blur()}catch(_){}lecToggle()};
+ bPrev.onclick=e=>{e.stopPropagation();try{bPrev.blur()}catch(_){}setStep(lstep-1)};
+ bNext.onclick=e=>{e.stopPropagation();try{bNext.blur()}catch(_){}setStep(lstep+1)};
+ bAll.onclick=e=>{e.stopPropagation();try{bAll.blur()}catch(_){}setStep(lmax)};
+ bodyEl.addEventListener('click',e=>{if(!LEC||mode==='slide'||!box.classList.contains('on'))return;if(lstep<lmax)setStep(lstep+1)});
+ window.LMKEY=function(e){
+   if(!LEC||mode==='slide'||!box.classList.contains('on')||!qdOf(cur))return false;
+   const k=e.key;
+   if(k==='ArrowRight'||k==='PageDown'||k===' '){if(lstep<lmax){e.preventDefault();setStep(lstep+1);return true}return false}
+   if(k==='ArrowLeft'||k==='PageUp'){if(lstep>0){e.preventDefault();setStep(lstep-1);return true}return false}
+   return false;
+ };
  function show(){
    const qd=qdOf(cur);
    if(!qd){hideAll();return}
@@ -2622,16 +2673,17 @@ body.rvsplit.rvriver #bar{order:3}
    let svg='';
    try{svg=qriverHTML(qd,W,H)}catch(e){svg=''}
    if(!svg){bad=cur;key='';hideAll();return}
-   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;
+   slot.innerHTML=svg;bodyEl.scrollTop=0;key=k;raw=qd;lmax=lecMax();lecApply();
  }
  const safe=()=>{try{show()}catch(e){}};
- const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c)mode='split';safe();return r};
+ const go0=go;go=function(i){const c=cur,r=go0.apply(this,arguments);if(cur!==c){mode='split';lstep=0}safe();return r};
  // 재생(▶ · Enter · r) → 물길 크게 상태면 함께 보기로 돌아가 슬라이드를 보여 주며 재생
  if(typeof play==='function'){const p0=play;play=function(){if(qdOf(cur)&&mode==='river'){mode='split';safe()}return p0.apply(this,arguments)}}
  bOnly.onclick=e=>{e.stopPropagation();mode=(mode==='slide')?'split':'slide';safe()};
  bBig.onclick=e=>{e.stopPropagation();mode=(mode==='river')?'split':'river';safe()};
  back.onclick=e=>{e.stopPropagation();mode='split';if(typeof stop==='function'&&run)stop();try{back.blur()}catch(_){}safe()};
  let tm=0;const re=()=>{clearTimeout(tm);tm=setTimeout(safe,200)};addEventListener('resize',re);addEventListener('orientationchange',re);
+ lecApply();
  safe();
 }catch(e){}
 })();
