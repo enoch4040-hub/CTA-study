@@ -2632,13 +2632,18 @@ body.rvsplit.rvriver #bar{order:3}
 #rvm.lec .rvs [data-s]{opacity:0;pointer-events:none;transition:opacity .3s ease}
 #rvm.lec .rvs [data-s].lmv{opacity:1;pointer-events:auto}
 #rvm.lec .rvs [data-s].lmcur{filter:drop-shadow(0 0 5px rgba(14,124,134,.55))}
+#rvm .rvgd{flex:none;position:relative;display:none;align-items:center;padding:3px 24px 3px 8px;box-sizing:border-box;border-bottom:1px solid #D6E2EF;background:#EEF4FB;color:#40576B;font:500 11px/1.4 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:left}
+#rvm.gd .rvgd{display:flex}
+#rvm .rvgd .rvgdt{flex:1;min-width:0;word-break:keep-all}
+#rvm .rvgd .rvgdx{position:absolute;right:3px;top:3px;width:19px;height:19px;padding:0;border:0;border-radius:50%;background:transparent;color:#6B839B;font:700 15px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none}
+#rvm .rvgd .rvgdx:hover,#rvm .rvgd .rvgdx:active{background:#D9E6F4;color:#1F3A52}
 #rvk{display:none;position:fixed;z-index:41;background:#0E7C86;color:#fff;border-color:#0E7C86;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #rvk.on{display:block}
 @media (max-width:1023px){#rvm{border-left:0;border-top:2px solid #D9D4C7}}`;
  document.head.appendChild(css);
  const box=document.createElement('div');box.id='rvm';
  // ▼수업모드 (2026-12-29) — 헤더에 [🎓 수업 모드] 토글, 그 아래 단계 바
- box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button><button type="button" class="rvbt" id="rvLec" aria-pressed="false" title="수업 모드 — 클릭할 때마다 한 단계씩 켠다">🎓 수업 모드</button></div><div class="rvlb" id="rvlb"><button type="button" class="rvbt" id="rvPrev" aria-label="이전 단계">◀ 이전</button><span class="rvstep" id="rvStep">0/0</span><button type="button" class="rvbt" id="rvNext" aria-label="다음 단계">다음 단계 ▶</button><button type="button" class="rvbt" id="rvAll">전체 보기</button></div><div class="rvb"><div class="rvs"></div></div>';
+ box.innerHTML='<div class="rvh"><span class="rvt"></span><button type="button" class="rvbt" id="rvOnly">원본만</button><button type="button" class="rvbt" id="rvBig">물길 크게</button><button type="button" class="rvbt" id="rvLec" aria-pressed="false" title="수업 모드 — 클릭할 때마다 한 단계씩 켠다">🎓 수업 모드</button><button type="button" class="rvbt" id="rvGd" aria-pressed="true" title="물길 사용법 안내 — 켜기/끄기">? 안내</button></div><div class="rvlb" id="rvlb"><button type="button" class="rvbt" id="rvPrev" aria-label="이전 단계">◀ 이전</button><span class="rvstep" id="rvStep">0/0</span><button type="button" class="rvbt" id="rvNext" aria-label="다음 단계">다음 단계 ▶</button><button type="button" class="rvbt" id="rvAll">전체 보기</button></div><div class="rvgd" id="rvGuide" role="note"><span class="rvgdt" id="rvGdT"></span><button type="button" class="rvgdx" id="rvGdX" aria-label="안내 닫기" title="안내 숨기기">×</button></div><div class="rvb"><div class="rvs"></div></div>';
  document.body.appendChild(box); // flex 자식이 되도록 body 바로 아래
  const back=document.createElement('button');back.type='button';back.id='rvk';back.className='rvbt';back.textContent='🌊 물길 함께 보기';document.body.appendChild(back);
  const ttl=box.querySelector('.rvt'),bodyEl=box.querySelector('.rvb'),slot=box.querySelector('.rvs'),bOnly=box.querySelector('#rvOnly'),bBig=box.querySelector('#rvBig');
@@ -2689,6 +2694,7 @@ body.rvsplit.rvriver #bar{order:3}
    for(let i=0;i<els.length;i++){const el=els[i],s=+el.getAttribute('data-s');el.classList.toggle('lmv',!LEC||s<=lstep);el.classList.toggle('lmcur',LEC&&s===lstep&&lstep<lmax)}
    stepEl.textContent=lstep+'/'+lmax;
    bPrev.disabled=!LEC||lstep<=0;bNext.disabled=!LEC||lstep>=lmax;bAll.disabled=!LEC||lstep>=lmax;
+   gdApply();
    const ls=LEC?lstep:-1;if(window.FAQ_LS!==ls){window.FAQ_LS=ls;try{if(typeof base==='function'&&typeof SC!=='undefined'&&SC[cur]&&SC[cur].o&&SC[cur].o.qd){base(SC[cur],endT(SC[cur]));if(typeof TLFIX==='function')TLFIX()}}catch(e){}}
  }
  function setStep(n){if(!LEC)return;lstep=Math.max(0,Math.min(lmax,n));lecApply()}
@@ -2697,6 +2703,22 @@ body.rvsplit.rvriver #bar{order:3}
  bPrev.onclick=e=>{e.stopPropagation();try{bPrev.blur()}catch(_){}setStep(lstep-1)};
  bNext.onclick=e=>{e.stopPropagation();try{bNext.blur()}catch(_){}setStep(lstep+1)};
  bAll.onclick=e=>{e.stopPropagation();try{bAll.blur()}catch(_){}setStep(lmax)};
+ // ▼안내 토글 (2026-12-29) — 물길 사용법 안내 띠. 기본 ON(localStorage fa_guide_on, '0'이면 OFF)
+ let GD=true;try{GD=localStorage.getItem('fa_guide_on')!=='0'}catch(e){}
+ const bGd=box.querySelector('#rvGd'),gdT=box.querySelector('#rvGdT'),gdX=box.querySelector('#rvGdX');
+ function gdText(){
+  if(!LEC)return '오른쪽 물길은 정답 사고의 흐름이에요. 갈림길마다 빨간 가지가 틀린 선지예요. 한 칸씩 보려면 [🎓 수업 모드] ON';
+  if(lstep>=lmax)return '모든 단계가 열렸어요. [◀ 이전]으로 되돌리거나 [수업 모드]를 끄면 다음 문제도 한 번에 보여요.';
+  return '현재 수업 모드 ON — 출발 원리부터 한 칸씩 열려요. [다음 단계 ▶] 또는 물길 빈 곳 탭(→/Space), 한 번에 보려면 [전체 보기]나 [수업 모드] OFF';
+ }
+ function gdApply(){
+  box.classList.toggle('gd',GD);
+  bGd.classList.toggle('on',GD);bGd.setAttribute('aria-pressed',GD?'true':'false');
+  if(GD)gdT.textContent=gdText();
+ }
+ function gdToggle(v){GD=(v===undefined)?!GD:!!v;try{localStorage.setItem('fa_guide_on',GD?'1':'0')}catch(e){}gdApply()}
+ bGd.onclick=e=>{e.stopPropagation();try{bGd.blur()}catch(_){}gdToggle()};
+ gdX.onclick=e=>{e.stopPropagation();try{gdX.blur()}catch(_){}gdToggle(false)};
  bodyEl.addEventListener('click',e=>{if(!LEC||mode==='slide'||!box.classList.contains('on'))return;if(lstep<lmax)setStep(lstep+1)});
  window.LMKEY=function(e){
    if(!LEC||mode==='slide'||!box.classList.contains('on')||!qdOf(cur))return false;
