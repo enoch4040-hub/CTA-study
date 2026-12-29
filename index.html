@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1016">
-<meta name="description" content="2027 세무사 1차 시험장 통합 허브 — 재무회계·원가·세법·세법학·재정학·행정소송법·Suno 가사집 10종을 한 곳에.">
+<meta name="description" content="2027 세무사 1차 시험장 통합 허브 — 전과목 SBC·재무회계·원가·세법·세법학·재정학·행정소송법·Suno 가사집 11종을 한 곳에.">
 <title>2027 세무사 1차 시험장 통합 허브 — CTA-study</title>
 <style>
   :root{
@@ -41,26 +41,39 @@
   .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 15px/1.4 inherit;padding:12px 0;-webkit-appearance:none;appearance:none}
   .search input::placeholder{color:#69748a}
   .search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(121,168,255,.16)}
-  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .filters{display:flex;flex-wrap:wrap;gap:7px}
   .fbtn{flex:none;border:1px solid var(--line);background:#141a24;color:var(--sub);font:600 12.5px/1 inherit;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
   .fbtn:hover{color:#dfe7f5;border-color:#3c4a66}
   .fbtn.on{background:#223251;border-color:var(--acc);color:#fff}
   .fbtn .n{margin-left:4px;font:600 11px var(--mono);opacity:.62}
+  .views{display:inline-flex;flex:none;margin-left:auto;border:1px solid #32405b;border-radius:11px;background:#0f141d;padding:3px;gap:2px}
+  .vbtn{border:0;background:transparent;color:#96a3b8;font:700 12.5px/1 inherit;padding:7px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .vbtn:hover{color:#e6ecf8}
+  .vbtn.on{background:#31466f;color:#fff;box-shadow:inset 0 0 0 1px #5b7cba}
+  .vbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .res{margin:10px 2px 0;font-size:12px;color:var(--dim);min-height:16px}
 
   .group{margin-top:24px;--gc:#79a8ff;--gb:rgba(121,168,255,.14)}
-  .group[data-sec="quick"]{--gc:#ffd23f;--gb:rgba(255,210,63,.13)}
   .group[data-sec="acct"]{--gc:#6ea8ff;--gb:rgba(110,168,255,.14)}
   .group[data-sec="tax"]{--gc:#b48cff;--gb:rgba(180,140,255,.14)}
   .group[data-sec="etc"]{--gc:#5fd0a5;--gb:rgba(95,208,165,.13)}
   .group[data-sec="mem"]{--gc:#ff9a7b;--gb:rgba(255,154,123,.13)}
   .group[data-sec="sbc"]{--gc:#ff6b4a;--gb:rgba(255,107,74,.14)}
   .group[hidden]{display:none}
+  #ranksec{margin-top:18px}
   .gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;margin:0 0 10px;padding:0 2px}
   .gh h2{font-size:17px;margin:0;letter-spacing:-.015em}
   .gsub{font-size:12px;color:var(--dim);margin:0;word-break:keep-all}
   .grid{display:grid;gap:11px}
   @media(min-width:720px){ .grid{grid-template-columns:1fr 1fr} }
+
+  /* 카드 과목 색 — 과목별/완성도순 어느 보기에서도 유지 */
+  a.card[data-sec="sbc"]{--gc:#ff6b4a;--gb:rgba(255,107,74,.14)}
+  a.card[data-sec="acct"]{--gc:#6ea8ff;--gb:rgba(110,168,255,.14)}
+  a.card[data-sec="tax"]{--gc:#b48cff;--gb:rgba(180,140,255,.14)}
+  a.card[data-sec="etc"]{--gc:#5fd0a5;--gb:rgba(95,208,165,.13)}
+  a.card[data-sec="mem"]{--gc:#ff9a7b;--gb:rgba(255,154,123,.13)}
 
   a.card{
     position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
@@ -69,9 +82,16 @@
     transition:border-color .15s,transform .15s,box-shadow .15s;
   }
   a.card::before{content:"";position:absolute;left:15px;right:15px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--gc);opacity:.55}
+  a.card[data-badge="main"]::before{opacity:.95;height:3px}
   a.card:hover{border-color:var(--gc);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
   a.card:active{transform:translateY(0)}
   a.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .ctop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1;letter-spacing:.01em;border-radius:999px;padding:5px 9px;white-space:nowrap;border:1px solid transparent}
+  .badge.main{color:#241a00;background:linear-gradient(180deg,#ffe08a 0%,#f3b62d 100%);border-color:#ffd76a;box-shadow:0 2px 10px rgba(243,182,45,.22)}
+  .badge.done{color:#bff4d8;background:#163527;border-color:#2f7a58}
+  .badge.aux{color:#a9b4c6;background:#222935;border-color:#3a4457}
+  .subj{font-size:11.5px;font-weight:800;line-height:1;letter-spacing:.02em;color:#d6e0f0;background:#202839;border:1px solid #34425c;border-radius:6px;padding:4px 7px;white-space:nowrap}
   .ctitle{font-size:16.5px;font-weight:800;letter-spacing:-.015em;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--gc);background:var(--gb);white-space:nowrap}
   .meta{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}
@@ -95,10 +115,10 @@
   <header>
     <p class="eyebrow">TNW 2027 세무사 1차 · 시험장 통합 허브</p>
     <h1>📚 2027 세무사 공감각 학습자료</h1>
-    <p class="lead">전 과목 11종을 한 곳에 모았습니다. 전부 단일 HTML 원본이라 로그인 없이 폰·PC에서 바로 열리고, 한 번 열어 두면 오프라인에서도 작동합니다.</p>
+    <p class="lead">전 과목 11종을 한 곳에 모았습니다. 로그인 없이 폰·PC에서 바로 열리고, 한 번 열어 둔 자료는 오프라인에서도 작동합니다.</p>
     <div class="hbadges" aria-label="자료 현황">
       <span>📦 자료 11종</span>
-      <span>🗂 143.7KB ~ 22.7MB</span>
+      <span>🗂 143.7KB ~ 19.9MB</span>
       <span>📶 단일 HTML · 오프라인</span>
       <span class="ok">✅ 전 링크 200 OK</span>
       <span>🗓 2026-12-29 갱신</span>
@@ -108,7 +128,7 @@
   <section class="prio" aria-labelledby="prio-h">
     <h2 id="prio-h">⚡ 시험 직전 우선순위 3줄</h2>
     <ol>
-      <li><b>10분 전</b> — ⚡ 재무회계 축약본 26장 → ⚡ 행정소송법 핵심 압축표 20장 → 원가가 약하면 ⚡ 원가 공식·함정맵 12장. <em>🙈 암기 가림</em>으로 빈칸만 확인.</li>
+      <li><b>10분 전</b> — <em>⚡ 10분 컷</em> 필터로 모아 보기: ⚡ 재무회계 축약본 26장 → ⚡ 행정소송법 핵심 압축표 20장 → 원가가 약하면 ⚡ 원가 공식·함정맵 12장. <em>🙈 암기 가림</em>으로 빈칸만 확인.</li>
       <li><b>세법</b> — 🏛️ 마인드팰리스 <em>🦴 뼈대만</em>으로 51방 앞글자 훑기 → <em>⚡ 2027 개정·현행 정정 13자리</em>만 확인 → ⚖️ 세법학 20 <em>완결표</em>와 ✍️ 5단계 답안 틀.</li>
       <li><b>막힌 곳만</b> — 📊 재무회계 본판 해당 장 <em>▶ 1번부터</em>·🎬 영상복기 / 🗺️ 재정학 <em>⚠️ 여기서 함정 65</em> / 📘 원가 <em>🧠 계산 퀴즈 15</em>.</li>
     </ol>
@@ -119,125 +139,132 @@
       <span class="ic" aria-hidden="true">🔍</span>
       <input id="q" type="search" placeholder="자료 검색 — 예: 함정, 암기 가림, 뼈대, 판례, 3D" aria-label="자료 검색" autocomplete="off">
     </div>
-    <div class="filters" id="filters" role="group" aria-label="과목 필터">
-      <button type="button" class="fbtn on" data-filter="all" aria-pressed="true">전체<span class="n"></span></button>
-      <button type="button" class="fbtn" data-filter="quick" aria-pressed="false">⚡ 10분 컷<span class="n"></span></button>
-      <button type="button" class="fbtn" data-filter="acct" aria-pressed="false">📚 회계<span class="n"></span></button>
-      <button type="button" class="fbtn" data-filter="tax" aria-pressed="false">⚖️ 세법<span class="n"></span></button>
-      <button type="button" class="fbtn" data-filter="etc" aria-pressed="false">🧭 재정·행소<span class="n"></span></button>
-      <button type="button" class="fbtn" data-filter="mem" aria-pressed="false">🎵 암기<span class="n"></span></button>
+    <div class="bar">
+      <div class="filters" id="filters" role="group" aria-label="과목 필터">
+        <button type="button" class="fbtn on" data-filter="all" aria-pressed="true">전체<span class="n"></span></button>
+        <button type="button" class="fbtn" data-filter="quick" aria-pressed="false">⚡ 10분 컷<span class="n"></span></button>
+        <button type="button" class="fbtn" data-filter="acct" aria-pressed="false">📚 회계<span class="n"></span></button>
+        <button type="button" class="fbtn" data-filter="tax" aria-pressed="false">⚖️ 세법<span class="n"></span></button>
+        <button type="button" class="fbtn" data-filter="etc" aria-pressed="false">🧭 재정·행소<span class="n"></span></button>
+        <button type="button" class="fbtn" data-filter="mem" aria-pressed="false">🎵 암기<span class="n"></span></button>
+      </div>
+      <div class="views" id="views" role="group" aria-label="보기 방식">
+        <button type="button" class="vbtn on" data-view="subject" aria-pressed="true">과목별</button>
+        <button type="button" class="vbtn" data-view="rank" aria-pressed="false">완성도순</button>
+      </div>
     </div>
     <p class="res" id="res" aria-live="polite"></p>
   </div>
 
-  <!-- 🎯 전과목 SBC 초컴팩트 암기보드 -->
+  <!-- 1) 🎯 전과목 통합 -->
   <section class="group" data-sec="sbc" aria-labelledby="h-sbc">
     <div class="gh">
-      <h2 id="h-sbc">🎯 전과목 SBC 초컴팩트 암기보드</h2>
+      <h2 id="h-sbc">🎯 전과목 통합</h2>
       <p class="gsub">시험장에 들고 가는 한 판 — 🔴 S급 필수만 기본으로 열림 · 6과목 524항목</p>
     </div>
     <div class="grid">
-      <a class="card" href="sbc-master.html?v=20261229a" data-sec="sbc" data-tags="quick acct tax etc mem sbc 전과목 암기보드 초컴팩트 중요도 s급 b급 c급 필수 보조 버림 가리기 암기완료 체크 검색 인쇄 재무회계 원가 세법 세법학 재정학 행정소송법 524항목">
-        <div class="ctitle">🎯 2027 세무사 전과목 SBC 초컴팩트 암기보드 <span class="tag">전과목</span></div>
+      <a class="card" href="sbc-master.html?v=20261229a" data-rank="5" data-badge="done" data-subj="전과목" data-sec="sbc" data-tags="quick acct tax etc mem sbc 전과목 암기보드 초컴팩트 중요도 s급 b급 c급 필수 보조 버림 가리기 암기완료 체크 검색 인쇄 재무회계 원가 세법 세법학 재정학 행정소송법 524항목">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">전과목</span></div>
+        <div class="ctitle">🎯 2027 세무사 전과목 SBC 초컴팩트 암기보드 <span class="tag">SBC</span></div>
         <div class="meta"><span class="sz">243.7KB</span><span>6과목 · 524항목</span><span>S 243 · B 151 · C 130</span></div>
         <p class="desc">시험장에 들고 가는 <strong>한 판</strong> — <strong>🔴 S급 필수만</strong>이 기본 화면, 항목마다 <strong>암기 뼈대 → 응용 포인트 → ⚠️ 함정</strong> 3줄 고정. 과목 탭(재무·원가·세법 1차·세법학·재정학·행소법) · <strong>🙈 가리기</strong> · <strong>✅ 암기 완료 체크</strong> · 전 과목 검색 · <strong>🖨 인쇄</strong>.</p>
       </a>
     </div>
   </section>
 
-  <!-- ⚡ 시험 직전 10분 컷 -->
-  <section class="group" data-sec="quick" aria-labelledby="h-quick">
+  <!-- 2) 📚 회계 (재무·원가) -->
+  <section class="group" data-sec="acct" aria-labelledby="h-acct">
     <div class="gh">
-      <h2 id="h-quick">⚡ 시험 직전 10분 컷 · 초경량 압축</h2>
-      <p class="gsub">폰에서도 바로 열리는 3종 — 144~269KB</p>
+      <h2 id="h-acct">📚 회계 (재무·원가)</h2>
+      <p class="gsub">재무회계 본판 · 축약본 · 영상복기 · 원가 공식·함정맵</p>
     </div>
     <div class="grid">
-      <a class="card" href="financial-accounting-short.html?v=20261228" data-sec="quick" data-tags="quick acct fa short 재무회계 축약본 10분컷 시험직전 초경량 암기가림 인쇄 pdf 복습">
-        <div class="ctitle">📊 재무회계 축약본 <span class="tag">10분 컷</span></div>
-        <div class="meta"><span class="sz">143.7KB</span><span>26장 · 43장면</span><span>암기 가림</span></div>
-        <p class="desc">시험 직전 5~10분 전 범위 훑기 — 장별 <strong>핵심 등식 · 비교법 차이 · 시험장 함정</strong> 1카드 + <code>00 맥 › W</code> 공식 APL 비중 + <strong>복습 체크</strong> · <strong>인쇄/PDF</strong>.</p>
+      <a class="card" href="financial-accounting.html?v=20261229c" data-rank="2" data-badge="main" data-subj="회계" data-sec="acct" data-tags="acct fa 회계 재무회계 본판 물길 가지뻗기 26장 892장면 쌍막대 t계정 qsolve wbt apl 1번부터 28덱 지연로드 경량">
+        <div class="ctop"><span class="badge main">★ 주력</span><span class="subj">회계</span></div>
+        <div class="ctitle">📊 재무회계 본판 <span class="tag">물길 가지뻗기</span></div>
+        <div class="meta"><span class="sz">0.8MB</span><span>26장 · 892장면 · 덱 28개는 열 때 로드</span><span>WBT · QSOLVE · 물길 가지뻗기</span></div>
+        <p class="desc">5덩어리 T계정형 큰 지도 + <code>00 맥 › W</code> 공식 APL 출제비중 + 차변(좌)=대변(우) 균형 쌍막대 + 말문제 ①→⑤ 순차 풀이. <strong>🌊 물길 가지뻗기</strong>(굵은 본류 · 오답 가지 · 작은 각주) · 장 제목 <strong>▶ 1번부터</strong> · 슬라이드 자동 넘김 · <strong>28덱 분리로 0.8MB 경량</strong>(열 때 로드).</p>
       </a>
-      <a class="card" href="admin-litigation.html?v=20261229a" data-sec="quick" data-tags="quick etc 행정소송법 행소법 전효진 압축표 10분컷 시험직전 초경량 소송요건 6관문 제소기간 판례 암기가림 퀴즈 모고 1회 모의고사 40문항 채점 해설 오답">
-        <div class="ctitle">⚖️ 행정소송법 핵심 압축표 <span class="tag">전효진</span></div>
-        <div class="meta"><span class="sz">177.7KB</span><span>20장</span><span>모고 1회 40문항</span><span>OX·숫자 퀴즈 20문항</span></div>
-        <p class="desc">2027 선택과목 시험 직전 10분 컷 — <strong>소송요건 6관문 · 제소기간 숫자 · 집행정지 · 판결 효력 · 대법원 판례 사건번호 · 세법 연결</strong> + <strong>📝 모고 1회 40문항</strong>(5지선다 클릭 채점 · 선지별 ○/× 해설 · 오답 모아보기) + <strong>암기 가림</strong> · <strong>복습 체크</strong> · <strong>인쇄/PDF</strong>.</p>
-      </a>
-      <a class="card" href="cost-accounting.html?v=20261229a" data-sec="quick" data-tags="quick acct 원가관리회계 원가 공식 함정맵 초경량 12장 대비표 퀴즈 가사 암기가림 감유지 감유지 1~3회 30카드 126선지 채점 오답필터">
+      <a class="card" href="cost-accounting.html?v=20261229a" data-rank="6" data-badge="done" data-subj="회계" data-sec="acct" data-tags="quick acct 회계 원가관리회계 원가 공식 함정맵 초경량 12장 대비표 퀴즈 가사 암기가림 감유지 1~3회 30카드 126선지 채점 오답필터">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">회계</span></div>
         <div class="ctitle">📘 원가관리회계 공식·함정맵 <span class="tag">감유지 통합</span></div>
         <div class="meta"><span class="sz">268.5KB</span><span>12장</span><span>감유지 1~3회 30카드</span><span>함정 12묶음 · 계산 퀴즈 15</span></div>
         <p class="desc">원가계산 7장 + 관리회계 5장 — <strong>오답 공식 대비표 10</strong> · <strong>여기서 함정 12묶음</strong> · <strong>Suno 가사 2곡</strong> · <strong>계산 퀴즈 15문항</strong> + <strong>📝 감유지 1~3회 30카드 · 126선지</strong>(클릭 채점 · 회차/오답 필터 · <code>localStorage</code>) · 암기 가림 · 복습 체크 · 인쇄/PDF.</p>
       </a>
-    </div>
-  </section>
-
-  <!-- 📚 회계 -->
-  <section class="group" data-sec="acct" aria-labelledby="h-acct">
-    <div class="gh">
-      <h2 id="h-acct">📚 회계 (재무·원가)</h2>
-      <p class="gsub">재무회계 본판 · 영상복기 — 원가 공식·함정맵은 위 ⚡ 초경량에</p>
-    </div>
-    <div class="grid">
-      <a class="card" href="financial-accounting.html?v=20261229c" data-sec="acct" data-tags="acct fa 재무회계 본판 빠른판 26장 892장면 쌍막대 t계정 qsolve wbt apl 1번부터">
-        <div class="ctitle">📊 재무회계 본판 <span class="tag">빠른 판</span></div>
-        <div class="meta"><span class="sz">0.8MB</span><span>26장 · 892장면 · 덱 28개는 열 때 로드</span><span>WBT · QSOLVE · 물길 가지뻗기</span></div>
-        <p class="desc">5덩어리 T계정형 큰 지도 + <code>00 맥 › W</code> 공식 APL 출제비중 + 차변(좌)=대변(우) 균형 쌍막대 + 말문제 ①→⑤ 순차 풀이. 장 제목 <strong>▶ 1번부터</strong> 버튼과 슬라이드 자동 넘김 지원.</p>
+      <a class="card" href="financial-accounting-short.html?v=20261228" data-rank="9" data-badge="done" data-subj="회계" data-sec="acct" data-tags="quick acct 회계 fa short 재무회계 축약본 10분컷 시험직전 초경량 암기가림 인쇄 pdf 복습">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">회계</span></div>
+        <div class="ctitle">📊 재무회계 축약본 <span class="tag">10분 컷</span></div>
+        <div class="meta"><span class="sz">143.7KB</span><span>26장 · 43장면</span><span>암기 가림</span></div>
+        <p class="desc">시험 직전 5~10분 전 범위 훑기 — 장별 <strong>핵심 등식 · 비교법 차이 · 시험장 함정</strong> 1카드 + <code>00 맥 › W</code> 공식 APL 비중 + <strong>복습 체크</strong> · <strong>인쇄/PDF</strong>.</p>
       </a>
-      <a class="card" href="financial-accounting-video.html" data-sec="acct" data-tags="acct fa 재무회계 영상복기 137장면 뼈대 토글 수업용 생활비유 등식">
-        <div class="ctitle">🎬 재무회계 영상복기</div>
+      <a class="card" href="financial-accounting-video.html" data-rank="11" data-badge="aux" data-subj="회계" data-sec="acct" data-tags="acct fa 회계 재무회계 영상복기 137장면 뼈대 토글 수업용 생활비유 등식">
+        <div class="ctop"><span class="badge aux">보조</span><span class="subj">회계</span></div>
+        <div class="ctitle">🎬 재무회계 영상복기 <span class="tag">수업용</span></div>
         <div class="meta"><span class="sz">163.2KB</span><span>137장면</span><span>뼈대만 / 전체</span></div>
         <p class="desc">수업용 생활 비유 · 용어풀이 · 등식 · 대차평균 쌍막대. 상단 <strong>🦴 뼈대만 / 📚 전체</strong> 토글과 <strong>🚫 오답 숨김 · 🔊 소리</strong> 지원.</p>
       </a>
     </div>
   </section>
 
-  <!-- ⚖️ 세법·세법학 -->
+  <!-- 3) ⚖️ 세법·세법학 -->
   <section class="group" data-sec="tax" aria-labelledby="h-tax">
     <div class="gh">
       <h2 id="h-tax">⚖️ 세법·세법학</h2>
-      <p class="gsub">마인드팰리스 2D·3D + 세법학 예상 20문제</p>
+      <p class="gsub">마인드팰리스 2D·3D · 세법학 20문제</p>
     </div>
     <div class="grid">
-      <a class="card" href="mind-palace.html?v=20261229b" data-sec="tax" data-tags="tax 세법 마인드팰리스 2d 팰리스 51방 308자리 2027 개정 현행 정정 뼈대 앞글자 기출">
+      <a class="card" href="mind-palace.html?v=20261229b" data-rank="1" data-badge="main" data-subj="세법" data-sec="tax" data-tags="tax 세법 마인드팰리스 2d 팰리스 51방 308자리 2027 개정 현행 정정 뼈대 앞글자 기출 기출만 471 혼동쌍 30 bgm 5트랙">
+        <div class="ctop"><span class="badge main">★ 주력</span><span class="subj">세법</span></div>
         <div class="ctitle">🏛️ 세법 마인드팰리스 <span class="tag">2D 안정판</span></div>
-        <div class="meta"><span class="sz">19.8MB</span><span>51방 · 308자리</span><span>⚡ 개정·정정 13자리</span></div>
-        <p class="desc">인과·기물·공감각 전수 재설계(WebGL 없음). <strong>🦴 뼈대만 / 📚 전체</strong> 토글 — <strong>⚡ 2027 개정·현행 정정 13자리</strong>는 뼈대만에서도 상시 표시.</p>
+        <div class="meta"><span class="sz">19.8MB</span><span>51방 · 308자리</span><span>기출만 471 · 혼동쌍 30</span><span>5트랙 BGM · 개정·정정 13자리</span></div>
+        <p class="desc">인과·기물·공감각 전수 재설계(WebGL 없음). <strong>🦴 뼈대만 / 📚 전체</strong> 토글 — <strong>⚡ 2027 개정·현행 정정 13자리</strong>는 뼈대만에서도 상시 표시. <strong>📝 기출만 풀기 471문항</strong> · <strong>⚡ 혼동 쌍 Top 30</strong> · <strong>♪ 세목별 5트랙 BGM</strong>.</p>
       </a>
-      <a class="card" href="mind-palace-3d.html?v=20261229b" data-sec="tax" data-tags="tax 세법 마인드팰리스 3d 팰리스 webgl 51방 308자리 2027 개정 현행 정정 앞글자">
+      <a class="card" href="tax-law-20.html?v=20261229a" data-rank="3" data-badge="main" data-subj="세법" data-sec="tax" data-tags="tax 세법 세법학 세법학20 예상 20문제 영상복기 5단계 답안틀 완결표 뼈대 판례 백지 복기 영화 변형출제 채점 키워드">
+        <div class="ctop"><span class="badge main">★ 주력</span><span class="subj">세법</span></div>
+        <div class="ctitle">⚖️ 세법학 20 영상복기 <span class="tag">20문제</span></div>
+        <div class="meta"><span class="sz">1.9MB</span><span>20문제 · 5컷</span><span>✍️ 5단계 답안틀</span><span>변형출제 · 채점 키워드</span></div>
+        <p class="desc">20문제 × 5컷 스토리보드 영상복기. 문제마다 <strong>✍️ 5단계 실전 답안 틀</strong>(① 쟁점 → ② 조문 → ③ 맞는 판례 → ④ 사실↔요건 포섭 → ⑤ 결어). <strong>🦴 뼈대만</strong>으로 ★핵심 134문장 · 답안 뼈대만, <strong>완결표</strong> 한 장 인쇄, <strong>🔁 변형 출제 · 채점 키워드 연습</strong>, <strong>백지 복기 · 영화로 보기</strong>.</p>
+      </a>
+      <a class="card" href="mind-palace-3d.html?v=20261229b" data-rank="8" data-badge="done" data-subj="세법" data-sec="tax" data-tags="tax 세법 마인드팰리스 3d 팰리스 webgl 51방 308자리 2027 개정 현행 정정 앞글자 기출만 471 혼동쌍 30 bgm">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">세법</span></div>
         <div class="ctitle">🌀 세법 마인드팰리스 <span class="tag">3D</span></div>
-        <div class="meta"><span class="sz">9.6MB</span><span>WebGL 3D</span><span>⚡ 개정·정정 13자리</span></div>
-        <p class="desc">빙글빙글 지하로 내려가는 3D 공간 연출본 — 조감도 문 진입 · 음성 타이밍 수정 · <strong>⚡ 2027 개정·현행 정정 13자리</strong> 배지와 주황 강조 상자.</p>
-      </a>
-      <a class="card" href="tax-law-20.html?v=20261229a" data-sec="tax" data-tags="tax 세법 세법학 세법학20 예상 20문제 영상복기 5단계 답안틀 완결표 뼈대 판례 백지 복기 영화">
-        <div class="ctitle">⚖️ 세법학 20 영상복기</div>
-        <div class="meta"><span class="sz">1.9MB</span><span>20문제 · 5컷</span><span>✍️ 5단계 답안틀</span></div>
-        <p class="desc">20문제 × 5컷 스토리보드 영상복기. 문제마다 <strong>✍️ 5단계 실전 답안 틀</strong>(① 쟁점 → ② 조문 → ③ 맞는 판례 → ④ 사실↔요건 포섭 → ⑤ 결어). <strong>🦴 뼈대만</strong>으로 ★핵심 134문장 · 답안 뼈대만, <strong>완결표</strong> 한 장 인쇄, <strong>백지 복기 · 영화로 보기</strong>.</p>
+        <div class="meta"><span class="sz">9.6MB</span><span>WebGL 3D</span><span>기출만 · 혼동쌍 · BGM 동기화</span><span>개정·정정 13자리</span></div>
+        <p class="desc">빙글빙글 지하로 내려가는 3D 공간 연출본 — 조감도 문 진입 · 음성 타이밍 수정 · <strong>📝 기출만 풀기 471문항</strong> · <strong>⚡ 혼동 쌍 Top 30</strong> · <strong>♪ 5트랙 BGM 동기화</strong> · <strong>⚡ 2027 개정·현행 정정 13자리</strong> 배지와 주황 강조 상자.</p>
       </a>
     </div>
   </section>
 
-  <!-- 🧭 재정학 · 행정소송법 -->
+  <!-- 4) 🧭 재정학 · 행정소송법 -->
   <section class="group" data-sec="etc" aria-labelledby="h-etc">
     <div class="gh">
       <h2 id="h-etc">🧭 재정학 · 행정소송법</h2>
-      <p class="gsub">재정학 통합판 — 행정소송법 압축표는 위 ⚡ 10분 컷에</p>
+      <p class="gsub">재정학 통합판 · 행정소송법 압축표·모고 1회</p>
     </div>
     <div class="grid">
-      <a class="card" href="public-finance.html?v=20261229a" data-sec="etc" data-tags="etc 재정학 public finance 마인드맵 가사 함정 86토픽 65 15곡 퀴즈 40 OX 계산 암기가림 복습 인쇄">
+      <a class="card" href="public-finance.html?v=20261229a" data-rank="4" data-badge="main" data-subj="재정" data-sec="etc" data-tags="etc 재정 재정학 public finance 마인드맵 가사 함정 86토픽 65 15곡 퀴즈 40 OX 계산 암기가림 복습 인쇄">
+        <div class="ctop"><span class="badge main">★ 주력</span><span class="subj">재정</span></div>
         <div class="ctitle">🗺️ 재정학 마인드맵 · 가사 · 함정 · 퀴즈</div>
         <div class="meta"><span class="sz">273.3KB</span><span>16장 · 86토픽</span><span>함정 65 · 가사 15곡</span><span>퀴즈 40</span></div>
         <p class="desc">재정학 통합판 — <strong>마인드맵 7 Part · 16장 86토픽</strong> + <strong>Suno 가사 15곡</strong> + 5개년 기출 <strong>⚠️ 여기서 함정 65</strong> + <strong>📝 재정학 퀴즈 40</strong>(OX 30·계산 10 즉시 채점 · 오답만 · 파트 필터 · 함정 딥링크). 장·토픽 ↔ 곡 교차 색인 · 원클릭 복사 · <strong>암기 가림</strong> · 복습 체크 · 인쇄/PDF.</p>
       </a>
+      <a class="card" href="admin-litigation.html?v=20261229a" data-rank="7" data-badge="done" data-subj="행소" data-sec="etc" data-tags="quick etc 행소 행정소송법 행소법 전효진 압축표 10분컷 시험직전 초경량 소송요건 6관문 제소기간 판례 암기가림 퀴즈 모고 1회 모의고사 40문항 채점 해설 오답">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">행소</span></div>
+        <div class="ctitle">⚖️ 행정소송법 핵심 압축표 <span class="tag">전효진</span></div>
+        <div class="meta"><span class="sz">177.7KB</span><span>20장</span><span>모고 1회 40문항</span><span>OX·숫자 퀴즈 20문항</span></div>
+        <p class="desc">2027 선택과목 시험 직전 10분 컷 — <strong>소송요건 6관문 · 제소기간 숫자 · 집행정지 · 판결 효력 · 대법원 판례 사건번호 · 세법 연결</strong> + <strong>📝 모고 1회 40문항</strong>(5지선다 클릭 채점 · 선지별 ○/× 해설 · 오답 모아보기) + <strong>암기 가림</strong> · <strong>복습 체크</strong> · <strong>인쇄/PDF</strong>.</p>
+      </a>
     </div>
   </section>
 
-  <!-- 🎵 암기 보조 -->
+  <!-- 5) 🎵 암기 보조 -->
   <section class="group" data-sec="mem" aria-labelledby="h-mem">
     <div class="gh">
       <h2 id="h-mem">🎵 암기 보조</h2>
       <p class="gsub">Suno 암기 가사집 45곡 — 세법 30 + 재정학 15</p>
     </div>
     <div class="grid">
-      <a class="card" href="suno-lyrics.html?v=20261229a" data-sec="mem" data-tags="mem 암기 가사 suno 가사집 45곡 세법 30 재정학 15 스타일 exclude 복사">
+      <a class="card" href="suno-lyrics.html?v=20261229a" data-rank="10" data-badge="done" data-subj="암기" data-sec="mem" data-tags="mem 암기 가사 suno 가사집 45곡 세법 30 재정 15 재정학 스타일 exclude 복사">
+        <div class="ctop"><span class="badge done">✓ 완료</span><span class="subj">암기</span></div>
         <div class="ctitle">🎵 Suno 암기 가사집 <span class="tag">45곡</span></div>
         <div class="meta"><span class="sz">279.3KB</span><span>세법 30 + 재정학 15</span><span>원클릭 복사</span></div>
         <p class="desc">세법 30곡(마인드팰리스 308키 일치) + 재정학 15곡. 곡별 <strong>가사 · Style · Exclude</strong>를 바로 복사해 Suno에 붙여넣기.</p>
@@ -245,10 +272,15 @@
     </div>
   </section>
 
+  <!-- 완성도순 전용 — 한 그리드에 data-rank 1→11 -->
+  <section class="group" id="ranksec" aria-label="완성도순 전체 자료" hidden>
+    <div class="grid" id="rankgrid"></div>
+  </section>
+
   <p class="empty" id="empty" hidden>🔍 조건에 맞는 자료가 없습니다 — 다른 단어로 검색하거나 <b>전체</b>를 눌러 주세요.</p>
 
   <footer class="foot">
-    <p>※ 모든 자료는 화질·기능 손실 없이 원본 단일 HTML 그대로입니다. 큰 파일(재무회계 본판 22.1MB · 마인드팰리스 19.8MB)은 모바일 첫 로딩에 몇 초 걸릴 수 있습니다.</p>
+    <p>※ 모든 자료는 화질·기능 손실 없이 원본 그대로입니다. 재무회계 본판 0.8MB (덱 지연 로드) · 마인드팰리스 2D 19.8MB · 3D 9.6MB — 큰 파일은 모바일 첫 로딩에 몇 초 걸릴 수 있습니다.</p>
     <p class="haru">🔒 <a href="haru-control.html">하루 통제실</a> — TNW 수강생 공용 직링크 (91.8KB)</p>
     <p>최종 갱신 2026-12-29 · 전 링크 HTTP 200 확인</p>
   </footer>
@@ -258,15 +290,27 @@
 (function(){
   var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
   var groups = Array.prototype.slice.call(document.querySelectorAll('section.group'));
+  var ranksec = document.getElementById('ranksec');
+  var rankgrid = document.getElementById('rankgrid');
   var fbtns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var vbtns = Array.prototype.slice.call(document.querySelectorAll('.vbtn'));
   var q = document.getElementById('q');
   var res = document.getElementById('res');
   var empty = document.getElementById('empty');
-  var state = { filter: 'all', query: '' };
+  var VIEW_KEY = 'cta_hub_view';
+
+  var home = new Map();
+  cards.forEach(function(c){ home.set(c, c.parentElement); });
+  var byRank = cards.slice().sort(function(a, b){ return (+a.dataset.rank) - (+b.dataset.rank); });
+
+  var saved = 'subject';
+  try { var s = localStorage.getItem(VIEW_KEY); if (s === 'rank' || s === 'subject') saved = s; } catch(e){}
+
+  var state = { filter: 'all', query: '', view: saved };
 
   function cardTags(c){ return (c.dataset.tags || '').toLowerCase().split(/\s+/); }
   function cardText(c){
-    return ((c.dataset.tags || '') + ' ' + c.querySelector('.ctitle').textContent + ' ' + c.querySelector('.desc').textContent).toLowerCase();
+    return ((c.dataset.tags || '') + ' ' + (c.dataset.subj || '') + ' ' + c.querySelector('.ctitle').textContent + ' ' + c.querySelector('.desc').textContent).toLowerCase();
   }
   function visibleByFilter(c, f){ return f === 'all' || cardTags(c).indexOf(f) !== -1; }
 
@@ -276,6 +320,23 @@
     var n = f === 'all' ? cards.length : cards.filter(function(c){ return visibleByFilter(c, f); }).length;
     b.querySelector('.n').textContent = n;
   });
+
+  function setView(view, reorder){
+    state.view = view;
+    vbtns.forEach(function(x){
+      var on = x.dataset.view === view;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (reorder){
+      if (view === 'rank'){
+        byRank.forEach(function(c){ rankgrid.appendChild(c); });
+      } else {
+        byRank.forEach(function(c){ home.get(c).appendChild(c); });
+      }
+    }
+    try { localStorage.setItem(VIEW_KEY, view); } catch(e){}
+  }
 
   function apply(){
     var toks = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -289,15 +350,19 @@
       c.hidden = !ok;
       if (ok) shown++;
     });
+    var rank = state.view === 'rank';
     groups.forEach(function(g){
-      var any = g.querySelectorAll('a.card:not([hidden])').length > 0;
-      g.hidden = !any;
+      if (g === ranksec) return;
+      if (rank){ g.hidden = true; return; }
+      g.hidden = g.querySelectorAll('a.card:not([hidden])').length === 0;
     });
+    ranksec.hidden = !(rank && shown > 0);
     empty.hidden = shown !== 0;
+    var label = rank ? '완성도순' : '과목별';
     if (state.filter === 'all' && !toks.length){
-      res.textContent = '전체 ' + shown + '종 자료';
+      res.textContent = '전체 ' + shown + '종 자료 · ' + label;
     } else {
-      res.textContent = shown ? '조건에 맞는 자료 ' + shown + '종' : '';
+      res.textContent = shown ? '조건에 맞는 자료 ' + shown + '종 · ' + label : '';
     }
   }
 
@@ -312,7 +377,16 @@
       apply();
     });
   });
+  vbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (state.view === b.dataset.view) return;
+      setView(b.dataset.view, true);
+      apply();
+    });
+  });
   q.addEventListener('input', function(){ state.query = q.value; apply(); });
+
+  setView(state.view, true);
   apply();
 })();
 </script>
