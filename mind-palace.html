@@ -188,8 +188,103 @@ function snd(k,q=0){if(S.on===false)return;try{if(!ac)snd0();if(ac.state!='runni
  no(){o(155,0,.5,'sawtooth',.2,128);o(164,0,.5,'square',.11,134);z(0,.13,.2,'lowpass',500)},
  win(){[[523,0],[523,.13],[523,.26],[698,.39],[880,.58],[784,.77],[1047,.96]].forEach(([f,a],i)=>{o(f,a,i==6?1.3:.24,'triangle',.22);o(f/2,a,i==6?1.3:.24,'sawtooth',.045)});z(.96,1.3,.07,'highpass',5000)},
  paper(){z(0,.2,.17,'highpass',1700,5200,.8,.05);z(.17,.24,.14,'bandpass',2600,900,.8,.05)}}[k]||(()=>{}))();amb()}catch(e){}}
-function amb(){if(AMB||S.on===false||S.bg===false||!ac)return;AMB=ISLAND(ac,MX,.5)}
-function ambOff(){AMB&&AMB.stop();AMB=null}
+/* ───── 배경음 5트랙: 로비(ISLAND 그대로) + 세목 4곡. 모두 합성음, 외부 파일 없음 ───── */
+/* 공통 틀: ISLAND와 같은 {out,vol,stop}. lv는 곡끼리 체감 음량을 맞추는 배수, mk가 한 칸 길이 E와 step(k,t)를 준다 */
+function BGM_KIT(ac,dest,vol,lv,mk){
+ const out=ac.createGain();out.gain.value=vol;out.connect(dest);const hz=m=>440*2**((m-69)/12);
+ const ns=ac.createBuffer(1,ac.sampleRate*.08|0,ac.sampleRate),nd=ns.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const p=(f,t,d,v,ty='sine',a=.005)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*lv,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)};
+ const nz=(t,d,v,ty,f,Q=1)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ns;b.type=ty;b.frequency.value=f;b.Q.value=Q;g.gain.setValueAtTime(v*lv,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(g).connect(out);s.start(t);s.stop(t+d+.01)};
+ const{E,step}=mk({hz,p,nz});let k=0,nx=ac.currentTime+.08;
+ const run=till=>{while(nx<till){step(k++,nx);nx+=E}};
+ if(ac.startRendering){run(ac.length/ac.sampleRate-.6);return{out}}
+ run(ac.currentTime+.5);const iv=setInterval(()=>{if(ac.state!='running')return;if(nx<ac.currentTime)nx=ac.currentTime+.05;run(ac.currentTime+.6)},180);
+ return{out,vol:v=>out.gain.setTargetAtTime(v,ac.currentTime,.15),stop(){clearInterval(iv);out.gain.setTargetAtTime(.0001,ac.currentTime,.12);setTimeout(()=>out.disconnect(),900)}}}
+
+
+/* 법인세: D 도리안 4/4 · 90. 낮은 플럭 가락, 일렉피아노가 엇박에 눌리고 저음이 네 박을 또박또박 짚는다 */
+function CORP_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.45,({hz,p,nz})=>{
+ const C=[[57,60,65,69],[59,62,65,69],[57,60,65,69],[55,60,64,67],[57,60,64,69],[59,62,67,71],[55,59,62,67],[57,60,64,67]],B=[50,55,50,48,53,55,52,57];
+ const M=[74,0,0,77,0,76,74,0, 71,0,0,74,0,0,0,0, 74,0,77,0,81,0,79,0, 76,0,0,72,0,0,0,0, 77,0,0,76,0,72,69,0, 71,0,74,0,79,0,0,0, 76,0,74,0,71,0,67,0, 69,0,0,72,0,0,76,0,
+  69,0,74,0,0,72,69,0, 71,0,0,0,67,0,0,0, 69,0,74,0,77,0,76,0, 72,0,0,0,67,0,0,0, 72,0,76,0,0,77,0,0, 79,0,0,77,74,0,71,0, 71,0,0,74,76,0,0,0, 72,0,69,0,0,0,0,0];
+ const ep=(m,t,v,d)=>{p(hz(m),t,d,v,'sine',.008);p(hz(m)*2,t,d*.5,v*.3);p(hz(m)*3,t,.12,v*.1)};
+ /* 가락은 한 옥타브 낮춘 둥근 플럭: 네 곡 중 가장 낮고 어둡다 */const pk=(m,t,v)=>{p(hz(m-12),t,.5,v,'triangle',.006);p(hz(m),t,.22,v*.42)};
+ return{E:60/90/2,step(k,t){const i=k%128,b=(i>>3)%8,e=i&7;if(M[i])pk(M[i],t,.21);
+  if(e==1||e==4||e==6)C[b].forEach((m,j)=>ep(m,t+j*.006,e==4?.05:.036,e==4?.5:.24));
+  if(!(e&1)){p(hz(B[b]),t,.24,e?.1:.17,'triangle');p(hz(B[b])*2,t,.1,e?.03:.05)}
+  if(e==2||e==6)nz(t,.035,.05,'bandpass',1500,1.4)}}})}
+
+
+/* 소득세: G장조 3/4 왈츠 · 108. 기타 줄을 차례로 뜯고 칼림바가 노래한다 */
+function INCOME_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,.87,({hz,p})=>{
+ const G=[55,62,67,71,67,62],F=[54,62,66,69,66,62],Em=[52,59,64,67,64,59],C=[48,55,60,64,60,55],Am=[57,60,64,69,64,60],D=[50,57,62,66,62,57],Bm=[59,62,66,71,66,62];
+ const A=[G,F,Em,C,G,Am,D,D,Em,Bm,C,G,Am,D,G,G];
+ const M=[79,0,83,0,86,0, 81,0,0,0,78,0, 79,0,76,0,79,0, 76,0,0,0,0,0, 74,0,79,0,83,0, 84,0,83,0,81,0, 78,0,81,0,0,79, 78,0,0,0,74,0,
+  83,0,0,79,76,0, 78,0,0,0,74,0, 76,0,79,0,84,0, 83,0,0,0,79,0, 81,0,0,84,83,81, 78,0,81,0,78,0, 79,0,0,0,0,0, 0,0,74,0,76,78];
+ const gt=(m,t,v)=>{p(hz(m),t,.42,v,'triangle',.003);p(hz(m)*2,t,.2,v*.35);p(hz(m)*3,t,.08,v*.18)},ka=(m,t,v)=>{p(hz(m),t,.55,v,'sine',.003);p(hz(m)*2,t,.07,v*.22);p(hz(m)*5.4,t,.035,v*.06)};
+ return{E:60/108/2,step(k,t){const i=k%96,b=i/6|0,e=i%6,low=(k/96|0)%2;gt(A[b][e],t,e?.075:.14);
+  if(M[i]){ka(M[i]-(low?12:0),t,.2);if(low&&!e)ka(M[i],t+.02,.05)}}}})}
+
+
+/* 부가가치세: A장조 4/4 · 116. 열여섯 쪽으로 톡톡 끊는 되풀이 + 종 + 림·하이햇 */
+function VAT_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.33,({hz,p,nz})=>{
+ const C=[[69,73,76,81],[66,69,73,78],[66,69,74,78],[68,71,76,80],[69,73,76,81],[68,73,76,80],[66,69,74,78],[68,71,76,80]],B=[57,54,50,52,57,49,50,52],R=[0,-1,2,1,-1,3,2,-1,0,-1,2,3,-1,1,2,-1];
+ const M1=[76,0,81,0,0,80,81,0, 78,0,0,0,73,0,0,0, 74,0,78,0,0,76,78,0, 80,0,0,76,0,0,71,0, 76,0,81,0,0,83,85,0, 80,0,0,0,76,0,0,0, 78,0,0,81,0,78,74,0, 76,0,0,0,0,0,0,0];
+ const M2=[85,0,0,81,0,0,76,0, 78,0,81,0,0,0,0,0, 78,0,0,74,0,0,69,0, 71,0,76,0,0,0,0,0, 73,0,76,0,81,0,0,0, 80,0,78,0,76,0,0,0, 74,0,78,0,81,0,83,0, 80,0,0,76,0,0,0,0];
+ const S4=[M1,M2,M1,null];
+ const pl=(m,t,v)=>{p(hz(m),t,.1,v,'triangle',.003);p(hz(m)*2,t,.05,v*.3)},bl=(m,t,v)=>{p(hz(m),t,.42,v,'sine',.003);p(hz(m)*2.76,t,.09,v*.13)};
+ return{E:60/116/4,step(k,t){const i=k&127,b=i>>4,e=i&15,m=S4[(k>>7)&3];if(R[e]>=0)pl(C[b][R[e]],t,e%4?.07:.1);
+  if(m&&!(e&1)&&m[i>>1])bl(m[i>>1],t,.15);if(e==0||e==6||e==10){p(hz(B[b]+(e==10?7:0)),t,.17,e?.11:.16,'triangle');p(hz(B[b]+(e==10?7:0))*2,t,.07,.04)}
+  if(e%4==2)nz(t,.03,.035,'highpass',6500);if(e==4||e==12){nz(t,.03,.06,'bandpass',1900,2);p(420,t,.035,.05,'triangle',.002)}}}})}
+
+
+/* 국세기본법: E♭장조 4/4 · 80. 로즈 코드가 한 박에 한 번씩 짧게, 종 가락은 성기게, 벽시계가 똑딱인다 */
+function BASIC_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.2,({hz,p})=>{
+ const C=[[63,67,70],[60,63,67],[60,63,68],[58,62,65],[58,62,67],[60,63,68],[60,65,68],[58,62,65]],B=[51,48,56,58,55,56,53,58];
+ const M=[79,0,0,0,75,0,77,0, 75,0,0,0,72,0,0,0, 72,0,75,0,80,0,0,0, 77,0,0,0,74,0,0,0, 74,0,0,0,79,0,77,0, 75,0,0,0,72,0,0,0, 77,0,75,0,72,0,68,0, 70,0,0,0,0,0,0,0,
+  70,0,75,0,79,0,0,0, 79,0,77,0,75,0,0,0, 80,0,0,0,79,0,75,0, 77,0,0,0,0,0,0,0, 74,0,77,0,82,0,0,0, 80,0,79,0,75,0,0,0, 72,0,0,0,77,0,75,0, 74,0,0,0,70,0,0,0];
+ const be=(m,t,v)=>{p(hz(m),t,.6,v,'sine',.006);p(hz(m)*2,t,.3,v*.22);p(hz(m)*3.01,t,.12,v*.07)},ro=(m,t,v,d)=>{p(hz(m),t,d,v,'sine',.014);p(hz(m)*2,t,d*.6,v*.25);p(hz(m)*4,t,.07,v*.05)};
+ return{E:60/80/2,step(k,t){const i=k%128,b=(i>>3)%8,e=i&7;if(M[i])be(M[i],t+.01,.19);
+  if(e==0||e==4)C[b].forEach((m,j)=>ro(m,t+j*.018,e?.06:.085,e?.42:.6));if(e==0){p(hz(B[b]),t,.45,.13);p(hz(B[b])*2,t,.16,.035)}
+  if(!(e&1))p(e&2?620:780,t,.028,.03,'triangle',.002)}}})}
+
+
+const BGM_KEYS=['home','w0','w1','w2','w3'],BGM_TRACK={home:ISLAND,w0:CORP_BGM,w1:INCOME_BGM,w2:VAT_BGM,w3:BASIC_BGM};
+const BGM_LABEL={home:'로비',w0:'법인세',w1:'소득세',w2:'부가가치세',w3:'국세기본법'},BGM_SHORT={home:'로비',w0:'법인세',w1:'소득세',w2:'부가',w3:'국기'};
+const BGM_GAIN={home:.5,w0:.5,w1:.5,w2:.5,w3:.5},BGM_FADE=.5;
+/* currentBgmKey = 지금 울리는 곡(없으면 null) · bgmWant = 지금 화면이 원하는 곡(소리가 꺼져 있어도 기억) */
+let currentBgmKey=null,bgmWant='home',bgmOld=[],bgmTm=0,bgmQuiet=0,bgmView=null;
+const bgmKeyFor=w=>{if(w==='all')return'home';const n=['법인세','소득세','부가가치세','국세기본법'].indexOf(w),k='w'+(n<0?w:n);return BGM_TRACK[k]?k:null};
+const bgmOk=()=>S.on!==false&&S.bg!==false&&!!ac&&!!MX,bgmLabel=()=>S.on===false||S.bg===false||!bgmWant?'♪ 꺼짐':'♪ '+BGM_SHORT[bgmWant];
+/* 음량을 지금 값에서 v까지 d초에. 지금 값은 직접 셈한다(gain.value가 자동화 값을 안 돌려주는 브라우저가 있다) */
+function bgmRamp(h,v,d){const g=h.out.gain,n=ac.currentTime,x=h.r?h.r[0]+(h.r[1]-h.r[0])*Math.min(1,Math.max(0,(n-h.r[2])/h.r[3])):0;g.cancelScheduledValues(0);g.setValueAtTime(x,n);g.linearRampToValueAtTime(v,n+d);h.r=[x,v,n,d]}
+/* 지금 곡을 줄이며 내보내고, 다 줄면 stop()으로 타이머와 노드를 거둔다 */
+function bgmOut(){if(!AMB)return;const h=AMB;AMB=null;currentBgmKey=null;bgmRamp(h,0,BGM_FADE);bgmOld.push(h);h.tm=setTimeout(()=>{bgmOld=bgmOld.filter(x=>x!==h);h.stop()},BGM_FADE*1000+40)}
+function bgmSet(key){if(!bgmOk()||!BGM_TRACK[key]){bgmOut();return}if(AMB&&currentBgmKey===key)return;bgmOut();
+ /* 방금 내보내던 곡으로 바로 돌아왔으면 새로 틀지 않고 그 곡을 다시 키운다 */
+ let h=bgmOld.find(x=>x.key===key);if(h){clearTimeout(h.tm);bgmOld=bgmOld.filter(x=>x!==h)}else{h=BGM_TRACK[key](ac,MX,0);h.key=key}
+ AMB=h;currentBgmKey=key;bgmRamp(h,BGM_GAIN[key],BGM_FADE)}
+/* 화면이 원하는 곡을 알린다. 한 번에 여러 화면을 거치면(홈 → 혼동 쌍 창) 마지막 것만 튼다 */
+function bgmGo(key){bgmWant=key;clearTimeout(bgmTm);bgmTm=setTimeout(()=>{bgmTm=0;bgmQuiet||bgmSet(bgmWant)},0);bgmPaint()}
+function bgmSync(key){bgmView=null;bgmQuiet=0;bgmGo(key)}
+function bgmOff(){clearTimeout(bgmTm);bgmTm=0;bgmOut()}
+/* 세목 필터가 있는 창: f가 돌려주는 세목을 누를 때마다 다시 읽는다. 창이 닫히면 열기 전 곡으로 */
+function bgmFollow(f){const v={f,base:bgmView?bgmView.base:bgmWant,el:null};bgmView=v;bgmQuiet=0;bgmLook();setTimeout(()=>{if(bgmView===v)v.el=bgmTop()},0)}
+const bgmTop=()=>{let e=document.elementFromPoint(innerWidth/2,innerHeight/2);while(e&&e!==document.body&&e.parentNode!==document.body&&getComputedStyle(e).position!='fixed')e=e.parentElement;return e};
+function bgmLook(){const v=bgmView;if(!v)return;if(v.el&&!(v.el.isConnected&&v.el.getClientRects().length)){bgmSync(v.base);return}let k=null;try{k=bgmKeyFor(v.f())}catch(e){}if(k&&k!==bgmWant)bgmGo(k)}
+document.addEventListener('click',()=>{bgmView&&setTimeout(bgmLook,0)},true);
+/* 눈 감고: 목소리만. 효과음 snd()가 끝에서 부르는 amb()에도 곡이 살아나지 않게 붙잡아 둔다 */
+function bgmHush(){bgmQuiet=1;ambOff()}
+function bgmWake(){bgmQuiet=0;amb();bgmPaint()}
+/* 배지: 꺼져 있으면 켜고(모든 소리가 꺼져 있었으면 소리도), 켜져 있으면 끈다 */
+function bgmToggle(){if(S.on===false||S.bg===false){S.on=S.bg=true;save();snd('pop')}else{S.bg=false;save();ambOff()}bgmPaint()}
+function bgmPaint(){const tp=document.querySelector('#ap .tp'),m=document.getElementById('bgm');let b=document.getElementById('bgmb');
+ if(tp&&!b){b=document.createElement('button');b.id='bgmb';const s=tp.querySelector('#se');s?s.after(b):tp.append(b)}
+ if(b){b.style.cssText='flex:none;font-size:13px;padding:0 5px;min-height:44px;white-space:nowrap;opacity:.85';b.textContent=bgmLabel();b.setAttribute('aria-label','배경 음악 '+(bgmLabel()=='♪ 꺼짐'?'꺼짐':BGM_LABEL[bgmWant]));b.onclick=bgmToggle}
+ if(m)m.textContent=bgmLabel()}
+/* 기존 이름 그대로: snd()·설정·눈 감고가 부른다 */
+function amb(){if(!bgmQuiet&&!bgmTm)bgmSet(bgmWant)}
+function ambOff(){bgmOff()}
 function mute(){ambOff();window.speechSynthesis&&speechSynthesis.cancel()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis&&speechSynthesis.cancel();ac&&ac.suspend()}else ac&&S.on!==false&&ac.resume()});
 const clean=s=>String(s).replace(/\*\*|\+\+/g,'').replace(/[/|]+/g,' ');
@@ -209,22 +304,22 @@ const GAP=[0,1,3,7,14,30,60],day=()=>Math.floor((Date.now()-new Date().getTimezo
 /* 한 시계: 화면이 바뀌면 앞 화면의 기다림은 모두 false로 끝난다 */
 let tok=0,PA=0,SKP=0;const wt=ms=>{const t=tok;return new Promise(r=>{let e=0,l=Date.now();const f=()=>{if(t!=tok)return r(false);const n=Date.now();if(!PA&&!document.hidden)e+=Math.min(200,n-l);l=n;if(SKP||e>=ms)return r(true);setTimeout(f,Math.min(60,Math.max(8,ms-e)))};f()})};
 async function talk(s,min=0){const t=tok,n=clean(s).length;if(S.on===false||S.say===false||!window.speechSynthesis)return wt(Math.max(min,300+n*(S.sp?45:80)));say(s,S.sp?1.45:1.12);if(!await wt(Math.max(min,300+n*45)))return false;let e=0;while(!SKP&&speechSynthesis.speaking&&e<1000+n*220){if(!await wt(80))return false;e+=80}return t==tok}
-const hush=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}},scr=x=>{tok++;PA=SKP=0;hush();A.innerHTML=x;fill();skPaint()};
+const hush=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}},scr=x=>{tok++;PA=SKP=0;hush();A.innerHTML=x;fill();skPaint();bgmPaint()};
 const an=(e,k,o)=>{if(!e||RM||!e.animate)return{finished:Promise.resolve()};try{const a=e.animate(k,{fill:'none',easing:'ease-out',...o});a.finished&&a.finished.catch(()=>{});return a}catch(z){return{finished:Promise.resolve()}}};
 /* ───── 밖: 땅 하나에 집 네 채 ───── */
-function out(){scr(`<div class="tp"><span class="sp" style="text-align:left">떠올린 자리 ${kn(ALL)} / ${ALL.length}</span><button id="fi">찾기</button><button id="se">설정</button></div><div class="sc"><div class="wr"><div class="ou"><img data-k="땅" alt="언덕 위 대저택, 그 앞 마을과 항구, 뒤쪽 성">${HS.map((q,w)=>`<button data-w="${w}" class="${HAS.includes(w)?'':'of'}" aria-label="${SN[w]}" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%"></button>`).join('')}</div><div style="display:grid;gap:10px;margin-top:12px">${cont()}</div><div class="su">${HAS.map(w=>{const C=WC(w),q=C.flatMap(c=>c.s);return`<button data-w="${w}"><i class="dr" style="--c:${DC[w]}"></i><span><b>${SN[w]} ${DATA.z[w].집}</b><small class="dim">${DATA.z[w].말} · 방 ${SK?C.filter(skRoomHas).length+'/'+C.length:C.length} · 자리 ${SK?skCount(q)+'/'+q.length:q.length}</small></span><em>${kn(q)}</em></button>`}).join('')}</div>${HAS.length<4?`<p class="dim">이 파일에는 ${HAS.map(w=>SN[w]).join(', ')}만 들어 있다.</p>`:''}</div></div>`);
+function out(){bgmSync('home');scr(`<div class="tp"><span class="sp" style="text-align:left">떠올린 자리 ${kn(ALL)} / ${ALL.length}</span><button id="fi">찾기</button><button id="se">설정</button></div><div class="sc"><div class="wr"><div class="ou"><img data-k="땅" alt="언덕 위 대저택, 그 앞 마을과 항구, 뒤쪽 성">${HS.map((q,w)=>`<button data-w="${w}" class="${HAS.includes(w)?'':'of'}" aria-label="${SN[w]}" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%"></button>`).join('')}</div><div style="display:grid;gap:10px;margin-top:12px">${cont()}</div><div class="su">${HAS.map(w=>{const C=WC(w),q=C.flatMap(c=>c.s);return`<button data-w="${w}"><i class="dr" style="--c:${DC[w]}"></i><span><b>${SN[w]} ${DATA.z[w].집}</b><small class="dim">${DATA.z[w].말} · 방 ${SK?C.filter(skRoomHas).length+'/'+C.length:C.length} · 자리 ${SK?skCount(q)+'/'+q.length:q.length}</small></span><em>${kn(q)}</em></button>`}).join('')}</div>${HAS.length<4?`<p class="dim">이 파일에는 ${HAS.map(w=>SN[w]).join(', ')}만 들어 있다.</p>`:''}</div></div>`);
  $('[data-w]',b=>{const w=+b.dataset.w;HAS.includes(w)&&enter(w)});$('#fi',find);$('#se',sett);const u=due();$('#du',()=>run(u,{t:'오늘 다시 갈 자리',quiz:1,back:out}));$('#co',()=>{const p=S.at,c=CH.find(c=>c.key==p[0]);c&&run(c.s,{c,i:p[1],quiz:p[2],back:()=>inn(c.w)})})}
 const cont=()=>{const u=due(),p=S.at,c=p&&CH.find(c=>c.key==p[0]),cs=c&&(c.s[p[1]]||c.s[0]),showC=c&&(!SK||(cs&&skCore(cs)));return(showC?`<button class="go" id="co"><span>이어서: ${h(c.방)}<small>${SN[c.w]} ${c.no}장 · ${p[2]?'문제부터':p[1]+1+'번째 자리부터'}</small></span></button>`:'')+(u.length?`<button class="${showC?'g2':'go'}" id="du"><span>오늘 다시 갈 자리 ${u.length}곳</span></button>`:'')};
 /* 문을 여는 순간: 집은 그대로 작고, 화면이 문 안으로 빨려 들어간다 */
 async function enter(w){const t=++tok,o=el('.ou');snd('door');if(o){A.querySelector('.sc').scrollTop=0;const im=o.querySelector('img');im.style.transformOrigin=`${DOOR[w][0]}% ${DOOR[w][1]}%`;an(im,[{transform:'scale(1)'},{transform:'scale(16)'}],{duration:720,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'});if(!RM&&!await wt(640))return}if(t==tok)inn(w,1)}
-function inn(w,fresh){const Z=DATA.z[w],C=WC(w);let k=0;const n=C.reduce((a,c)=>a+c.s.length,0);
+function inn(w,fresh){bgmSync(bgmKeyFor(w));const Z=DATA.z[w],C=WC(w);let k=0;const n=C.reduce((a,c)=>a+c.s.length,0);
  scr(`<div class="tp"><button id="bk">◀ 밖으로</button><span class="sp"></span><button id="fi">찾기</button><button id="se">설정</button></div><div class="sc"><div class="wr" id="in"><h1>${SN[w]} ${Z.집}</h1><p class="dim">${SK?'🦴 뼈대만 — 기출 빈출 · 연역적 핵심 '+skCount(C.flatMap(c=>c.s))+'자리 · '+C.filter(skRoomHas).length+'방만 보입니다. ':''}밖에서는 손톱만 한 집, 안에는 방 ${C.length}개와 자리 ${n}곳. 자리가 많은 방일수록 크다.</p>${Z.z.map((f,i)=>{const R0=C.slice(k,k+f[1]);k+=f[1];const R=SK?R0.filter(skRoomHas):R0;if(!R.length)return'';return`<div class="fl"><h3>${i+1}층 ${f[0]} <span>${SK?'🦴 '+R.reduce((a,c)=>a+skCount(c.s),0)+' / ':''}자리 ${R.reduce((a,c)=>a+c.s.length,0)}</span></h3><div class="rs">${R.map(c=>`<button class="rm" data-r="${c.key}" style="flex:${c.s.length} 1 ${94+c.s.length*9}px;height:${96+c.s.length*13}px">${S.cl[c.key]?`<u>${S.cl[c.key]>1?'한 번에 통과':'통과'}</u>`:''}<b>${h(c.방)}</b><em>${c.no}장 ${h(c.장)} · ${SK?'🦴 '+skCount(c.s)+'/'+c.s.length+' · 떠올림 '+kn(c.s):kn(c.s)+' / '+c.s.length}</em></button>`).join('')}</div></div>`}).join('')}</div></div>`);
  $('#bk',out);$('#fi',find);$('#se',sett);$('[data-r]',b=>room(CH.find(c=>c.key==b.dataset.r),b));if(fresh)an(el('#in'),[{transform:'scale(.12)',opacity:.2},{transform:'scale(1.02)',opacity:1},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.9,.3,1)'});
  /* 방 사진은 화면에 가까워졌을 때만 꺼내고, 멀어지면 돌려놓는다 */
  const L=[...A.querySelectorAll('.rm')];if(window.IntersectionObserver){const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting)put(e.target,'방'+e.target.dataset.r,1);else e.target.style.backgroundImage=''}),{root:el('.sc'),rootMargin:'300px'});L.forEach(b=>o.observe(b))}else L.slice(0,8).forEach(b=>put(b,'방'+b.dataset.r,1))}
 /* 방 문: 작은 칸이 화면 가득 부푼다 */
 async function room(c,b){snd('door');if(b&&!RM){const t=++tok,r=b.getBoundingClientRect(),z=document.createElement('div');z.className='zz';z.style.cssText=`left:0;top:0;width:100%;height:100%;background-image:${b.style.backgroundImage}`;document.body.appendChild(z);const a=an(z,[{clipPath:`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 14px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:430,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});setTimeout(()=>z.remove(),900);if(!await wt(420)){z.remove();return}if(t!=tok)return}card(c)}
-async function card(c){const bk=()=>inn(c.w),nq=c.q.length;scr(`${tbar('◀ '+DATA.z[c.w].집)}<div class="pl"><div class="st"><div class="cn"><img class="b" data-k="방${c.key}" alt=""></div><div class="cp">${h(c.방)}</div></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${SN[c.w]} ${c.no}장 ${h(c.장)}</p><p class="sy">${h(c.말)}</p><p class="dim">${SK?'🦴 뼈대만 — 이 방 '+skCount(c.s)+'자리만 걷습니다(방 전체 '+c.s.length+'자리). ':''}자리 ${SK?skCount(c.s):c.s.length}곳을 걷고, 문제 문 ${SK?skCount(c.s):c.s.length}개를 지난다. 막힌 자리는 바로 다시 간다.</p></div></div><div class="bt"><div class="wr"><button class="go" id="g"><i></i><span>들어가기</span></button><div class="r2"><button class="g2" id="qz">문제부터</button><button class="g2" id="bl">눈 감고 걷기</button></div>${nq?`<button class="g2" id="al">이 방 기출 ${nq}문제 모두 풀기</button>`:''}</div></div></div></div>`);size();an(el('.cn'),[{transform:'translate(-50%,-50%) scale(1.35)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:900});
+async function card(c){bgmSync(bgmKeyFor(c.w));const bk=()=>inn(c.w),nq=c.q.length;scr(`${tbar('◀ '+DATA.z[c.w].집)}<div class="pl"><div class="st"><div class="cn"><img class="b" data-k="방${c.key}" alt=""></div><div class="cp">${h(c.방)}</div></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${SN[c.w]} ${c.no}장 ${h(c.장)}</p><p class="sy">${h(c.말)}</p><p class="dim">${SK?'🦴 뼈대만 — 이 방 '+skCount(c.s)+'자리만 걷습니다(방 전체 '+c.s.length+'자리). ':''}자리 ${SK?skCount(c.s):c.s.length}곳을 걷고, 문제 문 ${SK?skCount(c.s):c.s.length}개를 지난다. 막힌 자리는 바로 다시 간다.</p></div></div><div class="bt"><div class="wr"><button class="go" id="g"><i></i><span>들어가기</span></button><div class="r2"><button class="g2" id="qz">문제부터</button><button class="g2" id="bl">눈 감고 걷기</button></div>${nq?`<button class="g2" id="al">이 방 기출 ${nq}문제 모두 풀기</button>`:''}</div></div></div></div>`);size();an(el('.cn'),[{transform:'translate(-50%,-50%) scale(1.35)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:900});
  $('#bk',bk);$('#se',sett);const g=()=>run(c.s,{c,back:bk});$('#g',g);$('#qz',()=>run(c.s,{c,quiz:1,back:bk}));$('#bl',()=>blind(c.s,c,bk));$('#al',()=>drill(c,bk));
  say(c.방);const i=el('#g i'),t=tok;an(i,[{width:'0%'},{width:'100%'}],{duration:4200,easing:'linear',fill:'forwards'});if(await wt(4300)&&t==tok)g()}
 const tbar=(b,m='')=>`<div class="tp"><button id="bk">${b}</button><span class="sp">${m}</span><button id="se">설정</button></div>`;
@@ -251,7 +346,7 @@ async function run(q,o){const R={q,o,first:o.quiz?null:1,bad:[],round:0,n:0,ok:0
 const at=(o,i,z)=>{if(o.c){S.at=[o.c.key,i,z];save()}};
 async function walk(q,o,i){const t0=tok;for(;i<q.length;i++){if(!o.re)at(o,i,0);const x=q[i],r=await cut(x,q,i,o,q[i-1]);if(r===false)return false;if(r=='prev')i=Math.max(-1,i-2)}return true}
 /* 자리 하나 = 컷 하나 */
-async function cut(x,q,i,o,pv){scr(`${tbar('◀ 나가기',`${o.re?'다시 가는 자리':h(x.c.방)} ${i+1} / ${q.length}`)}${pgb(q,i)}<div class="pl"><div class="st">${scene(x)}<div class="cp"></div><i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${h(x.f[0])}${SK&&skLabel(x)?` <span class="skwhy">🦴 ${skLabel(x)}</span>`:''}</p><h2>${h(x.t)}</h2>${x.su?`<p class="dim">${h(x.su)}</p>`:''}<div id="a"></div><div id="b">${rows(x,{hide:1})}</div><div id="c"></div></div></div><div class="bt"><div class="wr rw"><button class="g2" id="pa">멈춤</button><button class="go" id="nx"><i></i><span>건너뛰기</span></button></div></div></div></div>`);
+async function cut(x,q,i,o,pv){bgmSync(bgmKeyFor(x.c.w));scr(`${tbar('◀ 나가기',`${o.re?'다시 가는 자리':h(x.c.방)} ${i+1} / ${q.length}`)}${pgb(q,i)}<div class="pl"><div class="st">${scene(x)}<div class="cp"></div><i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${h(x.f[0])}${SK&&skLabel(x)?` <span class="skwhy">🦴 ${skLabel(x)}</span>`:''}</p><h2>${h(x.t)}</h2>${x.su?`<p class="dim">${h(x.su)}</p>`:''}<div id="a"></div><div id="b">${rows(x,{hide:1})}</div><div id="c"></div></div></div><div class="bt"><div class="wr rw"><button class="g2" id="pa">멈춤</button><button class="go" id="nx"><i></i><span>건너뛰기</span></button></div></div></div></div>`);
  size();const t=tok,live=()=>t==tok,cp=el('.cp'),f=el('.cn .f'),p=el('.cn .p');let res,done=0;const fin=new Promise(r=>res=r);if(!S.r[x.id]){S.r[x.id]=[0,day()];save()}
  $('#bk',()=>{tok++;res(false);o.back()});$('#se',()=>{const b=()=>{};PA=1;sett(1)});$('#pa',b=>{PA^=1;b.textContent=PA?'계속':'멈춤';PA&&hush()});$('#nx',()=>{if(done)res(true);else{PA=0;const b=el('#pa');if(b)b.textContent='멈춤';SKP=1;hush()}});
  (async()=>{ /* 앞 자리 소품이 날아와 부딪힌다 */
@@ -268,21 +363,21 @@ async function cut(x,q,i,o,pv){scr(`${tbar('◀ 나가기',`${o.re?'다시 가�
 const qk=z=>z.q+z.at+z.tx.slice(0,14),pick=x=>{const Q=x.q0;if(!Q.length)return null;const m=Math.min(...Q.map(z=>S.qn[qk(z)]||0)),L=Q.filter(z=>(S.qn[qk(z)]||0)==m);return L[Math.random()*L.length|0]};
 async function gate(q,o,R){const bad=[],res=[];if(R.round==0&&!o.re)at(o,0,1);for(let i=0;i<q.length;i++){const x=q[i],z=pick(x),ok=z?await ask(x,z,q,i,o,res):await recall(x,q,i,o,res);if(ok==null)return null;res.push(ok);mark(x,ok);if(!R.round){R.n++;R.ok+=ok?1:0}if(!ok)bad.push(x)}return bad}
 const qh=(z,s)=>{const t=h(z.tx),g=s&&z.sig?h(z.sig):'';return`<div class="qq">${z.pre?`<small>${h(z.pre)}</small>`:''}${g?t.replace(g,`<mark>${g}</mark>`):t}${z.ask?`<strong>${h(z.ask)}</strong>`:''}</div>`};
-function ask(x,z,q,i,o,res,ttl){return new Promise(r=>{const ox=z.k=='ox',bg=x?scene(x):`<div class="cn"><img class="b" data-k="방${o.c.key}" alt=""></div>`;scr(`${tbar('◀ 나가기',ttl||`문제 문 ${i+1} / ${q.length}`)}${pgb(q,i,res)}<div class="pl"><div class="st">${bg}${ox?`<button class="dd l" data-a="1" style="--c:#2d62c4"><span>⭕<br>맞다</span></button><button class="dd r" data-a="0" style="--c:#c0322f"><span>❌<br>틀리다</span></button>`:`<div class="cp">${h(z.at)}</div>`}<i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${x?h(x.f[0]):h(o.c.방)} · ${h(z.q)}번 기출</p><div id="q">${qh(z)}</div>${ox?'<p class="dim" id="hn" style="margin-top:10px">맞는 문을 연다.</p>':`<div class="ops">${z.op.map((s,k)=>`<button data-a="${k}">${h(s)}</button>`).join('')}</div>`}<div id="w"></div></div></div><div class="bt"><div class="wr" id="n"></div></div></div></div>`);size();const t=tok,K=qk(z);if(!RM)A.querySelectorAll('.dd').forEach((d,k)=>an(d,[{transform:'translateY(110%)'},{transform:'translateY(-5%)',offset:.7},{transform:'none'}],{duration:420,delay:k*90,fill:'backwards'}));snd('step');$('#bk',()=>{tok++;r(null);o.back()});$('#se',()=>sett(1));let d=0;
+function ask(x,z,q,i,o,res,ttl){bgmSync(bgmKeyFor((x?x.c:o.c).w));return new Promise(r=>{const ox=z.k=='ox',bg=x?scene(x):`<div class="cn"><img class="b" data-k="방${o.c.key}" alt=""></div>`;scr(`${tbar('◀ 나가기',ttl||`문제 문 ${i+1} / ${q.length}`)}${pgb(q,i,res)}<div class="pl"><div class="st">${bg}${ox?`<button class="dd l" data-a="1" style="--c:#2d62c4"><span>⭕<br>맞다</span></button><button class="dd r" data-a="0" style="--c:#c0322f"><span>❌<br>틀리다</span></button>`:`<div class="cp">${h(z.at)}</div>`}<i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${x?h(x.f[0]):h(o.c.방)} · ${h(z.q)}번 기출</p><div id="q">${qh(z)}</div>${ox?'<p class="dim" id="hn" style="margin-top:10px">맞는 문을 연다.</p>':`<div class="ops">${z.op.map((s,k)=>`<button data-a="${k}">${h(s)}</button>`).join('')}</div>`}<div id="w"></div></div></div><div class="bt"><div class="wr" id="n"></div></div></div></div>`);size();const t=tok,K=qk(z);if(!RM)A.querySelectorAll('.dd').forEach((d,k)=>an(d,[{transform:'translateY(110%)'},{transform:'translateY(-5%)',offset:.7},{transform:'none'}],{duration:420,delay:k*90,fill:'backwards'}));snd('step');$('#bk',()=>{tok++;r(null);o.back()});$('#se',()=>sett(1));let d=0;
  $('[data-a]',b=>{if(d||t!=tok)return;d=1;const hn=el('#hn');hn&&hn.remove();const a=+b.dataset.a,ans=ox?(z.ok?1:0):z.a,ok=a==ans;S.qn[K]=(S.qn[K]||0)+1;save();snd(ok?'ok':'no',2);if(ox)A.querySelectorAll('.dd').forEach(e=>e.classList.add(+e.dataset.a==ans?'op':'fa'));else A.querySelectorAll('.ops button').forEach(e=>{const k=+e.dataset.a;if(k==ans)e.className='y';else if(k==a)e.className='n'});if(!ok)bang();el('#q').innerHTML=qh(z,1);el('#w').innerHTML=`<p class="wy"><b class="${ok?'':'x'}">${ok?'통과.':'막혔다.'} ${ox?(z.ok?'맞는 말.':'틀린 말.'):''}</b> ${h(z.say)}</p>${x&&!ok?phr(x)+rows(x):''}`;fill();el('#n').innerHTML=`<button class="go" id="nx"><span>${i<q.length-1?'다음 문':'끝까지 왔다'}</span></button>`;$('#nx',()=>r(ok));el('.tx').scrollTop=ox&&!z.pre?0:9999;if(!ok&&innerWidth<900)el('#w').scrollIntoView({block:'nearest'})})})}
-function recall(x,q,i,o,res){return new Promise(r=>{scr(`${tbar('◀ 나가기',`문제 문 ${i+1} / ${q.length}`)}${pgb(q,i,res)}<div class="pl"><div class="st">${scene(x)}<div class="cp">${h(x.f[0])}</div><i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${h(x.t)}</p><h2>그림만 보고 ${x.r.length}개를 말해 본다</h2><div id="w"></div></div></div><div class="bt"><div class="wr" id="n"><button class="go" id="op"><span>말했다. 열어 보기</span></button></div></div></div></div>`);size();const F=seatF(x.r.length);x.r.forEach((_,k)=>{const e=stk(x,k,F,1);el('.st').appendChild(e);pops(e,k)});snd('step');$('#bk',()=>{tok++;r(null);o.back()});$('#se',()=>sett(1));
+function recall(x,q,i,o,res){bgmSync(bgmKeyFor(x.c.w));return new Promise(r=>{scr(`${tbar('◀ 나가기',`문제 문 ${i+1} / ${q.length}`)}${pgb(q,i,res)}<div class="pl"><div class="st">${scene(x)}<div class="cp">${h(x.f[0])}</div><i class="fh"></i></div><div class="rt"><div class="tx"><div class="wr"><p class="wh">${h(x.t)}</p><h2>그림만 보고 ${x.r.length}개를 말해 본다</h2><div id="w"></div></div></div><div class="bt"><div class="wr" id="n"><button class="go" id="op"><span>말했다. 열어 보기</span></button></div></div></div></div>`);size();const F=seatF(x.r.length);x.r.forEach((_,k)=>{const e=stk(x,k,F,1);el('.st').appendChild(e);pops(e,k)});snd('step');$('#bk',()=>{tok++;r(null);o.back()});$('#se',()=>sett(1));
  $('#op',()=>{A.querySelectorAll('.sk').forEach(e=>e.remove());x.r.forEach((_,k)=>fitS(el('.st').appendChild(stk(x,k,F))));snd('paper');el('#w').innerHTML=phr(x)+rows(x);fill();el('#n').innerHTML='<div class="r2"><button class="g2" id="no">막혔다</button><button class="go" id="ok"><span>떠올랐다</span></button></div>';$('#no',()=>{snd('no');r(false)});$('#ok',()=>{snd('ok',2);r(true)})})})}
-function again(b,o){return new Promise(r=>{scr(`${tbar('◀ 나가기')}<div class="sc"><div class="wr"><div class="cl"><p class="big">🚪</p><h1>${b.length}곳에서 막혔다</h1><p>그 자리만 다시 걷고, 문을 다시 연다.</p></div><div class="li">${b.map(x=>`<button data-x="${x.id}"><b>${h(x.f[0])}</b><em>${h(x.t)}</em></button>`).join('')}</div><button class="go" id="g"><i></i><span>다시 가기</span></button></div></div>`);const t=tok;$('#bk',()=>{tok++;r(false);o.back()});$('#se',()=>sett(1));$('#g',()=>r(true));an(el('#g i'),[{width:'0%'},{width:'100%'}],{duration:5000,easing:'linear',fill:'forwards'});wt(5100).then(v=>v&&t==tok&&r(true))})}
-function clear(q,o,R){const c=o.c,p=R.round==1;if(c){S.cl[c.key]=Math.max(S.cl[c.key]||0,p?2:1);if(S.at&&S.at[0]==c.key)delete S.at;save()}const L=c?WC(c.w).filter(r=>!SK||skRoomHas(r)):[],n=c&&L[L.indexOf(c)+1];scr(`${tbar('◀ 나가기')}<div class="sc"><div class="wr"><div class="cl"><p class="big">${p?'👑':'🗝️'}</p><h1>${p?'한 번에 통과':'통과'}</h1><p>${c?h(c.방):h(o.t)} · 문 ${R.n}개 중 처음에 ${R.ok}개를 열었다.</p></div><div style="display:grid;gap:10px">${n?`<button class="go" id="nr"><span>다음 방: ${h(n.방)}<small>${n.no}장 ${h(n.장)}</small></span></button>`:''}${c&&c.q.length?`<button class="g2" id="al">이 방 기출 ${c.q.length}문제 모두 풀기</button>`:''}${c?'<button class="g2" id="bl">눈 감고 다시 걷기</button>':''}<button class="${n?'g2':'go'}" id="b2">나가기</button></div></div></div>`);snd('win');$('#bk',o.back);$('#b2',o.back);$('#se',()=>sett(1));$('#nr',()=>room(n));$('#al',()=>drill(c,o.back));$('#bl',()=>blind(c.s,c,o.back))}
+function again(b,o){bgmSync(bgmKeyFor((o.c||b[0].c).w));return new Promise(r=>{scr(`${tbar('◀ 나가기')}<div class="sc"><div class="wr"><div class="cl"><p class="big">🚪</p><h1>${b.length}곳에서 막혔다</h1><p>그 자리만 다시 걷고, 문을 다시 연다.</p></div><div class="li">${b.map(x=>`<button data-x="${x.id}"><b>${h(x.f[0])}</b><em>${h(x.t)}</em></button>`).join('')}</div><button class="go" id="g"><i></i><span>다시 가기</span></button></div></div>`);const t=tok;$('#bk',()=>{tok++;r(false);o.back()});$('#se',()=>sett(1));$('#g',()=>r(true));an(el('#g i'),[{width:'0%'},{width:'100%'}],{duration:5000,easing:'linear',fill:'forwards'});wt(5100).then(v=>v&&t==tok&&r(true))})}
+function clear(q,o,R){if(o.c)bgmSync(bgmKeyFor(o.c.w));const c=o.c,p=R.round==1;if(c){S.cl[c.key]=Math.max(S.cl[c.key]||0,p?2:1);if(S.at&&S.at[0]==c.key)delete S.at;save()}const L=c?WC(c.w).filter(r=>!SK||skRoomHas(r)):[],n=c&&L[L.indexOf(c)+1];scr(`${tbar('◀ 나가기')}<div class="sc"><div class="wr"><div class="cl"><p class="big">${p?'👑':'🗝️'}</p><h1>${p?'한 번에 통과':'통과'}</h1><p>${c?h(c.방):h(o.t)} · 문 ${R.n}개 중 처음에 ${R.ok}개를 열었다.</p></div><div style="display:grid;gap:10px">${n?`<button class="go" id="nr"><span>다음 방: ${h(n.방)}<small>${n.no}장 ${h(n.장)}</small></span></button>`:''}${c&&c.q.length?`<button class="g2" id="al">이 방 기출 ${c.q.length}문제 모두 풀기</button>`:''}${c?'<button class="g2" id="bl">눈 감고 다시 걷기</button>':''}<button class="${n?'g2':'go'}" id="b2">나가기</button></div></div></div>`);snd('win');$('#bk',o.back);$('#b2',o.back);$('#se',()=>sett(1));$('#nr',()=>room(n));$('#al',()=>drill(c,o.back));$('#bl',()=>blind(c.s,c,o.back))}
 /* 이 방 기출 전부 */
 async function drill(c,back){let L=c.q.slice(),o={c,back},rd=0,n=L.length,f=0;while(L.length){const bad=[],res=[];for(let i=0;i<L.length;i++){const z=L[i],ok=await ask(BYI[z.x]||null,z,L,i,o,res,`${rd?'틀린 문제 다시':'기출'} ${i+1} / ${L.length}`);if(ok==null)return;res.push(ok);if(ok){if(!rd)f++}else bad.push(z)}L=bad;rd++}clear(c.s,o,{round:rd,n,ok:f})}
 /* 눈 감고: 소리만 */
-async function blind(q,c,back){const skAll=q.length;if(SK){q=q.filter(skCore);if(!q.length)return skEmpty({back},skAll)}const bad=new Set(),sv=[S.on,S.say];S.on=S.say=true;scr(`${tbar('◀ 그만')}<button class="bk"><span><b id="bt">눈을 감는다</b><br><br>막히면 화면 아무 데나 두드린다.<br>끝나면 그 자리만 다시 간다.</span></button>`);const t=tok,end=()=>{[S.on,S.say]=sv;save();amb()};let now=null;ambOff();$('#bk',()=>{end();back()});$('#se',()=>{end();back()});$('.bk',b=>{if(now&&!bad.has(now)){bad.add(now);snd('no');b.classList.add('h');setTimeout(()=>b.classList.remove('h'),450)}});
+async function blind(q,c,back){const skAll=q.length;if(SK){q=q.filter(skCore);if(!q.length)return skEmpty({back},skAll)}const bad=new Set(),sv=[S.on,S.say];S.on=S.say=true;scr(`${tbar('◀ 그만')}<button class="bk"><span><b id="bt">눈을 감는다</b><br><br>막히면 화면 아무 데나 두드린다.<br>끝나면 그 자리만 다시 간다.</span></button>`);const t=tok,end=()=>{[S.on,S.say]=sv;save();bgmWake()};let now=null;bgmSync(bgmKeyFor((c||q[0].c).w));bgmHush();$('#bk',()=>{end();back()});$('#se',()=>{end();back()});$('.bk',b=>{if(now&&!bad.has(now)){bad.add(now);snd('no');b.classList.add('h');setTimeout(()=>b.classList.remove('h'),450)}});
  if(!await talk('눈을 감는다. 막히면 화면을 두드린다.',3500))return;if(!await talk(c.방,1200))return;for(let i=0;i<q.length;i++){const x=q[i];now=x;el('#bt').textContent=`${i+1} / ${q.length}`;snd('step');const v=x.v||{};if(!await talk(`${x.f[0]}. ${v.때||x.t}`,1200)||!await wt(3000+x.r.length*350))return;snd('tick');if(!await talk(full(x),900)||!await talk(x.r.map((r,j)=>v.칸?v.칸[j][1]:r[0]).join(', '),600)||!await wt(900))return}
  if(t!=tok)return;end();q.forEach(x=>mark(x,!bad.has(x)));const B=q.filter(x=>bad.has(x));snd('win');if(B.length){if(await again(B,{back}))run(B,{t:'막힌 자리',c:null,back})}else clear(q,{c,back},{round:1,n:q.length,ok:q.length})}
 /* 찾기 · 설정 */
-function find(){scr(`${tbar('◀ 밖으로')}<div class="sc"><div class="wr"><h2>찾기</h2><input id="q" placeholder="예: 의제배당, 기한후신고" aria-label="찾을 말"><div class="li" id="r"></div></div></div>`);$('#bk',out);$('#se',sett);const q=el('#q');q.oninput=()=>{const k=q.value.replace(/\s/g,''),L=k?ALL.filter(x=>(!SK||skCore(x))&&clean(x.t+(x.su||'')+x.tl+x.l+x.r.map(z=>z[1]).join('')+x.c.장+x.c.방).replace(/\s/g,'').includes(k)).slice(0,30):[];el('#r').innerHTML=L.map(x=>`<button data-x="${x.id}"><b>${h(x.t)}</b><em>${SN[x.c.w]} ${h(x.c.방)} · ${h(x.f[0])}</em></button>`).join('')||(k?(SK?'<p>🦴 뼈대만에서는 그 말이 든 뼈대 자리가 없다. 📚 전체에서 찾으세요.</p>':'<p>그 말이 든 자리가 없다.</p>'):'');$('[data-x]',b=>{const x=BYI[b.dataset.x];run([x],{back:find})})};q.focus()}
-function sett(ov){const d=document.createElement('div'),pp=PA;PA=1;hush();const R=[['on','소리'],['say','읽어 주기'],['bg','배경 음악'],['au','저절로 다음 자리로']],dr=()=>{d.innerHTML=`<div style="position:fixed;inset:0;z-index:40;background:#05061aee;display:grid;place-items:center;padding:20px"><div style="width:min(420px,100%);display:grid;gap:10px"><h2>설정</h2>${R.map(([k,n])=>`<button class="g2" data-s="${k}">${n} ${S[k]===false?'꺼짐':'켜짐'}</button>`).join('')}<button class="g2" data-s="sp">속도 ${S.sp?'빠르게':'보통'}</button><button class="go" data-s=""><span>닫기</span></button></div></div>`;d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(!k){d.remove();PA=el('#pa')&&el('#pa').textContent=='계속'?1:0;return}S[k]=k=='sp'?!S.sp:S[k]===false;save();if(k=='bg'||k=='on')S.on===false||S.bg===false?ambOff():snd('pop');dr()})};dr();document.body.appendChild(d)}
+function find(){bgmSync('home');scr(`${tbar('◀ 밖으로')}<div class="sc"><div class="wr"><h2>찾기</h2><input id="q" placeholder="예: 의제배당, 기한후신고" aria-label="찾을 말"><div class="li" id="r"></div></div></div>`);$('#bk',out);$('#se',sett);const q=el('#q');q.oninput=()=>{const k=q.value.replace(/\s/g,''),L=k?ALL.filter(x=>(!SK||skCore(x))&&clean(x.t+(x.su||'')+x.tl+x.l+x.r.map(z=>z[1]).join('')+x.c.장+x.c.방).replace(/\s/g,'').includes(k)).slice(0,30):[];el('#r').innerHTML=L.map(x=>`<button data-x="${x.id}"><b>${h(x.t)}</b><em>${SN[x.c.w]} ${h(x.c.방)} · ${h(x.f[0])}</em></button>`).join('')||(k?(SK?'<p>🦴 뼈대만에서는 그 말이 든 뼈대 자리가 없다. 📚 전체에서 찾으세요.</p>':'<p>그 말이 든 자리가 없다.</p>'):'');$('[data-x]',b=>{const x=BYI[b.dataset.x];run([x],{back:find})})};q.focus()}
+function sett(ov){const d=document.createElement('div'),pp=PA;PA=1;hush();const R=[['on','소리'],['say','읽어 주기'],['bg','배경 음악'],['au','저절로 다음 자리로']],dr=()=>{bgmPaint();d.innerHTML=`<div style="position:fixed;inset:0;z-index:40;background:#05061aee;display:grid;place-items:center;padding:20px"><div style="width:min(420px,100%);display:grid;gap:10px"><h2>설정</h2>${R.map(([k,n])=>`<button class="g2" data-s="${k}">${n} ${S[k]===false?'꺼짐':'켜짐'}</button>`).join('')}<button class="g2" data-s="sp">속도 ${S.sp?'빠르게':'보통'}</button><button class="go" data-s=""><span>닫기</span></button></div></div>`;d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(!k){d.remove();PA=el('#pa')&&el('#pa').textContent=='계속'?1:0;return}S[k]=k=='sp'?!S.sp:S[k]===false;save();if(k=='bg'||k=='on')S.on===false||S.bg===false?ambOff():snd('pop');dr()})};dr();document.body.appendChild(d)}
 /* 무슨 일이 나도 빈 화면으로 두지 않는다 */
 let ERN=0;const oops=m=>{window.ERL=(window.ERL||[]).concat(String(m)).slice(-20);if(!A.children.length&&ERN++<3)setTimeout(()=>{try{out()}catch(e){A.innerHTML='<div class="sc"><h2>화면을 그리지 못했다</h2><p>'+h(e.message)+'</p></div>'}},50)};addEventListener('error',e=>oops(e.message));addEventListener('unhandledrejection',e=>oops(e.reason&&e.reason.message||e.reason));
 A.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.ph');if(e.target.tagName=='IMG'&&p)p.classList.toggle('bg')});
@@ -357,7 +452,7 @@ function gqHome(){const su=A.querySelector('.su');if(!su||A.querySelector('#gqb'
  b.innerHTML=`<span><b>📝 기출만 풀기</b><small>O/X 기출 ${GQ_ELIG.length}문항${bn?' · 뼈대 자리만 '+n+'문항':''} · 구법 ${GQ_OLDN} 빼고 현행 대체 ${GQ_REVM.length} 포함</small></span><em>시작 →</em>`;
  const p=su.parentNode||su;if(p.insertBefore)p.insertBefore(b,su);else p.appendChild(b);
 }
-function gqPanel(){
+function gqPanel(){bgmFollow(()=>GQ_OPT.scope);
  const d=document.createElement('div');d.className='gqov';
  if(GQ_OPT.order==='wrong'&&!gqWrongN(gqPool(GQ_OPT.scope,!!GQ_OPT.bone)))GQ_OPT.order='seq';
  const close=()=>{GQV.opt={scope:GQ_OPT.scope,order:GQ_OPT.order};gqSave();d.remove()};
@@ -395,7 +490,7 @@ function gqStart(){
  GQSESS={list:list,i:0,r:null,ok:0};
  gqShow();
 }
-function gqShow(){
+function gqShow(){bgmFollow(()=>GQSESS.list[GQSESS.i].w);
  const s=GQSESS;if(!s)return;const it=s.list[s.i],n=s.list.length,done=!!s.r;
  const where=it.bang+(it.seat?' › '+it.seat:'')+(it.at?' · '+it.at:'');
  let html=`<div class="gqt"><button id="gqbk">◀ 그만</button><span class="gqsp">${SN[it.w]} · ${s.i+1} / ${n}</span><button id="gqse">설정</button></div>`+
@@ -482,7 +577,7 @@ function dfCard(p,k){
   ${p.rev_2027_flag&&p.rev_note?`<p class="dnote"><b>⚡ 2027</b>${h(p.rev_note)}</p>`:''}
  </div>`;
 }
-function openDiff(){
+function openDiff(){bgmFollow(()=>DFV.law);
  closeDiff();
  const d=document.createElement('div');d.className='dfov';DFD=d;
  d.onclick=e=>{if(e.target===d)closeDiff()};

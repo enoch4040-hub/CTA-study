@@ -512,18 +512,18 @@ function lights(e,s){if(plc(SC.c))return placeLights(e,s);
 /* ───── 길 ───── */
 let tok=0;const FD=document.getElementById('fd');async function fade(f){FD.className='on';await wait(RM?0:240);f();await wait(RM?0:80);FD.className=''}
 async function walkTo(p,y,pt,ms){const e=[...cam.e],y0=cam.y,p0=cam.p,y1=nearA(y,y0);tY=tP=0;await anim(ms,x=>{const q=ez(x);cam.e=e.map((v,i)=>v+(p[i]-v)*q);cam.y=y0+(y1-y0)*q;cam.p=p0+(pt-p0)*q})}
-function roomIn(c){run++;setScene({k:'room',c});cur=-1;const e=ENT(c);cam.e=[e[0],e[1],e[2]];cam.y=e[3];cam.p=.06}
-async function goItem(x){PN.className='off';if(SC.k!='room'||SC.c!=x.c)await fade(()=>roomIn(x.c));cur=x.i;snd('step');const g=PS(x.c)[x.i],a=g.a,r=DD(),p=[g.x-Math.sin(a)*r,g.y+1.62,g.z+Math.cos(a)*r],far=Math.hypot(p[0]-cam.e[0],p[2]-cam.e[2]),d=Math.abs(nearA(a,cam.y)-cam.y);await walkTo(p,a,-.07,800+d*500+Math.min(1400,far*110))}
+function roomIn(c){bgmSync(bgmKeyFor(c.w));run++;setScene({k:'room',c});cur=-1;const e=ENT(c);cam.e=[e[0],e[1],e[2]];cam.y=e[3];cam.p=.06}
+async function goItem(x){bgmSync(bgmKeyFor(x.c.w));PN.className='off';if(SC.k!='room'||SC.c!=x.c)await fade(()=>roomIn(x.c));cur=x.i;snd('step');const g=PS(x.c)[x.i],a=g.a,r=DD(),p=[g.x-Math.sin(a)*r,g.y+1.62,g.z+Math.cos(a)*r],far=Math.hypot(p[0]-cam.e[0],p[2]-cam.e[2]),d=Math.abs(nearA(a,cam.y)-cam.y);await walkTo(p,a,-.07,800+d*500+Math.min(1400,far*110))}
 /* ───── 기록: [단계, 다음에 갈 날] ───── */
 const GAP=[0,1,3,7,14,30,60],day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);S.r=S.r||{};
 const seen=x=>{if(!S.r[x.id]){S.r[x.id]=[0,day()];save()}},mark=(x,ok)=>{const l=ok?Math.min(6,(S.r[x.id]?.[0]||0)+1):0;S.r[x.id]=[l,day()+GAP[l]];save()},kn=q=>q.filter(x=>S.r[x.id]?.[0]>0).length,due=()=>ALL.filter(x=>S.r[x.id]&&S.r[x.id][1]<=day()).sort((a,b)=>S.r[a.id][1]-S.r[b.id][1]).slice(0,20).sort((a,b)=>ALL.indexOf(a)-ALL.indexOf(b));
 const hx=s=>h(s).replace(/\+\+(.+?)\+\+/g,'<i>$1</i>'),where=x=>`${WG[x.c.w][1]} ${x.c.no}장 ${h(x.c.방)}`,spot=x=>x.f[0];
-function bar(t,f,x=''){top1(`<button id="mn">◀ ${t}</button><span class="sp"></span>${x}<button id="mpb">지도</button>`);$('#mn',()=>{tok++;nocut();cb=0;f()});$('#mpb',mapv)}
+function bar(t,f,x=''){top1(`<button id="mn">◀ ${t}</button><span class="sp"></span>${x}<button id="bgmb"></button><button id="mpb">지도</button>`);$('#mn',()=>{tok++;nocut();cb=0;f()});$('#mpb',mapv);bgmPaint()}
 const toHall=async()=>{joff();if(SC.k!='hall')await fade(()=>{setScene({k:'hall'});inside()});menu()};
-function menu(){tok++;cover=0;inside();const n=kn(ALL),u=due();top1(`<span>${S.xp||0}점</span><span class="sp"></span><button id="bgm">${S.bg===false?'음악 꺼짐':'음악 켜짐'}</button><button id="sy">${S.say===false?'읽기 꺼짐':'읽기 켜짐'}</button><button id="sn">${S.on===false?'소리 꺼짐':'소리 켜짐'}</button><button id="mpb">지도</button>`);$('#mpb',mapv);$('#bgm',()=>{S.bg=S.bg===false;save();S.bg?snd('pop'):ambOff();menu()});$('#sy',()=>{S.say=S.say===false;save();menu();S.say?say('읽어 준다'):speechSynthesis.cancel()});$('#sn',()=>{S.on=S.on===false;save();S.on?snd('ok'):mute();menu()});
+function menu(){bgmSync('home');tok++;cover=0;inside();const n=kn(ALL),u=due();top1(`<span>${S.xp||0}점</span><span class="sp"></span><button id="bgm">${bgmLabel()}</button><button id="sy">${S.say===false?'읽기 꺼짐':'읽기 켜짐'}</button><button id="sn">${S.on===false?'소리 꺼짐':'소리 켜짐'}</button><button id="mpb">지도</button>`);$('#mpb',mapv);$('#bgm',()=>{bgmToggle();menu()});$('#sy',()=>{S.say=S.say===false;save();menu();S.say?say('읽어 준다'):speechSynthesis.cancel()});$('#sn',()=>{S.on=S.on===false;save();S.on?snd('ok'):mute();menu()});
  panel(`<p class="wh">떠올린 자리 ${n} / ${ALL.length}</p><h2>${u.length?'오늘 다시 가 볼 자리가 있다':n?'어느 집으로 갈까':'금고 안에 세법의 땅이 있다'}</h2>${u.length?`<button class="go" id="du">오늘 갈 자리 ${u.length}곳</button>`:''}<button class="${u.length?'g2':'go'}" id="mv">영화로 보기 <small>한 층씩, 물건을 따라간다</small></button><button class="g2" id="aug">▶ 자동으로 쭉 둘러보기${S.au?` (${(x=>x?WG[x.c.w][1]+' '+x.c.no+'장부터':'')(ALL.find(x=>x.id==S.au))})`:''}</button><div class="mpTools"><button type="button" class="gqhome" id="gqb"><span><b>📝 기출만 풀기</b><small>O/X 기출 ${GQ_ELIG.length}문항 · 구법 ${GQ_OLDN} 빼고 현행 대체 ${GQ_REVM.length} 포함</small></span><em>시작 →</em></button><button type="button" class="dfhome" id="dfb"><span><b>⚡ 혼동 쌍 Top 30</b><small>두 자리 비교 · 2027 개정 ${DFREVN}쌍 · 규칙 가리기</small></span><em>열기 →</em></button></div><div class="ls">${WG.map((g,w)=>{const q=WC(w).flatMap(c=>c.s);return`<button data-w="${w}"><span><b>${g[1]} ${ZN[w].집}</b>${ZN[w].말}</span><em>방 ${WC(w).length} · ${kn(q)} / ${q.length}</em></button>`}).join('')}</div><button class="g2" id="mm2">지도 펼치기</button><button class="g2" id="fi">앞글자 찾기</button>`);$('#mm2',mapv);
  $('#mv',()=>floors());$('#du',()=>test(u,0,[],toHall));$('#aug',()=>auGo(ALL,toHall));$('[data-w]',b=>goWing(+b.dataset.w));$('#fi',find);$('#gqb',gqPanel);$('#dfb',openDiff)}
-function find(){bar('가운데로',menu);panel(`<h2>앞글자 찾기</h2><input id="q" placeholder="예: 제척기간, 의제배당" aria-label="찾을 말"><div class="ls" id="rs"></div>`);const q=document.getElementById('q');q.focus();q.oninput=()=>{const k=q.value.replace(/\s/g,''),r=k?ALL.filter(x=>(x.t+(x.su||'')+x.l+(x.tl||'')+x.r.map(z=>z[1]).join('')+(x.c?x.c.장+x.c.방:'')).replace(/[\s*]/g,'').includes(k)).slice(0,40):[];document.getElementById('rs').innerHTML=r.map(x=>`<button data-i="${ALL.indexOf(x)}"><span>${h(x.t)}</span><em>${where(x)} · ${h(spot(x))}</em></button>`).join('')||(k?'<p>그 말이 든 자리가 없다.</p>':'');$('[data-i]',b=>learn([ALL[+b.dataset.i]],0,toHall,1))}}
+function find(){bgmSync('home');bar('가운데로',menu);panel(`<h2>앞글자 찾기</h2><input id="q" placeholder="예: 제척기간, 의제배당" aria-label="찾을 말"><div class="ls" id="rs"></div>`);const q=document.getElementById('q');q.focus();q.oninput=()=>{const k=q.value.replace(/\s/g,''),r=k?ALL.filter(x=>(x.t+(x.su||'')+x.l+(x.tl||'')+x.r.map(z=>z[1]).join('')+(x.c?x.c.장+x.c.방:'')).replace(/[\s*]/g,'').includes(k)).slice(0,40):[];document.getElementById('rs').innerHTML=r.map(x=>`<button data-i="${ALL.indexOf(x)}"><span>${h(x.t)}</span><em>${where(x)} · ${h(spot(x))}</em></button>`).join('')||(k?'<p>그 말이 든 자리가 없다.</p>':'');$('[data-i]',b=>learn([ALL[+b.dataset.i]],0,toHall,1))}}
 function acts(q,back){$('#au',()=>auto(q,0,back));$('#wk',()=>learn(q,0,back));$('#t1',()=>test(q,0,[],back));$('#t2',()=>test([...q].reverse(),0,[],back))}
 async function goWing(w){const t=++tok;PN.className='off';if(SC.k=='hall'){const p=bdoor(w),e=[...cam.e],q=BL[w].s,H=w?1.9:2.3*q,to=[p[0],p[1]+H,p[2]+(w?3.6:5.4)*q],y0=cam.y,y1=nearA(Math.atan2(p[0]-e[0],-(p[2]-e[2])),y0),p0=cam.p;tY=tP=0;snd('step');await anim(600,x=>{const z=ez(x);cam.y=y0+(y1-y0)*z});if(t!=tok)return;await anim(2000,x=>{const z=ez(x);cam.e=e.map((v,i)=>v+(to[i]-v)*z);cam.e[1]=Math.max(cam.e[1],hf(cam.e[0],cam.e[2])+1.6);cam.y=y1*(1-z)+nearA(0,y1)*z;cam.p=p0*(1-z)+.16*z});if(t!=tok)return;snd('door');await anim(700,x=>{BO[w]=ez(x)*1.7});if(t!=tok){BO[w]=0;return}const f=[...cam.e];await anim(700,x=>{cam.e=[f[0],f[1]+(p[1]+1.7-f[1])*x*x*x,f[2]+(p[2]+.5-f[2])*x]});BO[w]=0;if(t!=tok)return}
  await fade(()=>jour(w))}
@@ -574,8 +574,103 @@ function snd(k,q=0){if(S.on===false)return;try{if(!ac)snd0();if(ac.state!='runni
  no(){o(155,0,.5,'sawtooth',.2,128);o(164,0,.5,'square',.11,134);z(0,.13,.2,'lowpass',500)},
  win(){[[523,0],[523,.13],[523,.26],[698,.39],[880,.58],[784,.77],[1047,.96]].forEach(([f,a],i)=>{o(f,a,i==6?1.3:.24,'triangle',.22);o(f/2,a,i==6?1.3:.24,'sawtooth',.045)});z(.96,1.3,.07,'highpass',5000)},
  paper(){z(0,.2,.17,'highpass',1700,5200,.8,.05);z(.17,.24,.14,'bandpass',2600,900,.8,.05)}}[k]||(()=>{}))();amb()}catch(e){}}
-function amb(){if(AMB||S.on===false||S.bg===false||!ac)return;AMB=ISLAND(ac,MX,.5)}
-function ambOff(){AMB&&AMB.stop();AMB=null}
+/* ───── 배경음 5트랙: 로비(ISLAND 그대로) + 세목 4곡. 모두 합성음, 외부 파일 없음 ───── */
+/* 공통 틀: ISLAND와 같은 {out,vol,stop}. lv는 곡끼리 체감 음량을 맞추는 배수, mk가 한 칸 길이 E와 step(k,t)를 준다 */
+function BGM_KIT(ac,dest,vol,lv,mk){
+ const out=ac.createGain();out.gain.value=vol;out.connect(dest);const hz=m=>440*2**((m-69)/12);
+ const ns=ac.createBuffer(1,ac.sampleRate*.08|0,ac.sampleRate),nd=ns.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const p=(f,t,d,v,ty='sine',a=.005)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*lv,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)};
+ const nz=(t,d,v,ty,f,Q=1)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ns;b.type=ty;b.frequency.value=f;b.Q.value=Q;g.gain.setValueAtTime(v*lv,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(g).connect(out);s.start(t);s.stop(t+d+.01)};
+ const{E,step}=mk({hz,p,nz});let k=0,nx=ac.currentTime+.08;
+ const run=till=>{while(nx<till){step(k++,nx);nx+=E}};
+ if(ac.startRendering){run(ac.length/ac.sampleRate-.6);return{out}}
+ run(ac.currentTime+.5);const iv=setInterval(()=>{if(ac.state!='running')return;if(nx<ac.currentTime)nx=ac.currentTime+.05;run(ac.currentTime+.6)},180);
+ return{out,vol:v=>out.gain.setTargetAtTime(v,ac.currentTime,.15),stop(){clearInterval(iv);out.gain.setTargetAtTime(.0001,ac.currentTime,.12);setTimeout(()=>out.disconnect(),900)}}}
+
+
+/* 법인세: D 도리안 4/4 · 90. 낮은 플럭 가락, 일렉피아노가 엇박에 눌리고 저음이 네 박을 또박또박 짚는다 */
+function CORP_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.45,({hz,p,nz})=>{
+ const C=[[57,60,65,69],[59,62,65,69],[57,60,65,69],[55,60,64,67],[57,60,64,69],[59,62,67,71],[55,59,62,67],[57,60,64,67]],B=[50,55,50,48,53,55,52,57];
+ const M=[74,0,0,77,0,76,74,0, 71,0,0,74,0,0,0,0, 74,0,77,0,81,0,79,0, 76,0,0,72,0,0,0,0, 77,0,0,76,0,72,69,0, 71,0,74,0,79,0,0,0, 76,0,74,0,71,0,67,0, 69,0,0,72,0,0,76,0,
+  69,0,74,0,0,72,69,0, 71,0,0,0,67,0,0,0, 69,0,74,0,77,0,76,0, 72,0,0,0,67,0,0,0, 72,0,76,0,0,77,0,0, 79,0,0,77,74,0,71,0, 71,0,0,74,76,0,0,0, 72,0,69,0,0,0,0,0];
+ const ep=(m,t,v,d)=>{p(hz(m),t,d,v,'sine',.008);p(hz(m)*2,t,d*.5,v*.3);p(hz(m)*3,t,.12,v*.1)};
+ /* 가락은 한 옥타브 낮춘 둥근 플럭: 네 곡 중 가장 낮고 어둡다 */const pk=(m,t,v)=>{p(hz(m-12),t,.5,v,'triangle',.006);p(hz(m),t,.22,v*.42)};
+ return{E:60/90/2,step(k,t){const i=k%128,b=(i>>3)%8,e=i&7;if(M[i])pk(M[i],t,.21);
+  if(e==1||e==4||e==6)C[b].forEach((m,j)=>ep(m,t+j*.006,e==4?.05:.036,e==4?.5:.24));
+  if(!(e&1)){p(hz(B[b]),t,.24,e?.1:.17,'triangle');p(hz(B[b])*2,t,.1,e?.03:.05)}
+  if(e==2||e==6)nz(t,.035,.05,'bandpass',1500,1.4)}}})}
+
+
+/* 소득세: G장조 3/4 왈츠 · 108. 기타 줄을 차례로 뜯고 칼림바가 노래한다 */
+function INCOME_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,.87,({hz,p})=>{
+ const G=[55,62,67,71,67,62],F=[54,62,66,69,66,62],Em=[52,59,64,67,64,59],C=[48,55,60,64,60,55],Am=[57,60,64,69,64,60],D=[50,57,62,66,62,57],Bm=[59,62,66,71,66,62];
+ const A=[G,F,Em,C,G,Am,D,D,Em,Bm,C,G,Am,D,G,G];
+ const M=[79,0,83,0,86,0, 81,0,0,0,78,0, 79,0,76,0,79,0, 76,0,0,0,0,0, 74,0,79,0,83,0, 84,0,83,0,81,0, 78,0,81,0,0,79, 78,0,0,0,74,0,
+  83,0,0,79,76,0, 78,0,0,0,74,0, 76,0,79,0,84,0, 83,0,0,0,79,0, 81,0,0,84,83,81, 78,0,81,0,78,0, 79,0,0,0,0,0, 0,0,74,0,76,78];
+ const gt=(m,t,v)=>{p(hz(m),t,.42,v,'triangle',.003);p(hz(m)*2,t,.2,v*.35);p(hz(m)*3,t,.08,v*.18)},ka=(m,t,v)=>{p(hz(m),t,.55,v,'sine',.003);p(hz(m)*2,t,.07,v*.22);p(hz(m)*5.4,t,.035,v*.06)};
+ return{E:60/108/2,step(k,t){const i=k%96,b=i/6|0,e=i%6,low=(k/96|0)%2;gt(A[b][e],t,e?.075:.14);
+  if(M[i]){ka(M[i]-(low?12:0),t,.2);if(low&&!e)ka(M[i],t+.02,.05)}}}})}
+
+
+/* 부가가치세: A장조 4/4 · 116. 열여섯 쪽으로 톡톡 끊는 되풀이 + 종 + 림·하이햇 */
+function VAT_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.33,({hz,p,nz})=>{
+ const C=[[69,73,76,81],[66,69,73,78],[66,69,74,78],[68,71,76,80],[69,73,76,81],[68,73,76,80],[66,69,74,78],[68,71,76,80]],B=[57,54,50,52,57,49,50,52],R=[0,-1,2,1,-1,3,2,-1,0,-1,2,3,-1,1,2,-1];
+ const M1=[76,0,81,0,0,80,81,0, 78,0,0,0,73,0,0,0, 74,0,78,0,0,76,78,0, 80,0,0,76,0,0,71,0, 76,0,81,0,0,83,85,0, 80,0,0,0,76,0,0,0, 78,0,0,81,0,78,74,0, 76,0,0,0,0,0,0,0];
+ const M2=[85,0,0,81,0,0,76,0, 78,0,81,0,0,0,0,0, 78,0,0,74,0,0,69,0, 71,0,76,0,0,0,0,0, 73,0,76,0,81,0,0,0, 80,0,78,0,76,0,0,0, 74,0,78,0,81,0,83,0, 80,0,0,76,0,0,0,0];
+ const S4=[M1,M2,M1,null];
+ const pl=(m,t,v)=>{p(hz(m),t,.1,v,'triangle',.003);p(hz(m)*2,t,.05,v*.3)},bl=(m,t,v)=>{p(hz(m),t,.42,v,'sine',.003);p(hz(m)*2.76,t,.09,v*.13)};
+ return{E:60/116/4,step(k,t){const i=k&127,b=i>>4,e=i&15,m=S4[(k>>7)&3];if(R[e]>=0)pl(C[b][R[e]],t,e%4?.07:.1);
+  if(m&&!(e&1)&&m[i>>1])bl(m[i>>1],t,.15);if(e==0||e==6||e==10){p(hz(B[b]+(e==10?7:0)),t,.17,e?.11:.16,'triangle');p(hz(B[b]+(e==10?7:0))*2,t,.07,.04)}
+  if(e%4==2)nz(t,.03,.035,'highpass',6500);if(e==4||e==12){nz(t,.03,.06,'bandpass',1900,2);p(420,t,.035,.05,'triangle',.002)}}}})}
+
+
+/* 국세기본법: E♭장조 4/4 · 80. 로즈 코드가 한 박에 한 번씩 짧게, 종 가락은 성기게, 벽시계가 똑딱인다 */
+function BASIC_BGM(ac,dest,vol=.5){return BGM_KIT(ac,dest,vol,1.2,({hz,p})=>{
+ const C=[[63,67,70],[60,63,67],[60,63,68],[58,62,65],[58,62,67],[60,63,68],[60,65,68],[58,62,65]],B=[51,48,56,58,55,56,53,58];
+ const M=[79,0,0,0,75,0,77,0, 75,0,0,0,72,0,0,0, 72,0,75,0,80,0,0,0, 77,0,0,0,74,0,0,0, 74,0,0,0,79,0,77,0, 75,0,0,0,72,0,0,0, 77,0,75,0,72,0,68,0, 70,0,0,0,0,0,0,0,
+  70,0,75,0,79,0,0,0, 79,0,77,0,75,0,0,0, 80,0,0,0,79,0,75,0, 77,0,0,0,0,0,0,0, 74,0,77,0,82,0,0,0, 80,0,79,0,75,0,0,0, 72,0,0,0,77,0,75,0, 74,0,0,0,70,0,0,0];
+ const be=(m,t,v)=>{p(hz(m),t,.6,v,'sine',.006);p(hz(m)*2,t,.3,v*.22);p(hz(m)*3.01,t,.12,v*.07)},ro=(m,t,v,d)=>{p(hz(m),t,d,v,'sine',.014);p(hz(m)*2,t,d*.6,v*.25);p(hz(m)*4,t,.07,v*.05)};
+ return{E:60/80/2,step(k,t){const i=k%128,b=(i>>3)%8,e=i&7;if(M[i])be(M[i],t+.01,.19);
+  if(e==0||e==4)C[b].forEach((m,j)=>ro(m,t+j*.018,e?.06:.085,e?.42:.6));if(e==0){p(hz(B[b]),t,.45,.13);p(hz(B[b])*2,t,.16,.035)}
+  if(!(e&1))p(e&2?620:780,t,.028,.03,'triangle',.002)}}})}
+
+
+const BGM_KEYS=['home','w0','w1','w2','w3'],BGM_TRACK={home:ISLAND,w0:CORP_BGM,w1:INCOME_BGM,w2:VAT_BGM,w3:BASIC_BGM};
+const BGM_LABEL={home:'로비',w0:'법인세',w1:'소득세',w2:'부가가치세',w3:'국세기본법'},BGM_SHORT={home:'로비',w0:'법인세',w1:'소득세',w2:'부가',w3:'국기'};
+const BGM_GAIN={home:.5,w0:.5,w1:.5,w2:.5,w3:.5},BGM_FADE=.5;
+/* currentBgmKey = 지금 울리는 곡(없으면 null) · bgmWant = 지금 화면이 원하는 곡(소리가 꺼져 있어도 기억) */
+let currentBgmKey=null,bgmWant='home',bgmOld=[],bgmTm=0,bgmQuiet=0,bgmView=null;
+const bgmKeyFor=w=>{if(w==='all')return'home';const n=['법인세','소득세','부가가치세','국세기본법'].indexOf(w),k='w'+(n<0?w:n);return BGM_TRACK[k]?k:null};
+const bgmOk=()=>S.on!==false&&S.bg!==false&&!!ac&&!!MX,bgmLabel=()=>S.on===false||S.bg===false||!bgmWant?'♪ 꺼짐':'♪ '+BGM_SHORT[bgmWant];
+/* 음량을 지금 값에서 v까지 d초에. 지금 값은 직접 셈한다(gain.value가 자동화 값을 안 돌려주는 브라우저가 있다) */
+function bgmRamp(h,v,d){const g=h.out.gain,n=ac.currentTime,x=h.r?h.r[0]+(h.r[1]-h.r[0])*Math.min(1,Math.max(0,(n-h.r[2])/h.r[3])):0;g.cancelScheduledValues(0);g.setValueAtTime(x,n);g.linearRampToValueAtTime(v,n+d);h.r=[x,v,n,d]}
+/* 지금 곡을 줄이며 내보내고, 다 줄면 stop()으로 타이머와 노드를 거둔다 */
+function bgmOut(){if(!AMB)return;const h=AMB;AMB=null;currentBgmKey=null;bgmRamp(h,0,BGM_FADE);bgmOld.push(h);h.tm=setTimeout(()=>{bgmOld=bgmOld.filter(x=>x!==h);h.stop()},BGM_FADE*1000+40)}
+function bgmSet(key){if(!bgmOk()||!BGM_TRACK[key]){bgmOut();return}if(AMB&&currentBgmKey===key)return;bgmOut();
+ /* 방금 내보내던 곡으로 바로 돌아왔으면 새로 틀지 않고 그 곡을 다시 키운다 */
+ let h=bgmOld.find(x=>x.key===key);if(h){clearTimeout(h.tm);bgmOld=bgmOld.filter(x=>x!==h)}else{h=BGM_TRACK[key](ac,MX,0);h.key=key}
+ AMB=h;currentBgmKey=key;bgmRamp(h,BGM_GAIN[key],BGM_FADE)}
+/* 화면이 원하는 곡을 알린다. 한 번에 여러 화면을 거치면(홈 → 혼동 쌍 창) 마지막 것만 튼다 */
+function bgmGo(key){bgmWant=key;clearTimeout(bgmTm);bgmTm=setTimeout(()=>{bgmTm=0;bgmQuiet||bgmSet(bgmWant)},0);bgmPaint()}
+function bgmSync(key){bgmView=null;bgmQuiet=0;bgmGo(key)}
+function bgmOff(){clearTimeout(bgmTm);bgmTm=0;bgmOut()}
+/* 세목 필터가 있는 창: f가 돌려주는 세목을 누를 때마다 다시 읽는다. 창이 닫히면 열기 전 곡으로 */
+function bgmFollow(f){const v={f,base:bgmView?bgmView.base:bgmWant,el:null};bgmView=v;bgmQuiet=0;bgmLook();setTimeout(()=>{if(bgmView===v)v.el=bgmTop()},0)}
+const bgmTop=()=>{let e=document.elementFromPoint(innerWidth/2,innerHeight/2);while(e&&e!==document.body&&e.parentNode!==document.body&&getComputedStyle(e).position!='fixed')e=e.parentElement;return e};
+function bgmLook(){const v=bgmView;if(!v)return;if(v.el&&!(v.el.isConnected&&v.el.getClientRects().length)){bgmSync(v.base);return}let k=null;try{k=bgmKeyFor(v.f())}catch(e){}if(k&&k!==bgmWant)bgmGo(k)}
+document.addEventListener('click',()=>{bgmView&&setTimeout(bgmLook,0)},true);
+/* 눈 감고: 목소리만. 효과음 snd()가 끝에서 부르는 amb()에도 곡이 살아나지 않게 붙잡아 둔다 */
+function bgmHush(){bgmQuiet=1;ambOff()}
+function bgmWake(){bgmQuiet=0;amb();bgmPaint()}
+/* 배지: 꺼져 있으면 켜고(모든 소리가 꺼져 있었으면 소리도), 켜져 있으면 끈다 */
+function bgmToggle(){if(S.on===false||S.bg===false){S.on=S.bg=true;save();snd('pop')}else{S.bg=false;save();ambOff()}bgmPaint()}
+function bgmPaint(){const tp=document.querySelector('#ap .tp'),m=document.getElementById('bgm');let b=document.getElementById('bgmb');
+ if(tp&&!b){b=document.createElement('button');b.id='bgmb';const s=tp.querySelector('#se');s?s.after(b):tp.append(b)}
+ if(b){b.style.cssText='flex:none;font-size:13px;padding:0 5px;min-height:44px;white-space:nowrap;opacity:.85';b.textContent=bgmLabel();b.setAttribute('aria-label','배경 음악 '+(bgmLabel()=='♪ 꺼짐'?'꺼짐':BGM_LABEL[bgmWant]));b.onclick=bgmToggle}
+ if(m)m.textContent=bgmLabel()}
+/* 기존 이름 그대로: snd()·설정·눈 감고가 부른다 */
+function amb(){if(!bgmQuiet&&!bgmTm)bgmSet(bgmWant)}
+function ambOff(){bgmOff()}
 function mute(){ambOff();window.speechSynthesis&&speechSynthesis.cancel()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){window.speechSynthesis&&speechSynthesis.cancel();ac&&ac.suspend()}else ac&&S.on!==false&&ac.resume()});
 const clean=s=>String(s).replace(/\*\*|\+\+/g,'').replace(/[/|]+/g,' ');
@@ -1464,7 +1559,7 @@ function setJ(w){J=DATA.land[w];JCH=WC(w);JL=[0];J.길.forEach((p,i)=>i&&JL.push
 const jAt=s=>{const P=J.길;if(s<=0)return[P[0][0]+s*.72,P[0][1]+s*.5,1];let i=1;while(i<P.length-1&&JL[i]<s)i++;const t=Math.min(1,(s-JL[i-1])/(JL[i]-JL[i-1])),a=P[i-1],b=P[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,b[0]>=a[0]?1:-1]},jS=i=>JL[J.곳[i].길];
 const jr=()=>S.jrs[J.w]||(S.jrs[J.w]={i:0,g:3,ok:{},st:0}),jfs=()=>JN.s-14-jr().g*15,jimg=c=>{const g=c.s.find(s=>s.u&&s.g)||c.s.find(s=>s.g);return g&&DATA.img[g.g]};
 /* w = 세목, at = 지금 있는 방(없으면 이어 하던 곳) */
-function jour(w=J.w,at=-1){tok++;nocut();AU.on=0;AU.p=0;MP.className='';const nw=!JN.on||J.w!=w;setJ(w);JR.className='on';document.body.classList.add('jo');const o=jr();if(o.i>=J.곳.length)o.i=J.곳.length-1;JN.at=at;if(nw){JN.s=o.end?JL[JL.length-1]:jS(o.i);JN.fs=jfs();const p=at>=0?[J.곳[at].x,J.곳[at].y]:jAt(JN.s);JN.cx=p[0];JN.cy=p[1];JN.z=0;if(!JN.on){JN.on=1;requestAnimationFrame(jdraw)}}jbar();jstop(at>=0?at:o.i)}
+function jour(w=J.w,at=-1){bgmSync(bgmKeyFor(w));tok++;nocut();AU.on=0;AU.p=0;MP.className='';const nw=!JN.on||J.w!=w;setJ(w);JR.className='on';document.body.classList.add('jo');const o=jr();if(o.i>=J.곳.length)o.i=J.곳.length-1;JN.at=at;if(nw){JN.s=o.end?JL[JL.length-1]:jS(o.i);JN.fs=jfs();const p=at>=0?[J.곳[at].x,J.곳[at].y]:jAt(JN.s);JN.cx=p[0];JN.cy=p[1];JN.z=0;if(!JN.on){JN.on=1;requestAnimationFrame(jdraw)}}jbar();jstop(at>=0?at:o.i)}
 function joff(){JN.on=0;JR.className='';JB.className='';document.body.classList.remove('jo')}
 const jbar=()=>{const o=jr();top1(`<button id="mn">◀ 세법의 땅</button><span class="sp"></span>${JN.q||JN.run?`<span class="gp" aria-label="${J.쫓는이} ${o.g}칸 뒤">${Array.from({length:6},(_,i)=>`<i class="${i<o.g?'f':''}"></i>`).join('')}</span>`:''}<button id="jz">${JN.wide?'가까이':'넓게'}</button>`);$('#mn',toHall);$('#jz',()=>{JN.wide^=1;jbar()})};
 /* 그리기 */
@@ -1578,7 +1673,7 @@ async function fGhost(x,[o,n,w,more],b){const t9=tok,mk=(t,s)=>({kind:'유령',i
 async function fOut(x){const T3=act3(x,'뜻');fsub();if(x.v&&x.v.끈)fsub('',h(x.v.끈));const pi=x.v&&x.v.끈?x.p.findIndex(b=>x.v.끈.includes(b[0])):0,p=act3(x,'소품')[Math.max(0,pi)];let bat=null;if(p){bat={m:p.m,w:mp(p.b,[p.o[0],p.o[1]+.25,p.o[2]])};p.t={s:0}}else bat={m:fmesh('p별',BIT.별),w:mp(bmat(PS(x.c)[x.i]),[0,1,.4])};go2(320,u=>T3.forEach(a=>a.t.s*=1-u));if(x.v&&x.v.끈){fsay(x.v.끈,0);await go2(420)}return bat}
 /* 한 층 상영 */
 async function film(q,i,back,fl){if(!q[i])return;const t=++tok;nocut();FV.p=0;FV.sk=0;FV.back=back;FV.q=q;AU.on=0;let bat=null,prev=null;joff();PN.className='off';wake();
- for(;i<q.length;i++){const x=q[i];FV.sk=0;if(prev!=x.c){await fade(()=>{if(t==tok)fRoom(x.c)});if(t!=tok)return;fUI(0,i,q.length);snd('door');fbig(x.c.방);fsub(`${WG[x.c.w][1]} ${x.c.no}장`,h(x.c.말));const y=cam.y;await go2(1700,u=>{cam.y=y+Math.sin(u*2*PI)*.2});if(t!=tok)return;fbig('');fsub();if(bat)bat={m:bat.m,w:[cam.e[0]+Math.sin(cam.y)*.5,cam.e[1]+.6,cam.e[2]-Math.cos(cam.y)*.5]};prev=x.c}
+ for(;i<q.length;i++){const x=q[i];FV.sk=0;bgmSync(bgmKeyFor(x.c.w));if(prev!=x.c){await fade(()=>{if(t==tok)fRoom(x.c)});if(t!=tok)return;fUI(0,i,q.length);snd('door');fbig(x.c.방);fsub(`${WG[x.c.w][1]} ${x.c.no}장`,h(x.c.말));const y=cam.y;await go2(1700,u=>{cam.y=y+Math.sin(u*2*PI)*.2});if(t!=tok)return;fbig('');fsub();if(bat)bat={m:bat.m,w:[cam.e[0]+Math.sin(cam.y)*.5,cam.e[1]+.6,cam.e[2]-Math.cos(cam.y)*.5]};prev=x.c}
   FEL.querySelector('.bar i').style.width=100*(i+1)/q.length+'%';fPre(x);seen(x);await fGo(x,bat);if(t!=tok)return;await fHit(x);if(t!=tok)return;await fTok(x);if(t!=tok)return;FV.sk=0;
   const last=!q[i+1]||q[i+1].c!=x.c;if(last){const k=forks(x.c.s);if(k.length){fPre(x);const z=k[Math.random()*k.length|0];await fork(z[0],z[1],x);if(t!=tok)return;FV.sk=0}}
   bat=await fOut(x);if(t!=tok)return;FV.sk=0}
@@ -1596,23 +1691,23 @@ async function fork(z,x,at){const t=tok,g=PS(at.c)[at.i],b=bmat(g),nw=innerWidth
  await go2(800,u=>{R[2].t={ry:-1.75*ez(u)};const q=u*u;W.forEach(a=>{if(a.lb)a.t={s:.42*(1-u)};else a.t={rx:-1.5*q}});if(u>.75&&!W.d){W.d=1;burst(wb,'돌',22,.8,g.y);FV.sh=.12;snd('boom')}});if(t!=tok)return;
  c.insertAdjacentHTML('beforeend',`<p class="wy"><b>${ok?'맞는 말':'틀린 말'}</b> ${h(z.say)}</p>`);fsay('',0);await go2(1800+z.say.length*70);if(t!=tok)return;const e=[...cam.e],gx=mp(b,[R[0].o[0]+.45,1.55,Zz+.35]);c.remove();snd('whoosh');await go2(650,u=>{const q=ez(u);cam.e=e.map((v,i)=>lerp(v,gx[i],q))});if(t!=tok)return;flash();cam.e=e;FV.A=FV.A.filter(a=>a.kind!='문');act3(at).forEach(a=>a.hide=0);FV.pm[at.i]=null}
 async function forkRun(q,back,fl){const L=q.map(x=>[x,FKQ[x.id]]).filter(z=>z[1]).map(([x,Q])=>[Q[Math.random()*Q.length|0],x]),t=++tok;if(!L.length)return back();nocut();FV.p=0;FV.sk=0;FV.back=back;let prev=null;joff();PN.className='off';cb=0;
- for(let i=0;i<L.length;i++){const[z,x]=L[i];FV.sk=0;if(prev!=x.c){await fade(()=>{if(t==tok)fRoom(x.c)});if(t!=tok)return;prev=x.c}fUI(0,i,L.length);x.c.s.forEach(y=>{FV.pm[y.i]=null});await fGo(x,null,900);if(t!=tok)return;fsub('',`${h(spot(x))} — ${h(x.v?x.v.때:x.t)}`);await go2(900);if(t!=tok)return;await fork(z,x,x);if(t!=tok)return}
+ for(let i=0;i<L.length;i++){const[z,x]=L[i];FV.sk=0;bgmSync(bgmKeyFor(x.c.w));if(prev!=x.c){await fade(()=>{if(t==tok)fRoom(x.c)});if(t!=tok)return;prev=x.c}fUI(0,i,L.length);x.c.s.forEach(y=>{FV.pm[y.i]=null});await fGo(x,null,900);if(t!=tok)return;fsub('',`${h(spot(x))} — ${h(x.v?x.v.때:x.t)}`);await go2(900);if(t!=tok)return;await fork(z,x,x);if(t!=tok)return}
  snd('win');if(fl)step3(fl,4);fEnd(()=>fl?floorv(fl,`갈림길 ${L.length}곳을 다 지났다.`):back())}
 /* 눈 감고: 화면을 끄고 소리만. 막히면 아무 데나 두드린다 */
 let WL=null;async function wake(){try{WL=WL||await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}catch(e){}}
 const eta=q=>Math.max(1,Math.round(q.length*Math.max(8.5,GAPS(q))/60)),GAPS=q=>Math.max(7,Math.min(12,180/q.length));
-async function blind(q,back,fl){const t=++tok,bad=new Set(),sv=[S.say,S.on];nocut();FON=1;FV.p=0;FV.sk=0;wake();PN.className='off';if(S.on===false||S.say===false){S.on=true;S.say=true}ambOff();FEL.className='on';FEL.innerHTML='<div class="bl"><i></i><p>눈을 감는다.<br>물건을 따라 걷는다.</p><small>막히면 화면 아무 데나 톡. 끝나면 그 자리만 다시 간다.</small></div>';top1('<button id="mn">◀ 그만</button><span class="sp"></span>');
- const end=f=>{[S.say,S.on]=sv;save();amb();fEnd(f)};$('#mn',()=>end(back));let now=null;const B=FEL.firstChild,P=B.querySelector('p');B.onclick=()=>{if(now&&!bad.has(now)){bad.add(now);snd('no');navigator.vibrate&&navigator.vibrate([30,40,30]);B.classList.add('hit');setTimeout(()=>B.classList.remove('hit'),500)}};
+async function blind(q,back,fl){const t=++tok,bad=new Set(),sv=[S.say,S.on];nocut();FON=1;FV.p=0;FV.sk=0;wake();PN.className='off';if(S.on===false||S.say===false){S.on=true;S.say=true}bgmSync(bgmKeyFor((fl||q[0].c).w));bgmHush();FEL.className='on';FEL.innerHTML='<div class="bl"><i></i><p>눈을 감는다.<br>물건을 따라 걷는다.</p><small>막히면 화면 아무 데나 톡. 끝나면 그 자리만 다시 간다.</small></div>';top1('<button id="mn">◀ 그만</button><span class="sp"></span>');
+ const end=f=>{[S.say,S.on]=sv;save();bgmWake();fEnd(f)};$('#mn',()=>end(back));let now=null;const B=FEL.firstChild,P=B.querySelector('p');B.onclick=()=>{if(now&&!bad.has(now)){bad.add(now);snd('no');navigator.vibrate&&navigator.vibrate([30,40,30]);B.classList.add('hit');setTimeout(()=>B.classList.remove('hit'),500)}};
  await fsay('눈을 감는다. 물건을 따라 걷는다. 막히면 화면을 두드린다.',4200);if(t!=tok)return;let c=null;const G=GAPS(q)*1000;
  for(let i=0;i<q.length;i++){const x=q[i];if(x.c!=c){c=x.c;snd('door');await go2(700);await fsay(c.방,1100);if(t!=tok)return}now=x;P.textContent=`${i+1} / ${q.length}`;B.querySelector('small').textContent='막히면 화면 아무 데나 톡';const s=performance.now();snd('step');await go2(350);const pk=i&&q[i-1].v&&q[i-1].v.끈&&ALL.indexOf(x)==ALL.indexOf(q[i-1])+1;await fsay(pk?q[i-1].v.끈:`${spot(x)}. ${x.v?x.v.때:x.t}`,1300);if(t!=tok)return;/* 스스로 떠올리는 틈 */await go2(Math.max(2200,G*.42));if(t!=tok)return;snd('tick');await fsay(full(x),900);if(t!=tok)return;await go2(Math.max(500,G-(performance.now()-s)));if(t!=tok)return}
  snd('win');bad.forEach(x=>mark(x,0));q.forEach(x=>bad.has(x)||mark(x,1));if(fl)step3(fl,2);const L=q.filter(x=>bad.has(x));end(()=>{setScene({k:'hall'});inside();bar('나가기',back);panel(`<h2>${q.length}자리 중 ${L.length?`${L.length}곳에서 막혔다`:'한 번도 안 막혔다'}</h2>${L.length?`<div class="ls">${L.map(x=>`<button data-i="${ALL.indexOf(x)}"><span>${h(x.t)}</span><em>${h(spot(x))}</em></button>`).join('')}</div><button class="go" id="fa">막힌 자리만 영화로 다시</button>`:'<p>내일 이 층을 한 번 더 걸으면 된다.</p>'}<button class="g2" id="fc">콘티로 확인하기</button><button class="g2" id="fb">나가기</button>`,1);$('#fa',()=>film(L,0,back));$('#fc',()=>conti(q,back,fl));$('#fb',()=>fl?floorv(fl):back());$('[data-i]',b=>learn([ALL[+b.dataset.i]],0,back,1))})}
 /* 콘티: 이모지만 보이는 컷 그림표. 말해 보고 눌러서 확인 */
-function conti(q,back,fl){tok++;nocut();MP.className='on ct2';let c=null;MP.innerHTML=`<div class="in"><button class="cl" id="mx">닫기</button><h2>콘티</h2><p class="lg">그림만 보고 컷마다 뜻을 소리 내어 말한다. 누르면 답이 나온다. 틀린 컷은 ‘틀림’.</p><div class="cg">${q.map((x,i)=>{const hd=x.c!=c?`<h3>${WG[x.c.w][1]} ${x.c.no}장 ${h((c=x.c).방)}</h3>`:'';return`${hd}<div class="cc" data-n="${i}"><u>${i+1}</u><b>${h(spot(x))}</b><em>${h(x.v?x.v.때:x.sc)}</em><p class="ee">${x.r.map((r,k)=>{const z=x.v&&x.v.칸[k];return`<i>${z?z[0]:'❔'}</i>`}).join('')}</p><div class="an"><strong>${full2(x)}</strong><span>${h(x.t)}</span>${x.r.map((r,k)=>`<p><b>${h(r[0])}</b> ${hx(r[1])}</p>`).join('')}<button data-b="${i}">틀림</button></div>${x.v&&x.v.끈?`<s>${h(x.v.끈)}</s>`:''}</div>`}).join('')}</div></div>`;MP.scrollTop=0;
+function conti(q,back,fl){bgmSync(bgmKeyFor(q[0].c.w));tok++;nocut();MP.className='on ct2';let c=null;MP.innerHTML=`<div class="in"><button class="cl" id="mx">닫기</button><h2>콘티</h2><p class="lg">그림만 보고 컷마다 뜻을 소리 내어 말한다. 누르면 답이 나온다. 틀린 컷은 ‘틀림’.</p><div class="cg">${q.map((x,i)=>{const hd=x.c!=c?`<h3>${WG[x.c.w][1]} ${x.c.no}장 ${h((c=x.c).방)}</h3>`:'';return`${hd}<div class="cc" data-n="${i}"><u>${i+1}</u><b>${h(spot(x))}</b><em>${h(x.v?x.v.때:x.sc)}</em><p class="ee">${x.r.map((r,k)=>{const z=x.v&&x.v.칸[k];return`<i>${z?z[0]:'❔'}</i>`}).join('')}</p><div class="an"><strong>${full2(x)}</strong><span>${h(x.t)}</span>${x.r.map((r,k)=>`<p><b>${h(r[0])}</b> ${hx(r[1])}</p>`).join('')}<button data-b="${i}">틀림</button></div>${x.v&&x.v.끈?`<s>${h(x.v.끈)}</s>`:''}</div>`}).join('')}</div></div>`;MP.scrollTop=0;
  $('.cc',e=>e.classList.add('op'));document.querySelectorAll('.cc [data-b]').forEach(b=>b.onclick=e=>{e.stopPropagation();mark(q[+b.dataset.b],0);b.closest('.cc').classList.add('no');b.textContent='내일 다시 나온다'});$('#mx',()=>{MP.className='';if(fl)step3(fl,3);fl?floorv(fl):back()})}
 /* 층 고르기 */
 const FLS=(()=>{const o=[];ZN.forEach((z,w)=>{let k=0;z.z.forEach((f,i)=>{const C=WC(w).slice(k,k+f[1]);k+=f[1];o.push({k:w+'_'+i,w,i,t:f[0],C,q:C.flatMap(c=>c.s)})})});return o})(),step3=(f,n)=>{S.fl=S.fl||{};S.fl[f.k]=Math.max(S.fl[f.k]||0,n);save()};
-function floors(w=S.fw||0){tok++;S.fw=w;bar('가운데로',menu);const ds=['아직','봤다','눈 감고 걸었다','콘티 확인','갈림길 통과'];panel(`<h2>어느 층을 틀까</h2><div class="r2">${WG.map((g,i)=>`<button class="g2${i==w?' cu':''}" data-w="${i}">${g[0]}</button>`).join('')}</div><div class="ls">${FLS.filter(f=>f.w==w).map(f=>`<button data-f="${f.k}"><span><b>${f.i+1}층 ${f.t}</b>${f.C.map(c=>h(c.방)).join(', ')}</span><em>${f.q.length}컷<br>${ds[(S.fl||{})[f.k]||0]}</em></button>`).join('')}</div>`);$('[data-w]',b=>floors(+b.dataset.w));$('[data-f]',b=>floorv(FLS.find(f=>f.k==b.dataset.f)))}
-function floorv(f,msg){tok++;if(SC.k!='hall'){joff();setScene({k:'hall'});inside()}bar('층 고르기',()=>floors(f.w));const s=(S.fl||{})[f.k]||0,B=[['영화로 보기',`${f.q.length}컷 · 약 ${Math.max(1,Math.round(f.q.reduce((a,x)=>a+4.6+x.r.length*1.5,0)/60))}분`],['눈 감고 떠올리기',`소리만 · 약 ${eta(f.q)}분`],['콘티로 확인','그림만 보고 말하기'],['갈림길 달리기',`기출 지문 ${f.q.filter(x=>FKQ[x.id]).length}곳`]],n=Math.min(s,3);panel(`<p class="wh">${WG[f.w][1]} ${f.i+1}층</p><h2>${f.t}</h2><p>${msg||f.C.map(c=>h(c.방)).join(' → ')}</p>${B.map((b,i)=>`<button class="${i==n?'go':'g2'}" data-m="${i}">${i+1}. ${b[0]} <small>${b[1]}</small></button>`).join('')}`);
+function floors(w=S.fw||0){bgmSync(bgmKeyFor(w));tok++;S.fw=w;bar('가운데로',menu);const ds=['아직','봤다','눈 감고 걸었다','콘티 확인','갈림길 통과'];panel(`<h2>어느 층을 틀까</h2><div class="r2">${WG.map((g,i)=>`<button class="g2${i==w?' cu':''}" data-w="${i}">${g[0]}</button>`).join('')}</div><div class="ls">${FLS.filter(f=>f.w==w).map(f=>`<button data-f="${f.k}"><span><b>${f.i+1}층 ${f.t}</b>${f.C.map(c=>h(c.방)).join(', ')}</span><em>${f.q.length}컷<br>${ds[(S.fl||{})[f.k]||0]}</em></button>`).join('')}</div>`);$('[data-w]',b=>floors(+b.dataset.w));$('[data-f]',b=>floorv(FLS.find(f=>f.k==b.dataset.f)))}
+function floorv(f,msg){bgmSync(bgmKeyFor(f.w));tok++;if(SC.k!='hall'){joff();setScene({k:'hall'});inside()}bar('층 고르기',()=>floors(f.w));const s=(S.fl||{})[f.k]||0,B=[['영화로 보기',`${f.q.length}컷 · 약 ${Math.max(1,Math.round(f.q.reduce((a,x)=>a+4.6+x.r.length*1.5,0)/60))}분`],['눈 감고 떠올리기',`소리만 · 약 ${eta(f.q)}분`],['콘티로 확인','그림만 보고 말하기'],['갈림길 달리기',`기출 지문 ${f.q.filter(x=>FKQ[x.id]).length}곳`]],n=Math.min(s,3);panel(`<p class="wh">${WG[f.w][1]} ${f.i+1}층</p><h2>${f.t}</h2><p>${msg||f.C.map(c=>h(c.방)).join(' → ')}</p>${B.map((b,i)=>`<button class="${i==n?'go':'g2'}" data-m="${i}">${i+1}. ${b[0]} <small>${b[1]}</small></button>`).join('')}`);
  const bk=()=>floorv(f);$('[data-m]',b=>[()=>film(f.q,0,bk,f),()=>blind(f.q,bk,f),()=>conti(f.q,bk,f),()=>forkRun(f.q,bk,f)][+b.dataset.m]())}
 
 let px=null;cv.onpointerdown=e=>{px=[e.clientX,e.clientY,tY,tP];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!px)return;tY=px[2]-(e.clientX-px[0])*.005;tP=Math.max(-.9,Math.min(.9,px[3]+(e.clientY-px[1])*.004))};cv.onpointerup=e=>{if(px&&Math.hypot(e.clientX-px[0],e.clientY-px[1])<8&&PN.className!='off')pick(e.clientX,e.clientY);px=null};cv.onpointercancel=()=>px=null;
@@ -1668,7 +1763,7 @@ let GQ3=null;
 const gq3El=()=>GQ3||(GQ3=(()=>{const d=document.createElement('div');d.id='gq3';document.body.appendChild(d);return d})());
 const gq3Hide=()=>{if(GQ3){GQ3.className='';GQ3.innerHTML=''}};
 const qh3=(z,s)=>{const t=h(z.tx),g=s&&z.sig?h(z.sig):'';return`<div class="qqx">${z.pre?`<small>${h(z.pre)}</small>`:''}${g?t.replace(g,`<mark>${g}</mark>`):t}${z.ask?`<strong>${h(z.ask)}</strong>`:''}</div>`};
-function gqPanel(){
+function gqPanel(){bgmFollow(()=>GQ_OPT.scope);
  if(GQ_OPT.order==='wrong'&&!gqWrongN(gqPool(GQ_OPT.scope)))GQ_OPT.order='seq';
  const d=gq3El();d.className='on';
  const draw=()=>{
@@ -1701,7 +1796,7 @@ function gqStart(){
  GQSESS={list:list,i:0,r:null,ok:0};
  gqShow();
 }
-function gqShow(){
+function gqShow(){bgmFollow(()=>GQSESS.list[GQSESS.i].w);
  const s=GQSESS;if(!s)return;const d=gq3El();d.className='on';
  const it=s.list[s.i],n=s.list.length,done=!!s.r;
  const where=it.bang+(it.seat?' › '+it.seat:'')+(it.at?' · '+it.at:'');
@@ -1785,7 +1880,7 @@ function dfCard(p,k){
   ${p.rev_2027_flag&&p.rev_note?`<p class="dnote"><b>⚡ 2027</b>${h(p.rev_note)}</p>`:''}
  </div>`;
 }
-function openDiff(){
+function openDiff(){bgmFollow(()=>DFV.law);
  closeDiff();
  const d=document.createElement('div');d.className='dfov';DFD=d;
  d.onclick=e=>{if(e.target===d)closeDiff()};
