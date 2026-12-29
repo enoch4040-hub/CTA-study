@@ -30,6 +30,13 @@ button:hover{border-color:var(--blue2)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;font:700 11px/1.35 -apple-system,"Noto Sans KR",sans-serif;color:var(--sub);padding-top:3px}
 .meta b{color:var(--ink)}
 #blurBtn[aria-pressed="true"]{background:#7440BF;border-color:#7440BF;color:#fff}
+#guideBtn[aria-pressed="true"]{background:#EEF3FB;border-color:#B9CBE8;color:#1F4E99}
+#uxguide{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px;padding:7px 4px 7px 11px;background:#EEF3FB;border:1.5px solid #B9CBE8;border-radius:10px;color:#1A2A44;font:700 13px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#uxguide[hidden]{display:none}
+#uxguide>div{flex:1 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+#uxguide b,#uxguide small{display:block}
+#uxguide small{font-size:12px;font-weight:600;color:#4A5A75;margin-top:2px}
+#uxgx{flex:none;width:28px;height:28px;padding:0;border-radius:999px;border:1.5px solid #B9CBE8;background:#fff;color:#1F4E99;font:900 15px/1 -apple-system,"Noto Sans KR",sans-serif}
 main{max-width:980px;margin:0 auto;padding:8px 10px 90px}
 #fmap{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 9px 11px;margin:6px 0 10px}
 .fmap-t{font:900 16px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:var(--blue)}
@@ -118,7 +125,7 @@ body.hideans .ans:not(.on)::selection{background:transparent}
   @page{margin:8mm}
   body{background:#fff;font-size:9.5pt}
   #top{position:static;border-bottom:1px solid #999;background:#fff;padding:0 0 2px}
-  .tools,.flt,.meta,.done-btn{display:none!important}
+  .tools,.flt,.meta,.done-btn,#uxguide{display:none!important}
   #fmap{break-inside:avoid;page-break-inside:avoid;padding:5px 6px 7px;margin:0 0 5px;border-radius:8px}
   .fmap-t{font-size:12.5pt}
   .fmap-s,.fmap-leg,.fmap-el{font-size:7.6pt;margin:1px 0 3px;padding:2px 5px}
@@ -149,15 +156,16 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </head>
 <body>
 <header id="top">
-<div class="bar"><div><b class="tt">⚡ 재무회계 축약본</b><span class="sub">시험 직전 10분 컷 · 전 26장 · WBT 3요소 43장면</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="등식·비교·함정 답을 가려 1탭 인출 점검">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄 / PDF">🖨️ 인쇄/PDF</button></div></div>
-<div class="flt"><div class="fbtns" role="tablist" aria-label="출제비중 필터"><button type="button" data-f="all" class="on">전체 <small>(26장)</small></button><button type="button" data-f="s1a" title="1차 ★★★ 최빈출">1차 ★★★<span class="fl-long"> 최빈출</span> <small>(2)</small></button><button type="button" data-f="s1b" title="1차 ★★↑ 빈출">1차 ★★↑<span class="fl-long"> 빈출</span> <small>(10)</small></button><button type="button" data-f="s2a" title="2차 ★★★">2차 ★★★ <small>(3)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 감모 · 사할차)" autocomplete="off" aria-label="빠른 검색"></div>
-<div class="meta"><span id="cnt">26장 표시</span><span id="prog">복습 0/26</span><span class="hint">비중 칩 = <b>00 맥 › W</b> 공식 APL (새로 세지 않음) · 불꽃/별 임의 배지 없음</span></div>
+<div class="bar"><div><b class="tt">⚡ 재무회계 축약본</b><span class="sub">시험 직전 10분 컷 · 전 26장 · WBT 3요소(원리·비교·시험장) 43장면</span></div><div class="tools"><button id="blurBtn" type="button" aria-pressed="false" title="등식·비교·함정 답을 가려서 스스로 점검해요 (탭하면 보여요)">🙈 암기 가림</button><button id="printBtn" type="button" title="인쇄하거나 PDF로 저장해요">🖨️ 인쇄/PDF</button><button id="guideBtn" type="button" aria-pressed="true" title="사용법 안내 띠를 켜거나 꺼요">? 사용법</button></div></div>
+<div class="flt"><div class="fbtns" role="tablist" aria-label="출제비중 필터"><button type="button" data-f="all" class="on">전체 <small>(26장)</small></button><button type="button" data-f="s1a" title="1차 ★★★ 최빈출만 보기">1차 ★★★<span class="fl-long"> 최빈출</span> <small>(2)</small></button><button type="button" data-f="s1b" title="1차 ★★↑ 빈출만 보기">1차 ★★↑<span class="fl-long"> 빈출</span> <small>(10)</small></button><button type="button" data-f="s2a" title="2차 ★★★만 보기">2차 ★★★ <small>(3)</small></button></div><input id="q" type="search" placeholder="🔎 장·키워드 검색 (예: 감모 · 사할차)" autocomplete="off" aria-label="빠른 검색"></div>
+<div class="meta"><span id="cnt">26장 표시</span><span id="prog">복습 0/26</span><span class="hint">비중 칩 = 기출을 집계한 <b>공식 출제 비중</b>(본판 「00 분개의 맥 › W」 APL 값 그대로) · ★는 같은 층 상위 12·35·65%</span></div>
 </header>
 <main>
+<div id="uxguide" role="note" aria-label="처음 쓰는 법"><div><b>① 10분 전 핵심 등식·비교법 훑기 → ② 암기 가림으로 빈칸 점검 → ③ 막히는 장은 본판에서 자세히</b><small>비중 칩은 기출을 집계한 공식 출제 비중이에요. 「🙈 암기 가림」을 켜면 등식·비교·함정 답이 가려지고, 탭하면 하나씩 보여요. 카드의 「WBT 3요소」는 ① 원리 · ② 비교 · ③ 시험장 세 칸을 뜻해요.</small></div><button type="button" id="uxgx" aria-label="사용법 안내 닫기">×</button></div>
 <section id="fmap">
 <div class="fmap-t">🗺️ 재무회계 큰 지도 — 5덩어리</div>
-<div class="fmap-s">칩을 누르면 그 장으로 내려간다 · 왼쪽 = 차변(자산) | 오른쪽 = 대변(부채 · 자본 · 수익) · 가운데 굵은 선이 T선</div>
-<div class="fmap-leg"><b>출제 비중 = 00 맥 › W 방식(APL)</b> — 1차 감마-푸아송 · 2차 베타-베르누이 확률을 장 · 큰 절마다 칩으로: <span class="lgc l1">1차</span> <span class="lgc l2">2차</span> <span class="lgc ly">2차 출제 예감</span> · 별표 ★ = 같은 층에서 상위 12 · 35 · 65%</div>
+<div class="fmap-s">칩을 누르면 그 장으로 내려가요 · 왼쪽 = 차변(자산) | 오른쪽 = 대변(부채 · 자본 · 수익) · 가운데 굵은 선이 T선이에요</div>
+<div class="fmap-leg"><b>출제 비중 = 공식 출제 집계(본판 「00 분개의 맥 › W」 · APL)</b> — 1차·2차 기출을 장마다 확률 모형으로 추정한 값이에요: <span class="lgc l1">1차</span> <span class="lgc l2">2차</span> <span class="lgc ly">2차 출제 예감</span> · ★ = 같은 층에서 상위 12 · 35 · 65% 지점</div>
 <div class="fmap-el"><b>요소 6색</b> · <span class="a">자산</span> · <span class="o">부채</span> · <span class="e">자본</span> · <span class="p">당기손익</span> · <span class="u">OCI</span> · <span class="c">현금</span></div>
 <div class="fmb" data-g="0"><div class="fmb-h"><b>① 뼈대 · 출발점</b><span>모든 장이 서는 바닥 — 개념 · 측정 · 표시</span></div><div class="fmchips"><a class="fmc" href="#ch00" data-k="00"><b>00</b><span class="nm">분개의 맥</span></a><a class="fmc" href="#ch01" data-k="01"><b>01</b><span class="nm">개념체계</span><span class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 한 해 13%</span></span></a><a class="fmc" href="#ch02" data-k="02"><b>02</b><span class="nm">이익측정과 측정기준</span><span class="apls"><span class="ap ap1">1차 자본유지 5년 중 1번 · 공정가치 5년 중 1번</span><span class="ap ap2">2차 한 해 13%</span></span></a><a class="fmc" href="#ch03" data-k="03"><b>03</b><span class="nm">재무제표 표시</span><span class="apls"><span class="ap ap1">1차 5년 중 3번</span><span class="ap ap2">2차 한 해 13%</span></span></a></div></div>
 <div class="tacc">
@@ -171,62 +179,62 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </div>
 </section>
 <article class="card" id="ch00" data-k="00" data-s1="" data-s2="">
-<div class="chd"><span class="cno">00</span><h2>분개의 맥</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="00" aria-label="00 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">00</span><h2>분개의 맥</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="00" aria-label="00 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="th ans" title="탭하면 답 보기">어느 장이든 움직임은 여덟 가지뿐</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기"><b>차변 합 = 대변 합</b> — 몇 줄을 쌓아도. 분개 한 줄 = 지금 상태 → 그래서 <b>총액</b>으로 적는다</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">분개는 두 층: 확정 층 위에 <b>발생주의 층</b> · 네 칸(비금융<span class="a">자산</span> · 비금융<span class="o">부채</span> · 금융<span class="a">자산</span> · 금융<span class="o">부채</span>)에 <span class="c">현금</span>까지 놓으면 언제 봐도 차 = 대</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기"><span class="a">자산</span>마다 네 시점: 인식 → 후속측정 → 손상(환입) → 제거 (재유무투 · 금생수) · 계정마다 세 가지를 묻는다 · 발생주의 도구 여섯</p></div>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 00 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 00 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch01" data-k="01" data-s1="1차 ★ 해마다 1문제" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">01</span><h2>개념체계</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="01" aria-label="01 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">01</span><h2>개념체계</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="01" aria-label="01 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">꼭대기의 목적 하나가 물처럼 흘러 다섯 웅덩이를 채운다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">유용한 정보 = 근본적 특성 2(<b>목적적합성 · 표현충실성</b>) + 보강적 특성 4(<b>비교 · 검증 · 적시 · 이해</b>)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">주요 이용자 = 직접 요구할 수 없는 자(경영진은 내부에서 구한다) · 인식: <b>정의 → 유용성</b> 두 문을 통과해야 장부에 오른다 — 못 오른 것도 필요하면 주석</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">측정기준: 들어올 때 값(유입)인가 나갈 때 값(유출)인가 — 거래원가가 여기서 갈린다 · 역사적원가·공정가치·현행원가 큰 순서</p></div>
 <details class="bigsec"><summary>📑 큰 절 8개</summary><ol><li>재무회계 일반론</li><li>재무보고를 위한 개념체계</li><li>일반목적 재무보고의 목적</li><li>유용한 재무정보의 질적특성</li><li>일반목적의 재무제표와 재무제표의 요소</li><li>재무제표 요소의 인식과 제거</li><li>재무제표 요소의 측정</li><li>재무제표 요소의 분류</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 01 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 01 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch02" data-k="02" data-s1="1차 자본유지 5년 중 1번 · 공정가치 5년 중 1번" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">02</span><h2>이익측정과 측정기준</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="02" aria-label="02 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">02</span><h2>이익측정과 측정기준</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="02" aria-label="02 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 자본유지 5년 중 1번 · 공정가치 5년 중 1번</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">기말자본에서 &quot;유지해야 할 자본&quot;을 빼고 남는 몫이 이익</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기"><span class="p">이익</span> = 기말<span class="e">자본</span> − 유지해야 할 자본 · <b>포괄이익</b> = <span class="e">자본</span> 변동 − 자본거래</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">자본유지: 금액(화폐자본) vs 실물(실물자본) — 같은 장사·같은 140인데 이익 <b>40 · 26 · 15</b>로 갈린다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">공정가치 = 사는 문이 아니라 <b>파는 문</b>에 선다 — 시장 사람들의 눈 · 관측되면 시장가−운반비, 없으면 가치평가기법(수준 1→2→3) · <span class="u">기타포괄손익</span>: 나중에 <span class="p">당기손익</span>으로 다시 오나(재분류) 안 오나</p></div>
 <details class="bigsec"><summary>📑 큰 절 4개</summary><ol><li>자본과 자본유지개념</li><li>이익의 보고방법</li><li>측정기준</li><li>공정가치 측정</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 02 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 02 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch03" data-k="03" data-s1="1차 5년 중 3번" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">03</span><h2>재무제표 표시</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="03" aria-label="03 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">03</span><h2>재무제표 표시</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="03" aria-label="03 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 5년 중 3번</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">기초 B/S + 기간 중 변동 = 기말 B/S — 변동을 세 보고서가 나눠 설명</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">전체재무제표 = 재무상태표 · 포괄손익계산서 · 자본변동표 · 현금흐름표 + 주석 — 모두 작년 것을 옆에 달고 다닌다</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">손익계산서 다섯 범주: 투자 · 재무 · 법인세 · 중단영업이 아니면 모두 <b>영업</b> · 포괄손익 표시: 보고서는 하나 또는 둘, 중간합계 셋은 강제</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">기타의 재무제표: <span class="e">자본</span>은 두 갈래, <span class="c">현금</span>은 세 갈래, 빈틈은 주석이 메운다 · <b>2027 1차 K-IFRS 1118 첫 시험</b> — 어디가, 얼마나 나오나</p></div>
 <details class="bigsec"><summary>📑 큰 절 4개</summary><ol><li>전체재무제표</li><li>재무상태표</li><li>포괄손익계산서</li><li>기타의 재무제표</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 03 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 03 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch04" data-k="04" data-s1="1차 5년 중 0번" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">04</span><h2>현금·수취채권</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="04" aria-label="04 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">04</span><h2>현금·수취채권</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="04" aria-label="04 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 5년 중 0번</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">현금 · 채권의 논리: 받을 돈(확정)에서 못 받을 몫(추정)을 빼고 남는 것이 장부</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">받을 돈(확정) − 못 받을 몫(추정) = <span class="a">수취채권</span> 장부금액(<b>대손충당금</b> 차감)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기"><span class="c">현금성자산</span> = 취득일부터 <b>3개월</b> · 은행계정조정표는 <b>회사 쪽만</b> 수정분개 · 매출채권 양도: 위험·보상 넘어가면 제거(매각), 남으면 차입</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">대손충당금은 물통 — 떼이면 퍼 쓰고, 되받으면 다시 붓고, 연말엔 <b>눈금까지만</b> 채운다 · 팩토링 총현금 = 채권 − 수수료 − 매출할인·에누리·환입</p></div>
 <details class="bigsec"><summary>📑 큰 절 2개</summary><ol><li>현금과 금융기관예치금</li><li>수취채권</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 04 선택">본판에서 열기 ↗</a><span class="note">장 통째로 · 1차 5년 중 0번</span></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 04 선택">본판에서 열기 ↗</a><span class="note">본판에서 장 전체 보기 · 1차 5년 중 0번</span></div>
 </article>
 <article class="card" id="ch05" data-k="05" data-s1="1차 ★★★ 해마다 2문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">05</span><h2>재고자산·농림어업</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="05" aria-label="05 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">05</span><h2>재고자산·농림어업</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="05" aria-label="05 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★★ 해마다 2문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">들어온 것 = 남은 것 + 나간 것</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">들어온 것(기초 10,000 + 매입 50,000 = <b>60,000</b>) = 남은 것(<span class="a">기말 재고 9,000</span>) + 나간 것(<span class="p">매출원가·기타비용 51,000</span>)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">물가↑·재고↑이면 기말재고·이익 <b>선입선출 &gt; 이동평균 &gt; 총평균 &gt; 후입선출</b>(후입선출은 K-IFRS 금지) · 감모는 <span class="a">재고</span> 직접 차감, 평가손실은 <b>충당금</b></p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">① 수량(감모) 먼저 → ② 단가(NRV) 다음 · NRV 예외: 제품이 남는 장사면 원재료 감액 X · 소매재고법: 기말 매가 20,000 × 원가율 0.70 = 14,000</p></div>
 <details class="bigsec"><summary>📑 큰 절 5개</summary><ol><li>재고자산 취득원가의 결정</li><li>재고자산의 원가배분</li><li>재고자산의 감모손실과 평가손실</li><li>추정에 의한 재고자산 평가</li><li>농림어업자산</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 6장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 6장면 펼치기</summary>
 <div class="wbt-g">
 <details class="wbt-sc"><summary>1.1 재고의 논리 — 들어온 것 = 남은 것 + 나간 것</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">판매가능재고(기초 10,000 + 매입 50,000 = 60,000)는 이미 확정된 금액이다. 그래서 남은 것(기말 9,000)을 먼저 재면 나간 것(매출원가·기타비용 51,000)은 60,000 − 9,000으로 저절로 정해진다. 실지재고조사법의 결산 분개 한 번: 차 재고자산(기말) 9,000 + 매출원가·기타비용 51,000 / 대 재고자산(기초) 10,000 + 매입 50,000. 남은 것(B/S)을 틀리면 나간 것(I/S)이 같은 금액만큼 거꾸로 틀린다.</p></div>
@@ -260,17 +268,17 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 05 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 05 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch06" data-k="06" data-s1="1차 ★★★ 해마다 2문제 | 1차 ★★★ 해마다 1문제" data-s2="2차 ★★★ 한 해 24%">
-<div class="chd"><span class="cno">06</span><h2>유형자산·투자부동산</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="06" aria-label="06 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">06</span><h2>유형자산·투자부동산</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="06" aria-label="06 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="dk">06</span><span class="ap ap1">1차 ★★★ 해마다 2문제</span><span class="ap ap2">2차 ★★★ 한 해 24%</span><span class="ap apy">2차 출제 예감 · 11년 중 5번</span><span class="dk">06T</span><span class="ap ap1">1차 ★★★ 해마다 1문제</span></div>
 <div class="th ans" title="탭하면 답 보기">취득 때 세 번, 보유 중 세 번 묻는다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">장부금액 = 취득원가 − 감가상각누계액 − 손상차손누계액 · 재평가: 증가 <span class="u">OCI</span> · 감소 <span class="p">P/L</span></p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">상업적 실질 있는 교환 = 판 것 + 산 것(FV·처분손익) vs 없으면 장부금액 승계 · <span class="a">투자부동산</span> 공정가치모형 = 상각 0 · 변동 <span class="p">P/L</span> vs 원가모형 = 감가·손상</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">정부보조금: 자산차감법 = 감가에서 상계 vs 이연수익법 = 부채 → 수익 환입, 처분 때 남은 보조금도 함께 지운다 · 대체: <span class="a">유형</span>→투자 증가 <span class="u">OCI</span>, <span class="a">재고</span>→투자 <span class="p">P/L</span></p></div>
 <details class="bigsec"><summary>📑 큰 절 7개</summary><ol><li>유형자산의 취득원가</li><li>감가상각</li><li>후속원가</li><li>유형자산의 제거</li><li>유형자산의 손상</li><li>유형자산의 재평가모형</li><li>투자부동산</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 17장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 17장면 펼치기</summary>
 <div class="wbt-g"><div class="wbt-gh">06 · 12장면</div>
 <details class="wbt-sc"><summary>1.4 교환 — 새 자산을 무엇으로 재나</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">상업적 실질이 있으면 교환은 사실상 &quot;판 것 + 산 것&quot;이다 → 내준 자산의 공정가치로 새 자산을 재고, 장부금액과의 차이를 처분손익으로 인식한다. 예시: 세무 건물 장부 3,600,000(원가 5,100,000 − 감가 1,500,000), 공정가치 3,800,000, 현금 400,000 받음 → 새 기계 = 3,800,000 − 400,000 = 3,400,000, 처분이익 = 3,800,000 − 3,600,000 = 200,000.</p></div>
@@ -361,37 +369,37 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 06 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 06 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch07" data-k="07" data-s1="1차 5년 중 3번" data-s2="2차 한 해 15%">
-<div class="chd"><span class="cno">07</span><h2>차입원가</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="07" aria-label="07 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">07</span><h2>차입원가</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="07" aria-label="07 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 5년 중 3번</span><span class="ap ap2">2차 한 해 15%</span></div>
 <div class="th ans" title="탭하면 답 보기">지출이 없었다면 안 냈을 이자만 자산 원가</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">연평균지출액(가중평균지출액) = 지출 계단의 넓이 ÷ 12 · 일반차입금 자본화이자율 = 그 해 일반차입금 이자 ÷ 그 해 일반차입금 연평균</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">2단계: <b>특정차입금 몫부터 덮는다</b> — 공사와 겹친 기간만 그 집 빚, 공사 밖은 일반 빚 무리에 섞는다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">전기 <span class="a">자본화액</span> 포함 · 보조금 차감 후 지출 · 한도 = 실제 이자 · 이자는 시간에 붙는다 — 돈이 묶인 달 수만큼만 <span class="a">자산 원가</span></p></div>
 <details class="bigsec"><summary>📑 큰 절 1개</summary><ol><li>차입원가의 자본화</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 07 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 07 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch08" data-k="08" data-s1="1차 ★ 해마다 1문제" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">08</span><h2>무형자산·기타자산</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="08" aria-label="08 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">08</span><h2>무형자산·기타자산</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="08" aria-label="08 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">안 보이는 것이라 의심부터 — 확신이 서는 날까지 쓴 돈은 모두 그 해 비용</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">개발비 = 요건 충족한 날 이후 지출 — 그 전에 흘린 물은 다시 담지 않는다 · 손상 뒤 낮아진 장부로 상각, 환입은 <b>손상 없었다면의 장부까지</b></p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">연구 = 여러 안을 찾고 고르는 동안(<span class="p">비용</span>) vs 개발 = 고른 안을 만들고 시험(<span class="a">자산</span>) · 웹사이트: 장바구니 있으면 <span class="a">자산</span>, 회사 소개뿐이면 광고비</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">외부 취득 원가: 쓸 수 있게 만드는 날까지 쌓고 그날 뚜껑을 닫는다(뒤에 쓴 돈 X) · 분류: 떼어 내면 기계가 멈추는가 — 멈추면 한 몸</p></div>
 <details class="bigsec"><summary>📑 큰 절 6개</summary><ol><li>무형자산의 인식</li><li>무형자산의 회계처리</li><li>무형자산의 내부창출</li><li>탐사평가자산</li><li>노천광산의 박토원가</li><li>웹사이트원가</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 08 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 08 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch09" data-k="09" data-s1="1차 ★★ 해마다 2문제" data-s2="2차 ★★ 한 해 20%">
-<div class="chd"><span class="cno">09</span><h2>금융부채·사채</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="09" aria-label="09 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">09</span><h2>금융부채·사채</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="09" aria-label="09 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 2문제</span><span class="ap ap2">2차 ★★ 한 해 20%</span><span class="ap apy">2차 출제 예감 · 11년 중 3번</span></div>
 <div class="th ans" title="탭하면 답 보기">줄 돈을 시장이자율로 당긴 현재가치가 부채 — 유효이자만큼 자라 만기에 액면이 된다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">사할차 = 액면 − 발행금액 = <b>(F × r − C) × 연금현가 a(r,T)</b> · 장부금액 = <span class="o">액면</span> − 미상각 사할차</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">상각후원가 사채: 발행비는 받은 돈에서 뺀다 vs <span class="p">FVPL</span>: 발행비는 그날 비용 · 사할차(이자부족액 · 만기까지 이자비용) vs 신용손실(현금부족액 · 그때 비용)</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기"><span class="p">이자비용</span> = 기초 장부 × 유효이자율, 상각액 = 이자비용 − 표시이자 · 조기상환: 남은 사할차 함께 지우고 차이 = 상환손익 · 이자지급일 사이 발행 = 톱니 중간에 올라탄다</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>금융부채와 지분상품의 구분</li><li>상각후원가 측정 금융부채 : 사채</li><li>상각후원가로 측정하지 않는 금융부채</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 5장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 5장면 펼치기</summary>
 <div class="wbt-g">
 <details class="wbt-sc"><summary>2.2 사할차란 — 이자부족액을 발행 때 시장이자율로 할인한 현재가치</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">사채할인발행차금 = 액면금액 − 발행금액, 그 실질은 이자부족액(시장이 요구하는 이자 − 계약한 표시이자)을 발행 당시 시장이자율(최초 유효이자율)로 할인한 현재가치다. 액면 1,000,000 · 표시 10% · 시장 12% · 3년: (F × r − C) × a(r,T) = (120,000 − 100,000) × 2.40183 = 48,037. 사채에서 빼는 차감계정(장부 = 액면 − 미상각 사할차)이고, 덜 주는 이자를 발행가격에서 미리 깎아 주고 만기에 액면으로 몰아 갚는다 — 해마다 상각해 이자비용에 더하면 이자비용 = 장부 × 12%다.</p></div>
@@ -420,37 +428,37 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 09 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 09 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch10" data-k="10" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★★ 한 해 20%">
-<div class="chd"><span class="cno">10</span><h2>충당부채·종업원급여</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="10" aria-label="10 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">10</span><h2>충당부채·종업원급여</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="10" aria-label="10 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="dk">10</span><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★★ 한 해 20%</span><span class="ap apy">2차 출제 예감 · 11년 중 3번</span></div>
 <div class="th ans" title="탭하면 답 보기">아직 확정되지 않은 줄 돈도 현재의무면 추정해 부채로 — 기대값 → 현재가치, 해마다 이자로 는다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">충당부채 = 과거사건 현재의무 + 유출 가능성 높음 + 신뢰성 있는 추정 → 기대값을 현재가치로 · 확정급여채무 − 사외적립자산 = <span class="o">순확정급여부채</span></p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기"><span class="p">당기손익</span> = 근무원가 + 순이자 vs 재측정요소 = <span class="u">기타포괄손익</span>(재분류 없음) · 쌓이는 휴가는 일할 때 빚, 안 쌓이는 휴가는 쓰는 날 비용</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">갚을 돈 140,000은 140,000 — 고철·처분가액 미리 깎지 않는다 · 손실부담계약은 덜 아픈 것(위약금)만 · 자산인식상한 초과 몫도 재측정 <span class="u">OCI</span></p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>충당부채, 우발부채 및 우발자산</li><li>보고기간후 사건</li><li>종업원급여</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 10 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 10 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch11" data-k="11" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 한 해 15%">
-<div class="chd"><span class="cno">11</span><h2>자본</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="11" aria-label="11 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">11</span><h2>자본</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="11" aria-label="11 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 한 해 15%</span></div>
 <div class="th ans" title="탭하면 답 보기">자본총계를 움직이는 것은 두 묶음뿐 — 돈이 오간 거래 + 총포괄이익</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">유상증자: 액면 = <span class="e">자본금</span>, 초과 = <span class="e">주식발행초과금</span>(모자라면 주발초부터 지운다) · 자기주식은 <span class="e">자본</span> 칸끼리</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">상환우선주: 배당까지 의무면 통째로 <span class="o">부채</span>, 상환만 의무면 그 현가만 · <span class="u">기타포괄손익</span>: 나갈 때 <span class="p">손익</span>으로 다시 지나가나, <span class="e">잉여금</span> 뒷문으로 바로 가나</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">배당·무상증자: <span class="e">자본</span>이 줄어드는 것은 <span class="c">현금</span>이 나갈 때뿐 · 감자·자기주식 처분: <b>이익 칸 먼저</b> 지운다</p></div>
 <details class="bigsec"><summary>📑 큰 절 5개</summary><ol><li>자본의 의의</li><li>자본거래</li><li>포괄손익거래</li><li>미처분이익잉여금의 처분</li><li>자본변동표</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 11 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 11 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch12" data-k="12" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★★★ 한 해 22%">
-<div class="chd"><span class="cno">12</span><h2>수익인식</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="12" aria-label="12 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">12</span><h2>수익인식</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="12" aria-label="12 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★★★ 한 해 22%</span><span class="ap apy">2차 출제 예감 · 11년 중 4번</span></div>
 <div class="th ans" title="탭하면 답 보기">받을 대가를 약속마다 나누고, 이행할 때 꺼낸다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">거래가격 배분 = 계약 12,000 × 개별판매가격 비율(10,000·2,000·3,000) · <span class="p">수익</span> = 이행한 수행의무 몫</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">계약부채(먼저 받음) vs 계약자산(먼저 이행·조건부 권리) vs 수취채권(조건이 시간 경과뿐) · 본인 = 총액(수익 1,000) vs 대리인 = 순액(수수료 200)</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">5단계: 계약 → 수행의무 → 거래가격 → 배분 → 이행 · 반품 예상분은 처음부터 빼고 환불부채·반환재고회수권 · 진행률 = 누적원가 ÷ 추정 총원가, 누적수익 − 누적청구 = 계약자산(+)·계약부채(−)</p></div>
 <details class="bigsec"><summary>📑 큰 절 6개</summary><ol><li>수익과 비용의 인식</li><li>계약관련 수익인식의 5단계</li><li>수익과 관련하여 인식할 자산과 부채</li><li>수익과 관련하여 인식할 계약원가</li><li>거래형태별 수익인식</li><li>건설계약의 수익인식</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 5장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 5장면 펼치기</summary>
 <div class="wbt-g">
 <details class="wbt-sc"><summary>1 수익의 논리 — 받을 대가를 약속마다 나누고, 이행할 때 꺼낸다</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">계약 12,000의 대가는 개별판매가격 비율로 나눈다: 기계 10,000 · 설치 2,000 · 유지보수(2년) 3,000 → 합 15,000 → × 12,000/15,000 = 0.8 → 기계 8,000 · 설치 1,600 · 유지보수 2,400. 1년 초 인도·설치 끝·현금 수령: (차)현금 12,000 / (대)수익 9,600 + 계약부채 2,400(받았는데 아직 못 준 몫). 1년 말 유지보수 1년 이행: (차)계약부채 1,200 / (대)수익 1,200. 수익 = 이행한 약속의 몫, 현금을 언제 받았는지와 무관하다.</p></div>
@@ -479,17 +487,17 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 12 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 12 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch13" data-k="13" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★★ 한 해 20%">
-<div class="chd"><span class="cno">13</span><h2>투자목적 금융자산</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="13" aria-label="13 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">13</span><h2>투자목적 금융자산</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="13" aria-label="13 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★★ 한 해 20%</span><span class="ap apy">2차 출제 예감 · 11년 중 3번</span></div>
 <div class="th ans" title="탭하면 답 보기">두 물음이 공정가치 차이의 자리를 정한다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기"><span class="a">AC</span>: 이자수익 = 기초 장부 × 유효이자율, 상각액 = 이자수익 − 받은 이자 → 장부금액은 계단으로 액면까지</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">채무: SPPI 통과 → 사업모형 받기만 <span class="a">AC</span> · 받기+팔기 FVOCI · 매매 <span class="p">FVPL</span> · 지분: FVOCI(취소 불가) vs FVPL · 거래원가는 FVPL만 비용</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">FVOCI 지분 처분: <span class="u">OCI</span>를 <span class="p">I/S</span>로 안 옮긴다(잉여금 대체만) vs 채무: I/S로 재분류 · 손상은 AC·FVOCI 채무만(1·2단계 총장부, 3단계 순액 × 유효이자율)</p></div>
 <details class="bigsec"><summary>📑 큰 절 5개</summary><ol><li>금융상품의 인식</li><li>금융자산의 최초인식과 후속측정</li><li>금융자산의 제거</li><li>금융자산의 손상</li><li>금융자산관련 기타의 사항</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 5장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 5장면 펼치기</summary>
 <div class="wbt-g">
 <details class="wbt-sc"><summary>1.2 분류 — 두 물음이 공정가치 차이의 자리를 정한다</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">① 무엇을 샀나(지분 · 채무) ② 채무라면 현금흐름이 원리금뿐인가 · 그 돈을 어떻게 벌 생각인가(사업모형). 지분상품: 단기매매면 FVPL, 아니면 처음에 고르면 FVOCI(취소 불가), 안 고르면 FVPL. 채무상품: 원리금뿐이 아니면 FVPL, 원리금뿐이면 사업모형이 받기만 → AC, 받기+팔기 → FVOCI, 그 외(매매) → FVPL. 분류가 정하는 것은 하나 — 공정가치와의 차이를 어디에 두나이고, 원가 쪽 몫(유효이자 · 배당)은 어느 분류든 I/S다.</p></div>
@@ -518,77 +526,77 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 13 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 13 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch14" data-k="14" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★★ 한 해 20%">
-<div class="chd"><span class="cno">14</span><h2>복합금융상품</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="14" aria-label="14 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">14</span><h2>복합금융상품</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="14" aria-label="14 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★★ 한 해 20%</span><span class="ap apy">2차 출제 예감 · 11년 중 3번</span></div>
 <div class="th ans" title="탭하면 답 보기">빨강(부채) 먼저, 파랑(자본)은 잔여 / 부채만 M을 향해 자라고, 자본은 그대로</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">발행가액 = <span class="o">부채요소</span>(시장이자율로 할인한 PV) + <span class="e">전환권대가</span>(잔여 = 발행가액 − 부채요소)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">할인발행: 부채는 그대로, 덜 받은 돈은 전부 <span class="e">자본요소</span>에서 뺀다 · 전환우선주: 갚을 돈이 없으면 통째로 <span class="e">자본</span>, 바꿀 때도 옷만 갈아입는다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">전환·행사일: 남은 전환권조정 한 번 = 덜 주는 이자 × 연금현가(남은 기간)(사할차 총액법) · 유도전환: 얹어 준 주식의 그날 값이 손실</p></div>
 <details class="bigsec"><summary>📑 큰 절 6개</summary><ol><li>복합금융상품</li><li>전환사채</li><li>신주인수권부사채</li><li>전환우선주</li><li>외화표시 전환사채의 회계처리</li><li>전환사채의 투자자 회계처리</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 14 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 14 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch15" data-k="15" data-s1="1차 ★ 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">15</span><h2>주식기준보상</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="15" aria-label="15 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">15</span><h2>주식기준보상</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="15" aria-label="15 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">값은 약속한 날에 못 박고, 사람 수는 해마다 다시 세고, 일한 만큼만 칠한다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">총보상원가 = 수량 × 단가(약속한 날 공정가치) × 기간 → 해마다 <b>일한 만큼(가득률)</b> 한 조각씩</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">주식결제형: 값은 약속한 날에 못 박는다 vs 현금결제형: 결제일까지 해마다 새 값으로 다시 재는 <span class="o">빚</span> · 기업 선택형이 사실상 현금이면 이미 빚</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">종업원 선택형: 현금 선택 시 줘야 할 400,000이 먼저 <span class="o">부채</span>, 삐져나온 104,000만 <span class="e">자본</span> · 중도 현금청산: 남은 비용 → 공정가치까지 자본 → 넘게 준 돈은 비용</p></div>
 <details class="bigsec"><summary>📑 큰 절 4개</summary><ol><li>주식기준보상거래의 유형</li><li>주식결제형 주식기준보상거래</li><li>현금결제형 주식기준보상거래</li><li>선택형 주식기준보상거래</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 15 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 15 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch16" data-k="16" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">16</span><h2>주당이익</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="16" aria-label="16 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">16</span><h2>주당이익</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="16" aria-label="16 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">주당이익 = 보통주 몫 이익(분자) ÷ 주식이 있었던 넓이(분모)</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">기본 EPS = (<span class="p">당기순이익</span> − 우선주 몫) ÷ 가중평균유통보통주식수</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">무상증자·주식배당: 돈이 안 들어왔으니 처음부터 있던 것처럼 소급 · 저가 유상증자: 무상증자 요소만큼 소급 · 옵션·신주인수권: <b>자기주식법</b>(받은 돈으로 시가에 되사고 남는 주식만 공짜)</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">희석: 가장 많이 묽히는 것부터 한 잔씩 — 도로 진해지면(반희석) 그 잔은 붓지 않는다 · 조건부발행보통주·전환우선주</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>주당이익</li><li>기본주당이익</li><li>희석주당이익</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 16 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 16 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch17" data-k="17" data-s1="1차 ★ 해마다 1문제" data-s2="2차 ★★ 한 해 20%">
-<div class="chd"><span class="cno">17</span><h2>리스</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="17" aria-label="17 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">17</span><h2>리스</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="17" aria-label="17 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 ★★ 한 해 20%</span><span class="ap apy">2차 출제 예감 · 11년 중 3번</span></div>
 <div class="th ans" title="탭하면 답 보기">물건을 정해 놓고, 단물도 내가 빨고, 쓰는 법도 내가 정한다 / 리스부채 = 앞으로 낼 리스료의 현재가치</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">사용권자산 = 리스부채 + 초기직접원가 + 선급리스료 등 · 리스부채 = 앞으로 낼 리스료의 현재가치(내재이자율로 할인)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">부채는 유효이자로 줄고 <span class="a">사용권자산</span>은 정액으로 준다 — 둘이 갈라진다 · 제공자 = 이용자의 거울(리스채권·이자수익)</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">재평가: 쓰는 기간 그대로면 <b>옛 이자율</b>, 기간이 바뀌면 <b>새 이자율</b> · 판매후리스: 판매가 아니면 담보차입, 이익은 판 만큼만</p></div>
 <details class="bigsec"><summary>📑 큰 절 6개</summary><ol><li>리스회계</li><li>리스제공자의 리스회계처리</li><li>리스이용자의 리스회계처리</li><li>리스계약의 변경</li><li>특수한 형태의 리스</li><li>전대리스와 부동산리스</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 17 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 17 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch18" data-k="18" data-s1="1차 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">18</span><h2>법인세</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="18" aria-label="18 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">18</span><h2>법인세</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="18" aria-label="18 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">올해 낼 세금 220,000을 원인대로 썬다 — 올해 이익이 만든 토막만 비용</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">법인세비용 = 당기법인세 + 이연법인세변동 · 이연법인세부채 = 가산할 일시적차이 × <b>소멸 때 세율</b></p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">차이 셋: 지금 낼 것(당기) · 나중에 풀릴 것(일시적) · 안 풀릴 것(영구) · 이연법인세자산은 한도(미래 과세소득), 이연법인세부채는 한도 없이</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">기초 이연잔액이 있으면 <b>기말 잔액을 새로 재고 기초와의 차이만</b> 비용 · 세금은 원인을 따라간다 — <span class="e">자본</span>·<span class="u">OCI</span>에서 난 세금은 그 칸에서</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>법인세 회계</li><li>법인세 기간간배분 회계</li><li>법인세 기간내 배분</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 18 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 18 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch19" data-k="19" data-s1="1차 ★ 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">19</span><h2>회계변경·오류수정</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="19" aria-label="19 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">19</span><h2>회계변경·오류수정</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="19" aria-label="19 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">작년에 부풀린 10,000은 올해가 고스란히 갚는다 — 작년 몫은 작년 통장(기초 이익잉여금)에서</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">회계정책변경 = 소급(시간을 되감아 처음부터 새 방법이었던 척) · 회계추정변경 = 전진(바뀐 날 장부금액을 남은 기간에) · 오류수정 = 소급재작성</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">울타리 안에서 옮기면(추정의 변경) vs 울타리 밖에서 데려오면(오류수정) · 자동조정 오류: 기말 과대는 다음 해 손익을 같은 크기로 깎는다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">틀린 쪽은 찢고 다시 쓴다 — 올해 <span class="p">손익</span>에 얹어 때우지 않는다 · 분개 접근법: 회사 분개를 거울로 지우고 맞는 분개를 얹는다</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>회계변경과 오류수정의 의의</li><li>회계처리</li><li>오류수정의 회계처리 방법</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 19 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 19 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch20" data-k="20" data-s1="1차 ★★ 해마다 1문제" data-s2="2차 ★★★ 한 해 22%">
-<div class="chd"><span class="cno">20</span><h2>현금흐름표</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="20" aria-label="20 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">20</span><h2>현금흐름표</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="20" aria-label="20 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★★ 해마다 1문제</span><span class="ap ap2">2차 ★★★ 한 해 22%</span><span class="ap apy">2차 출제 예감 · 11년 중 4번</span></div>
 <div class="th ans" title="탭하면 답 보기">분개마다 현금 줄이 있으면 그것만 뽑는다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">기초 <span class="c">현금</span> + 영업 + 투자 + 재무 = 기말 <span class="c">현금</span> · 직접법 = 간접법</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">이자 지급 → 재무, 이자·배당 수취 → 투자(금융·투자업이 주된 사업이면 영업) · 간접법: 영업이익에서 <b>현금 아닌 줄·영업 아닌 줄</b> 되돌리고 B/S 증감(자산 −, 부채 +)</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기"><span class="c">현금성자산</span> = 취득일부터 3개월 · 처분은 받은 현금 전부(손익 무관) · T계정으로 취득·처분 원가·감누 역산</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>현금흐름표의 의의</li><li>현금흐름표의 작성논리</li><li>현금흐름표의 기타사항</li></ol></details>
-<details class="wbt"><summary>🎬 WBT 3요소 · 5장면 펼치기</summary>
+<details class="wbt"><summary>🎬 WBT 3요소(① 원리 · ② 비교 · ③ 시험장) · 5장면 펼치기</summary>
 <div class="wbt-g">
 <details class="wbt-sc"><summary>1.1 현금및현금성자산 — 지갑의 문턱은 “취득일부터 3개월”</summary>
 <div class="wbt-row"><span class="wl">① 원리</span><p class="ans">현금 = 보유현금 + 요구불예금, 현금성자산 = 확정된 금액의 현금으로 바꾸기 쉽고 가치변동 위험이 중요하지 않은 투자자산 — 취득일부터 만기 3개월 이내다. 예금에서 3개월 정기예금으로 옮기는 것은 지갑 안에서의 이동이므로 현금흐름 = 0. 당좌차월은 요구 즉시 갚는 돈이라 차감, 주식은 제외(상환일이 정해진 단기 우선주는 포함), 만기 4개월 이상 예금은 지갑 밖의 투자자산이다. 외화 현금의 환율변동효과는 세 활동과 따로 표시한다.</p></div>
@@ -617,59 +625,59 @@ body.hideans .ans:not(.on)::selection{background:transparent}
 </details>
 </div>
 </details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 20 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 20 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch21" data-k="21" data-s1="1차 ★ 매각예정 5년 중 2번 · 중간보고 5년 중 1번 · 재무비율 5년 중 1번" data-s2="2차 한 해 13%">
-<div class="chd"><span class="cno">21</span><h2>기타(매각예정·중간보고)</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="21" aria-label="21 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">21</span><h2>기타(매각예정·중간보고)</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="21" aria-label="21 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 ★ 매각예정 5년 중 2번 · 중간보고 5년 중 1번 · 재무비율 5년 중 1번</span><span class="ap ap2">2차 한 해 13%</span></div>
 <div class="th ans" title="탭하면 답 보기">쓰지 않고 팔 자산은 &quot;팔면 받을 돈&quot;으로 다시 잰다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">매각예정비유동자산 = min(장부금액, 공정가치 − 처분부대원가) · 상각 중단</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">처분자산집단 손상: <b>영업권부터</b> → 비유동자산 — <span class="a">재고</span>·<span class="a">금융자산</span>은 건드리지 않는다 · 중간재무보고: 반년이라고 자를 바꾸지 않는다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">중단영업: 그 사업의 한 해를 통째로 세후 한 줄로 — 팔기로 한 날 뒤만이 아니다 · 매각 철회하면 원래 자리로 되돌린다</p></div>
 <details class="bigsec"><summary>📑 큰 절 3개</summary><ol><li>매각예정비유동자산과 중단영업</li><li>중간재무보고</li><li>재무비율분석</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 21 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 21 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch22" data-k="22" data-s1="1차 환율 5년 중 1번 · 파생 5년 중 1번" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">22</span><h2>환율·파생</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="22" aria-label="22 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">22</span><h2>환율·파생</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="22" aria-label="22 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 환율 5년 중 1번 · 파생 5년 중 1번</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">외화 금액(확정) × 어느 날 환율(도구) = 원화, 바뀐 몫(잔여)은 그 항목 손익으로</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">화폐성 항목: 외화 × 결산일 환율 → 차액은 <span class="p">당기손익</span>(환산손익) · 비화폐성(원가)은 역사적 환율 그대로</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">공정가치 위험회피: 대상·수단 평가손익 같은 손익 · 현금흐름 위험회피: 수단 평가손익 <span class="u">OCI</span>(물탱크) → 대상 거래 시 손익</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">표시통화 환산: <span class="a">자산</span>·<span class="o">부채</span> 오늘 환율, <span class="e">자본</span> 옛날 환율 — 키가 안 맞는 115,000이 환산손익(<span class="u">OCI</span>) · 해외사업장 순투자: 별도 당기손익, 연결 OCI</p></div>
 <details class="bigsec"><summary>📑 큰 절 2개</summary><ol><li>환율변동회계</li><li>파생상품회계</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 22 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 22 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch23" data-k="23" data-s1="1차 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">23</span><h2>관계기업·공동기업</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="23" aria-label="23 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">23</span><h2>관계기업·공동기업</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="23" aria-label="23 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">같은 B사를 한 줄로 보나, 풀어서 보나 / 투자주식이 B사 순자산의 내 몫을 따라 움직인다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">지분법: 지분법적용투자주식 = 취득원가 + 취득 후 순자산 변동 × 지분율 − 배당 − 내부거래 미실현이익 × 지분율</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">내부거래 미실현이익: 안 팔린 재고 속 이익 × <b>내 몫만</b> 뺀다 — 누가 팔았는지 안 따진다 · 합병 = 100% 사서 합치고, 연결 = 60%만 사서 전부 더한다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">공동약정: 자산·부채에 권리·의무면 공동영업, 순자산에 권리면 공동기업 · 지분법 중지: 바닥 밑으로 안 내려간다 — 다시 오를 땐 물에 잠긴 몫부터</p></div>
 <details class="bigsec"><summary>📑 큰 절 10개</summary><ol><li>지분법의 정상모형</li><li>지분법의 특수모형</li><li>공동약정</li><li>연결의 기초</li><li>내부거래가 없는 경우 연결재무제표상 각 항목의 계산</li><li>내부거래의 제거</li><li>내부거래가 존재하는 경우 연결재무제표상 각 항목의 계산</li><li>지분의 변동</li><li>복잡한 지배구조</li><li>연결의 특수주제</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 23 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 23 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch24" data-k="24" data-s1="1차 5년 중 1번" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">24</span><h2>사업결합</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="24" aria-label="24 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">24</span><h2>사업결합</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="24" aria-label="24 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 5년 중 1번</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">사업을 통째로 사면, 하나하나 공정가치로 잰 뒤 남는 대가가 영업권</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">영업권 = 이전대가 + 비지배지분 − 취득일 식별가능 <span class="a">순자산</span> 공정가치</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">영업권(대가↑) vs 염가매수차익(대가↓ → 다시 검토 뒤 <span class="p">당기이익</span>) · 취득관련원가: 대가가 아니다 — 성격대로 비용·발행가 차감·자산 원가</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">측정기간(1년) 안 새 정보는 취득일로 소급 · 영업권은 상각 없이 손상검사(현금창출단위째로) · 역취득: 지배권을 넘겨받은 쪽이 회계상 취득자</p></div>
 <details class="bigsec"><summary>📑 큰 절 5개</summary><ol><li>사업결합</li><li>취득법의 회계처리</li><li>취득법의 특수상황</li><li>영업권의 후속측정</li><li>역취득</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 24 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 24 선택">본판에서 열기 ↗</a></div>
 </article>
 <article class="card" id="ch25" data-k="25" data-s1="1차 해마다 1문제" data-s2="2차 ★ 한 해 17%">
-<div class="chd"><span class="cno">25</span><h2>연결</h2><label class="done-btn" title="복습 완료 체크 (이 기기에 저장)"><input type="checkbox" class="done-cb" data-k="25" aria-label="25 복습 완료"><span>☐ 복습 완료</span></label></div>
+<div class="chd"><span class="cno">25</span><h2>연결</h2><label class="done-btn" title="복습 완료 표시 (이 기기에 저장돼요)"><input type="checkbox" class="done-cb" data-k="25" aria-label="25 복습 완료"><span>☐ 복습 완료</span></label></div>
 <div class="apls"><span class="ap ap1">1차 해마다 1문제</span><span class="ap ap2">2차 ★ 한 해 17%</span></div>
 <div class="th ans" title="탭하면 답 보기">같은 B사를 한 줄로 보나, 풀어서 보나 / 투자주식을 풀면 영업권과 비지배지분이 나온다</div>
 <div class="row eq"><span class="lb">⚖ 핵심 등식</span><p class="ans" title="탭하면 답 보기">영업권(부분) = 투자주식 대가 − 취득일 순자산 FV × 취득 지분율 · 비지배지분 = 순자산 FV × NCI율(전부영업권은 NCI 공정가치를 대가에 더한다)</p></div>
 <div class="row cmp"><span class="lb">🔀 비교·차이</span><p class="ans" title="탭하면 답 보기">지배력: 동그라미 셋이 모두 겹친 가운데만 — “~거나”로 이으면 틀린다 · 내부거래: 하향은 지배 칸만, 상향은 80 : 20으로 같이 아프다</p></div>
 <div class="row exam"><span class="lb">⚠ 시험장 함정</span><p class="ans" title="탭하면 답 보기">상향 재고 미실현: 종속 이익에서 빼고, 줄어든 이익을 지배·비지배가 나눈다 · 복잡한 지배구조: 80%로 자르고 그 안을 70%로 → 갑의 몫 56%</p></div>
 <details class="bigsec"><summary>📑 큰 절 10개</summary><ol><li>지분법의 정상모형</li><li>지분법의 특수모형</li><li>공동약정</li><li>연결의 기초</li><li>내부거래가 없는 경우 연결재무제표상 각 항목의 계산</li><li>내부거래의 제거</li><li>내부거래가 존재하는 경우 연결재무제표상 각 항목의 계산</li><li>지분의 변동</li><li>복잡한 지배구조</li><li>연결의 특수주제</li></ol></details>
-<div class="clink"><a href="financial-accounting.html?v=20261228e" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 25 선택">본판에서 열기 ↗</a></div>
+<div class="clink"><a href="financial-accounting.html?v=20261229g" target="_blank" rel="noopener" title="본판 상단 「장으로 이동」에서 25 선택">본판에서 열기 ↗</a></div>
 </article>
-<footer id="foot"><b>출처</b>: 22MB <b>재무회계 본판</b>의 26장 · <b>WBT 3요소 43장면</b>(05 · 06 · 09 · 12 · 13 · 20장) 원문 그대로 · 비중 칩은 <b>00 맥 › W</b> 공식 APL["0"]<br><b>요소 6색</b>: <span class="a">자산</span> · <span class="o">부채</span> · <span class="e">자본</span> · <span class="p">당기손익</span> · <span class="u">OCI</span> · <span class="c">현금</span> — 차변·대변은 색이 아니라 위치와 T선으로 가른다.</footer>
+<footer id="foot"><b>출처</b> — <b>재무회계 본판</b>의 26장과 <b>WBT 3요소(① 원리 · ② 비교 · ③ 시험장) 43장면</b>(05 · 06 · 09 · 12 · 13 · 20장)을 원문 그대로 옮겼어요. 비중 칩은 본판 「00 분개의 맥 › W」의 공식 출제 비중(APL) 값 그대로예요.<br><b>요소 6색</b>: <span class="a">자산</span> · <span class="o">부채</span> · <span class="e">자본</span> · <span class="p">당기손익</span> · <span class="u">OCI</span> · <span class="c">현금</span> — 차변·대변은 색이 아니라 위치와 T선으로 구분해요. 「본판에서 열기」는 장 전체를 볼 수 있어요.</footer>
 </main>
 <script>
 (function(){
@@ -742,6 +750,15 @@ body.hideans .ans:not(.on)::selection{background:transparent}
     if(a && !a.classList.contains('on')) a.classList.add('on');
   });
   pr.addEventListener('click',function(){ window.print(); });
+  (function(){
+    var K='fa_short_guide_on', g=document.getElementById('uxguide'), b=document.getElementById('guideBtn'), on=true;
+    try{ on=localStorage.getItem(K)!=='0'; }catch(e){}
+    function paint(){ g.hidden=!on; b.setAttribute('aria-pressed',on?'true':'false'); }
+    function set(v){ on=v; paint(); try{ localStorage.setItem(K,on?'1':'0'); }catch(e){} }
+    b.addEventListener('click',function(){ set(!on); });
+    document.getElementById('uxgx').addEventListener('click',function(){ set(false); b.focus(); });
+    paint();
+  })();
   applyDone(); refresh();
 })();
 </script>
