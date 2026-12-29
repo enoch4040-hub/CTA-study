@@ -166,12 +166,46 @@ body.hide .it.open .ib *{user-select:text;-webkit-user-select:text}
   .ib .a{font-size:14px;line-height:1.6}
 }
 
+/* ── 등급 안내 · 3초 사용법 · 체크 초기화 ── */
+#uxguide{max-width:980px;margin:10px auto 0;display:flex;align-items:flex-start;gap:8px;padding:9px 8px 9px 14px;
+  background:#EEF3FB;border:1px solid #B9CBE8;border-radius:10px;color:#1A2A44;font-size:13px;line-height:1.55;letter-spacing:-.005em}
+#uxguide>div{flex:1 1 auto;min-width:0}
+#uxguide b{display:block;font-weight:700}
+#uxguide small{display:block;margin-top:2px;font-size:12px;color:#4A5A75;line-height:1.55}
+#uxgx{flex:0 0 auto;width:26px;height:26px;margin:-1px 0 0;border:1px solid #B9CBE8;border-radius:999px;background:#fff;color:#1A2A44;
+  font-size:15px;line-height:1;cursor:pointer;padding:0}
+#uxgx:hover{background:#E3ECF9}
+#glegend{display:flex;align-items:center;flex-wrap:wrap;gap:3px 16px;padding:14px 0 0;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
+#glegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#glegend b{font-weight:700;color:var(--ink2)}
+#glegend .gd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#D4D4D8}
+#glegend .gdS{background:var(--accent)}
+#glegend .gdB{background:#A1A1AA}
+#glegend .gdC{background:#D4D4D8}
+.rbtn{appearance:none;-webkit-appearance:none;background:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-left:2px;
+  font-size:11.5px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;line-height:1.5}
+.rbtn:hover{color:var(--ink);border-color:#D4D4D8;background:#FAFAF8}
+.rask{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 8px;padding:9px 12px;background:#FBF3E0;border:1px solid #EBD5A3;border-radius:8px;font-size:12.5px;color:#5A4A12}
+.rask span{flex:1 1 auto;min-width:0}
+.rask button{appearance:none;-webkit-appearance:none;background:#fff;border:1px solid #D9C58A;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;color:#5A4A12;cursor:pointer;white-space:nowrap}
+.rask button:hover{border-color:#8A5A00}
+.rask button.rask-yes{background:#8A5A00;border-color:#8A5A00;color:#fff}
+.rmsg{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:680px){
+  #uxguide{margin:8px 12px 0;font-size:12.5px}
+  #uxguide small{font-size:11.5px}
+  #glegend{padding-top:12px;gap:2px 12px;font-size:11.5px}
+  .rbtn{margin-left:0}
+  body.hide .track{display:none}
+  body.hide .pmeta{gap:6px}
+}
+
 /* ── 인쇄 A4 ── */
 @media print{
   @page{size:A4;margin:11mm 11mm}
   html,body{background:#fff}
   body{font-size:10px}
-  #top,#sbar,.pmeta,.nores{display:none!important}
+  #top,#sbar,.pmeta,.nores,#uxguide,#glegend,.rbtn,.rask,.rmsg{display:none!important}
   main{padding:0}
   .sheet{max-width:none;border:0;padding:0;min-height:0}
   .subhead{padding:0 0 5px}
@@ -210,7 +244,7 @@ body.hide .it.open .ib *{user-select:text;-webkit-user-select:text}
   <div class="hrow1">
    <div class="title">세무사 핵심 암기보드</div>
    <nav class="acts" aria-label="도구">
-    <button class="tbtn" id="searchBtn" type="button" aria-pressed="false">검색</button><span class="sep" aria-hidden="true">·</span><button class="tbtn" id="blurBtn" type="button" aria-pressed="false">가리기</button><span class="sep" aria-hidden="true">·</span><button class="tbtn" id="printBtn" type="button">인쇄</button>
+    <button class="tbtn" id="searchBtn" type="button" aria-pressed="false" title="전 과목에서 키워드로 찾아요">검색</button><span class="sep" aria-hidden="true">·</span><button class="tbtn" id="blurBtn" type="button" aria-pressed="false" title="핵심 내용을 가려서 스스로 떠올려 봐요 (다시 누르면 원래대로)">가리기</button><span class="sep" aria-hidden="true">·</span><button class="tbtn" id="printBtn" type="button" title="인쇄하거나 PDF로 저장해요">인쇄</button><span class="sep" aria-hidden="true">·</span><button class="tbtn" id="guideBtn" type="button" aria-pressed="true" title="사용법 안내 띠를 켜거나 꺼요">? 사용법</button>
    </nav>
   </div>
   <div class="hrow2">
@@ -223,10 +257,10 @@ body.hide .it.open .ib *{user-select:text;-webkit-user-select:text}
     <button type="button" role="tab" data-sub="adm">행소법</button>
    </div>
    <div class="seg" role="group" aria-label="등급">
-    <button type="button" data-g="S" class="on">필수 S</button>
-    <button type="button" data-g="B">보조 B</button>
-    <button type="button" data-g="C">버릴 C</button>
-    <button type="button" data-all="1">전체</button>
+    <button type="button" data-g="S" class="on" title="S급(시험장 필수)만 보여요">필수 S</button>
+    <button type="button" data-g="B" title="B급(여유 있을 때)을 함께 보여요">보조 B</button>
+    <button type="button" data-g="C" title="C급(참고·버림)까지 함께 보여요">버릴 C</button>
+    <button type="button" data-all="1" title="S·B·C 등급을 모두 보여요">전체</button>
    </div>
   </div>
  </div>
@@ -239,7 +273,13 @@ body.hide .it.open .ib *{user-select:text;-webkit-user-select:text}
  </div>
 </header>
 <main>
+ <div id="uxguide" role="note" aria-label="3초 사용법">
+  <div><b>3초 사용법 · ① 과목 탭 고르기 → ② S급 필수만 암기 뼈대·함정 확인 → ③ 가리기·체크로 시험장 전 마무리</b>
+   <small>항목 왼쪽 □를 누르면 암기 완료 체크가 이 기기에 저장돼요. [가리기]를 켜면 내용이 흐려지고, 항목을 누르면 한 줄씩 열려요.</small></div>
+  <button type="button" id="uxgx" aria-label="사용법 안내 닫기" title="안내를 닫아요 (위 ? 사용법 버튼으로 다시 열 수 있어요)">×</button>
+ </div>
  <div class="sheet" id="sheet">
+  <div id="glegend" aria-label="등급 안내"><span><i class="gd gdS"></i><b>S</b> 시험장 필수</span><span><i class="gd gdB"></i><b>B</b> 여유 있을 때</span><span><i class="gd gdC"></i><b>C</b> 참고(버림)</span></div>
   <div id="nores" class="nores" hidden></div>
  </div>
 </main>
@@ -262,7 +302,7 @@ var scount=document.getElementById('scount');
 var nores=document.getElementById('nores');
 var blurBtn=document.getElementById('blurBtn');
 var searchBtn=document.getElementById('searchBtn');
-var items=[],chaps=[],subEls={},sKeys={};
+var items=[],chaps=[],subEls={},sKeys={},allKeys={};
 var EMO_START=/^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+\s*/u;
 function cleanTitle(t){return String(t||'').replace(EMO_START,'');}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
@@ -275,10 +315,35 @@ D.subjects.forEach(function(S){
   var hd=el('div','subhead');
   hd.appendChild(el('h1',null,S.name));
   var pm=el('div','pmeta');
-  pm.appendChild(el('span','hintblur','탭하면 열림'));
+  pm.appendChild(el('span','hintblur','탭하면 열려요'));
   var tr=el('div','track');tr.appendChild(el('i','fill'));pm.appendChild(tr);
   pm.appendChild(el('span','ptxt',''));
+  var rb=el('button','rbtn','초기화');rb.type='button';rb.title='이 과목의 암기 완료 체크를 모두 지워요 (확인 후)';rb.setAttribute('aria-label',S.name+' 암기 완료 체크 초기화');
+  pm.appendChild(rb);
   hd.appendChild(pm);sec.appendChild(hd);
+  var rk=el('div','rask');rk.hidden=true;rk.setAttribute('role','alertdialog');rk.setAttribute('aria-label',S.name+' 체크 초기화 확인');
+  var rkt=el('span',null,'‘'+S.name+'’의 암기 완료 체크를 모두 지울까요? <b>되돌릴 수 없어요.</b>');
+  var rky=el('button','rask-yes','예, 지우기');rky.type='button';
+  var rkn=el('button',null,'취소');rkn.type='button';
+  rk.appendChild(rkt);rk.appendChild(rky);rk.appendChild(rkn);
+  var rm=el('div','rmsg');rm.setAttribute('role','status');rm.hidden=true;
+  sec.appendChild(rk);sec.appendChild(rm);
+  var rTimer=0;
+  function rSay(msg){rm.textContent=msg;rm.hidden=false;clearTimeout(rTimer);rTimer=setTimeout(function(){rm.hidden=true;},3600);}
+  rb.addEventListener('click',function(){
+    var has=false;sec.querySelectorAll('input[type=checkbox][data-k]').forEach(function(c){if(c.checked)has=true;});
+    if(!has){rSay('아직 체크한 항목이 없어요 — 항목 왼쪽 □를 눌러 암기한 항목을 체크해 보세요.');return;}
+    rk.hidden=false;rm.hidden=true;rky.focus();
+  });
+  rkn.addEventListener('click',function(){rk.hidden=true;rb.focus();});
+  rky.addEventListener('click',function(){
+    var n=0;(allKeys[S.id]||[]).forEach(function(k){if(done[k]){delete done[k];n++;}});
+    saveD();
+    sec.querySelectorAll('input[type=checkbox][data-k]').forEach(function(c){c.checked=false;});
+    sec.querySelectorAll('.it.done').forEach(function(a){a.classList.remove('done');});
+    rk.hidden=true;updateProg();
+    rSay('‘'+S.name+'’ 암기 완료 체크 '+n+'개를 지웠어요.');
+  });
   if(S.id==='tl'){
     var st=el('div','steps');
     st.appendChild(el('h2',null,'실전 답안 5단계'));
@@ -287,20 +352,21 @@ D.subjects.forEach(function(S){
     st.appendChild(ol);sec.appendChild(st);
   }
   if(S.id==='adm') sec.appendChild(el('p','subnote','기준 「행정소송법」 시행 2026.5.12. [법률 제21615호] · 제43조 삭제 · 2028.3.1. 해사법원 개정은 2027 범위 밖.'));
-  sKeys[S.id]=[];
+  sKeys[S.id]=[];allKeys[S.id]=[];
   S.chapters.forEach(function(ch,ci){
     var ce=el('div','chap');ce.id='ch_'+S.id+'_'+ci;ce.dataset.sub=S.id;
     ce.appendChild(el('h2','chh',cleanTitle(ch.t)+(ch.sub?'<span class="chsub">'+ch.sub+'</span>':'')));
     ch.items.forEach(function(it){
       if(it.g==='S')sKeys[S.id].push(it.k);
+      if(it.g!=='C')allKeys[S.id].push(it.k);
       var mini=(it.x==='chip');
       var a=el('article','it g'+it.g+(mini?' mini':''));a.dataset.k=it.k;a.dataset.g=it.g;
       a._txt=(it.t+' '+(it.a||'')+' '+(it.b||'')+' '+(it.c||'')+' '+(it.f||'')+' '+(it.rv||'')+' '+((it.cs||[]).map(function(x){return x.c+' '+x.s}).join(' '))).replace(/<[^>]+>/g,' ').toLowerCase();
       var lead=el('div','lead');
       var cw=el('span','ckwrap');
       if(it.g!=='C'){
-        var lb=el('label','ck');lb.title='암기 완료 체크 (이 기기 저장)';
-        var cb=el('input');cb.type='checkbox';cb.dataset.k=it.k;cb.setAttribute('aria-label',it.t+' 암기 완료');
+        var lb=el('label','ck');lb.title='암기 완료 체크 — 이 기기에 저장돼요';
+        var cb=el('input');cb.type='checkbox';cb.dataset.k=it.k;cb.setAttribute('aria-label',it.t+' 암기 완료 체크');
         if(done[it.k])cb.checked=true;
         lb.appendChild(cb);lb.appendChild(el('i'));
         cb.addEventListener('change',function(){if(cb.checked)done[it.k]=1;else delete done[it.k];saveD();a.classList.toggle('done',!!done[it.k]);updateProg();});
@@ -319,7 +385,7 @@ D.subjects.forEach(function(S){
         if(it.a) ib.appendChild(el('p','a',it.a));
         if(it.b) ib.appendChild(el('p','b','<span class="lab">응용</span>'+it.b));
         (it.cs||[]).forEach(function(c){ ib.appendChild(el('p','case','<span class="lab">판례</span><span class="cc">'+c.c+'</span> — '+c.s)); });
-        if(it.c) ib.appendChild(el('p','c','<span class="lab">주의:</span>'+it.c));
+        if(it.c) ib.appendChild(el('p','c','<span class="lab">주의</span>'+it.c));
         a.appendChild(ib);
       }
       if(done[it.k])a.classList.add('done');
@@ -354,8 +420,8 @@ function refresh(){
   sheet.classList.toggle('searching',searching);
   nores.hidden=!(searching&&shown===0);
   if(searching){
-    nores.textContent='‘'+query.trim()+'’ 검색 결과가 없습니다.';
-    scount.textContent=shown+'개 · 전 과목';
+    nores.textContent='‘'+query.trim()+'’에 맞는 항목을 찾지 못했어요. 다른 키워드로 검색해 보세요.';
+    scount.textContent=shown+'개를 찾았어요';
   }else{
     scount.textContent='';
   }
@@ -374,7 +440,7 @@ function updateProg(){
   var sec=subEls[sub];
   var fill=sec.querySelector('.fill'), ptxt=sec.querySelector('.ptxt');
   fill.style.width=(t?Math.round(d/t*100):0)+'%';
-  ptxt.innerHTML='S급 <b>'+d+'/'+t+'</b>';
+  ptxt.innerHTML='S급 암기 <b>'+d+'/'+t+'</b>';
 }
 
 /* ── toolbar ── */
@@ -422,6 +488,18 @@ document.addEventListener('click',function(e){
   if(e.target.closest && e.target.closest('.ck'))return;
   var it=e.target.closest?e.target.closest('.it'):null;
   if(it&&!it.classList.contains('mini'))it.classList.toggle('open');
+});
+
+/* ── 3초 사용법 안내 띠 ── */
+var gEl=document.getElementById('uxguide'), gBtn=document.getElementById('guideBtn'), gx=document.getElementById('uxgx');
+var guideOn=true; try{ guideOn=localStorage.getItem('sbc_guide_on')!=='0'; }catch(e){}
+function paintGuide(){ gEl.hidden=!guideOn; gBtn.setAttribute('aria-pressed',guideOn?'true':'false'); }
+function setGuide(v){ guideOn=v; paintGuide(); try{ localStorage.setItem('sbc_guide_on',guideOn?'1':'0'); }catch(e){} }
+gBtn.addEventListener('click',function(){ setGuide(!guideOn); });
+gx.addEventListener('click',function(){ setGuide(false); gBtn.focus(); });
+paintGuide();
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ document.querySelectorAll('.rask:not([hidden])').forEach(function(x){x.hidden=true;}); }
 });
 
 /* init */
