@@ -9,8 +9,8 @@ const g=cv.getContext('2d');
 const FN='"Apple SD Gothic Neo","AppleSDGothicNeo","Noto Sans KR",sans-serif';
 const C={bg:'#FAF8F3',ink:'#1F2328',sub:'#5B616B',line:'#D9D4C7',
  red:'#C8423A',redL:'#F7DAD6',blue:'#2F6FD0',blueL:'#D6E4F8',ylw:'#E2A800',ylwL:'#FFF1BF',cash:'#FFFFFF',
- teal:'#0E7C86',tealL:'#D2ECEE',org:'#D9731F',pur:'#7A4FC0',grey:'#9AA0A8',greyL:'#E9EAEC',note:'#FFF6D6'};
-const KIND={a:[C.red,C.redL,'자산·부채'],e:[C.blue,C.blueL,'자본'],p:[C.ylw,C.ylwL,'당기손익'],c:['#8A9099','#FFFFFF','현금']};
+ teal:'#0E7C86',tealL:'#D2ECEE',org:'#D9641E',orgL:'#FBE3CC',pur:'#7A4FC0',grey:'#9AA0A8',greyL:'#E9EAEC',note:'#FFF6D6'};
+const KIND={a:[C.red,C.redL,'자산'],o:[C.org,C.orgL,'부채'],e:[C.blue,C.blueL,'자본'],p:[C.ylw,C.ylwL,'당기손익'],c:['#8A9099','#FFFFFF','현금']};
 const fm=n=>{if(typeof n==='string')return n;const s=n<0?'−':'';n=Math.abs(n);const r=Math.round(n*100)/100;
  if(n<10&&!Number.isInteger(n))return s+n.toFixed(Math.min(5,(String(n).split('.')[1]||'').length));
  return s+(Number.isInteger(r)?r.toLocaleString('en-US'):r.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:2}))};
@@ -1038,10 +1038,10 @@ function QSOLVE(o){WBSEQ(o,16);const st={},st2={},A=window.ATT&&ATT[o.key],AD=A?
  INKO_=o.ink;(o.ink||[]).forEach(q=>{const p_=seg(t,q.a,q.a+(q.dur||.9));WBINK(X,Y,sc,D,q,p_);let k_=-1;(o.steps||[]).forEach((z,j)=>{if(z.a<=q.a+.05)k_=j});INKNO(X,Y,sc,D,q,p_,k_)});const FL=FASTQ&&!o.conh&&(o.con||[]).length&&o.logic;if(!(FASTQ&&o.conh))QCON(o,X,Y,sc,D,t,FL);
  const rx=W-40-RW,RWd=RW;RR(rx,108,RWd,592,12,'#fff',C.blue,1.4);TG('문제 위에서 바로 — 출제자의 선지 구성 논리 깨기',rx+14,132,C.blue);let yy=162;
  if(window.VEILQ&&t<=.06){T_('🙈 먼저 떠올려 보기',rx+22,200,{s:20,w:800,c:C.blue});TL('① 문제 낱말 → 워크북 어느 자리인가\n② 풀이 논리 한 줄\n③ 답 · 지울 선지',rx+22,244,{s:15,lh:30,w:700,c:C.sub});return}
- let hh=162+(o.logic&&!FL?TWRAP(o.logic,RWd-50,13.5,800).length*19+26:0)+(o.mk?TWRAP(o.mk,RWd-50,13,700).length*18+28:0);(o.steps||[]).forEach(q=>{const s=q.s||13.5;hh+=TWRAP(q.t,RWd-60,s,700).length*s*1.4+8+(q.sense?TWRAP(q.sense,RWd-74,12.5,700).length*17+10:0)});(o.left||[]).forEach(q=>hh+=TWRAP(q.t,RWd-40,12.5,700).length*17+3);
+ let hh=162+(o.logic&&!FL?TWRAP(o.logic,RWd-50,13.5,800).length*19+26:0);(o.steps||[]).forEach(q=>{const s=q.s||13.5;hh+=TWRAP(q.t,RWd-60,s,700).length*s*1.4+8+(q.sense?TWRAP(q.sense,RWd-74,12.5,700).length*17+10:0)});(o.left||[]).forEach(q=>hh+=TWRAP(q.t,RWd-40,12.5,700).length*17+3);
  const kq=Math.min(1,(696-140)/(hh-16-140));g.save();if(kq<1){g.translate(rx+12,140);g.scale(kq,kq);g.translate(-rx-12,-140)}
  if(o.logic&&!FL){const G=TWRAP(o.logic,RWd-50,13.5,800);RR(rx+12,yy-18,RWd-24,G.length*19+30,8,'#EBFBEE','#2B8A3E',1.4);T_('올바른 풀이 논리 — 이것이 먼저',rx+22,yy-2,{s:11.5,w:800,c:'#2B8A3E'});G.forEach((l,j)=>T_(l,rx+22,yy+17+j*19,{s:13.5,w:800,c:C.ink}));yy+=G.length*19+26}
- if(o.mk){const G=TWRAP(o.mk,RWd-50,13,700);RR(rx+12,yy-18,RWd-24,G.length*18+30,8,'#FFF4E6','#E8590C',1.2);T_('출제자가 선지를 만든 방법',rx+22,yy-2,{s:11.5,w:800,c:'#E8590C'});G.forEach((l,j)=>T_(l,rx+22,yy+16+j*18,{s:13,w:700,c:C.ink}));yy+=G.length*18+28}
+ 
  (o.steps||[]).forEach((q,k)=>{const a=seg(t,q.a,q.a+.6);if(a<=0)return;T_('①②③④⑤⑥⑦⑧'[k],rx+16,yy,{s:15,w:800,c:C.blue,al:a});const s=q.s||13.5;
   const L=TWRAP(q.t,RWd-60,s,700);L.forEach((l,j)=>T_(l,rx+40,yy+j*s*1.4,{s,w:700,c:q.c||C.ink,al:a}));yy+=L.length*s*1.4+2;
   if(q.sense){const S=TWRAP(q.sense,RWd-74,12.5,700);RR(rx+36,yy-13,RWd-56,S.length*17+9,8,'#F3F0FF',null,1,a);S.forEach((l,j)=>T_(l,rx+46,yy+2+j*17,{s:12.5,w:700,c:C.pur,al:a}));yy+=S.length*17+10}yy+=6});
@@ -2104,7 +2104,7 @@ tools([[10, 490, 70, "확정 → 도구 → 잔여 → 표 → 검산 한 흐름
 // ▼가중치 (2026-12-04 사용자: 0장에 가중치 계산 방법 표기) — 숫자 출처 공통/중요도/재무회계_노드확률.json · 재무회계/도구/표시칩/검증.md
 add(40,(t)=>{head('W','칩의 % 는 이렇게 셌다: 기출을 목차 노드에 세고, 위 노드 쪽으로 당긴다','2027 출제 확률 · 1차 = 그 노드에서 한 문항 이상 · 2차 = 그 노드가 나오는 해 · 기출 이력으로 본 어림이지 예언이 아님');
  const a=[0,1,2,3,4,5,6,7].map(i=>seg(t,.3+i*1.6,1.1+i*1.6));
- const R=[['① 자료','1차: 2022~2026 재무회계 120문항 (24문항 × 5년)\n2차: 회계학1부 재무회계 2016~2026 52물음 (공기출 본문 · PDF OCR)'],
+ const R=[['① 자료','1차: 2022~2026 재무회계 120문항 (24문항 × 5년)\n2차: 회계학1부 재무회계 2016~2026 52물음 (공기출 본문 · PDF)'],
   ['② 노드에 센다','문항 → 단원 슬라이드 → 워크북 장 › 절 › 항\n1차 = 해마다 문항 수 · 2차 = 그 해 나왔나 (0 · 1)'],
   ['③ 위 노드 쪽으로 당긴다','장 → 전체 평균 · 절 → 장 몫 × 워크북 쪽 수 비율 · 항 → 절 몫 ÷ 항 수\n기출이 적은 노드일수록 위 노드 몫에 가깝다 (0번 나와도 0%가 아님)'],
   ['④ 식','1차 감마-푸아송: λ = (위 몫 × 8 + 문항 수) ÷ (8 + 5년) → 확률 1 − e^(−λ) · 장은 8 대신 2\n2차 베타-베르누이: p = (위 몫 × 32 + 나온 해) ÷ (32 + 11년)'],
@@ -2954,7 +2954,7 @@ body.rvsplit.rvriver #bar{order:3}
  let GD=true;try{GD=localStorage.getItem('fa_guide_on')!=='0'}catch(e){}
  const bGd=box.querySelector('#rvGd'),gdT=box.querySelector('#rvGdT'),gdX=box.querySelector('#rvGdX');
  function gdText(){
-  if(!LEC)return (mode==='river'?'':isWide()?'왼쪽은 문제, 오른쪽은 ':'위는 문제, 아래는 ')+'올바른 풀이 흐름(물길)이에요. 초록 줄기는 정답 가는 길, 옆 가지는 함정 — 누르면 설명이 열려요.';
+  if(!LEC)return (mode==='river'?'':isWide()?'왼쪽은 문제, 오른쪽은 ':'위는 문제, 아래는 ')+'올바른 풀이 흐름이에요. 초록 줄기는 정답 가는 길, 옆 가지는 함정 — 누르면 설명이 열려요.';
   if(lstep>=lmax)return '모든 단계가 열렸어요. [◀ 이전]으로 되돌릴 수 있고, [🎓 수업 모드]를 끄면 다음 문제부터 한 번에 보여요.';
   return '수업 모드예요. 클릭할 때마다 한 단계씩 열려요. [다음 단계 ▶]나 풀이 흐름의 빈 곳을 누르거나, Space · → 키를 쓰세요.';
  }
