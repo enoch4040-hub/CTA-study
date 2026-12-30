@@ -376,19 +376,55 @@ body.pipeline #guideBtn, body.pipeline #classBtn, body.pipeline #hideBtn { displ
 .plink .pl-t { font: 700 11px/1.35 inherit; color: #ffd98a; white-space: nowrap; }
 .plink .pl-h { grid-column: 2 / 4; font: 600 11px/1.45 inherit; color: #93a2bc; }
 .tb.stepb { background: #16324a; border-color: #3f6f9e; color: #bfe0ff; }
+/* 레인 빠른 이동 · 자동 진행 · 세로 체인 카드 (UI 추가분) */
+#laneJump { flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 12px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#laneJump::-webkit-scrollbar { display: none; }
+#laneJump .ljchip { flex: none; height: 28px; border: 1px solid var(--line); background: #101825; color: #a9b9d2; font: 800 11.5px/1 inherit; padding: 0 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+#laneJump .ljchip b { color: var(--c); font-weight: 800; }
+#laneJump .ljchip:hover { color: #fff; border-color: #4d6a99; }
+#laneJump .ljchip[aria-current="true"] { background: #1f3150; border-color: var(--c); color: #fff; }
+#laneJump .ljarrow { flex: none; color: #5f7599; font-weight: 700; font-size: 11px; }
+.plane.lanehot, #pipeBand.lanehot { box-shadow: 0 0 0 1px var(--c); }
+.plane.lanehot > .plhead, #pipeBand.lanehot > .plhead { background: rgba(255, 255, 255, .05); border-radius: 6px; }
+#chainAuto { background: #14301f; border-color: #35704f; color: #b4f0cd; }
+#chainAuto[aria-pressed="true"] { background: #3a2f12; border-color: #a5832f; color: #ffe09a; }
+#chainCard { display: none; }
+#pipeEdges .elabel text { text-anchor: start; } /* 원자형용 가운데 정렬이 섞여 글자가 상자 밖으로 나가던 것 */
 @media (max-width: 760px) {
   #pipeBar { padding: 0 10px 6px; gap: 5px; }
-  #chainSel { max-width: 168px; font-size: 11.5px; }
-  .chainwrap { height: 32px; }
+  #chainSel { max-width: none; flex: 1 1 auto; min-width: 0; font-size: 11.5px; }
+  .chainwrap { height: 32px; flex: 1 0 100%; min-width: 0; }
+  body.chainon .pbarright { display: none; }
   .pbtn { height: 30px; font-size: 11.5px; padding: 0 8px; }
   .pbarright { margin-left: 0; }
-  #pipeScroll { padding: 8px 8px 10px; overflow: visible; }
-  #pipeLanes { flex-direction: column; gap: 8px; }
-  .plane { width: 100%; }
-  .plane .plbody { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-  .plane .pnode { flex: 1 1 calc(50% - 3px); width: auto; min-width: 0; }
-  #pipeBand .pnode { width: calc(50% - 4px); min-width: 0; }
-  #pipeEdges { display: none; }
+  #laneJump { position: sticky; top: var(--hdr, 0px); z-index: 20; padding: 6px 10px; background: rgba(11, 14, 20, .96); border-bottom: 1px solid var(--line2); }
+  #pipeScroll { padding: 8px 8px 10px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  #pipeBoard { width: 1780px; }
+  #pipeLanes { gap: 44px; }
+  .plane { flex: 0 0 260px; width: 260px; }
+  #pipeBand > .plhead, #pipeBand .pempty { position: sticky; left: 4px; width: max-content; max-width: 350px; }
+  #pipeBand .pnode { width: 240px; min-width: 0; }
+  body.chainon #pipeBanner { display: none; }
+  .plink { grid-template-columns: 14px minmax(0, 1fr) auto; }
+  .plink .pl-t { white-space: normal; text-align: right; max-width: 140px; }
+  #chainCard { display: block; margin: 8px 10px 4px; padding: 8px 9px 9px; border: 1px solid #3f6396; border-radius: 13px; background: linear-gradient(180deg, #17253c, #111a2a); }
+  .cchead { display: flex; align-items: baseline; gap: 8px; font: 800 12.5px/1.35 inherit; color: #dbe8fb; margin-bottom: 6px; }
+  .cchead span { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: #9cc6ff; white-space: nowrap; }
+  .ccstep { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: #111a29; border: 1px solid #2a3852; border-left: 4px solid var(--c); border-radius: 10px; padding: 6px 9px 7px; cursor: pointer; opacity: .72; }
+  .ccstep.done { opacity: .9; background: #15233a; }
+  .ccstep.cur { opacity: 1; background: #1f3657; border-color: #9cc6ff; border-left-color: var(--c); box-shadow: 0 0 0 2px rgba(156, 198, 255, .35); }
+  .cctop { display: flex; align-items: center; gap: 6px; font: 800 11px/1.3 inherit; color: #9fb4d2; }
+  .cctop i { font-style: normal; padding: 1px 7px; border-radius: 999px; border: 1px solid #3d5a86; color: #cfe3ff; }
+  .ccstep.cur .cctop i { background: #9cc6ff; border-color: #9cc6ff; color: #0b1220; }
+  .cctop em { margin-left: auto; font-style: normal; font-weight: 700; font-size: 10px; color: #8ea0bb; }
+  .ccname { display: block; font: 800 13px/1.35 inherit; margin-top: 2px; }
+  .ccname u { text-decoration: none; font-family: var(--mono); color: var(--c); font-size: 12px; }
+  .cchook { display: block; font: 600 11.5px/1.4 inherit; color: #b9c7de; margin-top: 1px; }
+  .cchook .nb { white-space: nowrap; }
+  .ccarr { display: flex; align-items: center; justify-content: center; gap: 6px; height: 21px; color: #6c86ae; font: 700 10.5px/1 inherit; }
+  .ccarr b { font-size: 19px; line-height: 1; font-weight: 900; }
+  .ccarr.on { color: #9cc6ff; }
+  .cctrap { margin-top: 7px; font: 800 12px/1.4 inherit; color: #ffd98a; background: #2a2210; border: 1px solid #6b5522; border-radius: 9px; padding: 5px 8px; }
   #pipeBanner { margin: 6px 8px 0; padding: 6px 8px; gap: 5px 6px; }
   #pipeBanner .bseq { font-size: 11.5px; }
   #pipeBanner .btrap { font-size: 11px; }
@@ -430,7 +466,8 @@ body.pipeline #guideBtn, body.pipeline #classBtn, body.pipeline #hideBtn { displ
         <select id="chainSel" aria-label="와꾸 따라가기 체인 선택"></select></span>
       <button type="button" class="pbtn" id="chainPrev" hidden>◀ 이전</button>
       <button type="button" class="pbtn" id="chainNext" hidden>다음 ▶</button>
-      <button type="button" class="pbtn" id="chainStop" hidden>■ 종료 (ESC)</button>
+      <button type="button" class="pbtn" id="chainAuto" hidden aria-pressed="false" title="2초마다 다음 단계로 자동 진행">▶ 자동 (2초)</button>
+      <button type="button" class="pbtn" id="chainStop" hidden title="강조 끄고 전체 보기로 (ESC)" aria-label="강조 끄고 전체 보기로">✕ 전체 보기로</button>
       <span class="pbarright">
         <button type="button" class="pbtn" id="tglAllNodes" aria-pressed="false">전체 69절 펼치기</button>
         <button type="button" class="pbtn" id="tglAllLinks" aria-pressed="false">전체 선 120개 보기</button>
@@ -455,7 +492,9 @@ body.pipeline #guideBtn, body.pipeline #classBtn, body.pipeline #hideBtn { displ
   </header>
   <div id="main">
     <section id="pipeWrap" hidden aria-label="법인세 와꾸 파이프라인">
+      <div id="chainCard" hidden></div>
       <div id="pipeBanner" hidden></div>
+      <nav id="laneJump" aria-label="레인 빠른 이동"></nav>
       <div id="pipeScroll">
         <div id="pipeBoard">
           <svg id="pipeEdges" aria-hidden="true"></svg>
@@ -2718,7 +2757,9 @@ var board = document.getElementById('pipeBoard'), lanesEl = document.getElementB
     scrollEl = document.getElementById('pipeScroll'), bannerEl = document.getElementById('pipeBanner'),
     pipeWrap = document.getElementById('pipeWrap'), panelEl = document.getElementById('panel'),
     chainSel = document.getElementById('chainSel'), pipeBar = document.getElementById('pipeBar'),
-    hintEl = document.getElementById('pipeHint'), toastEl = document.getElementById('pipeToast');
+    hintEl = document.getElementById('pipeHint'), toastEl = document.getElementById('pipeToast'),
+    jumpEl = document.getElementById('laneJump'), cardEl = document.getElementById('chainCard'),
+    headEl = document.getElementById('top'), autoBtn = document.getElementById('chainAuto');
 
 var LANE_OF = {};
 PIPE.lanes.forEach(function (l, gi) { l.ids.forEach(function (id) { LANE_OF[id] = gi; }); });
@@ -2778,6 +2819,8 @@ function renderBoard() {
   bids.forEach(function (id) { bh += nodeBtn(id); });
   bh += '</div>';
   bandEl.innerHTML = bh;
+  bandEl.style.setProperty('--c', band.c);
+  markLane();
   applyNodeStates();
   scheduleEdges();
 }
@@ -2890,6 +2933,7 @@ function hitRect(a, b, pad) {
 function drawEdges() {
   if (ps.mode !== 'pipe') return;
   var rects = nodeRectMap(), list = buildEdges(), parts = ['<defs>' + MARKERS + '</defs>'], labels = [];
+  svgE.style.width = '0px'; svgE.style.height = '0px'; // 이전 크기가 보드 폭 계산에 섞이지 않게
   var W = board.scrollWidth, H = board.scrollHeight;
   svgE.style.width = W + 'px'; svgE.style.height = H + 'px';
   list.forEach(function (e) {
@@ -2947,6 +2991,7 @@ function scheduleEdges() { if (rafE) cancelAnimationFrame(rafE); rafE = requestA
 
 /* ───────────────────────────── 배너 ───────────────────────────── */
 function updateBanner() {
+  renderChainCard();
   if (!ps.chain || !CH[ps.chain]) { bannerEl.hidden = true; bannerEl.innerHTML = ''; return; }
   var ch = CH[ps.chain], h = '<div class="bseq">';
   ch.steps.forEach(function (st, si) {
@@ -2969,14 +3014,14 @@ function pipeIntroCard() {
   h += '<h2>🌊 법인세 와꾸 파이프라인</h2>';
   h += '<p>법인세 계산 순서를 <b>좌→우 6레인</b>(① 총설·조정 → ② 익금 → ③ 손금·감가 → ④ 귀속·평가 → ⑤ 충당·부당 → ⑥ 과표·세액·신고) + 하단 <b>⑦ 합병·특수</b> 띠로 고정했어요. 기본 화면엔 <b>핵심 ' + PIPE.coreNodes.length + '절 + 대표 ' + PIPE.coreLinks.length + '선</b>만 — 나머지는 위 토글로 펼쳐요.</p>';
   h += '<div class="statgrid"><div><b>' + T.sections + '</b><small>절</small></div><div><b>' + T.slinks + '+' + T.ilinks + '</b><small>절선+항목선</small></div><div><b>' + PIPE.chains.length + '</b><small>계산 체인</small></div></div>';
-  h += '<div class="p3sec"><div class="p3k">▶ 와꾸 따라가기 — 체인 8개 (누르면 재생)</div><div class="plinks">';
+  h += '<div class="p3sec"><div class="p3k">▶ 와꾸 따라가기 — 체인 8개 (누르면 한 단계씩)</div><div class="plinks">';
   PIPE.chains.forEach(function (c, i) {
     h += '<button type="button" class="plink chainbtn" data-chain="' + c.id + '"><span class="pl-arrow" style="color:#9cc6ff">▶</span><b>' + '①②③④⑤⑥⑦⑧'[i] + ' ' + esc(c.name) + '</b><span class="pl-t">' + c.steps.length + '단계</span><span class="pl-h">⚠ ' + esc(c.trap) + '</span></button>';
   });
   h += '</div></div>';
   h += '<div class="p3sec"><div class="p3k">쓰는 법</div><ul class="mini"><li><b>절 클릭</b> — 그 절에 걸린 선만 100% 점등(방향 화살표 + 한 줄 이유), 나머지 15% Dim. 우측은 ① 차이·함정 · ② 시험장 체크 · ③ 쪽 참조 칩 3칸.</li>'
     + '<li><b>쪽 참조 칩</b>을 누르면 그 절로 점프.</li>'
-    + '<li><b>▶ 와꾸 따라가기</b> 재생 중엔 <b>클릭 · Space · →</b> 로 ①→②→③→④ 한 칸씩 점등, <b>ESC</b>·종료로 해제.</li>'
+    + '<li><b>▶ 와꾸 따라가기</b> 중엔 <b>클릭 · Space · →</b> 로 ①→②→③→④ 한 칸씩 점등, <b>▶ 자동 (2초)</b>를 누르면 2초마다 다음 단계. <b>ESC</b> · <b>✕ 전체 보기로</b>를 누르면 강조를 끄고 전체 보기.</li>'
     + '<li>위 <b>[전체 69절 펼치기]</b> · <b>[전체 선 120개 보기]</b>로 전부 펼쳐요.</li></ul></div>';
   h += '<div class="footnote">기준: 2027.1.1. 시행 법령 · 미확정 개정은 개정안 표기. 절선 ' + T.slinks + '개(타 세목 잔여문구 1건 제거·정리) + 항목↔항목 쪽 참조 ' + T.ilinks + '개 = ' + T.links + '개 실연결선. 창작 0 · 없는 판례·쪽수 0.</div>';
   h += '</div>';
@@ -3056,26 +3101,139 @@ function select(id, opt) {
 
 function startChain(id) {
   if (!CH[id]) return;
+  stopAuto();
   ps.chain = id; ps.step = 0; ps.sel = null;
   if (chainSel) chainSel.value = id;
   syncBar();
   renderBoard(); updateBanner(); renderPipePanel();
   ptoast('▶ 와꾸 따라가기 — ' + CH[id].name);
+  if (chainSel) chainSel.blur(); // 선택칸에 초점이 남으면 Space·→ 가 먹지 않는다
+  focusChain(true);
 }
 
 function stopChain() {
-  ps.chain = null; ps.step = 0;
+  stopAuto();
+  ps.chain = null; ps.step = 0; curLane = -1;
   if (chainSel) chainSel.value = '';
   syncBar(); updateBanner();
-  renderBoard(); renderPipePanel();
+  renderBoard(); renderPipePanel(); laneFromScroll();
 }
 
 function gotoStep(s) {
   if (!ps.chain || !CH[ps.chain]) return;
   var n = CH[ps.chain].steps.length;
   ps.step = Math.max(0, Math.min(n - 1, s));
+  if (auto.on) { if (ps.step >= n - 1) stopAuto(); else armAuto(); }
   syncBar();
   renderBoard(); updateBanner(); renderPipePanel();
+  focusChain(false);
+}
+
+/* ───────────────────────────── 자동 진행 (2초) ───────────────────────────── */
+var AUTO_MS = 2000, auto = { on: false, timer: null };
+function armAuto() { // 단계가 바뀔 때마다 2초를 새로 센다 → 수동 조작과 겹쳐도 두 칸 뛰지 않는다
+  if (auto.timer) clearTimeout(auto.timer);
+  auto.timer = setTimeout(function () { auto.timer = null; if (auto.on) gotoStep(ps.step + 1); }, AUTO_MS);
+}
+function stopAuto() {
+  if (auto.timer) clearTimeout(auto.timer);
+  auto.timer = null; auto.on = false; syncAuto();
+}
+function toggleAuto() {
+  if (auto.on) { stopAuto(); return; }
+  if (!ps.chain || !CH[ps.chain]) return;
+  auto.on = true;
+  if (ps.step >= CH[ps.chain].steps.length - 1) gotoStep(0); // 마지막에서 누르면 처음부터
+  else armAuto();
+  syncAuto();
+}
+function syncAuto() {
+  if (!autoBtn) return;
+  autoBtn.hidden = !ps.chain;
+  autoBtn.textContent = auto.on ? '⏸ 일시정지' : '▶ 자동 (2초)';
+  autoBtn.setAttribute('aria-pressed', auto.on ? 'true' : 'false');
+  autoBtn.title = auto.on ? '자동 진행 멈추기' : '2초마다 다음 단계로 자동 진행';
+}
+
+/* ───────────────────────────── 모바일 세로 체인 카드 ───────────────────────────── */
+function narrow() { return window.innerWidth <= 760; }
+function renderChainCard() {
+  var ch = ps.chain && CH[ps.chain];
+  document.body.classList.toggle('chainon', !!ch);
+  if (!ch) { cardEl.hidden = true; cardEl.innerHTML = ''; return; }
+  var last = ch.steps.length - 1;
+  var h = '<div class="cchead">' + esc(ch.name) + '<span>' + (ps.step + 1) + '/' + (last + 1) + '</span></div>';
+  ch.steps.forEach(function (st, si) {
+    if (si) {
+      var l0 = st.links.length ? SL[st.links[0]] : null;
+      h += '<div class="ccarr' + (si <= ps.step ? ' on' : '') + '"><b>↓</b>' + (l0 ? esc(l0.tag || l0.l || '') : '') + '</div>';
+    }
+    var hook = st.detail || (st.links.length && SL[st.links[0]].hook) || (PIPE.node3[st.nodes[0]] || {}).trap1 || '';
+    h += '<button type="button" class="ccstep' + (si === ps.step ? ' cur' : (si < ps.step ? ' done' : '')) + '" data-step="' + si + '"'
+      + (si === ps.step ? ' aria-current="step"' : '') + ' style="--c:' + PIPE.lanes[LANE_OF[st.nodes[0]] || 0].c + '">'
+      + '<span class="cctop"><i>' + '①②③④⑤'[si] + ' ' + (si === 0 ? '출발' : (si === last ? '결론' : '다음')) + '</i>' + esc(st.tag) + '<em>' + esc(st.pg || '') + '</em></span>'
+      + '<span class="ccname">' + st.nodes.map(function (id) { return '<u>' + esc(NODE[id].n) + '</u> ' + esc(NODE[id].t); }).join(' · ') + '</span>'
+      + '<span class="cchook">' + esc(hook).replace(/&lt;.+?&gt;/g, '<span class="nb">$&</span>') + '</span></button>';
+  });
+  h += '<div class="cctrap">⚠ 함정 — ' + esc(ch.trap) + '</div>';
+  cardEl.innerHTML = h; cardEl.hidden = false;
+}
+
+/* ───────────────────────────── 레인 빠른 이동 ───────────────────────────── */
+var curLane = -1; // -1 = 표시 없음 (가로 스크롤이 없는 넓은 화면의 첫 상태)
+function smooth() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+function buildLaneJump() {
+  jumpEl.innerHTML = PIPE.lanes.map(function (l, i) {
+    return (i ? '<span class="ljarrow" aria-hidden="true">' + (i < 6 ? '→' : '+') + '</span>' : '')
+      + '<button type="button" class="ljchip" data-lane="' + i + '" style="--c:' + l.c + '"><b>' + l.no + '</b> ' + esc(l.n) + '</button>';
+  }).join('');
+}
+function markLane() {
+  Array.prototype.forEach.call(jumpEl.querySelectorAll('.ljchip'), function (b, i) {
+    var on = i === curLane;
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if (on) { // 칩 줄만 가로로 움직인다 (페이지는 그대로)
+      var x = b.offsetLeft - jumpEl.offsetLeft;
+      if (x < jumpEl.scrollLeft + 8 || x + b.offsetWidth > jumpEl.scrollLeft + jumpEl.clientWidth - 8) jumpEl.scrollLeft = x - (jumpEl.clientWidth - b.offsetWidth) / 2;
+    }
+  });
+  Array.prototype.forEach.call(lanesEl.children, function (el, i) { el.classList.toggle('lanehot', i === curLane); });
+  bandEl.classList.toggle('lanehot', curLane === 6);
+}
+function centerX(el) { // 보드 안에서 el 을 가운데로
+  var s = scrollEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+  scrollEl.scrollTo({ left: scrollEl.scrollLeft + (r.left + r.width / 2) - (s.left + s.width / 2), behavior: smooth() });
+}
+function jumpLane(i) {
+  curLane = i; markLane();
+  if (i === 6) { // 띠는 보드 전체 폭이라 세로로만 맞춘다
+    var b = bandEl.getBoundingClientRect(), box = narrow() ? window : scrollEl, sr0 = scrollEl.getBoundingClientRect();
+    box.scrollBy({ top: b.top + b.height / 2 - (narrow() ? window.innerHeight / 2 : sr0.top + sr0.height / 2), behavior: smooth() });
+    return;
+  }
+  centerX(lanesEl.children[i]);
+}
+function laneFromScroll() {
+  if (ps.mode !== 'pipe' || scrollEl.scrollWidth <= scrollEl.clientWidth + 4) return;
+  var s = scrollEl.getBoundingClientRect(), mid = s.left + s.width / 2, best = 0, bd = 1e9;
+  Array.prototype.forEach.call(lanesEl.children, function (el, i) {
+    var r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+    if (d < bd) { bd = d; best = i; }
+  });
+  if (best !== curLane) { curLane = best; markLane(); }
+}
+function focusChain(start) { // 현재 단계 절이 있는 레인으로 보드를 맞춘다
+  var st = ps.chain && CH[ps.chain] && CH[ps.chain].steps[ps.step]; if (!st) return;
+  var id = st.nodes[st.nodes.length - 1], el = board.querySelector('.pnode[data-sec="' + id + '"]');
+  curLane = LANE_OF[id] || 0; markLane();
+  if (!narrow()) return;
+  if (el) centerX(el);
+  if (start) window.scrollTo(0, pipeBar.offsetTop);
+}
+function syncHeader() { // 모바일: 스크롤하면 제목·검색 줄은 올라가고 체인 바만 남는다
+  var on = narrow() && ps.mode === 'pipe';
+  headEl.style.top = on ? -pipeBar.offsetTop + 'px' : '';
+  document.documentElement.style.setProperty('--hdr', on ? (headEl.offsetHeight - pipeBar.offsetTop) + 'px' : '0px');
 }
 
 function syncBar() {
@@ -3086,11 +3244,14 @@ function syncBar() {
   if (stop) stop.hidden = !on;
   if (prev) prev.hidden = !on;
   if (next) next.hidden = !on;
+  syncAuto();
   var a = document.getElementById('tglAllNodes'), b = document.getElementById('tglAllLinks');
   if (a) a.setAttribute('aria-pressed', ps.expanded ? 'true' : 'false');
   if (a) a.classList.toggle('on', ps.expanded);
   if (b) b.setAttribute('aria-pressed', ps.allLinks ? 'true' : 'false');
   if (b) b.classList.toggle('on', ps.allLinks);
+  document.body.classList.toggle('chainon', on);
+  syncHeader();
 }
 
 /* ───────────────────────────── 상단 탭 · 툴바 ───────────────────────────── */
@@ -3110,6 +3271,7 @@ function buildPipeTabs() {
 function showMode(m) {
   ps.mode = m;
   var isPipe = m === 'pipe';
+  if (!isPipe) stopAuto();
   document.body.classList.toggle('pipeline', isPipe);
   pipeWrap.hidden = !isPipe;
   pipeBar.hidden = !isPipe;
@@ -3127,6 +3289,7 @@ function showMode(m) {
       else { CW.render(); CW.fit(); CW.renderPanel(); }
     }
     buildPipeTabs();
+    syncHeader();
   }
 }
 
@@ -3217,6 +3380,11 @@ function bind() {
   if (prev) prev.addEventListener('click', function () { gotoStep(ps.step - 1); });
   if (next) next.addEventListener('click', function () { gotoStep(ps.step + 1); });
   if (stop) stop.addEventListener('click', function () { stopChain(); });
+  if (autoBtn) autoBtn.addEventListener('click', toggleAuto);
+  cardEl.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) gotoStep(+b.getAttribute('data-step')); });
+  jumpEl.addEventListener('click', function (e) { var b = e.target.closest('[data-lane]'); if (b) jumpLane(+b.getAttribute('data-lane')); });
+  var sr = null;
+  scrollEl.addEventListener('scroll', function () { if (sr) return; sr = requestAnimationFrame(function () { sr = null; laneFromScroll(); }); }, { passive: true });
   var an = document.getElementById('tglAllNodes'), al = document.getElementById('tglAllLinks');
   if (an) an.addEventListener('click', function () {
     ps.expanded = !ps.expanded; if (!ps.expanded) ps.allLinks = false;
@@ -3235,13 +3403,14 @@ function bind() {
     if (e.key === 'Escape') { if (ps.chain) { stopChain(); return; } if (ps.sel) { select(null, {}); return; } }
   });
   var rt = null;
-  window.addEventListener('resize', function () { if (rt) clearTimeout(rt); rt = setTimeout(function () { if (ps.mode === 'pipe') scheduleEdges(); }, 80); });
-  window.addEventListener('load', function () { if (ps.mode === 'pipe') scheduleEdges(); });
+  window.addEventListener('resize', function () { if (rt) clearTimeout(rt); rt = setTimeout(function () { syncHeader(); curLane = -1; markLane(); laneFromScroll(); if (ps.mode === 'pipe') scheduleEdges(); }, 80); });
+  window.addEventListener('load', function () { syncHeader(); laneFromScroll(); if (ps.mode === 'pipe') scheduleEdges(); });
 }
 
 /* ───────────────────────────── 부트 ───────────────────────────── */
 setupSearch();
 initChainSel();
+buildLaneJump();
 bind();
 document.body.classList.add('pipeline');
 pipeWrap.hidden = false;
@@ -3258,7 +3427,8 @@ if (hintEl) hintEl.innerHTML = '절 69 · 항목 102 · 실연결선 <b>120</b> 
   if (m && NODE[m[1]]) select(m[1], { scroll: true });
 })();
 window.__corpPipe = { state: ps, startChain: startChain, stopChain: stopChain, gotoStep: gotoStep, select: select, showMode: showMode,
-  renderBoard: renderBoard, drawEdges: drawEdges, renderPipePanel: renderPipePanel, visibleSet: visibleSet, buildEdges: buildEdges };
+  renderBoard: renderBoard, drawEdges: drawEdges, renderPipePanel: renderPipePanel, visibleSet: visibleSet, buildEdges: buildEdges,
+  jumpLane: jumpLane, lane: function () { return curLane; }, toggleAuto: toggleAuto, auto: function () { return { on: auto.on, armed: !!auto.timer, ms: AUTO_MS }; } };
 })();
 
 </script>
