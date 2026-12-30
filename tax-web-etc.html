@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
-<meta name="description" content="2027 세무사 1차 세법학개론 — 세목별 세법 거미줄. 세법워크북 절과 쪽수(pg), W축 와꾸 모듈·목차 963, W 연결, 논리탑 논리선, 용어집계를 비교·묶음·연쇄·동음이의·원칙예외 결로 잇는 인터랙티브 지도.">
-<title>🕸️ 조특·개소·지방 거미줄 — 절 5 · 연결 4 · 2027 세무사 1차</title>
+<meta name="description" content="2027 세무사 1차 세법학개론 — 조세특례제한법 · 개별소비세 · 지방세 항목↔항목 실연결선 거미줄. 세법워크북의 실제 인쇄된 쪽 교차참조와 문제풀이 와꾸(계산 흐름·논리선·W축) 연결만 골라 실제 항목 노드와 항목↔항목 직결선으로 엮은 인터랙티브 지도. 세목 내부 연결 전용.">
+<title>🕸️ 조세특례제한법 · 개별소비세 · 지방세 항목 실연결선 거미줄 — 절 5 · 항목 4 · 실연결선 4 · 2027 세무사 1차</title>
 <style>
 :root{
   --bg:#0b0e14; --bg2:#0f1420; --card:#131a27; --card2:#101724; --line:#243049; --line2:#1b2436;
@@ -30,12 +30,12 @@ h1 .sc{color:var(--sc)}
 .hacts{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .searchbox{position:relative;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;height:33px}
 .searchbox .ic{font-size:13px;color:var(--dim);flex:none}
-.searchbox input{width:210px;border:0;outline:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;padding:6px 0;-webkit-appearance:none;appearance:none}
+.searchbox input{width:240px;border:0;outline:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;padding:6px 0;-webkit-appearance:none;appearance:none}
 .searchbox input::placeholder{color:#647089}
-#sugg{position:absolute;top:38px;left:0;min-width:280px;max-width:380px;background:#141b2a;border:1px solid #34435f;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:80;padding:5px;max-height:340px;overflow:auto}
+#sugg{position:absolute;top:38px;left:0;min-width:290px;max-width:400px;background:#141b2a;border:1px solid #34435f;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:80;padding:5px;max-height:360px;overflow:auto}
 .sugitem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:600 12.5px/1.4 inherit;padding:7px 8px;border-radius:8px;cursor:pointer}
 .sugitem:hover,.sugitem.sel{background:#22304a}
-.sugitem small{margin-left:auto;color:var(--dim);font-weight:600;font-size:11px}
+.sugitem small{margin-left:auto;color:var(--dim);font-weight:600;font-size:11px;white-space:nowrap}
 .sugempty{padding:8px 9px;font-size:12px;color:var(--dim)}
 .tbtn{display:inline-flex;align-items:center;gap:4px;height:33px;border:1px solid var(--line);background:#111825;color:#b9c6db;font:700 12.5px/1 inherit;padding:0 10px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none}
 .tbtn:hover{border-color:#3d5074;color:#fff}
@@ -71,21 +71,48 @@ h1 .sc{color:var(--sc)}
 svg#web{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 svg#web.dragging{cursor:grabbing}
 svg#web text{font-family:inherit}
-#statTag{position:absolute;left:12px;top:10px;font-size:11.5px;font-weight:600;color:#9db0cc;background:rgba(11,15,23,.78);border:1px solid #223046;border-radius:9px;padding:5px 9px;pointer-events:none;line-height:1.4}
+#statTag{position:absolute;left:12px;top:10px;font-size:11.5px;font-weight:600;color:#9db0cc;background:rgba(11,15,23,.82);border:1px solid #223046;border-radius:9px;padding:5px 9px;pointer-events:none;line-height:1.4;max-width:calc(100% - 24px)}
 #statTag b{color:#e6edf9}
 #hint{position:absolute;left:12px;bottom:10px;max-width:calc(100% - 110px);font-size:11.5px;color:#8997af;background:rgba(11,15,23,.78);border:1px solid #1f2b3f;border-radius:9px;padding:5px 9px;pointer-events:none;line-height:1.4}
 #zoomTag{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:11px;color:#8997af;background:rgba(11,15,23,.78);border:1px solid #1f2b3f;border-radius:8px;padding:4px 7px;pointer-events:none}
 .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#182338;border:1px solid #3b5178;color:#dbe6f8;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;z-index:50;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.show{opacity:1}
-/* SVG */
-.edge{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s ease;pointer-events:none;opacity:.5;stroke-width:1.8}
-.edge.on{opacity:1!important;stroke-width:3}
-.edge.sel{stroke-width:4!important;opacity:1!important}
-.edge.soft{opacity:.32!important}
-.edge.dim{opacity:.06!important}
-.edge.off{display:none}
-.ehit{fill:none;stroke:transparent;stroke-width:15;cursor:pointer;pointer-events:stroke}
-.ehit.off{display:none}
+/* ── 절↔절 결 선 (흐름·논리·W축) ── */
+.slink{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s ease;pointer-events:none;opacity:.10;stroke-width:1.05}
+.slink.on{opacity:.95!important;stroke-width:2.2}
+.slink.sel{opacity:1!important;stroke-width:2.8}
+.slink.soft{opacity:.10!important}
+.slink.dim{opacity:.03!important}
+.slink.off{display:none}
+.slink.t-flow{stroke-dasharray:4 4}
+.slink.t-logic{stroke-dasharray:1.5 4}
+.shit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer;pointer-events:stroke}
+.shit.off{display:none}
+/* ── 항목↔항목 실연결선 ── */
+.ilink{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s ease;pointer-events:none;opacity:.42;stroke-width:1.5}
+.ilink.t-ref{opacity:.46}
+.ilink.t-term{opacity:.20;stroke-width:1.15}
+.ilink.t-set{opacity:.36;stroke-width:1.25;stroke-dasharray:5 3}
+.ilink.on{opacity:1!important;stroke-width:2.6}
+.ilink.sel{opacity:1!important;stroke-width:3.4}
+.ilink.soft{opacity:.22!important}
+.ilink.dim{opacity:.05!important}
+.ilink.off{display:none}
+.ihit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer;pointer-events:stroke}
+.ihit.off{display:none}
+/* ── 항목 구슬 ── */
+.item{cursor:pointer}
+.item .ibe{stroke:#0b0f16;stroke-width:1.15}
+.item .ihalo{pointer-events:none}
+.item .iring{fill:none;stroke:#e2ecff;stroke-width:1.05;opacity:.72;pointer-events:none}
+.item.sel .ibe{stroke:#ffffff;stroke-width:2.1}
+.item.sel .iring{opacity:1;stroke:#fff}
+.item.hov .ibe{stroke:#fff;stroke-width:1.7}
+.item.dim{opacity:.16}
+.item.n2{opacity:.6}
+.item.off{display:none}
+.item .itag{font-size:8px;font-weight:800;fill:#0b0f16;pointer-events:none;text-anchor:middle}
+/* ── 절 구슬(행성) ── */
 .node{cursor:pointer}
 .node .nb{fill:#131a27;stroke:#2c3a55;stroke-width:1.4}
 .node.sel .nb{stroke:#ffffff;stroke-width:2.4;fill:#1a2740}
@@ -99,14 +126,9 @@ svg#web text{font-family:inherit}
 .node.done .nb{stroke:#3f9b72}
 .elabel{pointer-events:none}
 .elabel rect{rx:6;fill:#0e1522;stroke:#3a4a66;stroke-width:1}
-.elabel text{font-size:11.5px;font-weight:600;fill:#dce6f6;text-anchor:middle}
-/* ⚛️ 원자형 — 행성 구슬 + 위성 별자리 (대단원 색) */
-svg#web.atom .edge{opacity:.24;stroke-width:1.15;stroke:#7e95b8}
-svg#web.atom .edge.on{stroke-width:2.6;opacity:1!important}
-svg#web.atom .edge.sel{stroke-width:3.4!important}
-svg#web.atom .edge.soft{opacity:.12!important}
-svg#web.atom .edge.dim{opacity:.035!important}
-.node.atom{cursor:pointer}
+.elabel text{font-size:11px;font-weight:600;fill:#dce6f6;text-anchor:middle}
+svg#web.atom .slink{opacity:.12}
+svg#web.atom .node.atom{cursor:pointer}
 .node.atom .bead-halo,.node.atom .bead-halo2,.node.atom .bead-hi{pointer-events:none}
 .node.atom .bead{stroke:#0b0f16;stroke-width:1.7}
 .node.atom.hub .bead{stroke-width:2.1}
@@ -116,7 +138,7 @@ svg#web.atom .edge.dim{opacity:.035!important}
 .node.atom .revdot{fill:#ff9f43;stroke:#0b0f16;stroke-width:1;pointer-events:none}
 .node.atom .chk{display:none;font-size:12px;font-weight:800;fill:#5fe3a1;pointer-events:none;stroke:#0b0f16;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
 .node.atom.done .chk{display:block}
-.node.atom.dim{opacity:.15}
+.node.atom.dim{opacity:.16}
 .node.atom.n2{opacity:.55}
 .node.atom .nl{fill:#f3f7fe;font-weight:700;paint-order:stroke;stroke:#0a0e16;stroke-width:2.8px;stroke-linejoin:round}
 .node.atom.hub .nl{font-weight:800;fill:#ffffff;stroke-width:3px}
@@ -133,21 +155,20 @@ svg#web.atom .edge.dim{opacity:.035!important}
 .node.atom .nucts{font-size:8.5px;font-weight:700;fill:#93a6c4}
 .node.atom.nucleus{cursor:pointer}
 .node.atom.nucleus.deco{cursor:default}
-/* 🛰️ 위성 구슬 */
-.sat{cursor:pointer}
-.sat .sbead{stroke:#0b0f16;stroke-width:1.1}
-.sat .sat-halo{pointer-events:none;opacity:.26}
-.sat.sel .sbead{stroke:#fff;stroke-width:2}
-.sat.hov .sbead{stroke:#fff;stroke-width:1.6}
-.sat.dim{opacity:.2}
-.sat.n2{opacity:.62}
-.satlink{fill:none;stroke-width:1;opacity:.34;pointer-events:none}
-.satlink.on{opacity:.95;stroke-width:1.7}
-.satlink.dim{opacity:.06}
-svg#web.nosat .sat,svg#web.nosat .satlink{display:none}
-#satLabels{pointer-events:none}
-#satLabels text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-size:10.5px;font-weight:600;fill:#eef4ff;paint-order:stroke;stroke:#0a0e16;stroke-width:2.6px;stroke-linejoin:round}
-#satLabels .spg{fill:#96a8c4;font-weight:600}
+/* 외부 세목 노드 */
+.extnode{cursor:pointer}
+.extnode .ebox{fill:#101826;stroke-width:1.8;rx:9}
+.extnode .etx{font-size:11.5px;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#0a0e16;stroke-width:3px;stroke-linejoin:round}
+.extnode.sel .ebox{stroke:#fff!important;stroke-width:2.6}
+.extnode.dim{opacity:.2}
+.extnode.n2{opacity:.65}
+.extnode .ecount{font-size:9px;font-weight:700;fill:#93a6c4;text-anchor:middle}
+/* 항목 라벨 오버레이 (화면 좌표) */
+#itemLabels{pointer-events:none}
+#itemLabels text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-size:11px;font-weight:600;fill:#eef4ff;paint-order:stroke;stroke:#0a0e16;stroke-width:2.8px;stroke-linejoin:round}
+#itemLabels .spg{fill:#96a8c4;font-weight:600}
+#itemLabels .skind{fill:#7fd7cf;font-weight:800}
+#itemLabels .sdim{fill:#a9b6cc;font-weight:600}
 /* 대단원 색 범례 */
 .chleg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0 14px 8px}
 .chleg .lt{font-size:11px;font-weight:800;color:#7d8ea8;margin-right:2px}
@@ -161,6 +182,7 @@ svg#web.nosat .sat,svg#web.nosat .satlink{display:none}
   .chleg{padding:0 10px 6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .chipg{flex:none}
 }
+/* W view */
 .wmod{cursor:pointer}
 .wmod .wbox{fill:#131a27;stroke:#2e3d59;stroke-width:1.4}
 .wmod.sel .wbox{stroke:#fff;stroke-width:2.6;fill:#1a2740}
@@ -187,9 +209,11 @@ aside#panel{flex:0 0 372px;width:372px;border-left:1px solid var(--line);backgro
 .tb.st{background:#1a2540;border-color:#3a5079;color:#a9c6f5}
 .tb.pgb{background:#1b2a22;border-color:#37624b;color:#a6e8c3}
 .tb.revb{background:#2e1219;border-color:#8b3348;color:#ffa5b5}
+.tb.tkb{background:#10282b;border-color:#2f6167;color:#9be8e0}
 .ctitle{font-size:18px;font-weight:800;margin:2px 0 8px;line-height:1.32}
 .revbox{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#26120f;border:1px solid #7d3a2c;color:#ffc8b2;font-size:12.5px;line-height:1.6}
 .revbox b{color:#ffd9a8}
+.quote{margin:0 0 8px;padding:8px 10px;border-left:3px solid #3f6699;background:#101a29;border-radius:0 8px 8px 0;color:#dbe4f2;font-size:12.8px;line-height:1.62}
 .pgbox{display:inline-block;margin:0 0 8px;padding:3px 8px;border-radius:8px;background:#14251d;border:1px solid #2f5b45;color:#9fe6c0;font-weight:800;font-size:12.5px}
 .sec{margin:10px 0 0;padding-top:9px;border-top:1px dashed #273450}
 .sec:first-of-type{border-top:0;padding-top:2px}
@@ -201,6 +225,7 @@ aside#panel{flex:0 0 372px;width:372px;border-left:1px solid var(--line);backgro
 .cchip .nm{display:flex;align-items:center;gap:6px;font:700 12.8px/1.35 inherit}
 .cchip .nm i{width:8px;height:8px;border-radius:50%;flex:none}
 .cchip .rs{font-size:11.8px;color:#93a2bc;line-height:1.5}
+.cchip.cur{border-color:#8fb0e0}
 .etag{font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:auto;flex:none;white-space:nowrap;border:1px solid #3a4a66;color:#cfe0ff}
 .otlink{display:block;text-decoration:none;color:#cfe0ff;background:#132038;border:1px solid #2a4470;border-radius:9px;padding:7px 9px;font-size:12.5px;font-weight:700;line-height:1.45;margin:0 0 6px}
 .otlink small{display:block;font-weight:600;color:#93a2bc;font-size:11.5px}
@@ -228,8 +253,9 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
 .bdg.check{background:#33260f;color:#ffc978;border:1px solid #6b4c1f}
 .bdg.wtag{background:#2a1f4d;color:#cabcf5;border:1px solid #56448c;cursor:pointer;margin-left:3px}
 .rhint{display:block;font-size:10.5px;color:#8697b3;font-weight:500;margin-left:14px}
-.inp{width:100%;height:36px;border:1px solid #33415e;border-radius:9px;background:#111826;color:#dfe7f4;font:600 12.5px/1 inherit;padding:0 10px;margin:4px 0 8px}
 .hookli{margin:0 0 3px;font-size:12.5px;color:#dbe4f2}
+.stepbox{margin:0 0 6px;padding:7px 9px;border-left:3px solid #6b5a2c;background:#17150d;border-radius:0 8px 8px 0;font-size:12.3px;line-height:1.58;color:#f1e2bd}
+.stepbox b{color:#ffe2a8}
 .footnote{margin-top:10px;font-size:11.5px;color:#7d8aa2;line-height:1.6}
 .mobonly{display:none!important}
 @media (max-width:760px){
@@ -242,8 +268,14 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
   .searchbox{order:3;flex:1 0 100%;height:32px}
   .searchbox input{width:100%;flex:1}
   .tbtn{height:30px;font-size:11.5px;padding:0 8px}
-  #guide{margin:0 10px 5px;font-size:11.5px}
-  .tabs,.tools{padding:0 10px 6px}
+  #guide{margin:0 10px 5px;font-size:11px;padding:4px 6px 4px 10px}
+  #guide .gtxt{max-height:3.2em;overflow:hidden}
+  .tabs,.tools{padding:0 10px 5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar,.tools::-webkit-scrollbar{display:none}
+  .chips{flex-wrap:nowrap;flex:none}
+  .viewbtns{margin-left:0;flex:none}
+  .chleg{display:none}
+  .tabbtn,.tychip,.toolbtn,.lsbtn{flex:none}
   #main{display:block}
   #canvasWrap{height:56vh;min-height:320px;max-height:520px;border-bottom:1px solid var(--line)}
   aside#panel{width:100%;flex:none;border-left:0;overflow:visible;padding:10px 10px 50px}
@@ -257,12 +289,12 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
 <div id="app">
   <header id="top">
     <div class="hrow">
-      <h1>🕸️ <span class="sc" id="hSubj">세법</span> 거미줄</h1>
+      <h1>🕸️ <span class="sc" id="hSubj">세법</span> 항목 거미줄</h1>
       <span class="hsub" id="hSub">2027 세무사 1차</span>
       <div class="hacts">
         <div class="searchbox">
           <span class="ic" aria-hidden="true">🔍</span>
-          <input id="q" type="search" placeholder="절 검색 — 예: 감가상각, 대손, 계산구조" aria-label="절 검색" autocomplete="off">
+          <input id="q" type="search" placeholder="항목·절 검색 — 예: 성실신고, 지급이자, 가산세" aria-label="항목·절 검색" autocomplete="off">
           <div id="sugg" hidden role="listbox"></div>
         </div>
         <a class="tbtn" href="tax-law-web.html" title="세목 선택으로 돌아가기">🗂 세목</a>
@@ -279,7 +311,7 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     <div class="tools">
       <div class="chips" id="typeChips"></div>
       <div class="viewbtns">
-        <button type="button" class="toolbtn" id="satBtn" aria-pressed="true" title="행성 주위의 위성(절 안 항·목) 구슬 표시">🛰️ 위성 전체</button>
+        <button type="button" class="toolbtn" id="itemLabelBtn" aria-pressed="true" title="항목 이름·쪽수 라벨 표시">🏷 항목 라벨</button>
         <button type="button" class="toolbtn sq" id="zoomOut" aria-label="축소">−</button>
         <button type="button" class="toolbtn sq" id="zoomIn" aria-label="확대">＋</button>
         <button type="button" class="toolbtn" id="fitBtn">⤢ 전체 보기</button>
@@ -294,8 +326,8 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     </div>
   </header>
   <div id="main">
-    <section id="canvasWrap" aria-label="세법 거미줄 그래프">
-      <svg id="web" role="img" aria-label="세법 거미줄">
+    <section id="canvasWrap" aria-label="조세특례제한법 · 개별소비세 · 지방세 항목 실연결선 거미줄 그래프">
+      <svg id="web" role="img" aria-label="조세특례제한법 · 개별소비세 · 지방세 항목 실연결선 거미줄">
         <defs>
           <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" style="stop-color:var(--sc);stop-opacity:.30"></stop>
@@ -307,11 +339,15 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
             <stop offset="45%" style="stop-color:var(--sc);stop-opacity:.20"></stop>
             <stop offset="100%" style="stop-color:#0c1a30;stop-opacity:.98"></stop>
           </radialGradient>
+          <marker id="arr-ref" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6ea8ff"></path></marker>
+          <marker id="arr-term" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3fd0c9"></path></marker>
+          <marker id="arr-set" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a3e635"></path></marker>
         </defs>
         <g id="vp">
           <g id="orbits"></g>
           <g id="edges"></g>
-          <g id="sats"><g id="satlinks"></g><g id="satnodes"></g></g>
+          <g id="iedges"></g>
+          <g id="items"></g>
           <g id="nodes"></g>
           <g id="edgeLabels"></g>
         </g>
@@ -320,7 +356,7 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
           <g id="wnodes"></g>
           <g id="wlabels"></g>
         </g>
-        <g id="satLabels"></g>
+        <g id="itemLabels"></g>
       </svg>
       <div id="statTag"></div>
       <div id="hint"></div>
@@ -330,39 +366,67 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     <aside id="panel" aria-label="상세 카드"></aside>
   </div>
 </div>
-<script id="DATA" type="application/json">{"key":"etc","name":"조세특례제한법 · 개별소비세 · 지방세","short":"조특·개소·지방","color":"#ffe066","page":"tax-web-etc.html","types":{"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"nodes":[{"i":"o_startup","n":"개념","t":"o_startup","x":520.0,"y":113.0,"pg":""},{"i":"o_invest","n":"개념","t":"o_invest","x":829.1,"y":283.7,"pg":""},{"i":"o_employ","n":"개념","t":"o_employ","x":711.0,"y":559.8,"pg":""},{"i":"o_excise","n":"개념","t":"o_excise","x":329.0,"y":559.8,"pg":""},{"i":"l_acq","n":"개념","t":"l_acq","x":210.9,"y":283.7,"pg":""}],"edges":[{"a":"o_startup","b":"o_invest","t":"rule","l":"창업중소기업 감면에 통합투자세액공제 — 조특법 세액감면·공제 두 축이에요.","s":"감면 + 통합투자세액공제","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"},{"a":"o_invest","b":"o_employ","t":"rev2027","l":"2027년 통합투자는 투자지역별 비율, 통합고용은 중소·중견기업만이에요.","s":"투자지역별 비율 · 고용은 중소·중견","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"l_acq","t":"rev2027","l":"2027년 창업감면율 지방우대권역 1~4권역 — 감면 취득세 추징과 이어져요.","s":"지방우대권역 1~4권역","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"o_employ","t":"rule","l":"창업 감면과 고용 세액공제는 기업 규모·업종 요건을 공유해요.","s":"규모·업종 요건을 공유","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"}],"bands":[],"bbox":[120,80,1000,640],"out":{},"terms":{},"logic":{},"wrec":{},"rev":{},"recipes":[],"w":null,"geo":{"BW":250,"BH":54},"atom":{"center":null,"title":["조특·개소","지방세"],"sub":"개념 5 · 연결 4"},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{"o_startup":{"id":"o_startup","label":"창업중소기업 감면","tax":"etc","hub":false,"kw":"창업중소기업 세액감면 지방우대권역 1권역 2권역 3권역 4권역 25% 50% 60% 70% 창업일 조세특례제한법 6조","principle":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요.","trap":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요.","check":"① 창업일·실질 경영자 → ② 업종(감면 대상) → ③ 지역(지방우대권역 1~4권역) → ④ 감면기간·감면율.","rev":"2027.1.1. 이후 창업분 — 지방우대권역 1권역 25%·2권역 50%·3권역 60%·4권역 70% (조세특례제한법 제6조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_invest":{"id":"o_invest","label":"통합투자 세액공제","tax":"etc","hub":false,"kw":"통합투자세액공제 기본공제 투자지역별 비율 공제한도 이월공제 10년 최저한세 조세특례제한법 24조","principle":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요.","trap":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제).","check":"① 투자자산·투자시기 → ② 기본공제율 × 투자지역별 비율 → ③ 공제한도·최저한세.","rev":"2027년 — 통합투자 기본공제율에 투자지역별 비율을 곱해 계산 (조세특례제한법 제24조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_employ":{"id":"o_employ","label":"통합고용 세액공제","tax":"etc","hub":false,"kw":"통합고용세액공제 고용증감 중소기업 중견기업 일반기업 폐지 조세특례제한법 29조의8","principle":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8).","trap":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지).","check":"① 기업 규모(중소·중견) → ② 고용증감 인원 계산 → ③ 공제액·공제한도.","rev":"2027년 — 통합고용세액공제는 중소·중견기업만 (조세특례제한법 제29조의8, 법률 제22152호 부칙 제11조).","links":[{"t":"⚖️ 세법학 20 — 조특-2 통합고용세액공제","h":"tax-law-20.html?v=20261229d#조특-2"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_excise":{"id":"o_excise","label":"조건부면세 ·미납세반출","tax":"etc","hub":false,"kw":"조건부면세 미납세반출 개별소비세 렌터카 6개월 용도변경 징수 반입자 반출자 박람회 개별소비세법 14조 18조","principle":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조).","trap":"조건부면세 물품을 정해진 용도와 다르게 쓰거나 대여하면 반입자가 면제세액을 내야 해요(렌터카: 구입일부터 3년 이내 같은 법인에 6개월 초과 대여 등).","check":"① 과세물품·제조장 반출 → ② 면세 조건 → ③ 용도변경·증명 미비 시 징수(반입자 vs 반출자).","links":[{"t":"✍️ 쓸세 답안 카드 — 개소-01 조건부면세와 용도변경 시 징수","h":"tax-law-write.html?v=20261229b#개소-01"},{"t":"⚖️ 세법학 20 — 개소-1 과세요건","h":"tax-law-20.html?v=20261229d#개소-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"l_acq":{"id":"l_acq","label":"과점주주 간주취득","tax":"etc","hub":false,"kw":"취득세 과점주주 간주취득 지방세법 7조 취득시기 잔금 등기 감면 취득세 추징","principle":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항).","trap":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요.","check":"① 취득 시기(잔금·등기·사용승낙) → ② 과점주주 지분 변동 → ③ 간주취득세 과세표준(시가표준액).","links":[{"t":"⚖️ 세법학 20 — 지방-2 과점주주의 간주취득","h":"tax-law-20.html?v=20261229d#지방-2"},{"t":"✍️ 쓸세 답안 카드 — 지방-01 취득세의 취득시기와 계약 해제","h":"tax-law-write.html?v=20261229b#지방-01"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]}},"groups":[{"n":"조특 세액감면·공제","c":"#60a5fa","ids":["o_startup","o_invest","o_employ"]},{"n":"개별소비세","c":"#fb923c","ids":["o_excise"]},{"n":"지방세","c":"#4ade80","ids":["l_acq"]}],"sats":{"o_startup":[{"t":"① 창업일·실질 경영자","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"② 업종(감면 대상)","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"③ 지역(지방우대권역 1~4권역)","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"함정","pg":"","k":"함정","s":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요."}],"o_invest":[{"t":"① 투자자산·투자시기","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"② 기본공제율 × 투자지역별 비율","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"③ 공제한도·최저한세.","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"함정","pg":"","k":"함정","s":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제)."}],"o_employ":[{"t":"① 기업 규모(중소·중견)","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"② 고용증감 인원 계산","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"③ 공제액·공제한도.","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"함정","pg":"","k":"함정","s":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지)."}],"o_excise":[{"t":"① 과세물품·제조장 반출","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"② 면세 조건","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"③ 용도변경·증명 미비 시 징수(반입자 vs 반출자).","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"함정","pg":"","k":"함정","s":"조건부면세 물품을 정해진 용도와 다르게 쓰거나 대여하면 반입자가 면제세액을 내야 해요(렌터카: 구입일부터 3년 이내 같은 법인에 6개월 초과 대여 등)."}],"l_acq":[{"t":"① 취득 시기(잔금·등기·사용승낙)","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"② 과점주주 지분 변동","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"③ 간주취득세 과세표준(시가표준액).","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"함정","pg":"","k":"함정","s":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요."}]}}</script>
+<script id="DATA" type="application/json">{"key":"etc","name":"조세특례제한법 · 개별소비세 · 지방세","short":"조특·개소·지방","color":"#ffe066","page":"tax-web-etc.html","pgpfx":"","groups":[{"n":"조특 세액감면·공제","c":"#60a5fa","ids":["o_startup","o_invest","o_employ"]},{"n":"개별소비세","c":"#fb923c","ids":["o_excise"]},{"n":"지방세","c":"#4ade80","ids":["l_acq"]}],"nodes":[{"i":"o_startup","n":"","t":"창업중소기업 감면","x":520.0,"y":113.0,"pg":""},{"i":"o_invest","n":"","t":"통합투자 세액공제","x":829.1,"y":283.7,"pg":""},{"i":"o_employ","n":"","t":"통합고용 세액공제","x":711.0,"y":559.8,"pg":""},{"i":"o_excise","n":"","t":"조건부면세 ·미납세반출","x":329.0,"y":559.8,"pg":""},{"i":"l_acq","n":"","t":"과점주주 간주취득","x":210.9,"y":283.7,"pg":""}],"bands":[],"bbox":[120,80,1000,640],"geo":{"BW":250,"BH":54},"atom":{"center":null,"title":["조특·개소","지방세"],"sub":"절 5 · 항목 4 · 실연결선 4"},"w":null,"out":{},"terms":{},"rev":{},"recipes":[],"linkTypes":{"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"items":[{"i":"o_startup","t":"창업중소기업 감면","pg":"","sec":"o_startup","k":"concept","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요. 창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요.","n":3,"concepts":true,"principle":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요.","trap":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요.","check":"① 창업일·실질 경영자 → ② 업종(감면 대상) → ③ 지역(지방우대권역 1~4권역) → ④ 감면기간·감면율.","rev":"2027.1.1. 이후 창업분 — 지방우대권역 1권역 25%·2권역 50%·3권역 60%·4권역 70% (조세특례제한법 제6조, 법률 제22152호).","kw":"창업중소기업 세액감면 지방우대권역 1권역 2권역 3권역 4권역 25% 50% 60% 70% 창업일 조세특례제한법 6조","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}],"src":"기존 세법 거미줄(검증 데이터)"},{"i":"o_invest","t":"통합투자 세액공제","pg":"","sec":"o_invest","k":"concept","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요. 공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제).","n":2,"concepts":true,"principle":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요.","trap":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제).","check":"① 투자자산·투자시기 → ② 기본공제율 × 투자지역별 비율 → ③ 공제한도·최저한세.","rev":"2027년 — 통합투자 기본공제율에 투자지역별 비율을 곱해 계산 (조세특례제한법 제24조, 법률 제22152호).","kw":"통합투자세액공제 기본공제 투자지역별 비율 공제한도 이월공제 10년 최저한세 조세특례제한법 24조","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}],"src":"기존 세법 거미줄(검증 데이터)"},{"i":"o_employ","t":"통합고용 세액공제","pg":"","sec":"o_employ","k":"concept","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8). 2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지).","n":2,"concepts":true,"principle":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8).","trap":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지).","check":"① 기업 규모(중소·중견) → ② 고용증감 인원 계산 → ③ 공제액·공제한도.","rev":"2027년 — 통합고용세액공제는 중소·중견기업만 (조세특례제한법 제29조의8, 법률 제22152호 부칙 제11조).","kw":"통합고용세액공제 고용증감 중소기업 중견기업 일반기업 폐지 조세특례제한법 29조의8","links":[{"t":"⚖️ 세법학 20 — 조특-2 통합고용세액공제","h":"tax-law-20.html?v=20261229d#조특-2"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}],"src":"기존 세법 거미줄(검증 데이터)"},{"i":"l_acq","t":"과점주주 간주취득","pg":"","sec":"l_acq","k":"concept","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항). 과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요.","n":1,"concepts":true,"principle":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항).","trap":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요.","check":"① 취득 시기(잔금·등기·사용승낙) → ② 과점주주 지분 변동 → ③ 간주취득세 과세표준(시가표준액).","rev":null,"kw":"취득세 과점주주 간주취득 지방세법 7조 취득시기 잔금 등기 감면 취득세 추징","links":[{"t":"⚖️ 세법학 20 — 지방-2 과점주주의 간주취득","h":"tax-law-20.html?v=20261229d#지방-2"},{"t":"✍️ 쓸세 답안 카드 — 지방-01 취득세의 취득시기와 계약 해제","h":"tax-law-write.html?v=20261229b#지방-01"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}],"src":"기존 세법 거미줄(검증 데이터)"}],"ilinks":[{"i":0,"a":"o_startup","b":"o_invest","t":"rule","kind":"원칙↔예외","l":"창업중소기업 감면에 통합투자세액공제 — 조특법 세액감면·공제 두 축이에요.","s":"감면 + 통합투자세액공제","ev":"","src":"기존 세법 거미줄(검증 데이터)","w":null,"cross":false},{"i":1,"a":"o_invest","b":"o_employ","t":"rev2027","kind":"⚡ 2027 개정","l":"2027년 통합투자는 투자지역별 비율, 통합고용은 중소·중견기업만이에요.","s":"투자지역별 비율 · 고용은 중소·중견","ev":"","src":"기존 세법 거미줄(검증 데이터)","w":null,"cross":false},{"i":2,"a":"o_startup","b":"l_acq","t":"rev2027","kind":"⚡ 2027 개정","l":"2027년 창업감면율 지방우대권역 1~4권역 — 감면 취득세 추징과 이어져요.","s":"지방우대권역 1~4권역","ev":"","src":"기존 세법 거미줄(검증 데이터)","w":null,"cross":false},{"i":3,"a":"o_startup","b":"o_employ","t":"rule","kind":"원칙↔예외","l":"창업 감면과 고용 세액공제는 기업 규모·업종 요건을 공유해요.","s":"규모·업종 요건을 공유","ev":"","src":"기존 세법 거미줄(검증 데이터)","w":null,"cross":false}],"slinks":[],"ext":[],"stats":{"ref_raw":0,"ref_links":0,"ref_from_locs":0,"cross_excluded_links":0,"overlap_intra_terms":0,"tmark_terms":0,"title_terms":0,"sets_terms":0,"term_links":0,"term_terms":0,"term_breakdown":{},"w_flow_links":0,"w_logic_links":0,"w_waxis_links":0,"base_edge_links":0,"base_homonym_covered_by_term":0,"items_total":4,"items_src":0,"items_dst":0,"items_term":0,"items_set":0,"items_concept":4,"items_zero_deg":[],"ilinks_total":4,"slinks_total":0,"sections_with_items":4,"src_links_total":261,"src_w_total":232,"src_overlap_total":34,"src_index_total":600,"cross_on_canvas":0,"ext_nodes":0,"by_type":{"rule":2,"rev2027":2},"breakdown_src":{"ilink:기존 세법 거미줄(검증 데이터)":4},"noise_pruned":{},"noise_pruned_total":0,"srcNotes":["기존 검증 개념 데이터(조특·개소·지방 5개념) — <b>원칙↔예외<\/b> 2 · <b>⚡ 2027 개정<\/b> 2 그대로 보존","✂ 문제풀이 와꾸와 무관·작위적이라 잘라낸 노이즈: 없음 · 연결 0개 항목 노드 0개 제거 · 타 세목 노드(ext) 0"],"intro":"세법워크북에 실제로 인쇄된 쪽 교차참조 0개와 문제풀이 와꾸 선 0개 — 합쳐서 4개 실연결선만 남겼어요. 같은 용어 자동 매칭·찾아보기 묶음 집합·세목 간 연결선은 캔버스에서 걷어냈고, 선이 닿지 않는 항목 구슬은 없습니다."},"types":{"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}}}</script>
 <script>
+/* ══════════════════════════════════════════════════════════════════════
+   🕸️ 세목 항목 ↔ 항목 실연결선 거미줄 (2026-12-30h · 세목 내부 연결 전용)
+   · 절 69(행성) + 항목(실제로 선이 뻗는 항목만) + 항목↔항목 실연결선
+   · 원천: 교재_통합맵 _links/_w/index_overlap (+ wb_unzip 발췌)
+   · 원자형|격자형 · 와꾸·목차(W) · 수업 모드 · 라벨 가리기 · ? 안내 · #n= 딥링크
+   ══════════════════════════════════════════════════════════════════════ */
 (function () {
 'use strict';
 var DATA = JSON.parse(document.getElementById('DATA').textContent);
-var NODES = DATA.nodes, EDGES = DATA.edges, TY = DATA.allTypes || DATA.types || {};
-var NODE = {}; NODES.forEach(function (n) { NODE[n.i] = n; });
-var BW = (DATA.geo && DATA.geo.BW) || 250, BH = (DATA.geo && DATA.geo.BH) || 54;
+var NODES = DATA.nodes, NODE = {}; NODES.forEach(function (n) { NODE[n.i] = n; });
+var ITEMS = DATA.items || [], ITEM = {}; ITEMS.forEach(function (it) { ITEM[it.i] = it; });
+var EXT = DATA.ext || [], EXTID = {}; EXT.forEach(function (e) { EXTID[e.i] = e; });
+var IL = DATA.ilinks || [], SL = DATA.slinks || [];
+var LT = DATA.linkTypes || {};
+var TYPE_ORDER = Object.keys(LT);
 var W = DATA.w || null;
+var BW = (DATA.geo && DATA.geo.BW) || 250, BH = (DATA.geo && DATA.geo.BH) || 54;
+
 var svg = document.getElementById('web'), vp = document.getElementById('vp'), wvp = document.getElementById('wvp');
-var edgesG = document.getElementById('edges'), nodesG = document.getElementById('nodes'), labelsG = document.getElementById('edgeLabels');
-var orbitsG = document.getElementById('orbits'), hintEl = document.getElementById('hint');
-var satLayer = document.getElementById('satLabels'), satLinksG = document.getElementById('satlinks'), satNodesG = document.getElementById('satnodes');
+var edgesG = document.getElementById('edges'), iedgesG = document.getElementById('iedges'), itemsG = document.getElementById('items'),
+    nodesG = document.getElementById('nodes'), labelsG = document.getElementById('edgeLabels'), orbitsG = document.getElementById('orbits');
+var itemLayer = document.getElementById('itemLabels'), hintEl = document.getElementById('hint');
 var wedgesG = document.getElementById('wedges'), wnodesG = document.getElementById('wnodes'), wlabelsG = document.getElementById('wlabels');
 var panel = document.getElementById('panel'), statTag = document.getElementById('statTag'), zoomTag = document.getElementById('zoomTag');
 var toastEl = document.getElementById('toast'), qInput = document.getElementById('q'), sugg = document.getElementById('sugg');
 
-var LS = 'taxWeb_subj_' + DATA.key, GUIDE_KEY = 'taxWeb_subj_guide';
+/* ── 인덱스 ── */
+var ITEMS_BY_SEC = {}, IL_BY_ITEM = {}, SL_BY_SEC = {}, ILPAIR = {}, SLPAIR = {};
+ITEMS.forEach(function (it) { (ITEMS_BY_SEC[it.sec] = ITEMS_BY_SEC[it.sec] || []).push(it); });
+IL.forEach(function (e, i) {
+  (IL_BY_ITEM[e.a] = IL_BY_ITEM[e.a] || []).push(i);
+  (IL_BY_ITEM[e.b] = IL_BY_ITEM[e.b] || []).push(i);
+  var k = [e.a, e.b].sort().join('|'); (ILPAIR[k] = ILPAIR[k] || []).push(e);
+});
+SL.forEach(function (e, i) {
+  if (NODE[e.a]) (SL_BY_SEC[e.a] = SL_BY_SEC[e.a] || []).push(i);
+  if (NODE[e.b]) (SL_BY_SEC[e.b] = SL_BY_SEC[e.b] || []).push(i);
+  var k = [e.a, e.b].sort().join('|'); (SLPAIR[k] = SLPAIR[k] || []).push(e);
+});
+NODES.forEach(function (n) { n._items = ITEMS_BY_SEC[n.i] || []; });
+
+var LS = 'taxWeb_subj_' + DATA.key, GUIDE_KEY = 'taxWeb_subj_guide', LAYOUT_KEY = 'corpWeb_layout';
 var done = {};
-try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); if (p && p.done) done = p.done; } } catch (e) {}
+try { var raw = localStorage.getItem(LS); if (raw) { var p0 = JSON.parse(raw); if (p0 && p0.done) done = p0.done; } } catch (e) {}
 function saveDone() { try { localStorage.setItem(LS, JSON.stringify({ done: done })); } catch (e) {} }
 function doneCount() { var c = 0; Object.keys(done).forEach(function (k) { if (done[k]) c++; }); return c; }
 
-var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hover: null, hide: false, cls: false, stage: 0, hlRev: false, layout: 'atom', sats: true, chap: null, hoverSat: null };
-try { if (localStorage.getItem('taxWeb_subj_layout') === 'grid') state.layout = 'grid'; } catch (e) {}
+var state = { view: 'sec', layout: 'atom', typeOn: {}, focus: null, hover: null, hide: false, cls: false, stage: 0, hlRev: false,
+              itemLabels: true, chap: null, wOn: true };
+try { if (localStorage.getItem(LAYOUT_KEY) === 'grid') state.layout = 'grid'; } catch (e) {}
 if (!DATA.atom) state.layout = 'grid';
-function saveLayout() { try { localStorage.setItem('taxWeb_subj_layout', state.layout); } catch (e) {} }
-Object.keys(DATA.types || {}).forEach(function (t) { state.typeOn[t] = true; });
-var typeCounts = {};
-EDGES.forEach(function (e) { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
-var typeList = Object.keys(typeCounts).sort(function (a, b) { return typeCounts[b] - typeCounts[a]; });
-var CLS_STAGES = typeList.length >= 3 ? [0, Math.min(3, typeList.length), Math.min(6, typeList.length), typeList.length] : [0, typeList.length];
-if (CLS_STAGES[1] === 0) CLS_STAGES[1] = typeList.length;
+function saveLayout() { try { localStorage.setItem(LAYOUT_KEY, state.layout); } catch (e) {} }
+TYPE_ORDER.forEach(function (t) { state.typeOn[t] = true; });
+
+var typeCounts = {}; TYPE_ORDER.forEach(function (t) { typeCounts[t] = 0; });
+IL.forEach(function (e) { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
+SL.forEach(function (e) { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
+
+var CLS_STAGES = TYPE_ORDER.length >= 5 ? [0, 1, 3, TYPE_ORDER.length] : [0, 1, TYPE_ORDER.length];
 
 /* ── utils ── */
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -374,22 +438,37 @@ var mc = document.createElement('canvas').getContext('2d');
 function wrapText(text, maxW, font) {
   mc.font = font; text = String(text || '');
   if (mc.measureText(text).width <= maxW) return [text];
-  var out = [], cur = '';
-  for (var i = 0; i < text.length; i++) {
-    var ch = text[i];
-    if (mc.measureText(cur + ch).width <= maxW || !cur) cur += ch;
-    else { out.push(cur); cur = ch; }
-  }
-  if (cur) out.push(cur);
-  return out;
+  var tokens = text.split(/(\s+)/), out = [], cur = '';
+  tokens.forEach(function (tk) {
+    if (!tk) return;
+    if (mc.measureText(cur + tk).width <= maxW) { cur += tk; return; }
+    if (cur.replace(/\s+$/, '')) { out.push(cur.replace(/\s+$/, '')); cur = ''; }
+    tk = tk.replace(/^\s+/, '');
+    if (!tk) return;
+    if (mc.measureText(tk).width <= maxW) { cur = tk; return; }
+    for (var i = 0; i < tk.length; i++) { var ch = tk[i]; if (mc.measureText(cur + ch).width <= maxW || !cur) cur += ch; else { out.push(cur); cur = ch; } }
+  });
+  if (cur.replace(/\s+$/, '')) out.push(cur.replace(/\s+$/, ''));
+  return out.length ? out : [text];
 }
+function mixHex(hex, t) {
+  var h = String(hex || '#6ea8ff').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t);
+  return '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+}
+function nodeLabel(n) { return (n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t; }
+function groupColor(gi) { var g = (DATA.groups || [])[gi]; return (g && g.c) || DATA.color || '#6ea8ff'; }
+function chapIds() { return (state.chap !== null && state.chap !== undefined && DATA.groups && DATA.groups[state.chap]) ? DATA.groups[state.chap].ids : null; }
+function pgShort(pg) { return String(pg || '').replace(/^[^-]+-/, 'p.'); }
+function typeOf(t) { return LT[t] || { name: t, icon: '', color: '#8fa8ff' }; }
 
 /* ── transforms ── */
 var TF = { sec: { x: 0, y: 0, k: 1 }, w: { x: 0, y: 0, k: 1 } };
 var fitK = 1, userMoved = false;
 function actv() { return state.view === 'w' ? wvp : vp; }
 function curTF() { return TF[state.view]; }
-function curBBox() { return state.view === 'w' ? W.bbox : (state.layout === 'atom' && ATOM ? ATOM.bbox : DATA.bbox); }
+function curBBox() { return state.view === 'w' ? W.bbox : (state.layout === 'atom' && ATOM ? ATOM.bbox : (GRIDBB || DATA.bbox)); }
 var lastZoomEdgeLbl = null;
 function applyTf() {
   var tf = curTF();
@@ -397,18 +476,24 @@ function applyTf() {
   if (vw && vh && svg.getAttribute('viewBox') !== '0 0 ' + vw + ' ' + vh) svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
   actv().setAttribute('transform', 'translate(' + tf.x.toFixed(2) + ' ' + tf.y.toFixed(2) + ') scale(' + tf.k.toFixed(4) + ')');
   zoomTag.textContent = Math.round(tf.k * 100) + '%';
-  if (state.view === 'sec' && state.layout === 'atom' && ATOM && !state.focus && !state.hover && !state.cls) {
+  if (state.view === 'sec' && state.layout === 'atom' && ATOM && !effFocus() && !state.cls) {
     var zi = tf.k >= EDGE_K;
-    if (lastZoomEdgeLbl !== zi) { lastZoomEdgeLbl = zi; if (typeof nBox !== 'undefined' && nBox && NODES[0] && nBox[NODES[0].i]) drawEdgeLabels(null, null); }
+    if (lastZoomEdgeLbl !== zi) { lastZoomEdgeLbl = zi; drawEdgeLabels(null); }
   }
   counterScaleLabels(tf.k);
-  scheduleSatLabels();
+  updateHitR(tf.k);
+  scheduleItemLabels();
 }
-/* 줌인(k>1)에서도 라벨은 화면 크기 고정(시맨틱 줌) */
+var lastHitR = 0;
+function updateHitR(k) {
+  var r = Math.min(8.2, Math.max(ITEM_R, 5.0 / Math.max(0.2, k)));
+  if (Math.abs(r - lastHitR) < 0.05) return;
+  lastHitR = r;
+  ITEMS.forEach(function (it) { if (it._hitC) it._hitC.setAttribute('r', r.toFixed(2)); });
+}
 function counterScaleLabels(k) {
   if (state.view !== 'sec' || state.layout !== 'atom' || !ATOM) return;
-  var s = k > 1 ? 1 / k : 1;
-  var ss = s.toFixed(4);
+  var s = k > 1 ? 1 / k : 1, ss = s.toFixed(4);
   NODES.forEach(function (n) {
     if (!n._labelG) return;
     var a = n._atom; if (!a) return;
@@ -454,16 +539,55 @@ function animateTf(tx, ty, tk) {
   function step(ts) { if (t0 === null) t0 = ts; var p2 = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p2, 3); tf.x = sx + (tx - sx) * e; tf.y = sy + (ty - sy) * e; tf.k = sk + (tk - sk) * e; applyTf(); if (p2 < 1) animId = requestAnimationFrame(step); else animId = null; }
   animId = requestAnimationFrame(step); userMoved = true;
 }
-function centerOnNode(n) {
+function centerOnPoint(x, y, k) {
   var SW = svg.clientWidth, SH = svg.clientHeight;
-  var k = Math.max(1.0, Math.min(1.7, fitK * 1.6));
+  animateTf(SW / 2 - x * k, SH / 2 - y * k, k);
+}
+function centerOnNode(n) {
   if (state.layout === 'atom' && ATOM) {
+    var SW = svg.clientWidth;
     var ck = curTF().k;
-    k = Math.max(1.95, Math.min(2.6, Math.max(fitK * 2.6, ck > 1.4 ? Math.min(ck, 2.6) : 0)));
-    if (SW < 600) k = 1.3;
-  } else if (SW < 600) k = Math.max(0.95, Math.min(1.15, 1.0));
-  var c = nodeCenter(n);
-  animateTf(SW / 2 - c.x * k, SH / 2 - c.y * k, k);
+    var k = Math.max(1.75, Math.min(2.4, Math.max(fitK * 2.3, ck > 1.4 ? Math.min(ck, 2.4) : 0)));
+    if (SW < 600) k = 1.25;
+    centerOnPoint(n._atom.cx, n._atom.cy, k);
+  } else {
+    var SW2 = svg.clientWidth;
+    var k2 = Math.max(0.95, Math.min(1.15, 1.0));
+    if (SW2 < 600) k2 = 0.95;
+    centerOnPoint(n.x + BW / 2, n.y + BH / 2, k2);
+  }
+}
+function centerOnItem(it) {
+  if (state.layout === 'atom' && ATOM) {
+    var SW = svg.clientWidth, SH = svg.clientHeight;
+    var pts = [{ x: it._ax, y: it._ay }];
+    (IL_BY_ITEM[it.i] || []).forEach(function (i) {
+      var e = IL[i]; if (!edgeOn(e)) return;
+      var o = e.a === it.i ? e.b : e.a;
+      if (ITEM[o]) pts.push({ x: ITEM[o]._ax, y: ITEM[o]._ay });
+      else if (EXTID[o] && EXTID[o]._pos) pts.push({ x: EXTID[o]._pos.x, y: EXTID[o]._pos.y });
+    });
+    if (pts.length > 1) {
+      var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+      pts.forEach(function (p) { minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x); miny = Math.min(miny, p.y); maxy = Math.max(maxy, p.y); });
+      var bw = maxx - minx + 170, bh = maxy - miny + 130;
+      var k = Math.min(SW / bw, SH / bh);
+      k = Math.max(0.42, Math.min(1.5, k));
+      if (SW < 600) k = Math.max(0.42, Math.min(1.15, k));
+      centerOnPoint((minx + maxx) / 2, (miny + maxy) / 2, k);
+    } else {
+      var k1 = Math.max(1.55, Math.min(2.3, fitK * 2.3));
+      if (SW < 600) k1 = 1.35;
+      centerOnPoint(it._ax, it._ay, k1);
+    }
+  } else { centerOnNode(NODE[it.sec]); }
+}
+function centerOnExt(x) {
+  if (!x._pos) return;
+  var SW = svg.clientWidth;
+  var k = state.layout === 'atom' ? Math.max(1.4, Math.min(2.0, fitK * 2.0)) : 0.9;
+  if (SW < 600) k = state.layout === 'atom' ? 1.1 : 0.85;
+  centerOnPoint(x._pos.x, x._pos.y, k);
 }
 function mobileAtomHome() {
   if (!ATOM) return;
@@ -477,33 +601,22 @@ function centerOnWMod(m) {
   animateTf(SW / 2 - (m.x + CW / 2) * k, SH / 2 - (m.y + CH / 2) * k, k);
 }
 
-/* ══════════ ⚛️ 원자형(구슬 별자리 — 행성 절 + 위성 항·목) 레이아웃 계산 ══════════ */
-var YS = 0.72, CORE_R = 52, ATOM = null;
+/* ══════════ ⚛️ 원자형 — 절 69 행성 + 실제 연결 항목 구슬 ══════════ */
+var YS = 0.72, CORE_R = 52, ATOM = null, ITEM_R = 4.4;
 var NF = '-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 var L_FONT = '600 11.5px ' + NF, H_FONT = '800 13px ' + NF;
 var L_FS = 11.5, H_FS = 13, L_LH = 14, H_LH = 16, L_PG_FS = 8.5, H_PG_FS = 9.5;
 var L_MAXW = 78, H_MAXW = 90, L_GAP = 4, H_GAP = 5;
 var LGAP = 4.5, HGAP = 6.5;
-var SAT_R = 3.0, SAT_K = 1.75, EDGE_K = 1.6;
-var NSAT_MAX = 5;
-function nodeLabel(n) {
-  if (DATA.key === 'etc' && DATA.concepts && DATA.concepts[n.i]) return DATA.concepts[n.i].label.replace(/\n/g, ' ');
-  return (n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t;
-}
+var EDGE_K = 1.35, ITEM_K = 1.15, HUB_DEG = 3;
+var EXT_ORDER = ['basic', 'gift', 'income', 'vat'];
+
 function ellipLines(lines, max) {
   if (lines.length <= max) return lines;
   var out = lines.slice(0, max);
   out[max - 1] = out[max - 1].slice(0, Math.max(3, out[max - 1].length - 1)) + '…';
   return out;
 }
-function mixHex(hex, t) {
-  var h = String(hex || '#6ea8ff').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-  var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-  r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t);
-  return '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
-}
-function groupColor(gi) { var g = (DATA.groups || [])[gi]; return (g && g.c) || DATA.color || '#6ea8ff'; }
-function chapIds() { return (state.chap !== null && state.chap !== undefined && DATA.groups && DATA.groups[state.chap]) ? DATA.groups[state.chap].ids : null; }
 function beadMeasure(n, isHub) {
   var label = nodeLabel(n), font = isHub ? H_FONT : L_FONT, maxW = isHub ? H_MAXW : L_MAXW;
   var lines = wrapText(label, maxW, font);
@@ -524,7 +637,7 @@ function computeAtom() {
   var A = DATA.atom, N = NODES.length;
   var idx = {}, deg = {}, adj = {};
   NODES.forEach(function (n, k) { idx[n.i] = k; deg[n.i] = 0; adj[n.i] = {}; });
-  EDGES.forEach(function (e) {
+  SL.forEach(function (e) {
     if (idx[e.a] === undefined || idx[e.b] === undefined) return;
     deg[e.a]++; deg[e.b]++;
     adj[e.a][e.b] = (adj[e.a][e.b] || 0) + 1; adj[e.b][e.a] = (adj[e.b][e.a] || 0) + 1;
@@ -532,15 +645,13 @@ function computeAtom() {
   var centerId = (A.center && NODE[A.center]) ? A.center : null;
   var gmap = {};
   (DATA.groups || []).forEach(function (g, gi) { (g.ids || []).forEach(function (id) { gmap[id] = gi; }); });
-  var satSrc = DATA.sats || {};
   NODES.forEach(function (n) {
     n._gi = gmap[n.i] !== undefined ? gmap[n.i] : 0;
     n._deg = deg[n.i] || 0;
-    n._sats = (satSrc[n.i] || []).slice(0, NSAT_MAX).map(function (s, si) { return { t: s.t, pg: s.pg || '', k: s.k || '항', s: s.s || '', si: si }; });
   });
-  /* 섹터 = 대단원 그룹(색) — 그룹별로 가장 연결 많은 절이 핵심 허브 행성, 나머지는 궤도 행성 */
+  /* 섹터 = 대단원 그룹(색) */
   var sectors = [];
-  if (DATA.key === 'etc' || N <= 8) {
+  if (N <= 8) {
     NODES.forEach(function (n) { if (n.i !== centerId) sectors.push({ hub: n.i, leaves: [], gi: n._gi }); });
   } else {
     (DATA.groups || []).forEach(function (g, gi) {
@@ -555,15 +666,14 @@ function computeAtom() {
   var hubIds = sectors.map(function (s) { return s.hub; });
   var parent = {};
   sectors.forEach(function (s) { s.leaves.forEach(function (id) { parent[id] = s.hub; }); });
-  /* 치수: 행성 구슬 + 바깥 라벨 + 위성 궤도 */
   var M = {};
   NODES.forEach(function (n) {
     if (n.i === centerId) return;
     var isHub = !!hubSet[n.i];
     var r = isHub ? (17 + Math.min(5, Math.max(0, n._deg - 1) * 0.55)) : (8 + Math.min(2.4, Math.max(0, n._deg - 1) * 0.7));
-    var ns = n._sats.length;
-    var RS = ns ? Math.max(7.5 + ns * 1.6, r + SAT_R + 3.2) : 0;
-    var rorb = ns ? (RS + SAT_R + 0.8) : 0;
+    var ns = n._items.length;
+    var RS = ns ? Math.max(11, r + 6.5 + Math.min(7, ns) * 1.55) : 0;
+    var rorb = ns ? (RS + ITEM_R + 1.0) : 0;
     var mm = beadMeasure(n, isHub);
     var gap = isHub ? H_GAP : L_GAP;
     var w = Math.max(mm.w, 2 * r, 2 * rorb);
@@ -578,8 +688,8 @@ function computeAtom() {
   hubIds.forEach(function (h) { maxHW = Math.max(maxHW, M[h].w / 2); maxHH = Math.max(maxHH, M[h].h / 2); });
   NODES.forEach(function (n) { if (M[n.i] && !hubSet[n.i]) { maxLW = Math.max(maxLW, M[n.i].w / 2); maxLH = Math.max(maxLH, M[n.i].h / 2); } });
   var R1min = Math.max(CORE_R + maxHW + 10, (CORE_R + maxHH + 10) / YS, 120);
-  var dR0 = Math.max(64, maxHH + maxLH + 5);
-  var dRl = Math.max(56, (maxLH * 2 + 6) / YS);
+  var dR0 = Math.max(70, maxHH + maxLH + 6);
+  var dRl = Math.max(60, (maxLH * 2 + 8) / YS);
   var R1 = R1min, RL0 = R1 + dR0, RL = [];
   for (var k0 = 0; k0 < Rcnt; k0++) RL.push(RL0 + k0 * dRl);
   function assignAndNeeds() {
@@ -623,9 +733,9 @@ function computeAtom() {
   var target = Math.PI * 2 * 0.985;
   if (Rcnt > 0) {
     var best = null;
-    var r1Top = R1min + 360;
+    var r1Top = R1min + 420;
     for (var r1v = R1min; r1v <= r1Top; r1v += 10) {
-      var lo = r1v + dR0, hi = 1700;
+      var lo = r1v + dR0, hi = 2200;
       if (sumAt(r1v, hi) > target) continue;
       for (var bs = 0; bs < 15; bs++) { var mid = (lo + hi) / 2; if (sumAt(r1v, mid) > target) lo = mid; else hi = mid; }
       var outer = hi + (Rcnt - 1) * dRl;
@@ -720,7 +830,6 @@ function computeAtom() {
       }
       if (!moved) break;
     }
-    /* 끈질긴 겹침(허브에 낀 잎 등)은 바깥 궤도로 살짝 밀어 해소 */
     for (var ex = 0; ex < 40; ex++) {
       var any = false;
       for (var i2 = 0; i2 < leavesL.length; i2++) {
@@ -775,29 +884,62 @@ function computeAtom() {
       box: { x: p.cx - m.w / 2, y: p.cy - m.h / 2, w: m.w, h: m.h } };
   });
   if (centerId) {
-    var cn = NODE[centerId], cm = cn._sats || [];
-    var cr = CORE_R + (cm.length ? 22 : 4);
-    cn._atom = { tier: 'core', gi: cn._gi, col: groupColor(cn._gi), r: CORE_R, RS: 0, rorb: 0, m: null,
+    var cn = NODE[centerId], cm = cn._items || [];
+    var cr = CORE_R + (cm.length ? 24 : 4);
+    cn._atom = { tier: 'core', gi: cn._gi, col: groupColor(cn._gi), r: CORE_R, RS: cm.length ? CORE_R + 22 : 0, rorb: 0, m: null,
       R: 0, ang: 0, hub: null, cx: 0, cy: 0, upper: false, box: { x: -cr, y: -cr, w: cr * 2, h: cr * 2 } };
   }
-  /* 위성 궤도 좌표: 라벨(바깥) 여백을 피해 240° 호에 균등 배치 */
+  /* 항목 구슬 좌표 — 절 구슬 둘레의 안쪽 호(사분원)에 균등 배치 */
   NODES.forEach(function (n) {
-    var a = n._atom; if (!a || !n._sats.length) return;
-    var ns = n._sats.length;
+    var a = n._atom; if (!a || !n._items.length) return;
+    var ns = n._items.length;
     if (a.tier === 'core') {
       var rr = CORE_R + 22;
-      n._sats.forEach(function (s, i) {
+      n._items.forEach(function (it, i) {
         var ang = -Math.PI / 2 + (i / ns) * Math.PI * 2;
-        s.bx = Math.cos(ang) * rr; s.by = Math.sin(ang) * rr; s.ang = ang;
+        it._ax = Math.cos(ang) * rr; it._ay = Math.sin(ang) * rr; it._aang = ang;
+        it._col = a.col; it._gi = a.gi;
       });
       return;
     }
     var th = Math.atan2(a.cy, a.cx);
     var start = th + Math.PI / 3, span = Math.PI * 4 / 3;
-    n._sats.forEach(function (s, i) {
+    n._items.forEach(function (it, i) {
       var ang = ns === 1 ? th + Math.PI : start + span * i / (ns - 1);
-      s.bx = a.cx + Math.cos(ang) * a.RS; s.by = a.cy + Math.sin(ang) * a.RS; s.ang = ang;
+      it._ax = a.cx + Math.cos(ang) * a.RS; it._ay = a.cy + Math.sin(ang) * a.RS; it._aang = ang;
+      it._col = a.col; it._gi = a.gi;
     });
+  });
+  /* 절 라벨(위/아래)과 항목 구슬 충돌 보정 + 같은 절 항목끼리 분리 */
+  NODES.forEach(function (n) {
+    var a = n._atom; if (!a || !n._items.length || a.tier === 'core' || !a.m) return;
+    var m = a.m, lgap = a.tier === 'hub' ? H_GAP : L_GAP;
+    var lx0 = a.cx - m.txw / 2 - 4, lx1 = a.cx + m.txw / 2 + 4;
+    var ly0 = a.upper ? a.cy - a.r - lgap - m.txh - 2 : a.cy + a.r + lgap - 2;
+    var ly1 = a.upper ? a.cy - a.r - lgap + 2 : a.cy + a.r + lgap + m.txh + 2;
+    var dir = a.upper ? 1 : -1;
+    var arr = n._items;
+    function put(it) { it._ax = a.cx + Math.cos(it._aang) * a.RS; it._ay = a.cy + Math.sin(it._aang) * a.RS; }
+    for (var pass = 0; pass < 4; pass++) {
+      arr.forEach(function (it) {
+        var gc = 0;
+        while (gc < 140 && it._ax > lx0 - ITEM_R - 1 && it._ax < lx1 + ITEM_R + 1 && it._ay > ly0 - ITEM_R - 1 && it._ay < ly1 + ITEM_R + 1) {
+          it._aang += dir * 0.03; gc++; put(it);
+        }
+      });
+      var need = ITEM_R * 2 + 3.2, moved = false;
+      for (var i = 0; i < arr.length; i++) for (var j = i + 1; j < arr.length; j++) {
+        var A = arr[i], B = arr[j];
+        var d = Math.hypot(A._ax - B._ax, A._ay - B._ay);
+        if (d < need) {
+          var da = B._aang - A._aang; while (da < 0) da += 2 * Math.PI;
+          var sgn = da <= Math.PI ? 1 : -1;
+          var step = Math.max(0.02, (need - d) / (2 * Math.max(8, a.RS)));
+          A._aang -= sgn * step; B._aang += sgn * step; put(A); put(B); moved = true;
+        }
+      }
+      if (!moved && pass > 0) break;
+    }
   });
   var minx = -(CORE_R + 4), maxx = CORE_R + 4, miny = -(CORE_R + 4), maxy = CORE_R + 4;
   NODES.forEach(function (n) {
@@ -805,6 +947,17 @@ function computeAtom() {
     minx = Math.min(minx, a.box.x); maxx = Math.max(maxx, a.box.x + a.box.w);
     miny = Math.min(miny, a.box.y); maxy = Math.max(maxy, a.box.y + a.box.h);
   });
+  /* 외부 세목 노드 4개 — 별자리 네 모서리 밖 */
+  if (EXT.length) {
+    var ex = { basic: [minx - 64, miny - 6], gift: [maxx + 64, miny - 6], income: [maxx + 64, maxy + 6], vat: [minx - 64, maxy + 6] };
+    EXT.forEach(function (x) {
+      var e = ex[x.key] || [maxx + 64, maxy + 6];
+      x._pos = { x: e[0], y: e[1] };
+      x._atomPos = x._pos;
+      minx = Math.min(minx, e[0] - 54); maxx = Math.max(maxx, e[0] + 54);
+      miny = Math.min(miny, e[1] - 34); maxy = Math.max(maxy, e[1] + 44);
+    });
+  }
   var pad = 14;
   var bbox = [minx - pad, miny - pad, maxx + pad, maxy + pad];
   var boxes = [];
@@ -817,89 +970,57 @@ function computeAtom() {
   return { cx: CX, cy: CY, R1: R1, RL: RL, YS: YS, coreR: CORE_R, centerId: centerId, hubs: hubIds, sectors: sectors, parent: parent, M: M, pos: pos, bbox: bbox, overlaps: overlaps, maxHW: maxHW, maxLH: maxLH, maxHH: maxHH, dbg: DBG, dR0: dR0, dRl: dRl, R1min: R1min };
 }
 
+/* ── 도형(shapes) & anchors ── */
 var nBox = {};
-var PAIR = {};
-EDGES.forEach(function (e, i) { var k = [e.a, e.b].sort().join('|'); (PAIR[k] = PAIR[k] || []).push(e); });
-
-function nodeGeom(n) {
-  if (state.layout === 'atom' && n._atom) return n._atom.box;
-  return { x: n.x, y: n.y, w: BW, h: BH };
+function atomShape(n) {
+  var a = n._atom;
+  if (a.tier === 'core') return { k: 'c', x: a.cx, y: a.cy, r: CORE_R };
+  return { k: 'c', x: a.cx, y: a.cy, r: a.r };
 }
-function nodeCenter(n) {
-  if (state.layout === 'atom' && n._atom) return { x: n._atom.cx, y: n._atom.cy };
-  var b = nodeGeom(n); return { x: b.x + b.w / 2, y: b.y + b.h / 2 };
-}
-function anchorOn(n, tx, ty) {
-  var c = nodeCenter(n), dx = tx - c.x, dy = ty - c.y;
-  if (!dx && !dy) return { x: c.x, y: c.y };
-  if (state.layout === 'atom' && n._atom) {
-    var d = Math.hypot(dx, dy) || 1;
-    var rt = n._atom.tier === 'core' ? CORE_R + 2 : n._atom.r + 1.5;
-    return { x: c.x + dx / d * rt, y: c.y + dy / d * rt };
+function shapeOf(id) {
+  if (ITEM[id]) { var it = ITEM[id]; return { k: 'c', x: it._ax, y: it._ay, r: ITEM_R }; }
+  if (EXTID[id]) { var x = EXTID[id]; if (!x._pos) return null; return { k: 'c', x: x._pos.x, y: x._pos.y, r: 12 }; }
+  if (NODE[id]) {
+    var n = NODE[id];
+    if (state.layout === 'atom' && ATOM && n._atom) return atomShape(n);
+    return { k: 'b', x: n.x, y: n.y, w: BW, h: BH };
   }
-  var b = nodeGeom(n);
-  var sx = Math.abs(dx) < 1e-6 ? 1e9 : (b.w / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (b.h / 2) / Math.abs(dy);
+  return null;
+}
+function shapeCenter(sh) { return sh.k === 'c' ? { x: sh.x, y: sh.y } : { x: sh.x + sh.w / 2, y: sh.y + sh.h / 2 }; }
+function anchorShape(sh, tx, ty) {
+  var c = shapeCenter(sh), dx = tx - c.x, dy = ty - c.y;
+  if (!dx && !dy) return c;
+  if (sh.k === 'c') { var d = Math.hypot(dx, dy) || 1; return { x: c.x + dx / d * (sh.r + 1.5), y: c.y + dy / d * (sh.r + 1.5) }; }
+  var sx = Math.abs(dx) < 1e-6 ? 1e9 : (sh.w / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (sh.h / 2) / Math.abs(dy);
   var s = Math.min(sx, sy);
   return { x: c.x + dx * s, y: c.y + dy * s };
 }
+function nodeCenter(id) { var sh = shapeOf(id); if (!sh) return { x: 0, y: 0 }; return shapeCenter(sh); }
 
-function addTextLine(tx, text, x, y, n, colorNum) {
-  var ts = svgEl('tspan', { x: x, y: y });
-  var rest = String(text || '');
-  if (colorNum && n.n && n.n !== '개념' && rest.indexOf(n.n) === 0) {
-    var a = svgEl('tspan', { class: 'nnum' }); a.textContent = n.n; ts.appendChild(a);
-    rest = rest.slice(n.n.length);
-  }
-  if (rest.indexOf('⚡') >= 0) {
-    var parts = rest.split('⚡');
-    if (parts[0]) { var b2 = svgEl('tspan', {}); b2.textContent = parts[0]; ts.appendChild(b2); }
-    var rv = svgEl('tspan', { class: 'revb', fill: '#ff5470' }); rv.textContent = '⚡'; ts.appendChild(rv);
-    if (parts[1]) { var c2 = svgEl('tspan', {}); c2.textContent = parts[1]; ts.appendChild(c2); }
-  } else if (rest) { var sp = svgEl('tspan', {}); sp.textContent = rest; ts.appendChild(sp); }
-  tx.appendChild(ts);
+/* ── visibility ── */
+function typeAllowed(t) {
+  if (state.cls) return TYPE_ORDER.indexOf(t) < CLS_STAGES[state.stage];
+  return !!state.typeOn[t];
 }
+function edgeOn(e) { return typeAllowed(e.t); }
+function itemIl(id) { return IL_BY_ITEM[id] || []; }
+function itemVisible(it) {
+  var idx = itemIl(it.i);
+  for (var i = 0; i < idx.length; i++) if (edgeOn(IL[idx[i]])) return true;
+  return false;
+}
+
+/* ── building: section nodes (atom) ── */
 function addNodeEvents(g, n) {
-  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectNode(n.i, {}); });
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectSec(n.i, {}); });
   g.addEventListener('mouseenter', function () {
-    if (suppressClick || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
-    if (state.hover !== n.i) { state.hover = n.i; if (state.view === 'sec' && !state.cls) renderSec(); }
+    if (suppressClick || suppressHover || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (!effFocus() || !state.hover || state.hover.type !== 'sec' || state.hover.id !== n.i) { state.hover = { type: 'sec', id: n.i }; if (state.view === 'sec' && !state.cls) renderSec(); }
   });
   g.addEventListener('mouseleave', function () {
-    if (state.hover === n.i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+    if (state.hover && state.hover.type === 'sec' && state.hover.id === n.i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
   });
-}
-function buildGridNode(n) {
-  var g = svgEl('g', { class: 'node', 'data-id': n.i });
-  var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : ''); g.appendChild(ttl);
-  g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
-  if (DATA.groups && DATA.groups.length) { var gcol0 = groupColor(n._gi); g.appendChild(svgEl('rect', { class: 'nbar', x: n.x + 1.5, y: n.y + 1.5, width: 5, height: BH - 3, rx: 2.5, fill: gcol0 })); }
-  var head = n.n + '  ' + n.t;
-  if (DATA.key === 'etc') head = DATA.concepts[n.i].label.replace(/\n/g, ' ') || n.i;
-  var lines = wrapText(head, BW - 20, NFONT);
-  var tx = svgEl('text', { class: 'nl' });
-  var y0 = lines.length > 2 ? n.y + 17 : (lines.length === 1 ? n.y + BH / 2 + 4 : n.y + 20);
-  var show = lines.slice(0, 2);
-  if (lines.length > 2) show[1] = show[1].slice(0, Math.max(4, show[1].length - 1)) + '…';
-  show.forEach(function (ln, i) {
-    var ts = svgEl('tspan', { class: 'nnum', x: n.x + 10, y: y0 + i * 15 });
-    if (i === 0 && n.n && n.n !== '개념') {
-      var k = ln.indexOf('  '); if (k < 0) k = ln.length;
-      var a = svgEl('tspan', { class: 'nnum' }); a.textContent = ln.slice(0, k); ts.appendChild(a);
-      var b = svgEl('tspan', { class: '' }); b.textContent = ln.slice(k); ts.appendChild(b);
-    } else ts.textContent = ln;
-    tx.appendChild(ts);
-  });
-  g.appendChild(tx);
-  if (n.pg) {
-    var pg = svgEl('text', { class: 'npg', x: n.x + BW - 8, y: n.y + BH - 6, 'text-anchor': 'end' });
-    pg.textContent = n.pg; g.appendChild(pg);
-  }
-  if (DATA.rev && DATA.rev[n.i]) {
-    var rv = svgEl('text', { class: 'revb', x: n.x + BW - 8, y: n.y + 15, 'text-anchor': 'end' });
-    rv.textContent = '⚡'; g.appendChild(rv);
-  }
-  addNodeEvents(g, n);
-  n._g = g; nodesG.appendChild(g);
 }
 function buildBeadLabel(n, a) {
   var m = a.m, isHub = a.tier === 'hub';
@@ -912,7 +1033,7 @@ function buildBeadLabel(n, a) {
   if (!a.upper) top = a.cy + a.r + (isHub ? H_GAP : L_GAP);
   m.lines.forEach(function (ln, i) {
     var ts = svgEl('tspan', { x: a.cx.toFixed(1), y: (top + lh * i + fs * 0.92).toFixed(1) });
-    if (i === 0 && n.n && n.n !== '개념' && ln.indexOf(n.n) === 0) {
+    if (i === 0 && n.n && ln.indexOf(n.n) === 0) {
       var nu = svgEl('tspan', { class: 'nnum' }); nu.textContent = n.n; ts.appendChild(nu);
       var rest = ln.slice(n.n.length);
       if (rest) { var sp = svgEl('tspan', {}); sp.textContent = rest; ts.appendChild(sp); }
@@ -957,134 +1078,436 @@ function buildAtomNode(n) {
   addNodeEvents(g, n);
   n._g = g; nodesG.appendChild(g);
 }
-function buildDecoNucleus() {
-  var A = DATA.atom;
-  var g = svgEl('g', { class: 'node atom nucleus deco' });
-  g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: 0, cy: 0, r: CORE_R + 28 }));
-  g.appendChild(svgEl('circle', { class: 'nuc', cx: 0, cy: 0, r: CORE_R }));
-  g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: 0, cy: 0, r: CORE_R - 7 }));
-  var t1 = svgEl('text', { class: 'nuct1', x: 0, y: -12, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
-  var t2 = svgEl('text', { class: 'nuct2', x: 0, y: 7, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
-  var t3 = svgEl('text', { class: 'nucts', x: 0, y: 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
-  g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
-  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; if (state.focus) clearFocus(); });
-  nodesG.appendChild(g);
-}
-function buildSatellites() {
-  var total = 0;
-  NODES.forEach(function (n) {
-    var a = n._atom; if (!a || !n._sats || !n._sats.length) return;
-    var col = a.tier === 'core' ? (DATA.color || '#6ea8ff') : a.col;
-    var lcol = mixHex(col, .30);
-    n._sats.forEach(function (s, si) {
-      var dx = s.bx - a.cx, dy = s.by - a.cy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
-      var rr = a.tier === 'core' ? CORE_R + 2 : a.r + 1;
-      var x1 = a.cx + ux * rr, y1 = a.cy + uy * rr;
-      var x2 = s.bx - ux * SAT_R, y2 = s.by - uy * SAT_R;
-      var ln = svgEl('line', { class: 'satlink', x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: col, 'data-of': n.i });
-      satLinksG.appendChild(ln);
-      var sg = svgEl('g', { class: 'sat', 'data-of': n.i, 'data-si': si });
-      var ttl = svgEl('title'); ttl.textContent = s.t + (s.pg ? ' · ' + s.pg : '') + ' · ' + s.k; sg.appendChild(ttl);
-      sg.appendChild(svgEl('circle', { class: 'sat-halo', cx: s.bx.toFixed(1), cy: s.by.toFixed(1), r: SAT_R + 2.6, fill: col }));
-      sg.appendChild(svgEl('circle', { class: 'sbead', cx: s.bx.toFixed(1), cy: s.by.toFixed(1), r: SAT_R, fill: lcol }));
-      sg.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectSat(n.i, si, {}); });
-      sg.addEventListener('mouseenter', function () {
-        if (suppressClick || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
-        state.hover = n.i; state.hoverSat = n.i + ':' + si;
-        if (state.view === 'sec' && !state.cls) renderSec();
-      });
-      sg.addEventListener('mouseleave', function () {
-        if (state.hoverSat === n.i + ':' + si) { state.hoverSat = null; if (state.hover === n.i) state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
-      });
-      s._g = sg; s._ln = ln;
-      satNodesG.appendChild(sg); total++;
-    });
+function buildGridNode(n) {
+  var g = svgEl('g', { class: 'node', 'data-id': n.i });
+  var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : '') + ' · 항목 ' + n._items.length + '개'; g.appendChild(ttl);
+  g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
+  if (DATA.groups && DATA.groups.length) { var gcol0 = groupColor(n._gi); g.appendChild(svgEl('rect', { class: 'nbar', x: n.x + 1.5, y: n.y + 1.5, width: 5, height: BH - 3, rx: 2.5, fill: gcol0 })); }
+  var head = n.n + '  ' + n.t;
+  var lines = wrapText(head, BW - 20, NFONT);
+  var tx = svgEl('text', { class: 'nl' });
+  var y0 = lines.length > 2 ? n.y + 17 : (lines.length === 1 ? n.y + BH / 2 + 4 : n.y + 20);
+  var show = lines.slice(0, 2);
+  if (lines.length > 2) show[1] = show[1].slice(0, Math.max(4, show[1].length - 1)) + '…';
+  show.forEach(function (ln, i) {
+    var ts = svgEl('tspan', { class: 'nnum', x: n.x + 10, y: y0 + i * 15 });
+    if (i === 0 && n.n) {
+      var k = ln.indexOf('  '); if (k < 0) k = ln.length;
+      var a = svgEl('tspan', { class: 'nnum' }); a.textContent = ln.slice(0, k); ts.appendChild(a);
+      var b = svgEl('tspan', { class: '' }); b.textContent = ln.slice(k); ts.appendChild(b);
+    } else ts.textContent = ln;
+    tx.appendChild(ts);
   });
-  if (ATOM) ATOM.satCount = total;
+  g.appendChild(tx);
+  if (n.pg) {
+    var pg = svgEl('text', { class: 'npg', x: n.x + BW - 8, y: n.y + BH - 6, 'text-anchor': 'end' });
+    pg.textContent = n.pg + (n._items.length ? ' · 항목 ' + n._items.length : ''); g.appendChild(pg);
+  }
+  if (DATA.rev && DATA.rev[n.i]) {
+    var rv = svgEl('text', { class: 'revb', x: n.x + BW - 8, y: n.y + 15, 'text-anchor': 'end' });
+    rv.textContent = '⚡'; g.appendChild(rv);
+  }
+  addNodeEvents(g, n);
+  n._g = g; nodesG.appendChild(g);
+}
+var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+
+/* ── building: ext nodes ── */
+function buildExtNode(x) {
+  var g = svgEl('g', { class: 'extnode', 'data-ext': x.i });
+  var px = x._pos.x, py = x._pos.y;
+  var ttl = svgEl('title'); ttl.textContent = x.t + ' — 다른 세목과 이어지는 연결'; g.appendChild(ttl);
+  g.appendChild(svgEl('circle', { class: 'ebox', cx: px, cy: py, r: 17, stroke: x.color, fill: '#101826' }));
+  g.appendChild(svgEl('circle', { cx: px, cy: py, r: 21, fill: x.color, opacity: .12 }));
+  var nlinks = 0;
+  IL.forEach(function (e) { if (e.a === x.i || e.b === x.i) nlinks++; });
+  SL.forEach(function (e) { if (e.a === x.i || e.b === x.i) nlinks++; });
+  x._n = nlinks;
+  var t1 = svgEl('text', { class: 'etx', x: px, y: py + 4, fill: x.color }); t1.textContent = x.t;
+  g.appendChild(t1);
+  var t2 = svgEl('text', { class: 'ecount', x: px, y: py + 31 }); t2.textContent = nlinks + '개 연결';
+  g.appendChild(t2);
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectExt(x.i, {}); });
+  g.addEventListener('mouseenter', function () {
+    if (suppressClick || suppressHover || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (!state.hover || state.hover.type !== 'ext' || state.hover.id !== x.i) { state.hover = { type: 'ext', id: x.i }; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  g.addEventListener('mouseleave', function () {
+    if (state.hover && state.hover.type === 'ext' && state.hover.id === x.i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  x._g = g; nodesG.appendChild(g);
 }
 
-function buildEdge(e, i, isAtom) {
-  e.i = i;
-  var A = NODE[e.a], B = NODE[e.b];
-  var Ac = nodeCenter(A), Bc = nodeCenter(B);
-  var p1 = anchorOn(A, Bc.x, Bc.y), p2 = anchorOn(B, Ac.x, Ac.y);
+/* ── building: item beads ── */
+function buildItem(it) {
+  var g = svgEl('g', { class: 'item k-' + it.k, 'data-item': it.i });
+  var ttl = svgEl('title');
+  ttl.textContent = it.t + (it.pg ? ' · ' + it.pg : '') + ' · ' + ({ src: '출발 항목', dst: '도착 항목', term: '같은 용어', set: '묶음 집합(찾아보기 색인)', concept: '개념', ext: '외부 출발' }[it.k] || it.k);
+  g.appendChild(ttl);
+  var col = it._col || DATA.color;
+  it._hitC = svgEl('circle', { cx: it._ax.toFixed(1), cy: it._ay.toFixed(1), r: ITEM_R + 2, fill: 'transparent', 'pointer-events': 'all' });
+  g.appendChild(it._hitC);
+  g.appendChild(svgEl('circle', { class: 'ihalo', cx: it._ax.toFixed(1), cy: it._ay.toFixed(1), r: ITEM_R + 3.2, fill: col, opacity: .30 }));
+  if (it.k === 'term') {
+    g.appendChild(svgEl('rect', { class: 'ibe', x: (it._ax - ITEM_R + 0.4).toFixed(1), y: (it._ay - ITEM_R + 0.4).toFixed(1), width: (ITEM_R - 0.4) * 2, height: (ITEM_R - 0.4) * 2, rx: 1.4, fill: mixHex(col, .28), transform: 'rotate(45 ' + it._ax.toFixed(1) + ' ' + it._ay.toFixed(1) + ')' }));
+  } else if (it.k === 'set') {
+    g.appendChild(svgEl('rect', { class: 'ibe', x: (it._ax - ITEM_R + 0.6).toFixed(1), y: (it._ay - ITEM_R + 0.6).toFixed(1), width: (ITEM_R - 0.6) * 2, height: (ITEM_R - 0.6) * 2, rx: 2.0, fill: mixHex(col, .22) }));
+    g.appendChild(svgEl('circle', { cx: it._ax.toFixed(1), cy: it._ay.toFixed(1), r: 1.7, fill: '#a3e635', 'pointer-events': 'none' }));
+  } else {
+    g.appendChild(svgEl('circle', { class: 'ibe', cx: it._ax.toFixed(1), cy: it._ay.toFixed(1), r: it.k === 'dst' ? ITEM_R + 0.4 : ITEM_R, fill: it.k === 'dst' ? mixHex(col, .18) : col }));
+  }
+  if (it.k === 'dst') g.appendChild(svgEl('circle', { class: 'iring', cx: it._ax.toFixed(1), cy: it._ay.toFixed(1), r: ITEM_R + 2.7 }));
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectItem(it.i, {}); });
+  g.addEventListener('mouseenter', function () {
+    if (suppressClick || suppressHover || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (!state.hover || state.hover.type !== 'item' || state.hover.id !== it.i) { state.hover = { type: 'item', id: it.i }; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  g.addEventListener('mouseleave', function () {
+    if (state.hover && state.hover.type === 'item' && state.hover.id === it.i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  it._g = g; itemsG.appendChild(g);
+}
+
+/* ── building: ilinks (항목↔항목) ── */
+function buildILink(e, i) {
+  var A = shapeOf(e.a), B = shapeOf(e.b);
+  if (!A || !B) return;
+  var ac = shapeCenter(A), bc = shapeCenter(B);
+  var p1 = anchorShape(A, bc.x, bc.y), p2 = anchorShape(B, ac.x, ac.y);
   var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
   var nx = -dy / len, ny = dx / len;
-  var list = PAIR[[e.a, e.b].sort().join('|')];
-  var q;
-  if (isAtom) {
-    var mg = list.length > 1 ? [0.15, 0.27, 0.07, 0.36][list.indexOf(e) % 4] : 0.15;
-    var q1 = { x: mx + nx * len * mg, y: my + ny * len * mg };
-    var q2 = { x: mx - nx * len * mg, y: my - ny * len * mg };
+  var list = ILPAIR[[e.a, e.b].sort().join('|')];
+  var idxIn = list ? list.indexOf(e) : 0;
+  var mag = 0.12, sign = 1;
+  if (list && list.length > 1) { sign = (idxIn % 2 === 0) ? 1 : -1; mag = 0.11 + 0.05 * Math.floor(idxIn / 2); }
+  if (state.layout === 'atom' && ATOM) {
+    // 중심(핵)에서 바깥쪽으로 볼록한 곡선
+    var q1 = { x: mx + nx * len * mag, y: my + ny * len * mag }, q2 = { x: mx - nx * len * mag, y: my - ny * len * mag };
     var d1 = Math.hypot(q1.x - ATOM.cx, q1.y - ATOM.cy), d2 = Math.hypot(q2.x - ATOM.cx, q2.y - ATOM.cy);
-    q = d1 >= d2 ? q1 : q2;
+    var q = (d1 >= d2) === (sign > 0) ? q1 : q2;
+    if (list && list.length > 1) q = (idxIn % 2 === 0) ? q2 : q1;
+    e._g = { p1: p1, p2: p2, q: q, len: len };
   } else {
-    var sign = 1, mag = 0.16;
-    if (list.length > 1) { sign = (list.indexOf(e) % 2 === 0) ? 1 : -1; mag = 0.22; }
-    q = { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign };
+    e._g = { p1: p1, p2: p2, q: { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign }, len: len };
   }
+  var g = e._g;
+  var d = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + g.q.x.toFixed(1) + ' ' + g.q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+  var col = (typeOf(e.t)).color || '#79a8ff';
+  var hit = svgEl('path', { class: 'ihit', d: d });
+  hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectILink(i); });
+  hit.addEventListener('mouseenter', function () {
+    if (suppressClick || suppressHover || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (!state.hover || state.hover.type !== 'ilink' || state.hover.idx !== i) { state.hover = { type: 'ilink', idx: i }; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  hit.addEventListener('mouseleave', function () {
+    if (state.hover && state.hover.type === 'ilink' && state.hover.idx === i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  var path = svgEl('path', { class: 'ilink t-' + e.t, d: d, stroke: col });
+  if (e.t === 'ref' || e.t === 'term' || e.t === 'set') path.setAttribute('marker-end', 'url(#arr-' + e.t + ')');
+  e._col = col; e._el = path; e._hit = hit;
+  iedgesG.appendChild(hit); iedgesG.appendChild(path);
+}
+
+/* ── building: slinks (절↔절 / 절↔외부) ── */
+function buildSLink(e, i) {
+  var A = shapeOf(e.a), B = shapeOf(e.b);
+  if (!A || !B) return;
+  var ac = shapeCenter(A), bc = shapeCenter(B);
+  var p1 = anchorShape(A, bc.x, bc.y), p2 = anchorShape(B, ac.x, ac.y);
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+  var nx = -dy / len, ny = dx / len;
+  var list = SLPAIR[[e.a, e.b].sort().join('|')];
+  var idxIn = list ? list.indexOf(e) : 0;
+  var mag = 0.10, sign = 1;
+  if (list && list.length > 1) { sign = (idxIn % 2 === 0) ? 1 : -1; mag = 0.10 + 0.05 * Math.floor(idxIn / 2); }
+  var q = { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign };
   e._g = { p1: p1, p2: p2, q: q, len: len };
   var d = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
-  var col = (TY[e.t] || {}).color || '#93a7c9';
-  var hit = svgEl('path', { class: 'ehit', d: d });
-  hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectEdge(e.i); });
-  var path = svgEl('path', { class: 'edge', d: d, stroke: col });
+  var col = (typeOf(e.t)).color || '#b18cff';
+  var hit = svgEl('path', { class: 'shit', d: d });
+  hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectSLink(i); });
+  hit.addEventListener('mouseenter', function () {
+    if (suppressClick || suppressHover || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (!state.hover || state.hover.type !== 'slink' || state.hover.idx !== i) { state.hover = { type: 'slink', idx: i }; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  hit.addEventListener('mouseleave', function () {
+    if (state.hover && state.hover.type === 'slink' && state.hover.idx === i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  var path = svgEl('path', { class: 'slink t-' + e.t, d: d, stroke: col });
   e._col = col; e._el = path; e._hit = hit;
   edgesG.appendChild(hit); edgesG.appendChild(path);
 }
+
+/* ── grid: container-pair aggregate edges ── */
+var PAIRS = [], GRIDBB = null;
+function gridExtLayout() {
+  var bb = DATA.bbox;
+  if (!EXT.length) { GRIDBB = bb; return; }
+  var xr = bb[2] + 46, y0 = bb[1] + 46;
+  EXT.forEach(function (x, i) { x._pos = { x: xr, y: y0 + i * 86 }; });
+  GRIDBB = [bb[0], bb[1], xr + 56, Math.max(bb[3], y0 + (EXT.length - 1) * 86 + 70)];
+}
+function containerOf(id) { if (ITEM[id]) return ITEM[id].sec; if (EXTID[id]) return id; if (NODE[id]) return id; return null; }
+function buildPairEdges() {
+  PAIRS = [];
+  var agg = {};
+  IL.forEach(function (e, i) {
+    if (!edgeOn(e)) return;
+    var ca = containerOf(e.a), cb = containerOf(e.b);
+    if (!ca || !cb || ca === cb) return;
+    var k = [ca, cb].sort().join('~');
+    (agg[k] = agg[k] || { ca: ca, cb: cb, ids: [] }).ids.push(i);
+  });
+  Object.keys(agg).forEach(function (k) {
+    var p = agg[k]; p.k = k; PAIRS.push(p);
+  });
+  PAIRS.forEach(function (p) {
+    var A = shapeOf(p.ca), B = shapeOf(p.cb); if (!A || !B) return;
+    var ac = shapeCenter(A), bc = shapeCenter(B);
+    var p1 = anchorShape(A, bc.x, bc.y), p2 = anchorShape(B, ac.x, ac.y);
+    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+    var nx = -dy / len, ny = dx / len;
+    var kk = [p.ca, p.cb].sort().join('|');
+    var list = PAIRS.filter(function (q) { return [q.ca, q.cb].sort().join('|') === kk; });
+    var idxIn = list.indexOf(p);
+    var mag = 0.10 + 0.045 * idxIn;
+    var q = { x: mx + nx * len * mag, y: my + ny * len * mag };
+    p._g = { p1: p1, p2: p2, q: q, len: len };
+    var d = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    p._d = d;
+    var hit = svgEl('path', { class: 'ihit', d: d });
+    hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectPair(p.ca, p.cb); });
+    var path = svgEl('path', { class: 'ilink pair', d: d, stroke: '#6ea8ff', 'stroke-width': 1.2 + Math.min(2.4, p.ids.length * 0.4) });
+    p._el = path; p._hit = hit;
+    iedgesG.appendChild(hit); iedgesG.appendChild(path);
+  });
+}
+
+/* ── build scene ── */
 function buildSecScene() {
-  nodesG.innerHTML = ''; edgesG.innerHTML = ''; labelsG.innerHTML = ''; orbitsG.innerHTML = '';
-  satLinksG.innerHTML = ''; satNodesG.innerHTML = ''; satLayer.innerHTML = '';
+  nodesG.innerHTML = ''; edgesG.innerHTML = ''; iedgesG.innerHTML = ''; itemsG.innerHTML = ''; labelsG.innerHTML = ''; orbitsG.innerHTML = '';
+  itemLayer.innerHTML = '';
   nBox = {};
   var isAtom = state.layout === 'atom' && !!ATOM;
   svg.setAttribute('class', isAtom ? 'atom' : 'grid');
-  if (!state.sats) svg.classList.add('nosat');
   if (isAtom) {
-    if (!ATOM.centerId) buildDecoNucleus();
     orbitsG.appendChild(svgEl('circle', { class: 'orbitglow', cx: 0, cy: 0, r: ATOM.R1 + 150, fill: 'url(#coreGlow)' }));
   }
+  if (isAtom) ITEMS.forEach(buildItem);
+  if (isAtom) EXT.forEach(function (x) { if (x._atomPos) x._pos = x._atomPos; }); else gridExtLayout();
   NODES.forEach(function (n) {
     if (isAtom && n._atom) buildAtomNode(n); else buildGridNode(n);
-    var b = nodeGeom(n);
+    var b = (isAtom && n._atom) ? n._atom.box : { x: n.x, y: n.y, w: BW, h: BH };
     nBox[n.i] = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
   });
-  if (isAtom) buildSatellites();
-  EDGES.forEach(function (e, i) { buildEdge(e, i, isAtom); });
+  EXT.forEach(function (x) {
+    var b = { x: x._pos.x - 26, y: x._pos.y - 26, w: 52, h: 58 };
+    nBox[x.i] = b;
+    buildExtNode(x);
+  });
+  SL.forEach(function (e, i) {
+    if (isAtom) { buildSLink(e, i); return; }
+    // grid: rebuild slink geometry for box shapes
+    buildSLink(e, i);
+  });
+  if (isAtom) IL.forEach(function (e, i) { buildILink(e, i); });
+  else buildPairEdges();
   updateHint();
 }
 
-var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+/* ── focus & highlight computation ── */
+function effFocus() { return state.hover || state.focus; }
+function computeHi(f) {
+  var hi = { items: {}, items2: {}, secs: {}, secs2: {}, exts: {}, exts2: {}, il: {}, sl: {}, parSec: null };
+  if (!f) return hi;
+  function touchIl(i, lvl) { hi.il[i] = Math.max(hi.il[i] || 0, lvl); }
+  function touchSl(i, lvl) { hi.sl[i] = Math.max(hi.sl[i] || 0, lvl); }
+  function addOther(end, lvl) {
+    if (ITEM[end]) hi.items[end] = Math.max(hi.items[end] || 0, lvl);
+    else if (EXTID[end]) hi.exts[end] = Math.max(hi.exts[end] || 0, lvl);
+    else if (NODE[end]) hi.secs[end] = Math.max(hi.secs[end] || 0, lvl);
+  }
+  if (f.type === 'item') {
+    if (!ITEM[f.id]) return hi;
+    hi.items[f.id] = 2;
+    hi.parSec = ITEM[f.id].sec;
+    itemIl(f.id).forEach(function (i) {
+      var e = IL[i]; if (!edgeOn(e)) return;
+      touchIl(i, 1);
+      var o = e.a === f.id ? e.b : e.a;
+      addOther(o, 1);
+    });
+    // 이웃 항목의 부모 절까지는 n2
+    Object.keys(hi.items).forEach(function (id) { if (hi.items[id] === 1 && ITEM[id]) hi.secs2[ITEM[id].sec] = Math.max(hi.secs2[ITEM[id].sec] || 0, 1); });
+  } else if (f.type === 'sec') {
+    if (!NODE[f.id]) return hi;
+    hi.secs[f.id] = 2;
+    var mine = {};
+    (ITEMS_BY_SEC[f.id] || []).forEach(function (it) { hi.items[it.i] = 1; mine[it.i] = 1; });
+    IL.forEach(function (e, i) {
+      if (!edgeOn(e)) return;
+      if (mine[e.a] || mine[e.b]) { touchIl(i, 1); var o = mine[e.a] ? e.b : e.a; addOther(o, 1); }
+    });
+    (SL_BY_SEC[f.id] || []).forEach(function (i) {
+      var e = SL[i]; if (!edgeOn(e)) return;
+      touchSl(i, 1); addOther(e.a === f.id ? e.b : e.a, 1);
+    });
+  } else if (f.type === 'ext') {
+    if (!EXTID[f.id]) return hi;
+    hi.exts[f.id] = 2;
+    IL.forEach(function (e, i) {
+      if (!edgeOn(e)) return;
+      if (e.a === f.id || e.b === f.id) { touchIl(i, 1); addOther(e.a === f.id ? e.b : e.a, 1); }
+    });
+    SL.forEach(function (e, i) {
+      if (!edgeOn(e)) return;
+      if (e.a === f.id || e.b === f.id) { touchSl(i, 1); addOther(e.a === f.id ? e.b : e.a, 1); }
+    });
+  } else if (f.type === 'ilink') {
+    var e0 = IL[f.idx]; if (!e0) return hi;
+    touchIl(f.idx, 2); addOther(e0.a, 2); addOther(e0.b, 2);
+  } else if (f.type === 'slink') {
+    var s0 = SL[f.idx]; if (!s0) return hi;
+    touchSl(f.idx, 2); addOther(s0.a, 2); addOther(s0.b, 2);
+  } else if (f.type === 'pair') {
+    PAIRS.forEach(function (p, pi) {
+      if ((p.ca === f.a && p.cb === f.b) || (p.ca === f.b && p.cb === f.a)) { p.ids.forEach(function (i) { hi.il[i] = 1; }); }
+    });
+    addOther(f.a, 2); addOther(f.b, 2);
+  }
+  return hi;
+}
 
-/* edge label placement (quadratic) */
+function renderSec() {
+  var isAtom = state.layout === 'atom' && !!ATOM;
+  var f = effFocus();
+  var hi = computeHi(f);
+  var has = !!f;
+  var cs = has ? null : chapIds();
+  NODES.forEach(function (n) {
+    var cls = isAtom ? ('node atom ' + n._atom.tier + (n._atom.tier === 'core' ? ' nucleus' : '')) : 'node';
+    if (has) {
+      if (hi.secs[n.i] === 2) cls += ' sel';
+      else if (hi.secs[n.i]) cls += '';
+      else if (hi.secs2[n.i]) cls += ' n2';
+      else cls += ' dim';
+      if (isAtom && hi.parSec === n.i) cls += ' par';
+    } else if (cs) {
+      if (cs.indexOf(n.i) < 0) cls += ' dim';
+    }
+    if (state.hlRev && !(DATA.rev && DATA.rev[n.i])) cls += ' dim';
+    if (done['n:' + n.i]) cls += ' done';
+    n._g.setAttribute('class', cls);
+  });
+  ITEMS.forEach(function (it) {
+    var vis = itemVisible(it);
+    var cls = 'item k-' + it.k;
+    if (!vis) cls += ' off';
+    if (has) {
+      if (hi.items[it.i] === 2) cls += ' sel';
+      else if (hi.items[it.i]) cls += '';
+      else if (hi.items2[it.i]) cls += ' n2';
+      else cls += ' dim';
+    } else if (cs) { if (cs.indexOf(it.sec) < 0) cls += ' dim'; }
+    if (state.hlRev && !(DATA.rev && DATA.rev[it.sec])) cls += ' dim';
+    it._g.setAttribute('class', cls);
+  });
+  EXT.forEach(function (x) {
+    var cls = 'extnode';
+    if (has) {
+      if (hi.exts[x.i] === 2) cls += ' sel';
+      else if (hi.exts[x.i]) cls += '';
+      else cls += ' dim';
+    } else if (cs) cls += ' dim';
+    x._g.setAttribute('class', cls);
+  });
+  IL.forEach(function (e, i) {
+    if (!e._el) return;
+    var vis = edgeOn(e);
+    var cls = 'ilink t-' + e.t;
+    if (!vis) cls += ' off';
+    else if (has) {
+      if (hi.il[i] === 2) cls += ' sel';
+      else if (hi.il[i]) cls += ' on';
+      else cls += ' dim';
+    }
+    e._el.setAttribute('class', cls);
+    e._hit.style.display = vis ? '' : 'none';
+  });
+  SL.forEach(function (e, i) {
+    if (!e._el) return;
+    var vis = edgeOn(e);
+    var cls = 'slink t-' + e.t;
+    if (!vis) cls += ' off';
+    else if (has) {
+      if (hi.sl[i] === 2) cls += ' sel';
+      else if (hi.sl[i]) cls += ' on';
+      else cls += ' dim';
+    }
+    e._el.setAttribute('class', cls);
+    e._hit.style.display = vis ? '' : 'none';
+  });
+  PAIRS.forEach(function (p) {
+    if (!p._el) return;
+    var cls = 'ilink pair';
+    if (has && hi.il[p.ids[0]] === undefined) cls += ' dim';
+    p._el.setAttribute('class', cls);
+  });
+  drawEdgeLabels(f);
+  updateStat();
+  scheduleItemLabels();
+}
+
+/* ── edge labels (world 좌표, vp 안) ── */
 function bezPt(g, t) { var u = 1 - t; return { x: u * u * g.p1.x + 2 * u * t * g.q.x + t * t * g.p2.x, y: u * u * g.p1.y + 2 * u * t * g.q.y + t * t * g.p2.y }; }
 function rectsHit(a, b) { return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y); }
-function labelRects() { return NODES.map(function (n) { return nBox[n.i]; }); }
-function drawEdgeLabels(focusNode, focusEdge) {
+function labelAvoidRects() {
+  var out = [];
+  NODES.forEach(function (n) { if (nBox[n.i]) out.push(nBox[n.i]); });
+  if (state.layout === 'atom' && ATOM) {
+    ITEMS.forEach(function (it) { if (it._ax !== undefined) out.push({ x: it._ax - 5, y: it._ay - 5, w: 10, h: 10 }); });
+  }
+  EXT.forEach(function (x) { if (nBox[x.i]) out.push(nBox[x.i]); });
+  return out;
+}
+function drawEdgeLabels(f) {
   labelsG.innerHTML = '';
+  if (state.view !== 'sec') return;
   var isAtom = state.layout === 'atom' && !!ATOM;
-  var zoomIn = isAtom && state.view === 'sec' && curTF().k >= EDGE_K;
-  if (!focusNode && focusEdge === null && !zoomIn) return;
-  var cs = chapIds();
   var tf0 = curTF(), SW0 = svg.clientWidth || 900, SH0 = svg.clientHeight || 600;
-  var items = EDGES.filter(function (e) {
-    if (!edgeVisible(e)) return false;
-    if (focusNode) return e.a === focusNode || e.b === focusNode;
-    if (focusEdge !== null) return e.i === focusEdge;
-    if (zoomIn) {
-      if (cs && cs.indexOf(e.a) < 0 && cs.indexOf(e.b) < 0) return false;
+  var zoomIn = isAtom && !f && tf0.k >= EDGE_K;
+  if (!f && !zoomIn) return;
+  var hi = computeHi(f);
+  var list = [];
+  IL.forEach(function (e, i) {
+    if (!edgeOn(e) || !e._g) return;
+    if (f) { if (hi.il[i]) list.push({ e: e, i: i, kind: 'il', pri: hi.il[i] === 2 ? 0 : 1 }); }
+    else {
       var pm = bezPt(e._g, 0.5), sx = pm.x * tf0.k + tf0.x, sy = pm.y * tf0.k + tf0.y;
-      return sx > -60 && sy > -40 && sx < SW0 + 60 && sy < SH0 + 40;
+      if (sx > -60 && sy > -40 && sx < SW0 + 60 && sy < SH0 + 40) list.push({ e: e, i: i, kind: 'il', pri: 2 });
     }
-    return false;
   });
-  if (!items.length) return;
-  var avoid = labelRects(), placed = [];
-  var fBox = focusNode && nBox[focusNode] ? nBox[focusNode] : null;
-  var font = isAtom ? '600 9.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' : '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-  var maxLW = isAtom ? 118 : 148;
-  var lineH = isAtom ? 11.5 : 14;
-  items.forEach(function (e) {
-    var txt = e.s || e.l || '';
+  SL.forEach(function (e, i) {
+    if (!edgeOn(e) || !e._g) return;
+    if (f) {
+      if (hi.sl[i]) list.push({ e: e, i: i, kind: 'sl', pri: hi.sl[i] === 2 ? 0 : 1 });
+    } else {
+      var pm2 = bezPt(e._g, 0.5), sx2 = pm2.x * tf0.k + tf0.x, sy2 = pm2.y * tf0.k + tf0.y;
+      if (sx2 > -60 && sy2 > -40 && sx2 < SW0 + 60 && sy2 < SH0 + 40) list.push({ e: e, i: i, kind: 'sl', pri: 2 });
+    }
+  });
+  if (!list.length) return;
+  list.sort(function (a, b) { return a.pri - b.pri; });
+  var ftype = f ? f.type : null;
+  if ((ftype === 'sec' || ftype === 'ext' || ftype === 'pair') && list.length > 8) { return; }
+  if (list.length > 40) list = list.slice(0, 40);
+  var avoid = labelAvoidRects(), placed = [];
+  var font = isAtom ? '600 10px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' : '600 11px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  var fpx = isAtom ? 10 : 11;
+  var maxLW = isAtom ? 132 : 150, lineH = isAtom ? 12 : 14;
+  list.forEach(function (it) {
+    var e = it.e;
+    var txt = e.l || e.s || '';
     var lines = wrapText(txt, maxLW, font);
     if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(4, lines[1].length - 1)) + '…'; }
     mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
@@ -1098,24 +1521,155 @@ function drawEdgeLabels(focusNode, focusEdge) {
         var r = { x: pt.x + offs[oi][0] - lw / 2, y: pt.y + offs[oi][1] - lh / 2, w: lw, h: lh };
         var sc = ti * 0.12 + oi * 0.15;
         for (var pi = 0; pi < placed.length; pi++) if (rectsHit(r, placed[pi])) sc += 10;
-        for (var ai = 0; ai < avoid.length; ai++) if (rectsHit(r, avoid[ai])) sc += (fBox && avoid[ai] === fBox) ? 60 : 8;
+        for (var ai = 0; ai < avoid.length; ai++) if (rectsHit(r, avoid[ai])) sc += 8;
         if (sc < bestS) { bestS = sc; bestR = r; }
         if (bestS < 1) break;
       }
       if (bestS < 1) break;
     }
-    if (zoomIn && !focusNode && focusEdge === null && bestS >= 6) return;
-    var rect = bestR || (function () { var pm = bezPt(e._g, 0.5); return { x: pm.x - lw / 2, y: pm.y - lh / 2, w: lw, h: lh }; })();
+    var rect = bestR;
     placed.push(rect);
-    var lg = svgEl('g', { class: 'elabel', 'data-edge': e.i, 'data-cx': (rect.x + rect.w / 2).toFixed(1), 'data-cy': (rect.y + rect.h / 2).toFixed(1) });
-    lg.appendChild(svgEl('rect', { x: rect.x.toFixed(1), y: rect.y.toFixed(1), width: rect.w, height: rect.h, stroke: (TY[e.t] || {}).color || '#3a4a66' }));
-    var tx = svgEl('text', {});
-    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + (isAtom ? 10 : 12) + i * lineH).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
+    var col = (typeOf(e.t)).color || '#3a4a66';
+    var lg = svgEl('g', { class: 'elabel', 'data-kind': it.kind, 'data-i': it.i, 'data-cx': (rect.x + rect.w / 2).toFixed(1), 'data-cy': (rect.y + rect.h / 2).toFixed(1) });
+    lg.appendChild(svgEl('rect', { x: rect.x.toFixed(1), y: rect.y.toFixed(1), width: rect.w, height: rect.h, stroke: hexA(col, .8) }));
+    var tx = svgEl('text', { 'font-size': fpx });
+    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + (isAtom ? 10.5 : 12) + i * lineH).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
     lg.appendChild(tx); labelsG.appendChild(lg);
   });
 }
 
-/* ── W view (와꾸·목차 963) ── */
+/* ── 항목 라벨 오버레이 (화면 좌표) ── */
+var itemRaf = null;
+function scheduleItemLabels() { if (itemRaf) return; itemRaf = requestAnimationFrame(function () { itemRaf = null; updateItemLabels(); }); }
+function updateItemLabels() {
+  if (!itemLayer) return;
+  while (itemLayer.firstChild) itemLayer.removeChild(itemLayer.firstChild);
+  if (!ATOM || state.view !== 'sec' || state.layout !== 'atom' || !state.itemLabels) return;
+  var tf = curTF(), k = tf.k, SW = svg.clientWidth || 900, SH = svg.clientHeight || 600;
+  var f = effFocus();
+  var hi = computeHi(f);
+  var zoomIn = k >= ITEM_K;
+  var lblS = k > 1 ? 1 : k;
+  var obst = [], cands = [];
+  NODES.forEach(function (n) {
+    var a = n._atom; if (!a) return;
+    var px0 = a.cx * k + tf.x, py0 = a.cy * k + tf.y;
+    if (px0 < -200 || py0 < -200 || px0 > SW + 200 || py0 > SH + 200) return;
+    if (a.tier === 'core') { obst.push({ x: px0 - CORE_R * k, y: py0 - CORE_R * k, w: CORE_R * 2 * k, h: CORE_R * 2 * k }); return; }
+    if (!a.m) return;
+    var up = a.upper, lgap = a.tier === 'hub' ? H_GAP : L_GAP;
+    var ay = (a.cy + (up ? -1 : 1) * (a.r + lgap)) * k + tf.y;
+    var bw2 = a.m.txw * lblS, bh2 = a.m.txh * lblS;
+    obst.push({ x: px0 - bw2 / 2 - 3, y: (up ? ay - bh2 : ay) - 3, w: bw2 + 6, h: bh2 + 6 });
+    var br = a.r * k + 1;
+    obst.push({ x: px0 - br, y: py0 - br, w: br * 2, h: br * 2 });
+  });
+  EXT.forEach(function (x) { if (!x._pos) return; var px = x._pos.x * k + tf.x, py = x._pos.y * k + tf.y; obst.push({ x: px - 30, y: py - 22, w: 60, h: 50 }); });
+  if (labelsG) Array.prototype.forEach.call(labelsG.children, function (g) {
+    var r = g.querySelector('rect'); if (!r) return;
+    var rx = +r.getAttribute('x'), ry = +r.getAttribute('y'), rw = +r.getAttribute('width'), rh = +r.getAttribute('height');
+    if (!isFinite(rx)) return;
+    obst.push({ x: rx * k + tf.x - 2, y: ry * k + tf.y - 2, w: rw * k + 4, h: rh * k + 4 });
+  });
+  ITEMS.forEach(function (it) {
+    if (it._ax === undefined) return;
+    var vis = itemVisible(it);
+    var show = false;
+    if (f) show = !!hi.items[it.i];
+    else if (zoomIn) show = vis;
+    else show = vis && it.n >= HUB_DEG;
+    if (!show) return;
+    var sx = it._ax * k + tf.x, sy = it._ay * k + tf.y;
+    if (sx < -80 || sy < -80 || sx > SW + 80 || sy > SH + 80) return;
+    var pri = hi.items[it.i] === 2 ? 0 : (hi.items[it.i] ? 1 : (it.n >= HUB_DEG ? 2 : 3));
+    cands.push({ it: it, sx: sx, sy: sy, pri: pri });
+  });
+  if (!cands.length) return;
+  ITEMS.forEach(function (it) { if (it._ax === undefined) return; var sx = it._ax * k + tf.x, sy = it._ay * k + tf.y; if (sx > -20 && sy > -20 && sx < SW + 20 && sy < SH + 20) obst.push({ x: sx - 4, y: sy - 4, w: 8, h: 8 }); });
+  cands.sort(function (a, b) { return a.pri - b.pri; });
+  var font = '600 11px ' + NF, pgFont = '600 8.5px ' + NF;
+  var placed = [];
+  cands.forEach(function (c) {
+    var it = c.it;
+    var txt = it.t;
+    var lines = wrapText(txt, 96, font);
+    if (lines.length > 2) lines = wrapText(txt, 120, font);
+    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(3, lines[1].length - 1)) + '…'; }
+    mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
+    var pg = pgShort(it.pg || '');
+    mc.font = pgFont; var pgw = pg ? Math.ceil(mc.measureText(pg).width) + 4 : 0;
+    mc.font = font;
+    var lastW = lines.length ? mc.measureText(lines[lines.length - 1]).width : 0;
+    var bw = Math.ceil(Math.max(w, lastW + pgw)) + 4, bh = lines.length * 12.5 + 2;
+    // 구슬에서 바깥 방향으로 라벨
+    var ang = it._aang || 0;
+    if (c.pri === 0) ang = it._aang || 0;
+    var ux = Math.cos(ang), uy = Math.sin(ang);
+    var gx = c.sx + ux * (ITEM_R * k + 4), gy = c.sy + uy * (ITEM_R * k + 4);
+    var order = [];
+    if (Math.abs(ux) >= Math.abs(uy)) { order.push(ux > 0 ? 'r' : 'l'); order.push(uy > 0 ? 'b' : 't'); order.push(uy > 0 ? 't' : 'b'); order.push(ux > 0 ? 'l' : 'r'); }
+    else { order.push(uy > 0 ? 'b' : 't'); order.push(ux > 0 ? 'r' : 'l'); order.push(ux > 0 ? 'l' : 'r'); order.push(uy > 0 ? 't' : 'b'); }
+    var chosen = null, firstTry = null;
+    for (var ci = 0; ci < 24 && (!chosen || !firstTry); ci++) {
+      var dir = order[ci % 4], extra = ci >= 4 ? 12 * Math.floor(ci / 4) : 0;
+      var r;
+      if (dir === 'r') r = { x: gx + extra, y: gy - bh / 2, w: bw, h: bh, anchor: 'start', tx: gx + extra, ty: gy + 3.5 };
+      else if (dir === 'l') r = { x: gx - extra - bw, y: gy - bh / 2, w: bw, h: bh, anchor: 'end', tx: gx - extra, ty: gy + 3.5 };
+      else if (dir === 'b') r = { x: gx - bw / 2, y: gy + extra, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy + extra + 10 };
+      else r = { x: gx - bw / 2, y: gy - extra - bh, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy - extra - bh + 10 };
+      if (r.x < 2 || r.y < 2 || r.x + r.w > SW - 2 || r.y + r.h > SH - 2) continue;
+      if (!chosen && !firstTry) firstTry = r;
+      var hit = false;
+      var rr = { x: r.x - 2, y: r.y - 2, w: r.w + 4, h: r.h + 4 };
+      for (var oi = 0; oi < obst.length && !hit; oi++) { if (rectsHit(rr, obst[oi])) hit = true; }
+      for (var pi = 0; pi < placed.length && !hit; pi++) if (rectsHit(rr, { x: placed[pi].x - 2, y: placed[pi].y - 2, w: placed[pi].w + 4, h: placed[pi].h + 4 })) hit = true;
+      if (!hit) chosen = r;
+    }
+    if (!chosen && c.pri <= 1 && firstTry) chosen = firstTry;
+    if (!chosen) return;
+    placed.push(chosen);
+    var lg = svgEl('g', { class: 'itl', 'data-item': it.i, 'data-x': chosen.x.toFixed(1), 'data-y': chosen.y.toFixed(1), 'data-w': chosen.w, 'data-h': chosen.h, 'data-pri': c.pri });
+    var tx = svgEl('text', { 'text-anchor': chosen.anchor });
+    lines.forEach(function (ln, i) {
+      var ts = svgEl('tspan', { x: chosen.tx.toFixed(1), y: (chosen.ty + i * 12.5).toFixed(1) });
+      if (i === lines.length - 1 && pg) {
+        var sp = svgEl('tspan', {}); sp.textContent = ln; ts.appendChild(sp);
+        var p2 = svgEl('tspan', { class: 'spg', 'font-size': '8.5' }); p2.setAttribute('dx', '3'); p2.textContent = pg; ts.appendChild(p2);
+      } else ts.textContent = ln;
+      tx.appendChild(ts);
+    });
+    lg.appendChild(tx); itemLayer.appendChild(lg);
+  });
+}
+
+/* ── stat / hint ── */
+function updateStat() {
+  if (state.view === 'w') {
+    var nm = W.mods.length, nl = W.links.length;
+    statTag.innerHTML = '<b>' + esc(DATA.short) + ' 와꾸</b> · 모듈 ' + nm + ' · W선 ' + nl + ' · 목차 ' + Object.keys(W.nodes).length;
+  } else {
+    var vi = 0, vs = 0;
+    IL.forEach(function (e) { if (edgeOn(e)) vi++; });
+    SL.forEach(function (e) { if (edgeOn(e)) vs++; });
+    var nIt = 0; ITEMS.forEach(function (it) { if (itemVisible(it)) nIt++; });
+    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 항목 ' + nIt + '/' + ITEMS.length + ' · 실연결선 ' + (vi + vs) + '/' + (IL.length + SL.length) + ' · ' + (state.layout === 'atom' ? '⚛️ 원자형' : '▦ 격자형');
+  }
+}
+function updateHint() {
+  if (!hintEl) return;
+  if (state.view === 'w') { hintEl.textContent = '모듈 클릭 = 출발 단서·목차 트리 · W배지 클릭 = W선 · 드래그 = 이동 · 휠/핀치 = 확대'; return; }
+  hintEl.textContent = state.layout === 'atom'
+    ? '큰 구슬 = 절(대단원 색) · 작은 구슬 = 실제로 선이 뻗는 항목 · 선/구슬 클릭 = 연결 이유·양쪽 pg · 확대하면 항목 이름 · 드래그 이동 · 휠 확대'
+    : '박스 = 절 · 선 = 절 사이 실연결선(항목 묶음) · 클릭 = 항목별 연결 카드 · 드래그 이동 · 휠 확대';
+}
+function render() {
+  vp.style.display = (state.view === 'sec') ? '' : 'none';
+  wvp.style.display = (state.view === 'w') ? '' : 'none';
+  if (state.view === 'sec') renderSec(); else renderW();
+  applyTf();
+}
+
+/* ══════════ W view (와꾸·목차) — 기존 그대로 ══════════ */
 var WEDGES = [], WMOD = {}, WLINK = {};
 if (W) {
   W.mods.forEach(function (m) { WMOD[m.id] = m; });
@@ -1133,7 +1687,6 @@ if (W) {
     one.forEach(function (ln, i) { var t2 = svgEl('tspan', { x: m.x + 16, y: m.y + 42 + i * 13 }); t2.textContent = ln; ht.appendChild(t2); });
     g.appendChild(ht);
     var ct = svgEl('text', { class: 'wc', x: m.x + CW - 10, y: m.y + 22, 'text-anchor': 'end' }); ct.textContent = '목차 ' + m.cnt + '개'; g.appendChild(ct);
-    // W chips
     var ws = W.links.filter(function (l) { return l.chain.indexOf(m.id) >= 0; });
     ws.slice(0, 5).forEach(function (l, k) {
       var cg = svgEl('g', { class: 'wchip', 'data-w': l.id });
@@ -1149,27 +1702,29 @@ if (W) {
   });
   W.wedges.forEach(function (w, i) {
     var A = WMOD[w.a], B = WMOD[w.b]; if (!A || !B) return;
-    var p1, p2, q;
+    var p1, p2, q, d2;
     if (Math.abs(A.x - B.x) < 1) {
       var lane = 16 + (i % 4) * 9;
       p1 = { x: A.x + CW, y: A.y + CH / 2 }; p2 = { x: B.x + CW, y: B.y + CH / 2 };
-      q = { x: A.x + CW + lane, y: (p1.y + p2.y) / 2 };
-      var d = 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + lane) + ' ' + p1.y + ',' + (p2.x + lane) + ' ' + p2.y + ',' + p2.x + ' ' + p2.y;
       var mid = { x: (p1.x + p2.x + lane * 1.5) / 2, y: (p1.y + p2.y) / 2 };
-      var wg = { p1: p1, p2: p2, q: mid, d: d };
-    } else {
-      p1 = anchorW(A, B); p2 = anchorW(B, A);
-      var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
-      var bend = 0.12 * len * (w.a < w.b ? 1 : -1);
-      q = { x: mx - dy / len * bend, y: my + dx / len * bend };
-      var d2 = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
-      wg = { p1: p1, p2: p2, q: q, d: d2 };
+      d2 = 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + lane) + ' ' + p1.y + ',' + (p2.x + lane) + ' ' + p2.y + ',' + p2.x + ' ' + p2.y;
+      var wg = { p1: p1, p2: p2, q: mid, d: d2 };
+      var col0 = w.k === 'compare' ? '#ff8fb1' : w.k === 'deal' ? '#ffb454' : w.k === 'fact' ? '#ffd76a' : '#b18cff';
+      var path0 = svgEl('path', { class: 'wedge', d: wg.d, stroke: col0, 'data-w': w.w });
+      wg._path = path0; wg._w = w; wedgesG.appendChild(path0); WEDGES.push(wg);
+      return;
     }
+    p1 = anchorW(A, B); p2 = anchorW(B, A);
+    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+    var bend = 0.12 * len * (w.a < w.b ? 1 : -1);
+    q = { x: mx - dy / len * bend, y: my + dx / len * bend };
+    var d3 = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    var wg2 = { p1: p1, p2: p2, q: q, d: d3 };
     var col = w.k === 'compare' ? '#ff8fb1' : w.k === 'deal' ? '#ffb454' : w.k === 'fact' ? '#ffd76a' : '#b18cff';
-    var path = svgEl('path', { class: 'wedge', d: wg.d, stroke: col, 'data-w': w.w });
-    wg._path = path; wg._w = w;
+    var path = svgEl('path', { class: 'wedge', d: wg2.d, stroke: col, 'data-w': w.w });
+    wg2._path = path; wg2._w = w;
     wedgesG.appendChild(path);
-    WEDGES.push(wg);
+    WEDGES.push(wg2);
   });
   function anchorW(m, o) {
     var cx = m.x + CW / 2, cy = m.y + CH / 2, ox = o.x + CW / 2, oy = o.y + CH / 2, dx = ox - cx, dy = oy - cy;
@@ -1177,87 +1732,6 @@ if (W) {
     var s = Math.min(sx, sy); return { x: cx + dx * s, y: cy + dy * s };
   }
 }
-
-/* ── visibility / render ── */
-function suppressX() {}
-var suppressClick = false;
-function typeVisible(t) { return !!state.typeOn[t]; }
-function edgeVisible(e) {
-  if (state.cls) { var idx = CLS_STAGES[state.stage]; return typeList.indexOf(e.t) >= 0 && typeList.indexOf(e.t) < idx; }
-  return typeVisible(e.t);
-}
-function renderSec() {
-  var focSat = state.focus && state.focus.type === 'sat' ? state.focus : null;
-  var f = state.focus && (state.focus.type === 'node' || state.focus.type === 'sat') ? state.focus.id : null;
-  var fe = state.focus && state.focus.type === 'edge' ? state.focus.idx : null;
-  if (state.hover && NODE[state.hover]) { f = state.hover; fe = null; }
-  var isAtom = state.layout === 'atom' && !!ATOM;
-  var n1 = {}, n2 = {};
-  if (f) {
-    EDGES.forEach(function (e) { if (!edgeVisible(e)) return; if (e.a === f) n1[e.b] = 1; else if (e.b === f) n1[e.a] = 1; });
-    n1[f] = 1;
-    EDGES.forEach(function (e) { if (!edgeVisible(e)) return; if (n1[e.a] && n2[e.b] === undefined && e.b !== f) n2[e.b] = 1; if (n1[e.b] && n2[e.a] === undefined && e.a !== f) n2[e.a] = 1; });
-  } else if (fe !== null) {
-    var e0 = EDGES[fe]; n1[e0.a] = 1; n1[e0.b] = 1;
-  }
-  var fn = f ? NODE[f] : null;
-  var parHub = (isAtom && fn && fn._atom && fn._atom.tier === 'leaf') ? fn._atom.hub : null;
-  var cs = isAtom ? chapIds() : null;
-  NODES.forEach(function (n) {
-    var cls = isAtom ? ('node atom ' + n._atom.tier + (n._atom.tier === 'core' ? ' nucleus' : '')) : 'node';
-    if (f || fe !== null) {
-      if (f === n.i || (fe !== null && (EDGES[fe].a === n.i || EDGES[fe].b === n.i))) cls += ' sel';
-      else if (n1[n.i]) cls += '';
-      else if (n2[n.i]) cls += ' n2';
-      else cls += ' dim';
-      if (isAtom && n.i === parHub) cls += ' par';
-      if (isAtom && fn && fn._atom && fn._atom.tier === 'leaf' && n._atom.hub === parHub && n.i !== f && cls.indexOf(' dim') >= 0) cls = cls.replace(' dim', ' n2');
-    } else if (cs) {
-      if (cs.indexOf(n.i) < 0) cls += ' dim';
-    }
-    if (state.hlRev && !(DATA.rev && DATA.rev[n.i])) cls += ' dim';
-    if (done['n:' + n.i]) cls += ' done';
-    n._g.setAttribute('class', cls);
-  });
-  /* 🛰️ 위성 클래스 — 소속 행성 상태(sel/dim/n2)를 따라감 */
-  NODES.forEach(function (n) {
-    if (!n._sats || !n._sats.length) return;
-    var pc = n._g ? n._g.getAttribute('class') : '';
-    var pdim = pc.indexOf(' dim') >= 0, pn2 = pc.indexOf(' n2') >= 0;
-    n._sats.forEach(function (s, si) {
-      var sc = 'sat';
-      if (focSat && focSat.id === n.i && focSat.idx === si) sc += ' sel';
-      else if (state.hoverSat === n.i + ':' + si) sc += ' hov';
-      if (pdim) sc += ' dim'; else if (pn2 && !(focSat && focSat.id === n.i)) sc += ' n2';
-      if (s._g) s._g.setAttribute('class', sc);
-      if (s._ln) s._ln.setAttribute('class', 'satlink' + (f === n.i ? ' on' : (f ? ' dim' : (cs && cs.indexOf(n.i) < 0 ? ' dim' : ''))));
-    });
-  });
-  EDGES.forEach(function (e) {
-    var vis = edgeVisible(e); var cls = 'edge';
-    if (!vis) cls += ' off';
-    else if (fe !== null) {
-      if (e.i === fe) cls += ' on sel';
-      else if (e.a === EDGES[fe].a || e.a === EDGES[fe].b || e.b === EDGES[fe].a || e.b === EDGES[fe].b) cls += ' soft';
-      else cls += ' dim';
-    } else if (f) {
-      if (e.a === f || e.b === f) cls += ' on';
-      else if (n1[e.a] || n1[e.b]) cls += ' soft';
-      else cls += ' dim';
-    } else if (cs) {
-      var inA = cs.indexOf(e.a) >= 0, inB = cs.indexOf(e.b) >= 0;
-      if (!inA && !inB) cls += ' dim';
-      else if (!inA || !inB) cls += ' soft';
-    }
-    e._el.setAttribute('class', cls);
-    if (isAtom) e._el.style.stroke = (cls.indexOf(' on') >= 0) ? (e._col || '#93a7c9') : '';
-    e._hit.style.display = vis ? '' : 'none';
-  });
-  drawEdgeLabels(f, fe);
-  updateStat();
-  scheduleSatLabels();
-}
-
 function renderW() {
   if (!W) return;
   var fw = state.focus && state.focus.type === 'wlink' ? state.focus.id : null;
@@ -1309,234 +1783,133 @@ function drawWLabels(fw, fmod, onLinks) {
     lg.appendChild(tx); wlabelsG.appendChild(lg);
   });
 }
-var satRaf = null;
-function scheduleSatLabels() {
-  if (satRaf) return;
-  satRaf = requestAnimationFrame(function () { satRaf = null; updateSatLabels(); });
+
+/* ══════════ panel cards ══════════ */
+function typeBadge(t) { var ty = typeOf(t); return '<span class="etag" style="border-color:' + hexA(ty.color, .7) + ';color:' + ty.color + '">' + ty.icon + ' ' + esc(ty.name) + '</span>'; }
+function itemKindBadge(k) {
+  var m = { src: ['출발 항목', '#6ea8ff'], dst: ['도착 항목', '#a6e8c3'], term: ['같은 용어', '#3fd0c9'], set: ['🧲 묶음 집합', '#a3e635'], concept: ['개념', '#ffe066'], ext: ['외부 출발', '#ffd76a'] }[k] || [k, '#8fa8ff'];
+  return '<span class="tb tkb">' + m[0] + '</span>';
 }
-/* 화면 좌표 오버레이 — 확대(줌 배율 ≥ SAT_K)하면 위성 흰 라벨 + pg가 나타남 */
-function updateSatLabels() {
-  if (!satLayer) return;
-  while (satLayer.firstChild) satLayer.removeChild(satLayer.firstChild);
-  if (!ATOM || state.view !== 'sec' || state.layout !== 'atom' || !state.sats) return;
-  var tf = curTF(), k = tf.k;
-  var SW = svg.clientWidth || 900, SH = svg.clientHeight || 600;
-  var focSat = state.focus && state.focus.type === 'sat' ? state.focus : null;
-  var f = state.focus && (state.focus.type === 'node' || state.focus.type === 'sat') ? state.focus.id : null;
-  if (state.hover && NODE[state.hover]) f = state.hover;
-  var zoomIn = k >= SAT_K;
-  if (!zoomIn && !f && !state.hoverSat) return;
-  var placed = [], obst = [];
-  var lblS = k > 1 ? 1 : k;   /* 화면 기준 라벨 배율: k>1 이면 고정(1), k<1 이면 k */
-  NODES.forEach(function (n) {
-    var a = n._atom; if (!a) return;
-    var px0 = a.cx * k + tf.x, py0 = a.cy * k + tf.y;
-    if (px0 < -160 || py0 < -160 || px0 > SW + 160 || py0 > SH + 160) return;
-    if (a.tier === 'core') { obst.push({ x: px0 - CORE_R * k, y: py0 - CORE_R * k, w: CORE_R * 2 * k, h: CORE_R * 2 * k, of: n.i + ':bead' }); return; }
-    if (!a.m) return;
-    var up = a.upper, lgap = a.tier === 'hub' ? H_GAP : L_GAP;
-    var ay = (a.cy + (up ? -1 : 1) * (a.r + lgap)) * k + tf.y;
-    var bw2 = a.m.txw * lblS, bh2 = a.m.txh * lblS;
-    obst.push({ x: px0 - bw2 / 2 - 3, y: (up ? ay - bh2 : ay) - 3, w: bw2 + 6, h: bh2 + 6, of: n.i + ':lbl' });
-    var br = a.r * k + 1;
-    obst.push({ x: px0 - br, y: py0 - br, w: br * 2, h: br * 2, of: n.i + ':bead' });
-  });
-  var font = '600 10.5px ' + NF, pgFont = '600 8.5px ' + NF;
-  var cands = [];
-  NODES.forEach(function (n) {
-    var a = n._atom; if (!a || !n._sats || !n._sats.length) return;
-    var show = zoomIn ? (!f || f === n.i) : (f === n.i || (state.hoverSat && state.hoverSat.indexOf(n.i + ':') === 0));
-    if (!show) return;
-    var px = a.cx * k + tf.x, py = a.cy * k + tf.y;
-    if (px < -140 || py < -140 || px > SW + 140 || py > SH + 140) return;
-    n._sats.forEach(function (s, si) {
-      var sx = s.bx * k + tf.x, sy = s.by * k + tf.y;
-      if (sx < -140 || sy < -140 || sx > SW + 140 || sy > SH + 140) return;
-      var pri = (focSat && focSat.id === n.i && focSat.idx === si) ? 0 : ((state.hoverSat === n.i + ':' + si) ? 1 : (a.tier === 'hub' ? 2 : 3));
-      cands.push({ n: n, s: s, si: si, sx: sx, sy: sy, px: px, py: py, pri: pri });
-    });
-  });
-  cands.sort(function (a, b) { return a.pri - b.pri; });
-  cands.forEach(function (c) {
-    var txt = c.s.t;
-    var lines = wrapText(txt, 62, font);
-    if (lines.length > 2) lines = wrapText(txt, 84, font);
-    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(3, lines[1].length - 1)) + '…'; }
-    mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
-    var pg = c.s.pg || '';
-    mc.font = pgFont; var pgw = pg ? Math.ceil(mc.measureText(pg).width) + 4 : 0;
-    mc.font = font;
-    var lastW = lines.length ? mc.measureText(lines[lines.length - 1]).width : 0;
-    var bw = Math.ceil(Math.max(w, lastW + pgw)) + 4, bh = lines.length * 12.5 + 2;
-    var dx = c.sx - c.px, dy = c.sy - c.py, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
-    var gx = c.sx + ux * (SAT_R * k + 3), gy = c.sy + uy * (SAT_R * k + 3);
-    var order = [];
-    if (Math.abs(ux) >= Math.abs(uy)) { order.push(ux > 0 ? 'r' : 'l'); order.push(uy > 0 ? 'b' : 't'); order.push(uy > 0 ? 't' : 'b'); order.push(ux > 0 ? 'l' : 'r'); }
-    else { order.push(uy > 0 ? 'b' : 't'); order.push(ux > 0 ? 'r' : 'l'); order.push(ux > 0 ? 'l' : 'r'); order.push(uy > 0 ? 't' : 'b'); }
-    var chosen = null;
-    for (var ci = 0; ci < 8 && !chosen; ci++) {
-      var dir = order[ci % 4], extra = ci >= 4 ? 15 : 0;
-      var r;
-      if (dir === 'r') r = { x: gx + extra, y: gy - bh / 2, w: bw, h: bh, anchor: 'start', tx: gx + extra, ty: gy + 3.5 };
-      else if (dir === 'l') r = { x: gx - extra - bw, y: gy - bh / 2, w: bw, h: bh, anchor: 'end', tx: gx - extra, ty: gy + 3.5 };
-      else if (dir === 'b') r = { x: gx - bw / 2, y: gy + extra, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy + extra + 10 };
-      else r = { x: gx - bw / 2, y: gy - extra - bh, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy - extra - bh + 10 };
-      if (r.x < 2 || r.y < 2 || r.x + r.w > SW - 2 || r.y + r.h > SH - 2) continue;
-      var hit = false;
-      var rr = { x: r.x - 2, y: r.y - 2, w: r.w + 4, h: r.h + 4 };
-      for (var oi = 0; oi < obst.length && !hit; oi++) { var o = obst[oi]; if (rectsHit(rr, o)) hit = true; }
-      for (var pi = 0; pi < placed.length && !hit; pi++) if (rectsHit(rr, { x: placed[pi].x - 2, y: placed[pi].y - 2, w: placed[pi].w + 4, h: placed[pi].h + 4 })) hit = true;
-      if (!hit) chosen = r;
-    }
-    if (!chosen) return;
-    placed.push(chosen);
-    var lg = svgEl('g', { class: 'satl', 'data-of': c.n.i, 'data-si': c.si, 'data-x': chosen.x.toFixed(1), 'data-y': chosen.y.toFixed(1), 'data-w': chosen.w, 'data-h': chosen.h });
-    var tx = svgEl('text', { 'text-anchor': chosen.anchor });
-    lines.forEach(function (ln, i) {
-      var ts = svgEl('tspan', { x: chosen.tx.toFixed(1), y: (chosen.ty + i * 12.5).toFixed(1) });
-      if (i === lines.length - 1 && pg) {
-        var sp = svgEl('tspan', {}); sp.textContent = ln; ts.appendChild(sp);
-        var p2 = svgEl('tspan', { class: 'spg', 'font-size': '8.5' }); p2.setAttribute('dx', '3'); p2.textContent = pg; ts.appendChild(p2);
-      } else ts.textContent = ln;
-      tx.appendChild(ts);
-    });
-    lg.appendChild(tx); satLayer.appendChild(lg);
-  });
+function secChip(id, extra) {
+  var n = NODE[id]; if (!n) return '';
+  return '<button type="button" class="cchip" data-goto="' + esc(id) + '"><span class="nm"><span>' + esc(nodeLabel(n)) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span>' + (extra ? '<span class="rs">' + extra + '</span>' : '') + '</button>';
 }
-function updateStat() {
-  if (state.view === 'w') {
-    var nm = W.mods.length, nl = W.links.length;
-    statTag.innerHTML = '<b>' + esc(DATA.short) + ' 와꾸</b> · 모듈 ' + nm + ' · W선 ' + nl + ' · 목차 ' + Object.keys(W.nodes).length;
+function itemChip(id, extra) {
+  var it = ITEM[id]; if (!it) return '';
+  return '<button type="button" class="cchip" data-gotoitem="' + esc(id) + '"><span class="nm"><span>' + esc(it.t) + '</span><span class="etag">' + esc(it.pg) + '</span></span><span class="rs">' + (extra || ('절 ' + esc(it.sec) + ' · ' + esc(itemKindName(it.k)))) + '</span></button>';
+}
+function itemKindName(k) { return { src: '출발(본문 언급)', dst: '도착(참조 대상)', term: '같은 용어(색인)', set: '🧲 묶음 집합(찾아보기 색인)', concept: '개념', ext: '타 세목 출발' }[k] || k; }
+var SUBJPAGE = { basic: 'tax-web-basic.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', gift: 'tax-web-gift.html' };
+var SUBJNAME = { basic: '국기법', income: '소득세', vat: '부가가치세', gift: '상증세' };
+function spansHtml(it) {
+  var spans = it.spans || [];
+  var cnt = spans.length || (it.pgs ? it.pgs.length : 0);
+  var h = '<div class="sec"><h3>' + (it.k === 'set' ? '🧲' : '🔗') + ' 이 ' + (it.k === 'set' ? '묶음' : '용어') + '이 걸린 쪽 ' + cnt + '</h3>';
+  if (spans.length) {
+    spans.forEach(function (s) {
+      if (NODE[s.sec]) h += secChip(s.sec, '📖 ' + s.pg + ' · 항목 ' + ((ITEMS_BY_SEC[s.sec] || []).length) + '개');
+    });
   } else {
-    var ne = EDGES.filter(edgeVisible).length;
-    var nsat = 0; if (state.sats) NODES.forEach(function (n) { nsat += (n._sats ? n._sats.length : 0); });
-    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 🛰️ 위성 ' + nsat + ' · 연결선 ' + ne + '/' + EDGES.length + ' · ' + (state.layout === 'atom' ? '⚛️ 구슬형' : '▦ 격자형');
+    (it.pgs || []).forEach(function (pg, i) {
+      var sc = (it.rsecs || [])[i];
+      if (NODE[sc]) h += secChip(sc, '📖 ' + pg + ' · 항목 ' + ((ITEMS_BY_SEC[sc] || []).length) + '개');
+    });
   }
+  h += '</div>';
+  return h;
 }
-function updateHint() {
-  if (!hintEl) return;
-  if (state.view === 'w') { hintEl.textContent = '모듈 클릭 = 출발 단서·목차 트리 · W배지 클릭 = W선 · 드래그 = 이동 · 휠/핀치 = 확대'; return; }
-  hintEl.textContent = state.layout === 'atom'
-    ? '🪐 구슬 = 절(대단원 색) · 🛰️ 작은 점 = 절 안의 항·목 위성 · 확대하면 위성 라벨 · 클릭/호버 = 1촌 강조 · 드래그 = 이동 · 휠·핀치 = 확대'
-    : '노드 클릭 = 이어진 결 보기 · 드래그 = 이동 · 휠/핀치 = 확대';
+function extrChip(id, extra) {
+  var x = EXTID[id]; if (!x) return '';
+  return '<button type="button" class="cchip" data-gotoext="' + esc(id) + '"><span class="nm"><span>↗ ' + esc(x.t) + '</span></span><span class="rs">' + (extra || '다른 세목으로 이어지는 연결') + '</span></button>';
 }
-
-function render() {
-  vp.style.display = (state.view === 'sec') ? '' : 'none';
-  wvp.style.display = (state.view === 'w') ? '' : 'none';
-  if (state.view === 'sec') renderSec(); else renderW();
-  applyTf();
+function linkChip(e, i, dir) { // dir: 'out' | 'in' | 'any'
+  var ty = typeOf(e.t);
+  var other = dir === 'in' ? e.a : e.b;
+  var ot = ITEM[other] ? ITEM[other].t : (EXTID[other] ? EXTID[other].t : (NODE[other] ? nodeLabel(NODE[other]) : other));
+  var opg = ITEM[other] ? ITEM[other].pg : (EXTID[other] ? '↗' : (NODE[other] ? NODE[other].pg : ''));
+  var arrow = dir === 'in' ? '← ' : (dir === 'out' ? '→ ' : '↔ ');
+  return '<button type="button" class="cchip" data-ilink="' + i + '"><span class="nm">' + typeBadge(e.t) + ' <span>' + arrow + esc(ot) + '</span>' + (opg ? '<span class="etag">' + esc(opg) + '</span>' : '') + '</span><span class="rs">' + esc(e.l || '') + '</span></button>';
 }
-
-/* ── panel ── */
-function typeBadge(t) { var ty = TY[t] || { icon: '', name: t, color: '#8fa8ff' }; return '<span class="etag" style="border-color:' + hexA(ty.color, .7) + ';color:' + ty.color + '">' + ty.icon + ' ' + esc(ty.name) + '</span>'; }
+function slinkChip(e, i) {
+  var a = NODE[e.a] ? nodeLabel(NODE[e.a]) : (EXTID[e.a] ? '↗ ' + EXTID[e.a].t : e.a);
+  var b = NODE[e.b] ? nodeLabel(NODE[e.b]) : (EXTID[e.b] ? '↗ ' + EXTID[e.b].t : e.b);
+  return '<button type="button" class="cchip" data-slink="' + i + '"><span class="nm">' + typeBadge(e.t) + ' <span>' + esc(e.l || '') + '</span></span><span class="rs">' + esc(a) + ' ↔ ' + esc(b) + (e.id ? ' · ' + esc(e.id) : '') + '</span></button>';
+}
 function progHtml() {
   var total = NODES.length, cnt = 0; NODES.forEach(function (n) { if (done['n:' + n.i]) cnt++; });
   return '<div class="doneRow"><span class="progline">✅ 복기 완료 <b>' + cnt + '/' + total + '</b></span></div>';
 }
+
 function introCard() {
+  var ST = DATA.stats || {}, SRC = ST.srcNotes || [];
+  var nIl = IL.length, nSl = SL.length;
   var h = '<div class="pcard intro">';
-  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(DATA.color, .6) + ';color:' + DATA.color + '">' + esc(DATA.short) + '</span></div>';
-  h += '<h2>🕸️ ' + esc(DATA.short) + ' 거미줄</h2>';
-  if (DATA.key === 'etc') {
-    h += '<p>세법학개론 <b>조특·개소·지방세</b> 핵심 개념 <b>' + NODES.length + '개</b>를 검증된 기존 데이터(2027.1.1. 기준)로 이은 거미줄이에요. 워크북·논리탑에는 이 세목의 절 데이터가 없어 <b>확보된 핵심 노드 기준 · 맥북 OCR 연동 전</b>이에요.</p>';
-  } else {
-    h += '<p><b>세법워크북 ' + NODES.length + '절</b>을 쪽수(pg)와 함께 엮고' + (W ? ', <b>W축 와꾸 모듈 ' + W.mods.length + '</b>·' + '<b>목차 ' + Object.keys(W.nodes).length + '</b>' : '') + '를 얹은 세목 전용 지도예요. 절을 누르면 쪽수·이어진 결·아웃링크가 옆에 떠요.</p>';
+  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(DATA.color, .6) + ';color:' + DATA.color + '">' + esc(DATA.short) + '</span><span class="tb tkb">항목 ↔ 항목 실연결선</span></div>';
+  h += '<h2>🕸️ ' + esc(DATA.name) + ' 항목 실연결선 거미줄</h2>';
+  h += '<p>' + esc(ST.intro || '') + '</p>';
+  h += '<div class="statgrid"><div><b>' + NODES.length + '</b><small>절</small></div><div><b>' + ITEMS.length + '</b><small>항목 노드</small></div><div><b>' + (nIl + nSl) + '</b><small>실연결선</small></div></div>';
+  h += '<div class="sec"><h3>실연결선 종류 — 상단 칩으로 켜고 끄기</h3><div class="tyleg">';
+  TYPE_ORDER.forEach(function (t) { var ty = typeOf(t); h += '<div>' + (ty.icon || '') + ' <b>' + esc(ty.name) + '</b> ' + typeCounts[t] + ' <span style="color:#7d8aa2">— ' + esc(typeDesc(t)) + '</span></div>'; });
+  h += '</div></div>';
+  if (ITEMS.length) {
+    var hubs = ITEMS.slice().sort(function (a, b) { return b.n - a.n || (a.t < b.t ? -1 : 1); }).slice(0, 10);
+    h += '<div class="sec conn"><h3>가장 많이 뻗은 항목 Top ' + hubs.length + ' — 누르면 점프</h3>';
+    hubs.forEach(function (it) { h += itemChip(it.i, '연결 ' + it.n + '개 · ' + esc(it.sec)); });
+    h += '</div>';
   }
-  h += '<div class="statgrid"><div><b>' + NODES.length + '</b><small>절</small></div><div><b>' + EDGES.length + '</b><small>연결선</small></div><div><b>' + Object.keys(DATA.out || {}).length + '</b><small>아웃링크 절</small></div></div>';
-  if (DATA.groups && DATA.groups.length) {
-    h += '<div class="sec"><h3>대단원 색 범례 — 구슬 색 = 대단원(층)</h3><div class="tyleg">';
-    DATA.groups.forEach(function (g) { h += '<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + g.c + ';margin-right:4px;vertical-align:-1px"></span><b>' + esc(g.n) + '</b> <span style="color:#7d8aa2">' + (g.ids ? g.ids.length : 0) + '</span></div>'; });
-    h += '</div></div>';
-  }
-  if (typeList.length) {
-    h += '<div class="sec"><h3>연결의 결 — 상단 칩으로 켜고 끄기</h3><div class="tyleg">';
-    typeList.forEach(function (t) { var ty = TY[t] || {}; h += '<div>' + (ty.icon || '') + ' <b>' + esc(ty.name || t) + '</b> ' + typeCounts[t] + '</div>'; });
-    h += '</div></div>';
-  }
-  if (DATA.rev && Object.keys(DATA.rev).length) {
-    h += '<div class="sec"><h3>⚡ 2027.1.1. 시행 개정 (보조 배지)</h3><div class="tyleg">';
-    Object.keys(DATA.rev).forEach(function (id) { h += '<div>⚡ <b>' + esc(id) + '</b> ' + esc(DATA.rev[id].slice(0, 60)) + '…</div>'; });
-    h += '</div></div>';
-  }
-  if (DATA.recipes && DATA.recipes.length) {
-    h += '<div class="sec"><h3>🧮 계산 조합 (논리탑 P01~P12)</h3><ul class="mini">';
-    DATA.recipes.forEach(function (r) { h += '<li><b>' + esc(r.id) + '</b> ' + esc(r.title) + ' <span style="color:#7d8aa2">· ' + esc(r.cat) + '</span></li>'; });
+  h += '<div class="sec"><h3>대단원 색 범례 — 구슬 색 = 대단원(층)</h3><div class="tyleg">';
+  (DATA.groups || []).forEach(function (g) { h += '<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + g.c + ';margin-right:4px;vertical-align:-1px"></span><b>' + esc(g.n) + '</b> <span style="color:#7d8aa2">' + (g.ids ? g.ids.length : 0) + '</span></div>'; });
+  h += '</div></div>';
+  if (SRC.length) {
+    h += '<div class="sec"><h3>원천과 선별 기준</h3><ul class="mini">';
+    SRC.forEach(function (x) { h += '<li>' + x + '</li>'; });
     h += '</ul></div>';
   }
-  if (DATA.key === 'basic') {
-    h += '<div class="sec"><h3>📄 국세기본법정리.pdf (4쪽)</h3><p class="small">Drive에서 확보한 요약 노트(국기법 총칙·성립·확정·제척기간·징수 순위·불복·조사·환급). 절 노드의 쪽수로 연결하고, 세부 수치는 2027.1.1. 개정(법률 제22143호) 배지로 교정했어요.</p></div>';
-  }
-  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">기본은 <b>⚛️ 구슬 별자리</b> — 중심 핵 옆에 <b>대단원 색 행성 구슬(절)</b>이 궤도 순으로 놓이고, 행성마다 <b>🛰️ 작은 위성 구슬 = 그 절 안의 항·목</b>이 둘러싸요(처음부터 모두 표시). <b>휠·핀치로 확대</b>하면 위성의 흰 라벨과 쪽수(pg)가 선명하게 나타나요. 행성/위성/선을 클릭·호버하면 1촌만 강조되고 이유 라벨이 떠요. 색 범례를 누르면 그 대단원만 강조 · <b>[▦ 격자형]</b>으로 박스 배치 전환 · <b>🎓 수업 모드</b> · <b>🙈 라벨 가리기</b>.</p></div>';
+  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">기본은 <b>⚛️ 원자형</b> — 중심 핵 옆에 <b>대단원 색 절 구슬</b>이 궤도 순으로 놓이고, 절마다 <b>항목 구슬</b>(출발=동그라미 · 도착=테두리 고리)이 실제 연결이 있는 만큼만 붙어요. <b>선을 누르면</b> 출발↔도착·이유·쪽수가, <b>항목을 누르면</b> 이 항목이 가리키는 곳/가리켜진 곳이 옆 카드에 떠요. <b>휠·핀치로 확대</b>하면 항목 이름과 쪽수가 보이고, <b>[▦ 격자형]</b>은 절 박스 단위 요약 보기예요. 위 <b>대단원 색 칩</b>으로 한 단원만 강조 · <b>🎓 수업 모드</b>는 결을 한 겹씩 켜요.</p></div>';
   h += progHtml();
-  h += '<div class="footnote">기준: <b>2027.1.1. 시행 법령</b>(2027년 시험일 현재 시행 중인 법령). 원천: 세법워크북 마인드맵(절 208·pg·W 74) · 기출 논리 탑(논리선·계산조합·원자규칙) · 용어집계 26 · W축 재구조화(목차 963·38묶음·W 20). <b>(p.xxx) 목차 교차 참조 0건</b> — 맥북 OCR 연동 전.</div>';
+  h += '<div class="footnote">기준: <b>2027.1.1. 시행 법령</b>. 2028.1.1 시행분 제외. 세목 내부 연결만 — 세목 간 연결선(cross-tax)은 캔버스에서 제외. 원천: 교재 쪽 교차참조 _links · 문제풀이 와꾸 _w(계산 흐름·탑 논리선·탑 W축) · 기출 논리 탑 논리선 · 세법워크북(wb_unzip). 창작 0건.</div>';
   h += '</div>';
   return h;
 }
-function nodeCard(n) {
+function typeDesc(t) {
+  return { ref: '책 본문 쪽 참조 — 항목 → 항목 (실제 인쇄된 페이지 교차참조)', term: '같은 용어', set: '찾아보기 색인 묶음',
+    flow: '계산 흐름 — 한 문제에서 계산이 이어지는 순서(와꾸·계산 연쇄)', logic: '논리선 — 문제에서 판단·적용 순서(기출 논리 탑·워크북 W 논리선)',
+    waxis: 'W축 연쇄 — 한 문제 안에서 함께 따라가는 계산 연쇄·동일 사실' }[t] || '';
+}
+
+function secCard(n) {
   var rev = DATA.rev && DATA.rev[n.i];
+  var gi = -1; (DATA.groups || []).forEach(function (g, k) { if ((g.ids || []).indexOf(n.i) >= 0) gi = k; });
+  var gcol = gi >= 0 ? DATA.groups[gi].c : DATA.color;
   var h = '<div class="pcard nodecard">';
-  h += '<div class="chead">';
-  h += '<span class="tb st">ch.' + esc(n.ch || '') + '</span>';
+  h += '<div class="chead"><span class="tb st">ch.' + esc(n.ch || '') + '</span>';
   if (n.pg) h += '<span class="tb pgb">📖 ' + esc(n.pg) + '</span>';
+  if (gi >= 0) h += '<span class="tb st" style="border-color:' + hexA(gcol, .7) + ';color:' + gcol + '">' + esc(DATA.groups[gi].n) + '</span>';
   if (rev) h += '<span class="tb revb">⚡ 2027 개정</span>';
-  if (state.layout === 'atom' && n._atom) {
-    if (n._atom.tier === 'core') h += '<span class="tb st">⚛️ 중심 핵</span>';
-    else if (n._atom.tier === 'hub') h += '<span class="tb st">1차 궤도 · 핵심 허브</span>';
-    else if (n._atom.tier === 'leaf') {
-      var ringI = 0;
-      for (var ri = 0; ri < ATOM.RL.length; ri++) if (Math.abs(ATOM.RL[ri] - n._atom.R) < 1) ringI = ri;
-      h += '<span class="tb st">' + (ringI === 0 ? '2차 궤도' : (ringI === 1 ? '3차 궤도' : '4차 궤도')) + '</span>';
-      if (n._atom.hub && NODE[n._atom.hub]) h += '<span class="tb pgb">🧲 허브 ' + esc(nodeLabel(NODE[n._atom.hub]).slice(0, 20)) + '</span>';
-    }
-  }
   h += '</div>';
-  var tt = (DATA.key === 'etc' && DATA.concepts[n.i]) ? DATA.concepts[n.i].label.replace(/\n/g, ' ') : ((n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t);
-  h += '<h2 class="ctitle">' + esc(tt) + '</h2>';
+  h += '<h2 class="ctitle">' + esc(nodeLabel(n)) + '</h2>';
   if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
   h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
   if (rev) h += '<div class="revbox"><b>⚡ 2027 개정 주의</b><br>' + esc(rev) + '</div>';
-  if (DATA.key === 'etc' && DATA.concepts[n.i]) {
-    var c = DATA.concepts[n.i];
-    h += '<div class="sec"><h3>① 연결 원리</h3><p class="small">' + esc(c.principle) + '</p></div>';
-    h += '<div class="sec"><h3>② 헷갈리는 차이·함정</h3><p class="small">' + esc(c.trap) + '</p></div>';
-    h += '<div class="sec"><h3>③ 시험장 체크</h3><p class="small">' + esc(c.check) + '</p></div>';
-    if (c.rev) h += '<div class="revbox">' + esc(c.rev) + '</div>';
-    if (c.case) h += '<div class="sec"><p class="small">📌 ' + esc(c.case) + '</p></div>';
-    if (c.links) { h += '<div class="sec"><h3>기존 자료에서 더 보기</h3>'; c.links.forEach(function (l) { h += '<a class="otlink" href="' + l.h + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }); h += '</div>'; }
+  var its = ITEMS_BY_SEC[n.i] || [];
+  if (its.length) {
+    h += '<div class="sec conn"><h3>이 절의 항목 ' + its.length + '개 — 누르면 점프</h3>';
+    its.forEach(function (it) { h += itemChip(it.i, itemKindName(it.k) + ' · 연결 ' + it.n + '개'); });
+    h += '</div>';
+  } else {
+    h += '<div class="sec"><p class="small">이 절에는 항목↔항목 실연결선이 없어요.</p></div>';
   }
-  // 이어진 결
-  var es = [];
-  EDGES.forEach(function (e) { if (e.a === n.i || e.b === n.i) es.push(e); });
-  if (es.length) {
-    h += '<div class="sec conn"><h3>이어진 결 ' + es.length + '개 — 누르면 점프</h3>';
-    es.sort(function (a, b) { return typeList.indexOf(a.t) - typeList.indexOf(b.t); });
-    es.forEach(function (e) {
-      var o = NODE[e.a === n.i ? e.b : e.a]; if (!o) return;
-      h += '<button type="button" class="cchip" data-goto="' + o.i + '">'
-        + '<span class="nm">' + typeBadge(e.t) + ' <span>' + esc((o.n && o.n !== '개념' ? o.n + ' ' : '') + o.t) + (o.pg ? ' <small style="color:#6f7d95">(' + esc(o.pg) + ')</small>' : '') + '</span></span>'
-        + '<span class="rs">' + esc(e.l || e.s) + (e.src ? ' <span style="color:#6b7a92">· ' + esc(e.src) + '</span>' : '') + '</span>';
-      if (e.d) h += '<span class="rs" style="color:#7f90ab">' + esc(e.d.split('\n')[0].slice(0, 90)) + '</span>';
-      h += '</button>';
-    });
+  // 이 절의 실연결선
+  var ilSet = {};
+  its.forEach(function (it) { (IL_BY_ITEM[it.i] || []).forEach(function (i) { ilSet[i] = 1; }); });
+  var ilIdx = Object.keys(ilSet).map(Number);
+  var slIdx = SL_BY_SEC[n.i] || [];
+  if (ilIdx.length || slIdx.length) {
+    h += '<div class="sec conn"><h3>이 절의 실연결선 ' + (ilIdx.length + slIdx.length) + '개</h3>';
+    ilIdx.forEach(function (i) { var e = IL[i]; h += linkChip(e, i, 'any'); });
+    slIdx.forEach(function (i) { h += slinkChip(SL[i], i); });
     h += '</div>';
   }
-  // 아웃링크
-  var outs = (DATA.out || {})[n.i] || [];
-  if (outs.length) {
-    h += '<div class="sec"><h3>🔗 다른 세목으로</h3>';
-    var seenO = {};
-    outs.forEach(function (o) {
-      var key = o.to + '|' + o.title;
-      if (seenO[key]) return; seenO[key] = 1;
-      var pgg = (DATA.otherPages || {});
-      var tp = { corp: 'tax-web-corp.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', basic: 'tax-web-basic.html', gift: 'tax-web-gift.html', etc: 'tax-web-etc.html' }[o.to] || 'tax-law-web.html';
-      var tn = { corp: '법인세', income: '소득세', vat: '부가가치세', basic: '기타세법', gift: '상증세', etc: '조특·개소·지방' }[o.to] || o.to;
-      h += '<a class="otlink" href="' + tp + '#n=' + encodeURIComponent(o.other[0].i) + '">' + typeBadge(o.t) + ' ' + esc(tn) + ' — ' + esc(o.title) + '<small>' + o.other.map(function (x) { return esc(x.n + ' ' + x.t + (x.pg ? ' (' + x.pg + ')' : '')); }).join(' · ') + '</small></a>';
-    });
-    h += '</div>';
-  }
-  // 용어집계
   var terms = (DATA.terms || {})[n.i] || [];
   if (terms.length) {
     h += '<div class="sec"><h3>⚠️ 용어집계 — 같은 용어 다른 뜻</h3>';
@@ -1545,19 +1918,18 @@ function nodeCard(n) {
     });
     h += '</div>';
   }
-  // 논리탑 논리선
-  var log = (DATA.logic || {})[n.i] || [];
-  if (log.length) {
-    var seenL = {};
-    h += '<div class="sec"><h3>🧭 논리탑 논리선 ' + log.length + '</h3><ul class="mini">';
-    log.forEach(function (l) { if (seenL[l.name]) return; seenL[l.name] = 1; h += '<li>· ' + esc(l.name) + (l.kind ? ' <span style="color:#7d8aa2">(' + esc(l.kind) + ')</span>' : '') + '</li>'; });
-    h += '</ul></div>';
-  }
-  var wr = (DATA.wrec || {})[n.i] || [];
-  if (wr.length) {
-    h += '<div class="sec"><h3>🔗 워크북 W 연결</h3><ul class="mini">';
-    wr.forEach(function (w) { h += '<li>· <b>' + esc(w.id) + '</b> ' + esc(w.title) + ' <span style="color:#7d8aa2">(' + esc(w.kind) + ')</span></li>'; });
-    h += '</ul></div>';
+  var outs = (DATA.out || {})[n.i] || [];
+  if (outs.length) {
+    h += '<div class="sec"><h3>🔗 참고 — 다른 세목 연결 (패널 메모 · 캔버스 선 아님)</h3>';
+    var seenO = {};
+    var tp = { corp: 'tax-web-corp.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', basic: 'tax-web-basic.html', gift: 'tax-web-gift.html', etc: 'tax-web-etc.html' };
+    var tn = { corp: '법인세', income: '소득세', vat: '부가가치세', basic: '기타세법', gift: '상증세', etc: '조특·개소·지방' };
+    outs.forEach(function (o) {
+      var k = o.to + '|' + o.title;
+      if (seenO[k]) return; seenO[k] = 1;
+      h += '<a class="otlink" href="' + (tp[o.to] || 'tax-law-web.html') + '#n=' + encodeURIComponent(o.other[0].i) + '">' + esc(tn[o.to] || o.to) + ' — ' + esc(o.title) + '<small>' + o.other.map(function (x) { return esc(x.n + ' ' + x.t + (x.pg ? ' (' + x.pg + ')' : '')); }).join(' · ') + '</small></a>';
+    });
+    h += '</div>';
   }
   h += '</div>';
   var isDone = !!done['n:' + n.i];
@@ -1565,71 +1937,167 @@ function nodeCard(n) {
   h += '</div>';
   return h;
 }
-function edgeCard(idx) {
-  var e = EDGES[idx], A = NODE[e.a], B = NODE[e.b], ty = TY[e.t] || {};
-  var lines = (e.d || '').split('\n').filter(function (x) { return x.trim(); });
-  var why = [], trap = [];
-  lines.forEach(function (ln) {
-    if (/^\s*구분/.test(ln)) trap.push(ln.replace(/^\s*구분\s*[·:：]?\s*/, ''));
-    else why.push(ln);
-  });
+
+function itemCard(it) {
+  var n = NODE[it.sec];
+  var h = '<div class="pcard itemcard">';
+  h += '<div class="chead">' + itemKindBadge(it.k);
+  if (it.pg) h += '<span class="tb pgb">📖 ' + esc(it.pg) + '</span>';
+  h += '<span class="tb st">' + (n ? (esc(n.n) + ' ' + esc(n.t)) : esc(it.sec)) + '</span>';
+  h += '</div>';
+  h += '<h2 class="ctitle">' + esc(it.t) + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
+  if (it.s) h += '<div class="quote">' + esc(it.s) + '</div>';
+  else if (it.k === 'dst') h += '<p class="small" style="margin:0 0 8px;color:#93a1b8">교재 <b>' + esc(it.pg) + '</b> 쪽 항목이에요. 이 쪽을 가리키는 쪽참조가 ' + it.n + '개 있어요.</p>';
+  // 소속 절
+  h += '<div class="sec"><h3>소속 절</h3>' + secChip(it.sec, '쪽 ' + esc(n ? n.pg : '')) + '</div>';
+  if (it.k === 'term') {
+    if (it.other && it.other.length) {
+      h += '<div class="sec"><h3>같은 용어가 다른 세목에도 (' + it.other.length + ')</h3>';
+      var sp = { basic: 'tax-web-basic.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', gift: 'tax-web-gift.html' };
+      var sn = { basic: '국기법', income: '소득세', vat: '부가가치세', gift: '상증세' };
+      it.other.forEach(function (o) {
+        h += '<a class="otlink" href="' + (sp[o.subj] || 'tax-law-web.html') + '#n=' + encodeURIComponent(o.sec) + '">↗ ' + esc(sn[o.subj] || o.subj) + ' ' + esc(o.sec) + ' <small>' + esc(o.pg) + '</small></a>';
+      });
+      h += '</div>';
+    }
+    if (it.pgs && it.pgs.length > 1) {
+      h += '<div class="sec"><h3>' + esc(DATA.short) + ' 안에서도 ' + it.pgs.length + '쪽</h3><p class="small">' + it.pgs.map(function (pg, i) { return esc(pg) + ' (' + esc(it.rsecs[i]) + ')'; }).join(' · ') + '</p></div>';
+    }
+    h += '<div class="sec"><h3>원천</h3><p class="small">' + esc(it.s || '') + ' <span style="color:#7d8aa2">· ' + esc(it.wid || '') + '</span></p></div>';
+  }
+  if (it.k === 'set') h += spansHtml(it);
+  if (it.k === 'ext' && it.origin) {
+    var sp2 = { basic: 'tax-web-basic.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', gift: 'tax-web-gift.html' };
+    h += '<div class="sec"><h3>어디서 왔나</h3><p class="small"><b>' + esc(it.origin) + '</b> (' + esc(it.pg) + ') 절에서 법인세 쪽을 가리킨 항목이에요.</p>';
+    h += '<a class="otlink" href="' + (sp2[it.origin_subj] || 'tax-law-web.html') + '#n=' + encodeURIComponent(it.origin) + '">↗ ' + esc(it.origin) + ' 절 보기</a></div>';
+  }
+  if (it.k === 'concept') {
+    if (it.rev) h += '<div class="revbox"><b>⚡ 2027 개정</b><br>' + esc(it.rev) + '</div>';
+    if (it.principle) h += '<div class="sec"><h3>원리</h3><div class="quote">' + esc(it.principle) + '</div></div>';
+    if (it.trap) h += '<div class="sec"><h3>⚠ 함정</h3><div class="stepbox"><b>함정</b><br>' + esc(it.trap) + '</div></div>';
+    if (it.check) h += '<div class="sec"><h3>체크 순서</h3><div class="quote">' + esc(it.check) + '</div></div>';
+    if (it.kw) h += '<div class="sec"><h3>키워드</h3><p class="small">' + esc(it.kw) + '</p></div>';
+    if (it.links && it.links.length) {
+      h += '<div class="sec"><h3>깊게 보기</h3>';
+      it.links.forEach(function (o) { h += '<a class="otlink" href="' + esc(o.h) + '">' + esc(o.t) + '</a>'; });
+      h += '</div>';
+    }
+  }
+  var outs = [], ins = [];
+  (IL_BY_ITEM[it.i] || []).forEach(function (i) { var e = IL[i]; if (!edgeOn(e)) return; if (e.a === it.i) outs.push(i); else ins.push(i); });
+  if (outs.length) {
+    h += '<div class="sec conn"><h3>이 항목이 가리키는 곳 ' + outs.length + ' — 누르면 선 카드</h3>';
+    outs.forEach(function (i) { h += linkChip(IL[i], i, 'out'); });
+    h += '</div>';
+  }
+  if (ins.length) {
+    h += '<div class="sec conn"><h3>이 항목을 가리키는 곳 ' + ins.length + '</h3>';
+    ins.forEach(function (i) { h += linkChip(IL[i], i, 'in'); });
+    h += '</div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function ilinkCard(idx) {
+  var e = IL[idx]; if (!e) return introCard();
+  var ty = typeOf(e.t);
+  var A = ITEM[e.a], B = ITEM[e.b], Bx = EXTID[e.b], Ax = EXTID[e.a], Bn0 = NODE[e.b], An0 = NODE[e.a];
+  var An = A ? A.t : (Ax ? Ax.t : (An0 ? nodeLabel(An0) : e.a)), Bn = B ? B.t : (Bx ? Bx.t : (Bn0 ? nodeLabel(Bn0) : e.b));
   var h = '<div class="pcard edgecard">';
-  h += '<div class="chead">' + typeBadge(e.t) + (e.src ? '<span class="tb st">' + esc(e.src) + '</span>' : '') + '</div>';
-  h += '<h2 class="ctitle">' + esc(e.l || e.s) + '</h2>';
-  h += '<div class="mcontent">';
+  h += '<div class="chead">' + typeBadge(e.t) + (e.kind ? '<span class="tb st">' + esc(e.kind) + '</span>' : '') + (e.w ? '<span class="tb st">' + esc(e.w) + '</span>' : '') + (e.cross ? '<span class="tb revb">↗ 타 세목</span>' : '') + '</div>';
+  h += '<h2 class="ctitle">' + esc(An) + ' <span style="color:' + ty.color + '">→</span> ' + esc(Bn) + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
   h += '<div class="sec"><h3>① 연결 이유</h3>';
-  if (e.s && e.s !== e.l) h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6"><b>' + esc(e.s) + '</b></p>';
-  if (why.length) why.forEach(function (ln) { h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6">' + esc(ln) + '</p>'; });
-  else if (!e.s) h += '<p class="small" style="margin:0">이유 문장이 따로 없어요 — 결 유형: ' + esc(ty.name || e.t) + '.</p>';
+  h += '<p class="small" style="margin:0 0 6px;color:#9fb3d1">결 유형 · <b style="color:#fff">' + esc(ty.name) + '</b>' + (e.kind ? ' · ' + esc(e.kind) : '') + ' <span style="color:#7d8aa2">(' + esc(e.src || '') + ')</span></p>';
+  if (e.l) h += '<div class="quote">' + esc(e.l) + '</div>';
+  if (e.s && e.s !== e.l) h += '<div class="sec"><h3>' + (e.t === 'set' ? '🧲 찾아보기 색인(_index.json)' : '원문 발췌 — 세법워크북') + '</h3><div class="quote">' + esc(e.s) + '</div></div>';
+  if (e.ev) h += '<p class="small" style="color:#a6e8c3">' + (e.t === 'set' ? '🧲 걸친 쪽' : '📖 쪽 참조') + ' · <b>' + esc(e.ev) + '</b></p>';
+  if (e.w) h += '<p class="small" style="color:#8fb2ea">🔗 _w 책 연관 쪽 <b>' + esc(e.w) + '</b></p>';
   h += '</div>';
-  h += '<div class="sec"><h3>② 헷갈리는 차이·함정</h3>';
-  if (trap.length) trap.forEach(function (ln) { h += '<div class="revbox" style="margin:0 0 6px;background:#1d1a10;border-color:#6b5a2c;color:#ffe2a8"><b>⚠ 구분 포인트</b><br>' + esc(ln) + '</div>'; });
-  else h += '<p class="small" style="margin:0">원천에 따로 적힌 함정 문구는 없어요. 쪽수를 열어 확인해요.</p>';
+  h += '<div class="sec"><h3>② 출발 항목 ↔ 도착 항목 · 양쪽 쪽</h3>';
+  if (A) h += itemChip(e.a, '출발 · ' + esc(A.pg) + ' · ' + esc(A.sec));
+  else if (Ax) h += extrChip(e.a);
+  if (B) h += itemChip(e.b, '도착 · ' + esc(B.pg) + ' · ' + esc(B.sec));
+  else if (Bx) h += extrChip(e.b, '같은 용어가 ' + esc(Bx.t) + '에도');
+  else if (Bn0) h += secChip(e.b, (e.t === 'set' ? '🧲 묶음에 걸린 절' : '🔗 연결이 걸린 절') + ' · ' + esc(Bn0.pg || ''));
   h += '</div>';
-  h += '<div class="sec"><h3>③ 양쪽 쪽수(pg)</h3>';
-  [A, B].forEach(function (n) {
-    var a = n._atom;
-    h += '<button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc((n.n !== '개념' ? n.n + ' ' : '') + n.t) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span>' + (a ? '<span class="rs">' + esc(a.tier === 'hub' ? '1차 궤도 · 핵심 허브 행성' : (a.tier === 'leaf' ? '궤도 행성' : '중심 핵')) + (n._sats && n._sats.length ? ' · 🛰️ 위성 ' + n._sats.length : '') + '</span>' : '') + '</button>';
+  if (e.t === 'set' && A && A.spans) h += spansHtml(A);
+  if (e.other && e.other.all && e.other.all.length) {
+    h += '<div class="sec"><h3>↗ ' + esc(EXTID[e.b] ? EXTID[e.b].t : '') + ' 쪽 위치</h3><ul class="mini">';
+    e.other.all.forEach(function (o) { h += '<li>· <b>' + esc(o.sec) + '</b> <span style="color:#7d8aa2">' + esc(o.pg) + '</span></li>'; });
+    h += '</ul></div>';
+  }
+  if (e.other && e.other.sec && !e.other.all) {
+    h += '<div class="sec"><h3>↗ 타 세목 출발</h3><p class="small"><b>' + esc(e.other.sec) + '</b> (' + esc(e.other.pg) + ') 에서 이 항목을 가리켜요.</p></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function slinkCard(idx) {
+  var e = SL[idx]; if (!e) return introCard();
+  var ty = typeOf(e.t);
+  var h = '<div class="pcard edgecard">';
+  h += '<div class="chead">' + typeBadge(e.t) + (e.kind ? '<span class="tb st">' + esc(e.kind) + '</span>' : '') + (e.id ? '<span class="tb st">' + esc(e.id) + '</span>' : '') + (e.cross ? '<span class="tb revb">↗ 타 세목 ' + esc(e.cross.sec) + '</span>' : '') + '</div>';
+  h += '<h2 class="ctitle">' + esc(e.l || e.kind || '연결') + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
+  if (e.trigger) h += '<div class="sec"><h3>① 문제의 출발점</h3><div class="quote">' + esc(e.trigger) + '</div></div>';
+  h += '<div class="sec"><h3>' + (e.trigger ? '②' : '①') + ' 엮이는 이유</h3>';
+  if (e.common) h += '<div class="quote">' + esc(e.common) + '</div>';
+  if (e.difference) h += '<div class="quote">' + esc(e.difference) + '</div>';
+  if (e.trap) h += '<div class="stepbox"><b>⚠ 구분할 점</b><br>' + esc(e.trap) + '</div>';
+  if (!e.common && !e.difference && !e.trap) h += '<p class="small">원천에 이유 문구가 없어 양쪽 절과 쪽수를 확인해요.</p>';
+  h += '</div>';
+  if (e.steps && e.steps.length) {
+    h += '<div class="sec"><h3>단계 — 문제 속 논리 순서 ' + e.steps.length + '</h3>';
+    e.steps.forEach(function (st, i) {
+      var nm = NODE[st.sec] ? nodeLabel(NODE[st.sec]) : st.sec;
+      h += '<div class="stepbox"><b>' + (i + 1) + '. ' + esc(st.title || nm) + '</b> <span style="color:#8ea0bb">· ' + esc(nm) + '</span><br>' + esc(st.detail || '') + '</div>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="sec"><h3>거쳐 가는 절 · 양쪽 쪽수</h3>';
+  [e.a, e.b].forEach(function (id) {
+    if (NODE[id]) h += secChip(id, NODE[id].pg || '');
+    else if (EXTID[id]) h += extrChip(id);
   });
+  var ends = [];
+  if (e.evidence && e.evidence.length) ends = e.evidence.filter(function (x) { return /Part|Chapter/.test(x); });
+  if (ends.length) { h += '<ul class="mini" style="margin-top:6px">'; ends.forEach(function (x) { h += '<li style="color:#8ea0bb">· ' + esc(x) + '</li>'; }); h += '</ul>'; }
   h += '</div></div></div>';
   return h;
 }
-function satCard(n, si) {
-  var s = n._sats[si], gcol = groupColor(n._gi);
-  var h = '<div class="pcard satcard">';
-  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(gcol, .75) + ';color:' + gcol + '">🛰️ 위성 · ' + esc(s.k) + '</span>';
-  h += '<span class="tb st">🪐 ' + esc(nodeLabel(n).slice(0, 24)) + '</span>';
-  if (s.pg) h += '<span class="tb pgb">📖 ' + esc(s.pg) + '</span>';
+
+function extCard(x) {
+  var h = '<div class="pcard nodecard extcard">';
+  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(x.color, .7) + ';color:' + x.color + '">↗ 다른 세목 허브</span><span class="tb pgb">연결 ' + (x._n || 0) + '개</span></div>';
+  h += '<h2 class="ctitle">' + esc(x.t) + '</h2>';
+  h += '<p class="small" style="color:#93a1b8">법인세에서 <b>' + esc(x.t) + '</b>로 이어지는 연결이에요 — 같은 용어(색인 겹침)·흐름 짝·논리선·W축.</p>';
+  h += '<div class="sec conn"><h3>이어지는 연결 — 누르면 카드</h3>';
+  IL.forEach(function (e, i) { if ((e.a === x.i || e.b === x.i) && edgeOn(e)) h += linkChip(e, i, 'any'); });
+  SL.forEach(function (e, i) { if ((e.a === x.i || e.b === x.i) && edgeOn(e)) h += slinkChip(e, i); });
   h += '</div>';
-  h += '<h2 class="ctitle">' + esc(s.t) + '</h2>';
-  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
-  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
-  h += '<div class="sec"><h3>요지</h3><p style="margin:0;font-size:13px;line-height:1.65;color:#d3dcec">' + (s.s ? esc(s.s) : '원천에 짧은 요지가 없어요 — 아래 절 카드에서 본문을 확인해요.') + '</p></div>';
-  h += '<div class="sec"><h3>🪐 이 절 (행성)</h3><button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc(nodeLabel(n)) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span>' + (n._atom ? '<span class="rs">' + (n._atom.tier === 'hub' ? '1차 궤도 · 핵심 허브 행성' : (n._atom.tier === 'leaf' ? '궤도 행성' : '중심 핵')) + ' · 🛰️ 위성 ' + n._sats.length + '개' + (DATA.groups && DATA.groups[n._gi] ? ' · ' + esc(DATA.groups[n._gi].n) : '') + '</span>' : '') + '</button></div>';
-  /* 연관 결 — 이 절의 연결 */
-  var es = [];
-  EDGES.forEach(function (e) { if (e.a === n.i || e.b === n.i) es.push(e); });
-  if (es.length) {
-    h += '<div class="sec conn"><h3>연관 결 — 이 절의 연결 ' + es.length + '개 (누르면 점프)</h3>';
-    es.sort(function (a, b) { return typeList.indexOf(a.t) - typeList.indexOf(b.t); });
-    es.forEach(function (e) {
-      var o = NODE[e.a === n.i ? e.b : e.a]; if (!o) return;
-      h += '<button type="button" class="cchip" data-goto="' + o.i + '">'
-        + '<span class="nm">' + typeBadge(e.t) + ' <span>' + esc((o.n && o.n !== '개념' ? o.n + ' ' : '') + o.t) + (o.pg ? ' <small style="color:#6f7d95">(' + esc(o.pg) + ')</small>' : '') + '</span></span>'
-        + '<span class="rs">' + esc(e.l || e.s) + (e.src ? ' <span style="color:#6b7a92">· ' + esc(e.src) + '</span>' : '') + '</span></button>';
-    });
-    h += '</div>';
-  }
-  if (DATA.rev && DATA.rev[n.i]) h += '<div class="sec"><div class="revbox"><b>⚡ 2027 개정 주의</b><br>' + esc(DATA.rev[n.i]) + '</div></div>';
+  h += '<a class="otlink" href="' + x.page + '">↗ ' + esc(x.t) + ' 거미줄 페이지 열기</a>';
   h += '</div>';
-  if (n._sats.length > 1) {
-    h += '<div class="sec"><h3>같은 절의 위성 ' + n._sats.length + '</h3>';
-    n._sats.forEach(function (x, i) {
-      h += '<button type="button" class="cchip' + (i === si ? ' cur' : '') + '" data-sat="' + n.i + '|' + i + '"><span class="nm"><span>' + esc(x.t) + '</span>' + (x.pg ? '<span class="etag">' + esc(x.pg) + '</span>' : '') + '</span><span class="rs">' + esc(x.k) + '</span></button>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
+  return h;
+}
+
+function pairCard(a, b) {
+  var p = null; PAIRS.forEach(function (q) { if ((q.ca === a && q.cb === b) || (q.ca === b && q.cb === a)) p = q; });
+  var h = '<div class="pcard edgecard">';
+  h += '<div class="chead"><span class="tb st">절 사이 실연결선</span>' + (p ? '<span class="tb pgb">' + p.ids.length + '개</span>' : '') + '</div>';
+  var an = NODE[a] ? nodeLabel(NODE[a]) : (EXTID[a] ? '↗ ' + EXTID[a].t : a);
+  var bn = NODE[b] ? nodeLabel(NODE[b]) : (EXTID[b] ? '↗ ' + EXTID[b].t : b);
+  h += '<h2 class="ctitle">' + esc(an) + ' ↔ ' + esc(bn) + '</h2>';
+  h += '<div class="mcontent">';
+  if (p) { p.ids.forEach(function (i) { h += linkChip(IL[i], i, 'any'); }); }
+  h += secChip(a) + secChip(b);
+  h += '</div></div>';
   return h;
 }
 
@@ -1639,7 +2107,7 @@ function wIntroCard() {
   h += '<p>목차 <b>' + Object.keys(W.nodes).length + '개</b>를 문제풀이 6단계로 묶은 <b>와꾸 모듈 ' + W.mods.length + '개</b>와 <b>W선 ' + W.links.length + '개</b>예요. 모듈을 누르면 출발 단서와 목차 트리가, W표 배지를 누르면 W선 카드가 떠요.</p>';
   h += '<div class="statgrid"><div><b>' + W.mods.length + '</b><small>와꾸 모듈</small></div><div><b>' + W.links.length + '</b><small>W선</small></div><div><b>' + Object.keys(W.nodes).length + '</b><small>목차</small></div></div>';
   h += '<div class="sec"><h3>범례</h3><p class="small">■ 파랑 뼈대(판단·계산 경로) · ■ 분기 뼈대(조건부) · ■ 주황 고려사항(조건에 따른 확인) — 모듈을 열면 표시돼요. W선 색: 보라 계산 연쇄 · 분홍 비교 · 주황 동일 거래 · 노랑 동일 사실.</p></div>';
-  h += '<div class="footnote">원천: Google Drive 『최종 세법_목차_structure_W축_재구조화.html』(목차 963·묶음 38·W 20·역할 936) + 이전 판 skeleton(단계 순서). W축은 원본 목차를 근거로 한 문제풀이 연결 제안이에요.</div>';
+  h += '<div class="footnote">원천: Google Drive 『최종 세법_목차_structure_W축_재구조화.html』(목차 963·묶음 38·W 20·역할 936) + 이전 판 skeleton(단계 순서).</div>';
   h += '</div>';
   return h;
 }
@@ -1652,14 +2120,12 @@ function wModCard(m) {
   h += '<div class="sec"><h3>출발 단서</h3>';
   m.h.forEach(function (hk, i) { h += '<p class="hookli">' + (i + 1) + '. ' + esc(hk) + '</p>'; });
   h += '</div>';
-  // W links
   var ws = W.links.filter(function (l) { return l.chain.indexOf(m.id) >= 0; });
   if (ws.length) {
     h += '<div class="sec"><h3>이 모듈의 W선 ' + ws.length + '</h3>';
     ws.forEach(function (l) { h += '<button type="button" class="cchip" data-wlink="' + l.id + '"><span class="nm"><span>' + l.id + ' ' + esc(l.t) + '</span><span class="etag">' + esc(l.kt) + '</span></span><span class="rs">' + esc(l.g) + '</span></button>'; });
     h += '</div>';
   }
-  // 목차 tree
   h += '<div class="sec"><h3>목차 트리 — 절·항·목</h3>';
   m.ids.forEach(function (id) { if (W.nodes[id]) h += treeHtml(id, 1); });
   h += '</div>';
@@ -1683,7 +2149,7 @@ function treeHtml(id, depth) {
   return '<details class="tnode" data-node="' + id + '"' + (depth <= 2 ? ' open' : '') + '>' + sum + inner + '</details>';
 }
 function wLinkCard(id) {
-  var l = WLINK[id]; if (!l) return introCard();
+  var l = WLINK[id]; if (!l) return wIntroCard();
   var h = '<div class="pcard wlinkcard">';
   h += '<div class="chead"><span class="tb st">' + l.id + '</span><span class="tb st">' + esc(l.kt) + '</span>' + (l.cross ? '<span class="tb revb">↗ 타 세목</span>' : '') + '</div>';
   h += '<h2 class="ctitle">' + esc(l.t) + '</h2>';
@@ -1710,17 +2176,22 @@ function wLinkCard(id) {
   h += '</div></div>';
   return h;
 }
+
 var revealOpen = false;
 function renderPanel() {
   var h;
+  var f = state.focus;
   if (state.view === 'w' && W) {
-    if (state.focus && state.focus.type === 'wmod') h = wModCard(WMOD[state.focus.id]);
-    else if (state.focus && state.focus.type === 'wlink') h = wLinkCard(state.focus.id);
+    if (f && f.type === 'wmod') h = wModCard(WMOD[f.id]);
+    else if (f && f.type === 'wlink') h = wLinkCard(f.id);
     else h = wIntroCard();
   } else {
-    if (state.focus && state.focus.type === 'node' && NODE[state.focus.id]) h = nodeCard(NODE[state.focus.id]);
-    else if (state.focus && state.focus.type === 'sat' && NODE[state.focus.id] && NODE[state.focus.id]._sats && NODE[state.focus.id]._sats[state.focus.idx]) h = satCard(NODE[state.focus.id], state.focus.idx);
-    else if (state.focus && state.focus.type === 'edge' && EDGES[state.focus.idx]) h = edgeCard(state.focus.idx);
+    if (f && f.type === 'sec' && NODE[f.id]) h = secCard(NODE[f.id]);
+    else if (f && f.type === 'item' && ITEM[f.id]) h = itemCard(ITEM[f.id]);
+    else if (f && f.type === 'ext' && EXTID[f.id]) h = extCard(EXTID[f.id]);
+    else if (f && f.type === 'ilink' && IL[f.idx]) h = ilinkCard(f.idx);
+    else if (f && f.type === 'slink' && SL[f.idx]) h = slinkCard(f.idx);
+    else if (f && f.type === 'pair') h = pairCard(f.a, f.b);
     else h = introCard();
   }
   panel.innerHTML = h;
@@ -1736,38 +2207,56 @@ function renderPanel() {
 }
 
 /* ── selection ── */
-function selectNode(id, opt) {
+function selectSec(id, opt) {
   if (!NODE[id]) return;
-  state.focus = { type: 'node', id: id }; revealOpen = false;
+  state.focus = { type: 'sec', id: id }; revealOpen = false; state.hover = null; suppressHover = true;
   render(); renderPanel();
   if ((opt && opt.center) || window.innerWidth <= 760 || (state.layout === 'atom' && ATOM && !(opt && opt.center === false))) centerOnNode(NODE[id]);
 }
-function selectEdge(i) { if (!EDGES[i]) return; state.focus = { type: 'edge', idx: i }; revealOpen = false; render(); renderPanel(); }
-function centerOnSat(n, si) {
-  var s = n._sats && n._sats[si]; if (!s) return;
-  var SW = svg.clientWidth, SH = svg.clientHeight;
-  var k = Math.max(2.0, Math.min(3.2, fitK * 2.6));
-  animateTf(SW / 2 - s.bx * k, SH / 2 - s.by * k, k);
-}
-function selectSat(id, si, opt) {
-  var n = NODE[id]; if (!n || !n._sats || !n._sats[si]) return;
-  state.focus = { type: 'sat', id: id, idx: si }; revealOpen = false;
+function selectItem(id, opt) {
+  if (!ITEM[id]) return;
+  state.focus = { type: 'item', id: id }; revealOpen = false; state.hover = null; suppressHover = true;
   render(); renderPanel();
-  if (!opt || opt.noCenter !== true) centerOnSat(n, si);
+  if (state.layout === 'atom') { if (!opt || opt.center !== false) centerOnItem(ITEM[id]); }
+  else if ((opt && opt.center) || window.innerWidth <= 760) centerOnNode(NODE[ITEM[id].sec]);
 }
-function selectWMod(id) { if (!WMOD[id]) return; state.focus = { type: 'wmod', id: id }; revealOpen = false; render(); renderPanel(); if (window.innerWidth <= 760) centerOnWMod(WMOD[id]); }
+function selectExt(id, opt) {
+  if (!EXTID[id]) return;
+  state.focus = { type: 'ext', id: id }; revealOpen = false; state.hover = null; suppressHover = true;
+  render(); renderPanel();
+  if (!opt || opt.center !== false) centerOnExt(EXTID[id]);
+}
+function selectILink(idx) {
+  if (!IL[idx]) return;
+  state.focus = { type: 'ilink', idx: idx }; revealOpen = false; state.hover = null; suppressHover = true;
+  render(); renderPanel();
+  if (state.layout === 'atom' && ATOM && window.innerWidth > 760) {
+    var g = IL[idx]._g;
+    if (g) { var mx = (g.p1.x + g.p2.x + g.q.x * 2) / 4, my = (g.p1.y + g.p2.y + g.q.y * 2) / 4; var k = Math.max(curTF().k, 1.15); if (curTF().k < 0.95) animateTf(svg.clientWidth / 2 - mx * k, svg.clientHeight / 2 - my * k, k); }
+  }
+}
+function selectSLink(idx) {
+  if (!SL[idx]) return;
+  state.focus = { type: 'slink', idx: idx }; revealOpen = false; state.hover = null; suppressHover = true;
+  render(); renderPanel();
+}
+function selectPair(a, b) {
+  state.focus = { type: 'pair', a: a, b: b }; revealOpen = false; state.hover = null; suppressHover = true;
+  render(); renderPanel();
+}
+function selectWMod(id) { if (!WMOD[id]) return; state.focus = { type: 'wmod', id: id }; revealOpen = false; state.hover = null; render(); renderPanel(); if (window.innerWidth <= 760) centerOnWMod(WMOD[id]); }
 function selectWLink(id) {
   if (!WLINK[id]) return;
-  state.focus = { type: 'wlink', id: id }; revealOpen = false;
+  state.focus = { type: 'wlink', id: id }; revealOpen = false; state.hover = null;
   state.wOn = true; syncChips();
   render(); renderPanel();
 }
-function clearFocus() { state.focus = null; revealOpen = false; render(); renderPanel(); }
+function clearFocus() { state.focus = null; state.hover = null; revealOpen = false; suppressHover = true; render(); renderPanel(); }
 
-/* ── tabs (sec/w) ── */
+/* ── tabs ── */
 var tabsEl = document.getElementById('tabs');
 function buildTabs() {
-  var h = '<button type="button" class="tabbtn" role="tab" data-view="sec" aria-selected="' + (state.view === 'sec') + '">💠 절 거미줄 (' + NODES.length + ')</button>';
+  var h = '<button type="button" class="tabbtn" role="tab" data-view="sec" aria-selected="' + (state.view === 'sec') + '">💠 항목 거미줄 (' + ITEMS.length + ')</button>';
   if (W) h += '<button type="button" class="tabbtn" role="tab" data-view="w" aria-selected="' + (state.view === 'w') + '">🧱 와꾸·목차 (' + W.mods.length + ' 모듈)</button>';
   if (state.view === 'sec' && DATA.atom) {
     h += '<span class="lswrap" role="group" aria-label="배치 전환">'
@@ -1781,7 +2270,7 @@ function setLayout(l) {
   l = l === 'grid' ? 'grid' : 'atom';
   if (state.layout === l) return;
   state.layout = l; saveLayout();
-  state.hover = null; revealOpen = false;
+  state.hover = null; state.focus = null; revealOpen = false;
   if (state.view !== 'sec') state.view = 'sec';
   buildTabs(); buildLegend();
   buildSecScene();
@@ -1806,8 +2295,8 @@ function setView(v) {
 function applyViewLabels() {
   var g = document.getElementById('guideTxt');
   if (state.view === 'w') g.innerHTML = '<b>3초 사용법</b> — 모듈을 누르면 <b>출발 단서·목차 트리·W선</b>이 뜨고, 모듈 안 <b>W표 배지</b>를 누르면 그 W선만 추려요. <span style="color:#ffd76a">↗ 타 세목</span>은 다른 세목 거미줄로 점프.';
-  else if (state.layout === 'atom') g.innerHTML = '<b>3초 사용법</b> — <b>구슬 = 절(대단원 색) · 🛰️ 작은 구슬 = 그 절 안의 항·목 위성</b>이에요. <b>휠·핀치로 확대</b>하면 위성 라벨과 쪽수가 선명해지고, 구슬·선을 누르거나 마우스를 올리면 <b>1촌 연결선 + 이유 라벨</b>이 떠요. 위 <b>대단원 색 칩</b>으로 한 단원만 강조 · <b>[▦ 격자형]</b>으로 배치 전환.';
-  else g.innerHTML = '<b>3초 사용법</b> — 절을 누르면 <b>이어진 결(이유)</b>과 <b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 <b>⚖️비교 · 🧲묶음 · ⛓️연쇄 · ⚠️동음이의 · 🏛️원칙↔예외</b> 같은 결만 켜고 끌 수 있어요.';
+  else if (state.layout === 'atom') g.innerHTML = '<b>3초 사용법</b> — <b>큰 구슬 = 절(대단원 색) · 작은 구슬 = 실제로 선이 뻗는 항목</b>이에요.' + (DATA.pgpfx ? ' 실제 책의 <b>(p.' + DATA.pgpfx + '-xxx) 쪽 참조</b>가' : ' 실제 <b>쪽 참조</b>와 문제풀이 와꾸 선이') + ' <b>항목 ↔ 항목 · 절 ↔ 절 실연결선</b>으로 이어져요. 항목·선을 누르면 <b>출발 ↔ 도착 · 이유 · 쪽수</b>가 옆에 떠요. 위 <b>결 칩</b>으로 종류별로 켜고 끄고, <b>확대</b>하면 항목 이름이 보여요. <span style="color:#9fb3d1">세목 간 연결선은 캔버스에서 뺐어요(이 세목 안 연결만).</span>';
+  else g.innerHTML = '<b>3초 사용법</b> — <b>박스 = 절</b>이에요. 절 사이 <b>실연결선(항목 묶음)</b>을 누르면 그 사이 항목 연결 카드가 떠요. 절 박스를 누르면 그 절의 항목·연결선이 옆에 떠요.';
 }
 
 /* ── chips ── */
@@ -1817,18 +2306,19 @@ function buildChips() {
   if (state.view === 'w') {
     h += '<button type="button" class="tychip on" data-wtoggle aria-pressed="true"><i style="background:#b18cff"></i>W선 표시 <span class="n">' + W.links.length + '</span></button>';
   } else {
-    typeList.forEach(function (t) {
-      var ty = TY[t] || {};
-      h += '<button type="button" class="tychip on" data-type="' + t + '" aria-pressed="true"><i style="background:' + (ty.color || '#888') + '"></i>' + (ty.icon || '') + ' ' + esc(ty.name || t) + ' <span class="n">' + typeCounts[t] + '</span></button>';
+    TYPE_ORDER.forEach(function (t) {
+      var ty = typeOf(t);
+      h += '<button type="button" class="tychip on" data-type="' + t + '" aria-pressed="true"><i style="background:' + (ty.color || '#888') + '"></i>' + (ty.icon || '') + ' ' + esc(ty.name || t) + ' <span class="n">' + (typeCounts[t] || 0) + '</span></button>';
     });
     if (DATA.rev && Object.keys(DATA.rev).length) {
       h += '<button type="button" class="tychip' + (state.hlRev ? ' on' : '') + '" data-revhl aria-pressed="' + (state.hlRev ? 'true' : 'false') + '"><i style="background:#ff5470"></i>⚡ 2027 개정 강조 <span class="n">' + Object.keys(DATA.rev).length + '</span></button>';
     }
   }
   chipsEl.innerHTML = h;
+  syncChips();
 }
 function syncChips() {
-  Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-type]'), function (b) { var on = !!state.typeOn[b.dataset.type]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-type]'), function (b) { var on = state.cls ? (TYPE_ORDER.indexOf(b.dataset.type) < CLS_STAGES[state.stage]) : !!state.typeOn[b.dataset.type]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-wtoggle]'), function (b) { b.classList.toggle('on', state.wOn); b.setAttribute('aria-pressed', state.wOn ? 'true' : 'false'); });
   Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-revhl]'), function (b) { b.classList.toggle('on', state.hlRev); b.setAttribute('aria-pressed', state.hlRev ? 'true' : 'false'); });
 }
@@ -1837,14 +2327,15 @@ chipsEl.addEventListener('click', function (ev) {
   if (b.dataset.type) {
     if (state.cls) { state.cls = false; applyClassUI(); }
     state.typeOn[b.dataset.type] = !state.typeOn[b.dataset.type]; syncChips();
-    if (state.focus && state.focus.type === 'edge' && !edgeVisible(EDGES[state.focus.idx])) state.focus = null;
-    render(); if (state.focus && state.focus.type !== 'edge') renderPanel();
+    if (state.focus && state.focus.type === 'ilink' && !edgeOn(IL[state.focus.idx])) state.focus = null;
+    if (state.focus && state.focus.type === 'slink' && !edgeOn(SL[state.focus.idx])) state.focus = null;
+    render(); if (state.focus) renderPanel();
   } else if (b.hasAttribute('data-wtoggle')) { state.wOn = !state.wOn; syncChips(); render(); }
   else if (b.hasAttribute('data-revhl')) { state.hlRev = !state.hlRev; syncChips(); render(); }
 });
 
-/* ── 대단원 색 범례 + 🛰️ 위성 토글 ── */
-var chLegEl = document.getElementById('chLeg'), satBtn = document.getElementById('satBtn');
+/* ── 대단원 색 범례 + 항목 라벨 토글 ── */
+var chLegEl = document.getElementById('chLeg'), itemLabelBtn = document.getElementById('itemLabelBtn');
 function buildLegend() {
   if (!chLegEl) return;
   if (state.view !== 'sec' || !DATA.groups || !DATA.groups.length) { chLegEl.hidden = true; chLegEl.innerHTML = ''; return; }
@@ -1862,22 +2353,19 @@ if (chLegEl) chLegEl.addEventListener('click', function (ev) {
   state.chap = (state.chap === gi) ? null : gi;
   buildLegend(); render();
 });
-if (satBtn) satBtn.addEventListener('click', function () {
-  state.sats = !state.sats;
-  satBtn.setAttribute('aria-pressed', state.sats ? 'true' : 'false');
-  satBtn.textContent = state.sats ? '🛰️ 위성 전체' : '🛰️ 위성 끄기';
-  svg.classList.toggle('nosat', !state.sats);
-  updateStat(); updateSatLabels();
-  toast(state.sats ? '🛰️ 위성 구슬 표시' : '🛰️ 위성 숨김');
+if (itemLabelBtn) itemLabelBtn.addEventListener('click', function () {
+  state.itemLabels = !state.itemLabels;
+  itemLabelBtn.setAttribute('aria-pressed', state.itemLabels ? 'true' : 'false');
+  updateItemLabels();
+  toast(state.itemLabels ? '🏷 항목 이름·쪽수 라벨 표시' : '🏷 항목 라벨 숨김');
 });
 
 /* ── class mode ── */
 var classBtn = document.getElementById('classBtn'), classBar = document.getElementById('classBar'), clsStageEl = document.getElementById('clsStage');
 function classStageLabel(i) {
-  if (!typeList.length) return '연결선 없음';
+  if (i === 0) return '0단계 · 절만 (연결선 숨김)';
   var k = CLS_STAGES[i];
-  if (k === 0) return '0단계 · 절만 (연결선 숨김)';
-  return i + '단계 · 결 상위 ' + k + '종 (' + typeList.slice(0, k).map(function (t) { return (TY[t] || {}).icon || ''; }).join('') + ')';
+  return i + '단계 · ' + TYPE_ORDER.slice(0, k).map(function (t) { var ty = typeOf(t); return (ty.icon || '') + ' ' + (ty.name || t); }).join(' + ');
 }
 function applyClassUI() {
   classBtn.setAttribute('aria-pressed', state.cls ? 'true' : 'false');
@@ -1885,20 +2373,21 @@ function applyClassUI() {
   classBar.hidden = !state.cls;
   clsStageEl.textContent = classStageLabel(state.stage);
   document.getElementById('clsNext').disabled = state.stage >= CLS_STAGES.length - 1;
+  syncChips();
 }
 function setClass(on) {
   if (on && state.view === 'w') setView('sec');
-  state.cls = !!on; if (on) { state.stage = 0; state.focus = null; }
+  state.cls = !!on; if (on) { state.stage = 0; state.focus = null; state.hover = null; }
   applyClassUI(); render(); renderPanel();
-  if (on) toast('🎓 수업 모드 — 절만 켰어요. 다음으로 연결의 결을 한 겹씩 켜 보세요.');
+  if (on) toast('🎓 수업 모드 — 절만 켰어요. 다음으로 결을 한 겹씩 켜 보세요.');
 }
-function setStage(s) { state.stage = Math.max(0, Math.min(CLS_STAGES.length - 1, s)); if (state.focus && state.focus.type === 'edge' && !edgeVisible(EDGES[state.focus.idx])) state.focus = null; applyClassUI(); render(); if (state.focus) renderPanel(); }
+function setStage(s) { state.stage = Math.max(0, Math.min(CLS_STAGES.length - 1, s)); if (state.focus && state.focus.type === 'ilink' && !edgeOn(IL[state.focus.idx])) state.focus = null; if (state.focus && state.focus.type === 'slink' && !edgeOn(SL[state.focus.idx])) state.focus = null; applyClassUI(); render(); if (state.focus) renderPanel(); }
 classBtn.addEventListener('click', function () { setClass(!state.cls); });
 document.getElementById('clsNext').addEventListener('click', function () { if (state.cls) setStage(state.stage + 1); });
 document.getElementById('clsPrev').addEventListener('click', function () { if (state.cls) setStage(state.stage - 1); });
 document.getElementById('clsReset').addEventListener('click', function () { if (state.cls) setStage(0); });
 
-/* ── hide labels ── */
+/* ── hide labels (panel 정답 가리기) ── */
 var hideBtn = document.getElementById('hideBtn');
 hideBtn.addEventListener('click', function () { state.hide = !state.hide; hideBtn.setAttribute('aria-pressed', state.hide ? 'true' : 'false'); hideBtn.textContent = state.hide ? '🙈 라벨 가리기 ON' : '🙈 라벨 가리기'; revealOpen = false; renderPanel(); });
 
@@ -1912,6 +2401,7 @@ document.getElementById('guideX').addEventListener('click', function () { setGui
 /* ── zoom / pan ── */
 function svgLocal(cx, cy) { var r = svg.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; }
 var ptrs = new Map(), drag = { moved: false, sx: 0, sy: 0, tx: 0, ty: 0 }, pinch = null;
+var suppressClick = false, suppressHover = false;
 svg.addEventListener('pointerdown', function (e) {
   suppressClick = false;
   if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
@@ -1920,6 +2410,7 @@ svg.addEventListener('pointerdown', function (e) {
   else if (ptrs.size === 2) { var arr = Array.from(ptrs.values()); var mid = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 }; var tf2 = curTF(); pinch = { d: Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y), mid: svgLocal(mid.x, mid.y), snap: { x: tf2.x, y: tf2.y, k: tf2.k } }; drag.moved = true; }
 });
 window.addEventListener('pointermove', function (e) {
+  suppressHover = false;
   if (!ptrs.has(e.pointerId)) return;
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   var tf = curTF();
@@ -1942,7 +2433,12 @@ function endPointer(e) {
 }
 window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
 svg.addEventListener('wheel', function (e) { e.preventDefault(); var p = svgLocal(e.clientX, e.clientY); zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
-svg.addEventListener('click', function (e) { if (e.target.closest && (e.target.closest('.node') || e.target.closest('.ehit') || e.target.closest('.wmod') || e.target.closest('.wchip'))) return; if (suppressClick) return; if (state.cls) { setStage(state.stage + 1); return; } if (state.focus) clearFocus(); });
+svg.addEventListener('click', function (e) {
+  if (e.target.closest && (e.target.closest('.node') || e.target.closest('.item') || e.target.closest('.extnode') || e.target.closest('.ihit') || e.target.closest('.shit') || e.target.closest('.wmod') || e.target.closest('.wchip'))) return;
+  if (suppressClick) return;
+  if (state.cls) { setStage(state.stage + 1); return; }
+  if (state.focus) clearFocus();
+});
 document.getElementById('fitBtn').addEventListener('click', fit);
 document.getElementById('zoomIn').addEventListener('click', function () { zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 1.25); });
 document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 0.8); });
@@ -1955,28 +2451,35 @@ var suggItems = [], suggSel = -1;
 function hideSugg() { sugg.hidden = true; sugg.innerHTML = ''; suggItems = []; suggSel = -1; }
 function matchNodes(v) {
   var toks = v.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return [];
-  var res = NODES.filter(function (n) { var hay = ((n.n || '') + ' ' + n.t + ' ' + (n.pg || '')).toLowerCase(); return toks.every(function (t) { return hay.indexOf(t) >= 0; }); }).map(function (n) { return { kind: 'node', id: n.i, label: (n.n !== '개념' ? n.n + ' ' : '') + n.t, sub: n.pg || '' }; });
-  NODES.forEach(function (n) { (n._sats || []).forEach(function (s, si) { var hay = (s.t + ' ' + (s.s || '')).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'sat', id: n.i, si: si, label: s.t, sub: '🛰️ 위성 · ' + (s.pg || '') }); }); });
-  if (W) W.mods.forEach(function (m) { var hay = (m.t + ' ' + m.h.join(' ')).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wmod', id: m.id, label: m.t, sub: '와꾸 모듈' }); });
-  if (W) W.links.forEach(function (l) { var hay = (l.id + ' ' + l.t + ' ' + l.g).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wlink', id: l.id, label: l.id + ' ' + l.t, sub: 'W선' }); });
+  function ok(hay) { hay = hay.toLowerCase(); return toks.every(function (t) { return hay.indexOf(t) >= 0; }); }
+  var res = [];
+  ITEMS.forEach(function (it) {
+    if (ok(it.t + ' ' + (it.pg || '') + ' ' + (it.s || '') + ' ' + it.sec)) res.push({ kind: 'item', id: it.i, label: it.t, sub: '항목 · ' + it.pg });
+  });
+  NODES.forEach(function (n) {
+    if (ok((n.n || '') + ' ' + n.t + ' ' + (n.pg || ''))) res.push({ kind: 'sec', id: n.i, label: (n.n ? n.n + ' ' : '') + n.t, sub: '절 · ' + (n.pg || '') });
+  });
+  if (W) W.mods.forEach(function (m) { if (ok(m.t + ' ' + m.h.join(' '))) res.push({ kind: 'wmod', id: m.id, label: m.t, sub: '와꾸 모듈' }); });
+  if (W) W.links.forEach(function (l) { if (ok(l.id + ' ' + l.t + ' ' + l.g)) res.push({ kind: 'wlink', id: l.id, label: l.id + ' ' + l.t, sub: 'W선' }); });
+  res.sort(function (a, b) { return (a.kind === 'item' ? 0 : 1) - (b.kind === 'item' ? 0 : 1); });
   return res;
 }
 function renderSugg(list) {
   var lim = list.slice(0, 9);
-  if (!lim.length) { sugg.innerHTML = '<div class="sugempty">맞는 절이 없어요 — 다른 낱말로 찾아보세요 (예: 감가상각, 대손, 계산구조).</div>'; sugg.hidden = false; suggItems = []; return; }
+  if (!lim.length) { sugg.innerHTML = '<div class="sugempty">맞는 항목·절이 없어요 — 다른 낱말로 찾아보세요 (예: 성실신고, 지급이자, 가산세).</div>'; sugg.hidden = false; suggItems = []; return; }
   var h = '';
-  lim.forEach(function (n) { h += '<button type="button" class="sugitem" data-kind="' + n.kind + '" data-id="' + esc(n.id) + '"' + (n.si !== undefined ? ' data-si="' + n.si + '"' : '') + '>' + esc(n.label) + '<small>' + esc(n.sub) + '</small></button>'; });
+  lim.forEach(function (n) { h += '<button type="button" class="sugitem" data-kind="' + n.kind + '" data-id="' + esc(n.id) + '">' + esc(n.label) + '<small>' + esc(n.sub) + '</small></button>'; });
   if (list.length > 9) h += '<div class="sugempty">외 ' + (list.length - 9) + '개 — 낱말을 좁혀 보세요.</div>';
   sugg.innerHTML = h; sugg.hidden = false; suggItems = lim; suggSel = -1;
 }
 function pick(it) {
   hideSugg(); qInput.value = it.label;
-  if (it.kind === 'node') { if (state.view !== 'sec') setView('sec'); selectNode(it.id, { center: true }); }
-  else if (it.kind === 'sat') { if (state.view !== 'sec') setView('sec'); selectSat(it.id, it.si, { center: true }); }
+  if (it.kind === 'item') { if (state.view !== 'sec') setView('sec'); selectItem(it.id, { center: true }); }
+  else if (it.kind === 'sec') { if (state.view !== 'sec') setView('sec'); selectSec(it.id, { center: true }); }
   else if (it.kind === 'wmod') { if (state.view !== 'w') setView('w'); selectWMod(it.id); }
   else if (it.kind === 'wlink') { if (state.view !== 'w') setView('w'); selectWLink(it.id); }
 }
-sugg.addEventListener('click', function (e) { var b = e.target.closest('.sugitem'); if (b) pick({ kind: b.dataset.kind, id: b.dataset.id, si: b.dataset.si !== undefined ? +b.dataset.si : undefined, label: b.textContent }); });
+sugg.addEventListener('click', function (e) { var b = e.target.closest('.sugitem'); if (b) pick({ kind: b.dataset.kind, id: b.dataset.id, label: b.textContent }); });
 qInput.addEventListener('input', function () { if (!qInput.value.trim()) { hideSugg(); return; } renderSugg(matchNodes(qInput.value)); });
 qInput.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowDown' && suggItems.length) { e.preventDefault(); suggSel = (suggSel + 1) % suggItems.length; }
@@ -1989,35 +2492,37 @@ qInput.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
 
 /* ── panel delegation ── */
 panel.addEventListener('click', function (e) {
-  var wl = e.target.closest('[data-wlink]'); if (wl) { selectWLink(wl.dataset.wlink); return; }
-  var wm = e.target.closest('[data-wmod]'); if (wm) { selectWMod(wm.dataset.wmod); return; }
-  var st2 = e.target.closest('[data-sat]'); if (st2) { var sp = st2.dataset.sat.split('|'); selectSat(sp[0], +sp[1], {}); return; }
-  var go = e.target.closest('[data-goto]'); if (go) { selectNode(go.dataset.goto, { center: true }); return; }
-  var t = e.target.closest('button'); if (!t) return;
-  if (t.id === 'doneBtn') { var id = state.focus && state.focus.type === 'node' ? state.focus.id : null; if (!id) return; if (done['n:' + id]) delete done['n:' + id]; else done['n:' + id] = 1; saveDone(); render(); renderPanel(); return; }
-  if (t.id === 'revealBtn') { revealOpen = !revealOpen; renderPanel(); return; }
+  var t;
+  if ((t = e.target.closest('[data-ilink]'))) { selectILink(+t.dataset.ilink); return; }
+  if ((t = e.target.closest('[data-slink]'))) { selectSLink(+t.dataset.slink); return; }
+  if ((t = e.target.closest('[data-wlink]'))) { selectWLink(t.dataset.wlink); return; }
+  if ((t = e.target.closest('[data-wmod]'))) { selectWMod(t.dataset.wmod); return; }
+  if ((t = e.target.closest('[data-gotoitem]'))) { selectItem(t.dataset.gotoitem, { center: true }); return; }
+  if ((t = e.target.closest('[data-gotoext]'))) { selectExt(t.dataset.gotoext, { center: true }); return; }
+  if ((t = e.target.closest('[data-goto]'))) { selectSec(t.dataset.goto, { center: true }); return; }
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'doneBtn') { var id = state.focus && state.focus.type === 'sec' ? state.focus.id : null; if (!id) return; if (done['n:' + id]) delete done['n:' + id]; else done['n:' + id] = 1; saveDone(); render(); renderPanel(); return; }
+  if (b.id === 'revealBtn') { revealOpen = !revealOpen; renderPanel(); return; }
 });
 document.addEventListener('keydown', function (e) {
   var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : ''; if (tag === 'input' || tag === 'textarea') return;
   if (state.cls) { if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); setStage(state.stage + 1); return; } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); setStage(state.stage - 1); return; } }
-  if (e.key === 'Escape') { if (!sugg.hidden) { hideSugg(); qInput.blur(); return; } if (state.focus) clearFocus(); }
+  if (e.key === 'Escape') { if (!sugg.hidden) { hideSugg(); qInput.blur(); return; } if (state.focus || state.hover) clearFocus(); }
 });
 var resizeTimer = null;
 window.addEventListener('resize', function () { if (resizeTimer) clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600; svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0); if (!userMoved) fit(); else applyTf(); }, 60); });
 
 /* ── boot ── */
-// child map for W tree
 if (W) {
   W.childMap = {};
   (function walk(list) { list.forEach(function (t) { W.childMap[t.i] = (t.c || []).map(function (c) { return c.i; }); walk(t.c || []); }); })(W.tree);
 }
 document.getElementById('hSubj').textContent = DATA.short + ' ';
-document.getElementById('hSub').textContent = '2027 세무사 1차 · 절 ' + NODES.length + ' · 연결 ' + EDGES.length + (W ? ' · 와꾸 ' + W.mods.length : '');
+document.getElementById('hSub').textContent = '2027 세무사 1차 · 절 ' + NODES.length + ' · 항목 ' + ITEMS.length + ' · 실연결선 ' + (IL.length + SL.length);
 var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600;
 svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
 ATOM = computeAtom();
 buildTabs(); buildChips(); buildLegend(); applyViewLabels(); applyGuide(); applyClassUI();
-if (satBtn) { satBtn.setAttribute('aria-pressed', 'true'); satBtn.textContent = '🛰️ 위성 전체'; }
 buildSecScene();
 render(); renderPanel(); fit(); fitWidth();
 requestAnimationFrame(function () { if (!userMoved) { fit(); fitWidth(); if (window.innerWidth <= 760 && state.view === 'sec' && state.layout === 'atom') mobileAtomHome(); } });
@@ -2026,15 +2531,19 @@ if (window.innerWidth <= 760) {
   else { var bb = curBBox(); var cx = bb[0] + 300, cy = bb[1] + 180; var k0 = Math.max(0.55, Math.min(0.9, fitK * 2.2));
   var tf = curTF(); tf.k = k0; tf.x = -cx * k0 + 60; tf.y = -cy * k0 + 20; userMoved = true; applyTf(); }
 }
-// hash deep link
+/* hash deep link — #n=<절> · #i=<항목> · #w=<W선> */
 (function () {
   var h = decodeURIComponent(location.hash || '').replace(/^#/, '');
   if (!h) return;
-  var m1 = /^n=(.+)$/.exec(h); if (m1 && NODE[m1[1]]) { selectNode(m1[1], { center: state.layout === 'atom' }); return; }
+  var m1 = /^n=(.+)$/.exec(h); if (m1 && NODE[m1[1]]) { selectSec(m1[1], { center: state.layout === 'atom' }); return; }
+  var mi = /^i=(.+)$/.exec(h); if (mi && ITEM[mi[1]]) { selectItem(mi[1], { center: true }); return; }
   var m2 = /^w=(W\d+)$/.exec(h); if (m2 && W && WLINK[m2[1]]) { setView('w'); selectWLink(m2[1]); return; }
 })();
 updateHint();
-window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, selectSat: selectSat, setView: setView, setLayout: setLayout, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done, getAtom: function () { return ATOM; }, updateSatLabels: updateSatLabels, applyTf: applyTf };
+window.__corpWeb = { state: state, DATA: DATA, NODES: NODES, ITEMS: ITEMS, IL: IL, SL: SL, EXT: EXT, LT: LT,
+  selectSec: selectSec, selectItem: selectItem, selectExt: selectExt, selectILink: selectILink, selectSLink: selectSLink, selectPair: selectPair,
+  setView: setView, setLayout: setLayout, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done,
+  getAtom: function () { return ATOM; }, updateItemLabels: updateItemLabels, applyTf: applyTf, render: render, renderPanel: renderPanel };
 })();
 
 </script>
