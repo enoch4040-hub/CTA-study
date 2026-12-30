@@ -480,7 +480,7 @@ function computeAtom() {
   });
   NODES.forEach(function (n) {
     if (n.i === centerId || hubSet[n.i]) return;
-    M[n.i] = pillMeasure(nodeLabel(n), { font: LFONT, padX: 7, maxW: 80, maxW2: 100, maxLines: 2, minW: 44, hs: LEAF_H, extra: (DATA.rev && DATA.rev[n.i]) ? 12 : 0 });
+    M[n.i] = pillMeasure(nodeLabel(n), { font: LFONT, padX: 7, maxW: 80, maxW2: 116, maxLines: 2, minW: 44, hs: LEAF_H, extra: (DATA.rev && DATA.rev[n.i]) ? 12 : 0 });
   });
   var sectors = hubIds.map(function (h) {
     var leaves = clusters[h].slice().sort(function (a, b) { return idx[a] - idx[b]; });
@@ -718,6 +718,7 @@ function addNodeEvents(g, n) {
 }
 function buildGridNode(n) {
   var g = svgEl('g', { class: 'node', 'data-id': n.i });
+  var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : ''); g.appendChild(ttl);
   g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
   var head = n.n + '  ' + n.t;
   if (DATA.key === 'etc') head = DATA.concepts[n.i].label.replace(/\n/g, ' ') || n.i;
@@ -750,6 +751,7 @@ function buildGridNode(n) {
 function buildAtomNode(n) {
   var a = n._atom, m = a.m, b = a.box;
   var g = svgEl('g', { class: 'node atom ' + a.tier + (a.tier === 'core' ? ' nucleus' : ''), 'data-id': n.i });
+  var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : '') + (DATA.rev && DATA.rev[n.i] ? ' ⚡ 2027 개정' : ''); g.appendChild(ttl);
   if (a.tier === 'core') {
     g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R + 24 }));
     g.appendChild(svgEl('circle', { class: 'nuc', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R }));
