@@ -49,6 +49,11 @@ h1 .sc{color:var(--sc)}
 .tabs{display:flex;gap:6px;padding:0 14px 7px;flex-wrap:wrap}
 .tabbtn{height:32px;border:1px solid var(--line);background:#101825;color:#9fb0c9;font:800 12.5px/1 inherit;padding:0 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .tabbtn[aria-selected="true"]{background:#1c2c45;border-color:var(--sc);color:#fff}
+.lswrap{margin-left:auto;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f1622}
+.lsbtn{height:32px;border:0;background:transparent;color:#9fb0c9;font:800 12.5px/1 inherit;padding:0 11px;cursor:pointer;white-space:nowrap}
+.lsbtn+.lsbtn{border-left:1px solid var(--line)}
+.lsbtn[aria-pressed="true"]{background:#22344f;color:#fff}
+.lsbtn:hover{color:#fff}
 .tools{display:flex;align-items:center;gap:6px 8px;padding:0 14px 8px;flex-wrap:wrap}
 .chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .tychip{display:inline-flex;align-items:center;gap:4px;border:1px solid #33415e;background:#111826;color:#a9b6cc;font:700 11.5px/1 inherit;padding:6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -95,6 +100,41 @@ svg#web text{font-family:inherit}
 .elabel{pointer-events:none}
 .elabel rect{rx:6;fill:#0e1522;stroke:#3a4a66;stroke-width:1}
 .elabel text{font-size:11.5px;font-weight:600;fill:#dce6f6;text-anchor:middle}
+/* ⚛️ 원자형(방사형) 레이아웃 */
+svg#web .orbitring{fill:none;stroke:#33486b;stroke-width:1.2;stroke-dasharray:2.5 8;opacity:.6;pointer-events:none}
+svg#web .orbitring.r1{stroke:#4a6390;opacity:.72}
+svg#web .orbitglow{pointer-events:none;opacity:.85}
+svg#web .spoke{fill:none;stroke:var(--sc);stroke-width:2;opacity:.5;pointer-events:none;stroke-linecap:round;transition:opacity .15s ease}
+svg#web .spoke.on{opacity:1;stroke-width:3}
+svg#web .spoke.dim{opacity:.12}
+svg#web .tether{fill:none;stroke:#42577c;stroke-width:1;stroke-dasharray:2 6;opacity:.36;pointer-events:none}
+svg#web .tether.on{opacity:.85;stroke:#7392c6}
+svg#web .tether.dim{opacity:.06}
+svg#web .orbithl{fill:none;stroke:var(--sc);stroke-width:1.8;stroke-dasharray:6 8;opacity:.6;pointer-events:none}
+svg#web.atom .edge{opacity:.34;stroke-width:1.5}
+svg#web.atom .edge.on{opacity:1!important;stroke-width:2.8}
+svg#web.atom .edge.sel{stroke-width:3.6!important}
+svg#web.atom .edge.soft{opacity:.2!important}
+svg#web.atom .edge.dim{opacity:.045!important}
+.node.atom .nb{fill:#121b2b;stroke:#30415e;stroke-width:1.3}
+.node.atom.hub .nb{fill:#152741;stroke:#4f74ad;stroke-width:1.6}
+.node.atom.par .nb{stroke:var(--sc);stroke-width:2.2;fill:#182e4c}
+.node.atom.sel .nb{stroke:#ffffff;stroke-width:2.6;fill:#1b2c49}
+.node.atom.hub.sel .nb{fill:#1d3559}
+.node.atom.done .nb{stroke:#3f9b72;stroke-width:1.8}
+.node.atom.done.sel .nb{stroke:#fff}
+.node.atom .nl{fill:#dfe7f5;font-size:11px;font-weight:600}
+.node.atom.hub .nl{font-size:12.5px;font-weight:800;fill:#f1f5fc}
+.node.atom .npg{fill:#6f7d95;font-size:7.5px;font-weight:600}
+.node.atom .nuc-halo{fill:var(--sc);opacity:.1;pointer-events:none}
+.node.atom .nuc{fill:#112038;stroke:var(--sc);stroke-width:2.4}
+.node.atom .nuc-ring{fill:none;stroke:var(--sc);stroke-width:1;stroke-dasharray:3 5;opacity:.55;pointer-events:none}
+.node.atom.sel .nuc{fill:#16294a;stroke-width:3.2}
+.node.atom .nuct1{font-size:16px;font-weight:800;fill:#fff}
+.node.atom .nuct2{font-size:11.5px;font-weight:700;fill:var(--sc)}
+.node.atom .nucts{font-size:8px;font-weight:700;fill:#8ea2c2}
+.node.atom.nucleus{cursor:pointer}
+.node.atom.nucleus.deco{cursor:default}
 .wmod{cursor:pointer}
 .wmod .wbox{fill:#131a27;stroke:#2e3d59;stroke-width:1.4}
 .wmod.sel .wbox{stroke:#fff;stroke-width:2.6;fill:#1a2740}
@@ -228,7 +268,15 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
   <div id="main">
     <section id="canvasWrap" aria-label="세법 거미줄 그래프">
       <svg id="web" role="img" aria-label="세법 거미줄">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:var(--sc);stop-opacity:.30"></stop>
+            <stop offset="55%" style="stop-color:var(--sc);stop-opacity:.10"></stop>
+            <stop offset="100%" style="stop-color:var(--sc);stop-opacity:0"></stop>
+          </radialGradient>
+        </defs>
         <g id="vp">
+          <g id="orbits"></g>
           <g id="edges"></g>
           <g id="nodes"></g>
           <g id="edgeLabels"></g>
@@ -247,7 +295,7 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     <aside id="panel" aria-label="상세 카드"></aside>
   </div>
 </div>
-<script id="DATA" type="application/json">{"key":"gift","name":"상속세 · 증여세","short":"상증세","color":"#ff8fb1","page":"tax-web-gift.html","types":{"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"}},"nodes":[{"i":"상증.1.1","n":"1.1","t":"상속세 총설","pg":"상증-3","ch":1,"x":172,"y":30},{"i":"상증.1.2","n":"1.2","t":"총상속재산가액","pg":"상증-10","ch":1,"x":432,"y":30},{"i":"상증.1.3","n":"1.3","t":"상속세 과세가액","pg":"상증-13","ch":1,"x":692,"y":30},{"i":"상증.1.4","n":"1.4","t":"상속세 과세표준","pg":"상증-18","ch":1,"x":952,"y":30},{"i":"상증.1.5","n":"1.5","t":"상속세액","pg":"상증-25","ch":1,"x":1212,"y":30},{"i":"상증.2.1","n":"2.1","t":"증여세 총설","pg":"상증-30","ch":2,"x":172,"y":136},{"i":"상증.2.2","n":"2.2","t":"증여세 과세가액","pg":"상증-40","ch":2,"x":432,"y":136},{"i":"상증.2.3","n":"2.3","t":"증여세 과세표준","pg":"상증-45","ch":2,"x":692,"y":136},{"i":"상증.2.4","n":"2.4","t":"증여세액","pg":"상증-49","ch":2,"x":952,"y":136},{"i":"상증.2.5","n":"2.5","t":"이익의 증여로 보는 예시적 규정","pg":"상증-52","ch":2,"x":1212,"y":136},{"i":"상증.2.6","n":"2.6","t":"증여추정 및 증여의제","pg":"상증-72","ch":2,"x":172,"y":198},{"i":"상증.3.1","n":"3.1","t":"재산평가의 기본구조","pg":"상증-91","ch":3,"x":172,"y":304},{"i":"상증.3.2","n":"3.2","t":"보충적 평가방법","pg":"상증-95","ch":3,"x":432,"y":304},{"i":"상증.4.1","n":"4.1","t":"신고와 납부","pg":"상증-108","ch":4,"x":172,"y":410},{"i":"상증.4.2","n":"4.2","t":"결정과 경정","pg":"상증-117","ch":4,"x":432,"y":410}],"edges":[{"a":"상증.1.2","b":"상증.1.3","t":"cascade","l":"총상속재산가액 → 상속세 과세가액","s":"총상속재산가액 → 상속세 과세가액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.1.3","b":"상증.1.4","t":"cascade","l":"상속세 과세가액 → 과세표준","s":"상속세 과세가액 → 과세표준","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.1.4","b":"상증.1.5","t":"cascade","l":"상속세 과세표준 → 상속세액","s":"상속세 과세표준 → 상속세액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.2.2","b":"상증.2.3","t":"cascade","l":"증여세 과세가액 → 과세표준","s":"증여세 과세가액 → 과세표준","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.2.3","b":"상증.2.4","t":"cascade","l":"증여세 과세표준 → 증여세액","s":"증여세 과세표준 → 증여세액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.3.1","b":"상증.3.2","t":"compare","l":"재산평가 기본구조 ↔ 보충적 평가방법","s":"재산평가 기본구조 ↔ 보충적 평가방법","src":"장 흐름(상증 계산구조)","d":"","k":"compare"},{"a":"상증.2.6","b":"상증.2.2","t":"cascade","l":"증여추정·증여의제 이익 → 증여세 과세가액 산입","s":"증여추정·증여의제 이익 → 증여세 과세가액 산입","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"}],"bands":[{"id":"상증.F1","name":"상속세","y":0,"h":106},{"id":"상증.F2","name":"증여세","y":106,"h":168},{"id":"상증.F3","name":"재산의 평가","y":274,"h":106},{"id":"상증.F4","name":"신고·납부·결정","y":380,"h":106}],"bbox":[0,0,1468,490],"out":{"상증.4.1":[{"to":"corp","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"법인.16.1","n":"16.1","t":"신고와 납부","pg":"법인-375"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"income","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"소득.10.1","n":"10.1","t":"신고와 납부","pg":"소득-330"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"vat","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"부가.8.1","n":"8.1","t":"신고와 납부","pg":"부가-199"}],"detail":"엮임 · 신고기한·분납·성실신고"}],"상증.4.2":[{"to":"basic","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"국기.6.2","n":"6.2","t":"수정신고, 경정 등의 청구","pg":"국기-50"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"corp","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"법인.16.2","n":"16.2","t":"결정·경정과 징수·환급","pg":"법인-380"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"income","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"소득.10.2","n":"10.2","t":"결정·경정과 징수·환급","pg":"소득-336"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"vat","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"부가.8.3","n":"8.3","t":"정부의 결정·경정 및 징수","pg":"부가-217"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"}],"상증.3.1":[{"to":"income","kind":"흐름짝","t":"compare","title":"재산평가 ↔ 양도 기준시가","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":""},{"to":"corp","kind":"동음이의","t":"homonym","title":"'시가' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"특수관계인 외 불특정다수 거래가격 → 없으면 감정가(주식 제외) → 상증법 보충적 평가. 상장주식은 거래일 최종시세(경영권 이전 대량매매는 × 120%). 임대 시가 불분명 = (자산 시가 × 50% − 보증금) × 정기예금이자율"},{"to":"vat","kind":"동음이의","t":"homonym","title":"'시가' — 부가가치세","term":true,"other":[{"i":"부가.5.2","n":"5.2","t":"과세표준","pg":"부가-120"}],"detail":"금전 외 대가: 자기가 공급한 것의 시가 → 받은 것의 시가 → 부당행위 시가 순"},{"to":"income","kind":"동음이의","t":"homonym","title":"'시가' — 소득세(양도)","term":true,"other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":"실지거래가액이 원칙. 확인 불가 → 매매사례가·감정가(전후 3개월) → 환산·기준시가"}],"상증.3.2":[{"to":"income","kind":"흐름짝","t":"compare","title":"재산평가 ↔ 양도 기준시가","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":""}],"상증.2.5":[{"to":"corp","kind":"흐름짝","t":"compare","title":"증여 ↔ 부당행위","other":[{"i":"법인.14.2","n":"14.2","t":"부당행위계산 부인의 주요 사례","pg":"법인-299"}],"detail":"엮임 · 이익의 증여 ↔ 법인 부당행위 사례"}],"상증.2.6":[{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국세기본법","term":true,"other":[{"i":"국기.1.2","n":"1.2","t":"국세기본법 총칙","pg":"국기-4"}],"detail":"친족(4촌 이내 혈족·3촌 이내 인척·사실혼 포함 배우자 등), 경제적 연관(임원·사용인·생계유지자), 경영지배(30% 이상 출자 등 지배적 영향력) 관계. 본인도 상대의 특수관계인(쌍방)"},{"to":"income","kind":"동음이의","t":"homonym","title":"'특수관계인' — 소득세(부당행위)","term":true,"other":[{"i":"소득.5.1","n":"5.1","t":"부당행위계산의 부인","pg":"소득-163"}],"detail":"국기법 정의와 같은 틀. 다만 부당행위 적용 소득은 출자공동사업자 배당·사업·기타·양도소득만"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'특수관계인' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"법인세법 시행령의 열거 규정: 영향력행사자와 친족, 주주등(소액주주 제외)과 친족, 임원·직원·생계유지자, 지배적 영향력 법인, 30% 출자 연쇄 법인, 계열회사와 그 임원. 판정은 행위 당시"},{"to":"vat","kind":"동음이의","t":"homonym","title":"'특수관계인' — 부가가치세(시가 공급가액)","term":true,"other":[{"i":"부가.5.2","n":"5.2","t":"과세표준","pg":"부가-120"}],"detail":"특수관계인에게 재화를 저가·무상 공급하거나 용역을 저가 공급하면 시가. 용역 무상공급은 원칙 과세 아님, 사업용 부동산 무상 임대만 시가 과세"},{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국제조세조정법","term":true,"other":[{"i":"국조.1.1","n":"1.1","t":"정상가격·과세조정","pg":null}],"detail":"국외특수관계인 = 거주자·내국법인·국내사업장과 특수관계에 있는 비거주자·외국법인(그 국내사업장 제외). 지분 소유·실질 지배 기준"}]},"terms":{"상증.2.6":[{"w":"특수관계인","type":"diff","sum":"뼈대(친족·경제적 연관·경영지배, 쌍방관계)는 같지만, 어느 법의 정의를 쓰느냐에 따라 범위가 넓어지거나 바뀜","part":"상증세","def":"국기법 친족 + 직계비속 배우자의 2촌 이내 혈족과 그 배우자, 출자로 지배하는 법인의 사용인, 기업집단 소속기업과 퇴직임원(3년, 공시대상 5년), 출연 비영리법인 등 — 가장 넓음","src":"상증-73·79"}],"상증.3.1":[{"w":"시가","type":"diff","sum":"‘시가’를 정하는 순서가 법마다 다름 — 특히 상증세는 평가기간과 보충적 평가가 따로 있음","part":"상증세","def":"평가기준일 전후 일정 기간의 매매·감정·수용·경매가 등 → 없으면 보충적 평가방법","src":"상증-91·92"}]},"logic":{},"wrec":{"상증.2.5":[{"id":"W17","title":"증여 ↔ 부당행위","kind":"흐름짝"}],"상증.4.1":[{"id":"W3","title":"신고와 납부","kind":"흐름짝"}],"상증.3.1":[{"id":"W16","title":"재산평가 ↔ 양도 기준시가","kind":"흐름짝"}],"상증.4.2":[{"id":"W4","title":"결정·경정과 징수·환급","kind":"흐름짝"}],"상증.3.2":[{"id":"W16","title":"재산평가 ↔ 양도 기준시가","kind":"흐름짝"}]},"rev":{"상증.1.5":"가업상속공제 개정안(2027.7.1. 시행) — 2차 시험 기준 시행일 공고 확인 필요.","상증.1.4":"가업상속공제 개정안(2027.7.1. 시행) — 2차 시험 기준 시행일 공고 확인 필요."},"recipes":[],"w":null,"geo":{"BW":250,"BH":54},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{}}</script>
+<script id="DATA" type="application/json">{"key":"gift","name":"상속세 · 증여세","short":"상증세","color":"#ff8fb1","page":"tax-web-gift.html","types":{"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"}},"nodes":[{"i":"상증.1.1","n":"1.1","t":"상속세 총설","pg":"상증-3","ch":1,"x":172,"y":30},{"i":"상증.1.2","n":"1.2","t":"총상속재산가액","pg":"상증-10","ch":1,"x":432,"y":30},{"i":"상증.1.3","n":"1.3","t":"상속세 과세가액","pg":"상증-13","ch":1,"x":692,"y":30},{"i":"상증.1.4","n":"1.4","t":"상속세 과세표준","pg":"상증-18","ch":1,"x":952,"y":30},{"i":"상증.1.5","n":"1.5","t":"상속세액","pg":"상증-25","ch":1,"x":1212,"y":30},{"i":"상증.2.1","n":"2.1","t":"증여세 총설","pg":"상증-30","ch":2,"x":172,"y":136},{"i":"상증.2.2","n":"2.2","t":"증여세 과세가액","pg":"상증-40","ch":2,"x":432,"y":136},{"i":"상증.2.3","n":"2.3","t":"증여세 과세표준","pg":"상증-45","ch":2,"x":692,"y":136},{"i":"상증.2.4","n":"2.4","t":"증여세액","pg":"상증-49","ch":2,"x":952,"y":136},{"i":"상증.2.5","n":"2.5","t":"이익의 증여로 보는 예시적 규정","pg":"상증-52","ch":2,"x":1212,"y":136},{"i":"상증.2.6","n":"2.6","t":"증여추정 및 증여의제","pg":"상증-72","ch":2,"x":172,"y":198},{"i":"상증.3.1","n":"3.1","t":"재산평가의 기본구조","pg":"상증-91","ch":3,"x":172,"y":304},{"i":"상증.3.2","n":"3.2","t":"보충적 평가방법","pg":"상증-95","ch":3,"x":432,"y":304},{"i":"상증.4.1","n":"4.1","t":"신고와 납부","pg":"상증-108","ch":4,"x":172,"y":410},{"i":"상증.4.2","n":"4.2","t":"결정과 경정","pg":"상증-117","ch":4,"x":432,"y":410}],"edges":[{"a":"상증.1.2","b":"상증.1.3","t":"cascade","l":"총상속재산가액 → 상속세 과세가액","s":"총상속재산가액 → 상속세 과세가액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.1.3","b":"상증.1.4","t":"cascade","l":"상속세 과세가액 → 과세표준","s":"상속세 과세가액 → 과세표준","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.1.4","b":"상증.1.5","t":"cascade","l":"상속세 과세표준 → 상속세액","s":"상속세 과세표준 → 상속세액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.2.2","b":"상증.2.3","t":"cascade","l":"증여세 과세가액 → 과세표준","s":"증여세 과세가액 → 과세표준","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.2.3","b":"상증.2.4","t":"cascade","l":"증여세 과세표준 → 증여세액","s":"증여세 과세표준 → 증여세액","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"},{"a":"상증.3.1","b":"상증.3.2","t":"compare","l":"재산평가 기본구조 ↔ 보충적 평가방법","s":"재산평가 기본구조 ↔ 보충적 평가방법","src":"장 흐름(상증 계산구조)","d":"","k":"compare"},{"a":"상증.2.6","b":"상증.2.2","t":"cascade","l":"증여추정·증여의제 이익 → 증여세 과세가액 산입","s":"증여추정·증여의제 이익 → 증여세 과세가액 산입","src":"장 흐름(상증 계산구조)","d":"","k":"cascade"}],"bands":[{"id":"상증.F1","name":"상속세","y":0,"h":106},{"id":"상증.F2","name":"증여세","y":106,"h":168},{"id":"상증.F3","name":"재산의 평가","y":274,"h":106},{"id":"상증.F4","name":"신고·납부·결정","y":380,"h":106}],"bbox":[0,0,1468,490],"out":{"상증.4.1":[{"to":"corp","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"법인.16.1","n":"16.1","t":"신고와 납부","pg":"법인-375"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"income","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"소득.10.1","n":"10.1","t":"신고와 납부","pg":"소득-330"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"vat","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"부가.8.1","n":"8.1","t":"신고와 납부","pg":"부가-199"}],"detail":"엮임 · 신고기한·분납·성실신고"}],"상증.4.2":[{"to":"basic","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"국기.6.2","n":"6.2","t":"수정신고, 경정 등의 청구","pg":"국기-50"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"corp","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"법인.16.2","n":"16.2","t":"결정·경정과 징수·환급","pg":"법인-380"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"income","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"소득.10.2","n":"10.2","t":"결정·경정과 징수·환급","pg":"소득-336"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"vat","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"부가.8.3","n":"8.3","t":"정부의 결정·경정 및 징수","pg":"부가-217"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"}],"상증.3.1":[{"to":"income","kind":"흐름짝","t":"compare","title":"재산평가 ↔ 양도 기준시가","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":""},{"to":"corp","kind":"동음이의","t":"homonym","title":"'시가' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"특수관계인 외 불특정다수 거래가격 → 없으면 감정가(주식 제외) → 상증법 보충적 평가. 상장주식은 거래일 최종시세(경영권 이전 대량매매는 × 120%). 임대 시가 불분명 = (자산 시가 × 50% − 보증금) × 정기예금이자율"},{"to":"vat","kind":"동음이의","t":"homonym","title":"'시가' — 부가가치세","term":true,"other":[{"i":"부가.5.2","n":"5.2","t":"과세표준","pg":"부가-120"}],"detail":"금전 외 대가: 자기가 공급한 것의 시가 → 받은 것의 시가 → 부당행위 시가 순"},{"to":"income","kind":"동음이의","t":"homonym","title":"'시가' — 소득세(양도)","term":true,"other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":"실지거래가액이 원칙. 확인 불가 → 매매사례가·감정가(전후 3개월) → 환산·기준시가"}],"상증.3.2":[{"to":"income","kind":"흐름짝","t":"compare","title":"재산평가 ↔ 양도 기준시가","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":""}],"상증.2.5":[{"to":"corp","kind":"흐름짝","t":"compare","title":"증여 ↔ 부당행위","other":[{"i":"법인.14.2","n":"14.2","t":"부당행위계산 부인의 주요 사례","pg":"법인-299"}],"detail":"엮임 · 이익의 증여 ↔ 법인 부당행위 사례"}],"상증.2.6":[{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국세기본법","term":true,"other":[{"i":"국기.1.2","n":"1.2","t":"국세기본법 총칙","pg":"국기-4"}],"detail":"친족(4촌 이내 혈족·3촌 이내 인척·사실혼 포함 배우자 등), 경제적 연관(임원·사용인·생계유지자), 경영지배(30% 이상 출자 등 지배적 영향력) 관계. 본인도 상대의 특수관계인(쌍방)"},{"to":"income","kind":"동음이의","t":"homonym","title":"'특수관계인' — 소득세(부당행위)","term":true,"other":[{"i":"소득.5.1","n":"5.1","t":"부당행위계산의 부인","pg":"소득-163"}],"detail":"국기법 정의와 같은 틀. 다만 부당행위 적용 소득은 출자공동사업자 배당·사업·기타·양도소득만"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'특수관계인' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"법인세법 시행령의 열거 규정: 영향력행사자와 친족, 주주등(소액주주 제외)과 친족, 임원·직원·생계유지자, 지배적 영향력 법인, 30% 출자 연쇄 법인, 계열회사와 그 임원. 판정은 행위 당시"},{"to":"vat","kind":"동음이의","t":"homonym","title":"'특수관계인' — 부가가치세(시가 공급가액)","term":true,"other":[{"i":"부가.5.2","n":"5.2","t":"과세표준","pg":"부가-120"}],"detail":"특수관계인에게 재화를 저가·무상 공급하거나 용역을 저가 공급하면 시가. 용역 무상공급은 원칙 과세 아님, 사업용 부동산 무상 임대만 시가 과세"},{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국제조세조정법","term":true,"other":[{"i":"국조.1.1","n":"1.1","t":"정상가격·과세조정","pg":null}],"detail":"국외특수관계인 = 거주자·내국법인·국내사업장과 특수관계에 있는 비거주자·외국법인(그 국내사업장 제외). 지분 소유·실질 지배 기준"}]},"terms":{"상증.3.1":[{"w":"시가","type":"diff","sum":"‘시가’를 정하는 순서가 법마다 다름 — 특히 상증세는 평가기간과 보충적 평가가 따로 있음","part":"상증세","def":"평가기준일 전후 일정 기간의 매매·감정·수용·경매가 등 → 없으면 보충적 평가방법","src":"상증-91·92"}],"상증.2.6":[{"w":"특수관계인","type":"diff","sum":"뼈대(친족·경제적 연관·경영지배, 쌍방관계)는 같지만, 어느 법의 정의를 쓰느냐에 따라 범위가 넓어지거나 바뀜","part":"상증세","def":"국기법 친족 + 직계비속 배우자의 2촌 이내 혈족과 그 배우자, 출자로 지배하는 법인의 사용인, 기업집단 소속기업과 퇴직임원(3년, 공시대상 5년), 출연 비영리법인 등 — 가장 넓음","src":"상증-73·79"}]},"logic":{},"wrec":{"상증.4.2":[{"id":"W4","title":"결정·경정과 징수·환급","kind":"흐름짝"}],"상증.3.1":[{"id":"W16","title":"재산평가 ↔ 양도 기준시가","kind":"흐름짝"}],"상증.3.2":[{"id":"W16","title":"재산평가 ↔ 양도 기준시가","kind":"흐름짝"}],"상증.4.1":[{"id":"W3","title":"신고와 납부","kind":"흐름짝"}],"상증.2.5":[{"id":"W17","title":"증여 ↔ 부당행위","kind":"흐름짝"}]},"rev":{"상증.1.5":"가업상속공제 개정안(2027.7.1. 시행) — 2차 시험 기준 시행일 공고 확인 필요.","상증.1.4":"가업상속공제 개정안(2027.7.1. 시행) — 2차 시험 기준 시행일 공고 확인 필요."},"recipes":[],"w":null,"geo":{"BW":250,"BH":54},"atom":{"center":null,"title":["상속세","· 증여세"],"sub":"절 15 · 연결 7"},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{}}</script>
 <script>
 (function () {
 'use strict';
@@ -258,6 +306,7 @@ var BW = (DATA.geo && DATA.geo.BW) || 250, BH = (DATA.geo && DATA.geo.BH) || 54;
 var W = DATA.w || null;
 var svg = document.getElementById('web'), vp = document.getElementById('vp'), wvp = document.getElementById('wvp');
 var edgesG = document.getElementById('edges'), nodesG = document.getElementById('nodes'), labelsG = document.getElementById('edgeLabels');
+var orbitsG = document.getElementById('orbits'), hintEl = document.getElementById('hint');
 var wedgesG = document.getElementById('wedges'), wnodesG = document.getElementById('wnodes'), wlabelsG = document.getElementById('wlabels');
 var panel = document.getElementById('panel'), statTag = document.getElementById('statTag'), zoomTag = document.getElementById('zoomTag');
 var toastEl = document.getElementById('toast'), qInput = document.getElementById('q'), sugg = document.getElementById('sugg');
@@ -268,7 +317,10 @@ try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); if
 function saveDone() { try { localStorage.setItem(LS, JSON.stringify({ done: done })); } catch (e) {} }
 function doneCount() { var c = 0; Object.keys(done).forEach(function (k) { if (done[k]) c++; }); return c; }
 
-var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hide: false, cls: false, stage: 0, hlRev: false };
+var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hover: null, hide: false, cls: false, stage: 0, hlRev: false, layout: 'atom' };
+try { if (localStorage.getItem('taxWeb_subj_layout') === 'grid') state.layout = 'grid'; } catch (e) {}
+if (!DATA.atom) state.layout = 'grid';
+function saveLayout() { try { localStorage.setItem('taxWeb_subj_layout', state.layout); } catch (e) {} }
 Object.keys(DATA.types || {}).forEach(function (t) { state.typeOn[t] = true; });
 var typeCounts = {};
 EDGES.forEach(function (e) { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
@@ -301,7 +353,7 @@ var TF = { sec: { x: 0, y: 0, k: 1 }, w: { x: 0, y: 0, k: 1 } };
 var fitK = 1, userMoved = false;
 function actv() { return state.view === 'w' ? wvp : vp; }
 function curTF() { return TF[state.view]; }
-function curBBox() { return state.view === 'w' ? W.bbox : DATA.bbox; }
+function curBBox() { return state.view === 'w' ? W.bbox : (state.layout === 'atom' && ATOM ? ATOM.bbox : DATA.bbox); }
 function applyTf() {
   var tf = curTF();
   actv().setAttribute('transform', 'translate(' + tf.x.toFixed(2) + ' ' + tf.y.toFixed(2) + ') scale(' + tf.k.toFixed(4) + ')');
@@ -311,13 +363,14 @@ function fit() {
   var SW = svg.clientWidth || 900, SH = svg.clientHeight || 600, bb = curBBox();
   var bw = bb[2] - bb[0], bh = bb[3] - bb[1], pad = 16;
   var k = Math.min(SW / (bw + pad * 2), SH / (bh + pad * 2));
-  k = Math.max(0.18, Math.min(k, 1.15));
+  k = Math.max(0.18, Math.min(k, (state.view === 'sec' && state.layout === 'atom') ? 1.4 : 1.15));
   fitK = k;
   var tf = curTF(); tf.k = k; tf.x = (SW - bw * k) / 2 - bb[0] * k; tf.y = (SH - bh * k) / 2 - bb[1] * k;
   userMoved = false; applyTf();
 }
 function fitWidth() {
   if (window.innerWidth <= 760) return;
+  if (state.view === 'sec' && state.layout === 'atom') return;
   var SW = svg.clientWidth || 900, bb = curBBox(), bw = bb[2] - bb[0];
   var k = Math.max(fitK, Math.min(1.0, SW / (bw + 24)));
   var tf = curTF(); tf.k = k; tf.x = (SW - bw * k) / 2 - bb[0] * k; tf.y = 10 - bb[1] * k;
@@ -336,9 +389,17 @@ function animateTf(tx, ty, tk) {
   animId = requestAnimationFrame(step); userMoved = true;
 }
 function centerOnNode(n) {
-  var SW = svg.clientWidth, SH = svg.clientHeight; var k = Math.max(0.95, Math.min(1.35, fitK * 1.5));
-  if (SW < 600) k = Math.max(0.95, Math.min(1.15, 1.0));
-  animateTf(SW / 2 - (n.x + BW / 2) * k, SH / 2 - (n.y + BH / 2) * k, k);
+  var SW = svg.clientWidth, SH = svg.clientHeight;
+  var k = Math.max(0.95, Math.min(1.35, fitK * 1.5));
+  if (SW < 600) k = state.layout === 'atom' ? 1.0 : Math.max(0.95, Math.min(1.15, 1.0));
+  var b = nodeGeom(n);
+  animateTf(SW / 2 - (b.x + b.w / 2) * k, SH / 2 - (b.y + b.h / 2) * k, k);
+}
+function mobileAtomHome() {
+  if (!ATOM) return;
+  var SW = svg.clientWidth || 380, SH = svg.clientHeight || 420;
+  var k0 = Math.max(0.42, Math.min(0.9, SW / (2 * (ATOM.R1 + ATOM.maxHW + 14))));
+  var tf = curTF(); tf.k = k0; tf.x = SW / 2 - ATOM.cx * k0; tf.y = SH / 2 - ATOM.cy * k0; userMoved = true; applyTf();
 }
 function centerOnWMod(m) {
   var SW = svg.clientWidth, SH = svg.clientHeight, CW = W.geo.CW, CH = W.geo.CH;
@@ -346,9 +407,316 @@ function centerOnWMod(m) {
   animateTf(SW / 2 - (m.x + CW / 2) * k, SH / 2 - (m.y + CH / 2) * k, k);
 }
 
-/* ── sec view: nodes ── */
-var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-NODES.forEach(function (n) {
+/* ══════════ ⚛️ 원자형(방사형) 레이아웃 계산 ══════════ */
+var YS = 0.84, CORE_R = 60, ATOM = null;
+var LFONT = '600 10.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+var HFONT = '800 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+var LGAP = 8, HGAP = 11;
+var LEAF_H = [28, 40], HUB_H = [34, 49];
+function nodeLabel(n) {
+  if (DATA.key === 'etc' && DATA.concepts && DATA.concepts[n.i]) return DATA.concepts[n.i].label.replace(/\n/g, ' ');
+  return (n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t;
+}
+function ellipLines(lines, max) {
+  if (lines.length <= max) return lines;
+  var out = lines.slice(0, max);
+  out[max - 1] = out[max - 1].slice(0, Math.max(3, out[max - 1].length - 1)) + '…';
+  return out;
+}
+function pillMeasure(label, o) {
+  var lines = wrapText(label, o.maxW, o.font);
+  if (lines.length > o.maxLines) lines = wrapText(label, o.maxW2, o.font);
+  lines = ellipLines(lines, o.maxLines).map(function (l) { return l.replace(/^\s+|\s+$/g, ''); });
+  mc.font = o.font;
+  var tw = 0;
+  lines.forEach(function (l) { var x = mc.measureText(l).width; if (x > tw) tw = x; });
+  return { lines: lines, w: Math.max(o.minW, Math.ceil(tw) + o.padX * 2 + (o.extra || 0)), h: o.hs[lines.length - 1] };
+}
+function computeAtom() {
+  if (!DATA.atom) return null;
+  var A = DATA.atom, N = NODES.length;
+  var idx = {}, deg = {}, adj = {};
+  NODES.forEach(function (n, k) { idx[n.i] = k; deg[n.i] = 0; adj[n.i] = {}; });
+  EDGES.forEach(function (e) {
+    if (idx[e.a] === undefined || idx[e.b] === undefined) return;
+    deg[e.a]++; deg[e.b]++;
+    adj[e.a][e.b] = (adj[e.a][e.b] || 0) + 1;
+    adj[e.b][e.a] = (adj[e.b][e.a] || 0) + 1;
+  });
+  var centerId = (A.center && NODE[A.center]) ? A.center : null;
+  var pool = NODES.filter(function (n) { return n.i !== centerId; });
+  var hubIds;
+  if (DATA.key === 'etc') hubIds = pool.map(function (n) { return n.i; });
+  else {
+    var byDeg = pool.slice().sort(function (a, b) { return (deg[b.i] - deg[a.i]) || (idx[a.i] - idx[b.i]); });
+    var H = Math.max(4, Math.min(10, Math.round(Math.sqrt(N) * 1.1)));
+    if (H > byDeg.length - 1) H = Math.max(1, byDeg.length - 1);
+    hubIds = byDeg.slice(0, H).map(function (n) { return n.i; });
+  }
+  var hubSet = {}; hubIds.forEach(function (h) { hubSet[h] = 1; });
+  var clusters = {}; hubIds.forEach(function (h) { clusters[h] = []; });
+  var parent = {};
+  function cd(i, j) { var d = Math.abs(i - j); return Math.min(d, N - d); }
+  NODES.forEach(function (n, i) {
+    if (n.i === centerId || hubSet[n.i]) return;
+    var best = null, bw = 0, bdeg = -1, bd = 1e9;
+    hubIds.forEach(function (h) {
+      var w = adj[n.i][h] || 0; if (!w) return;
+      var d = cd(i, idx[h]);
+      if (w > bw || (w === bw && (deg[h] > bdeg || (deg[h] === bdeg && d < bd)))) { best = h; bw = w; bdeg = deg[h]; bd = d; }
+    });
+    if (!best) {
+      hubIds.forEach(function (h) {
+        var d = cd(i, idx[h]);
+        if (d < bd || (d === bd && deg[h] > (best ? deg[best] : -1))) { bd = d; best = h; }
+      });
+    }
+    parent[n.i] = best; clusters[best].push(n.i);
+  });
+  var M = {};
+  hubIds.forEach(function (h) {
+    var n = NODE[h];
+    M[h] = pillMeasure(nodeLabel(n), { font: HFONT, padX: 10, maxW: 98, maxW2: 126, maxLines: 2, minW: 60, hs: HUB_H, extra: (DATA.rev && DATA.rev[n.i]) ? 13 : 0 });
+  });
+  NODES.forEach(function (n) {
+    if (n.i === centerId || hubSet[n.i]) return;
+    M[n.i] = pillMeasure(nodeLabel(n), { font: LFONT, padX: 7, maxW: 80, maxW2: 100, maxLines: 2, minW: 44, hs: LEAF_H, extra: (DATA.rev && DATA.rev[n.i]) ? 12 : 0 });
+  });
+  var sectors = hubIds.map(function (h) {
+    var leaves = clusters[h].slice().sort(function (a, b) { return idx[a] - idx[b]; });
+    var sum = idx[h], cnt = 1;
+    leaves.forEach(function (id) { sum += idx[id]; cnt++; });
+    return { hub: h, leaves: leaves, mean: sum / cnt };
+  });
+  sectors.sort(function (a, b) { return a.mean - b.mean; });
+  var Ltot = 0; sectors.forEach(function (s) { Ltot += s.leaves.length; });
+  var Rcnt = Ltot === 0 ? 0 : (Ltot <= 8 ? 1 : (Ltot <= 27 ? 2 : 3));
+  var EFF = (1 + YS) / 2 * 0.95;
+  var maxHW = 0, maxHH = 0, maxLW = 0, maxLH = 0;
+  hubIds.forEach(function (h) { maxHW = Math.max(maxHW, M[h].w / 2); maxHH = Math.max(maxHH, M[h].h / 2); });
+  NODES.forEach(function (n) { if (M[n.i] && !hubSet[n.i]) { maxLW = Math.max(maxLW, M[n.i].w / 2); maxLH = Math.max(maxLH, M[n.i].h / 2); } });
+  var R1min = Math.max(CORE_R + maxHW + 14, (CORE_R + maxHH + 14) / YS, 120);
+  var dR0 = Math.max(84, maxHW + maxLW + 8);
+  var dRl = Math.max(68, (maxLH * 2 + 14) / YS);
+  var R1 = R1min, RL0 = R1 + dR0, RL = [];
+  for (var k0 = 0; k0 < Rcnt; k0++) RL.push(RL0 + k0 * dRl);
+  function assignAndNeeds() {
+    var needs = [], ringsOut = [];
+    sectors.forEach(function (s) {
+      var rings = []; for (var r = 0; r < Rcnt; r++) rings[r] = [];
+      var loads = []; for (r = 0; r < Rcnt; r++) loads[r] = LGAP / (RL[r] * EFF);
+      s.leaves.forEach(function (id) {
+        var w = M[id].w, bestR = 0, bestMax = 1e9;
+        for (var r = Rcnt - 1; r >= 0; r--) {
+          var add = (w + LGAP) / (RL[r] * EFF), mx = 0;
+          for (var q = 0; q < Rcnt; q++) mx = Math.max(mx, loads[q] + (q === r ? add : 0));
+          if (mx < bestMax - 1e-9) { bestMax = mx; bestR = r; }
+        }
+        loads[bestR] += (w + LGAP) / (RL[bestR] * EFF);
+        rings[bestR].push(id);
+      });
+      var need = (M[s.hub].w + HGAP) / (R1 * EFF);
+      for (r = 0; r < Rcnt; r++) {
+        var l = loads[r];
+        if ((r % 2) === 1 && rings[r].length) {
+          var arcSum = 0; rings[r].forEach(function (id) { arcSum += M[id].w + LGAP; });
+          l += (arcSum / rings[r].length) / (2 * RL[r] * EFF);
+        }
+        need = Math.max(need, l);
+      }
+      needs.push(need); ringsOut.push(rings);
+    });
+    return { needs: needs, rings: ringsOut };
+  }
+  function sumAt(r1v, rl0) {
+    var saveR1 = R1, saveRL = RL;
+    R1 = r1v; RL = [];
+    for (var k = 0; k < Rcnt; k++) RL.push(rl0 + k * dRl);
+    var o = assignAndNeeds(), sum = 0;
+    o.needs.forEach(function (x) { sum += x; });
+    R1 = saveR1; RL = saveRL;
+    return sum;
+  }
+  var out = null, sumN = 0;
+  var target = Math.PI * 2 * 0.965;
+  if (Rcnt > 0) {
+    var best = null;
+    var r1Top = R1min + 360;
+    for (var r1v = R1min; r1v <= r1Top; r1v += 10) {
+      var lo = r1v + dR0, hi = 1700;
+      if (sumAt(r1v, hi) > target) continue;
+      for (var bs = 0; bs < 15; bs++) { var mid = (lo + hi) / 2; if (sumAt(r1v, mid) > target) lo = mid; else hi = mid; }
+      var outer = hi + (Rcnt - 1) * dRl;
+      if (!best || outer < best.outer - 0.3) best = { R1: r1v, RL0: hi, outer: outer };
+    }
+    if (best) {
+      R1 = best.R1; RL0 = best.RL0;
+    }
+    RL = [];
+    for (var kk = 0; kk < Rcnt; kk++) RL.push(RL0 + kk * dRl);
+    out = assignAndNeeds(); sumN = 0; out.needs.forEach(function (x) { sumN += x; });
+  } else {
+    sumN = 0; sectors.forEach(function (s) { sumN += (M[s.hub].w + HGAP) / (R1 * EFF); });
+  }
+  var slack = (Math.PI * 2) / sumN;
+  var ths = Rcnt > 0 ? out.needs.map(function (x) { return x * slack; }) : sectors.map(function (s) { return (M[s.hub].w + HGAP) / (R1 * EFF) * slack; });
+  var leavesL = [];  // movable leaf records for relaxation
+  var hubRec = {};
+  var CX = 0, CY = 0;
+
+  function placeAll() {
+    var ang0 = -Math.PI / 2;
+    leavesL.length = 0;
+    sectors.forEach(function (s, si) {
+      var th = ths[si];
+      s.theta = th;
+      for (var r = 0; r < Rcnt; r++) {
+        var arr = (Rcnt > 0 ? out.rings[si][r] : []); if (!arr.length) continue;
+        var eR = RL[r] * EFF;
+        var arcSum = 0; arr.forEach(function (id) { arcSum += M[id].w + LGAP; });
+        var needR = (LGAP + arcSum) / eR;
+        if ((r % 2) === 1) needR += (arcSum / arr.length) / (2 * eR);
+        var offset = Math.max(0, (th - needR) / 2) + ((r % 2) === 1 ? (arcSum / arr.length) / (2 * eR) : 0);
+        var cum = 0;
+        arr.forEach(function (id) {
+          var ang = ang0 + offset + (LGAP / 2 + cum + M[id].w / 2) / eR;
+          leavesL.push({ id: id, tier: 'leaf', R: RL[r], ang: ang, hub: s.hub, w: M[id].w, h: M[id].h, ring: r });
+          cum += M[id].w + LGAP;
+        });
+      }
+      var ha = ang0 + th / 2;
+      hubRec[s.hub] = { id: s.hub, tier: 'hub', R: R1, ang: ha, hub: null, w: M[s.hub].w, h: M[s.hub].h, cx: R1 * Math.cos(ha), cy: R1 * YS * Math.sin(ha) };
+      ang0 += th;
+    });
+    leavesL.forEach(function (p) { p.cx = p.R * Math.cos(p.ang); p.cy = p.R * YS * Math.sin(p.ang); });
+  }
+  function boxesHit(a, b, m) {
+    return Math.abs(a.cx - b.cx) * 2 < (a.w + b.w + m * 2) && Math.abs(a.cy - b.cy) * 2 < (a.h + b.h + m * 2);
+  }
+  function relaxLeaves() {
+    for (var pass = 0; pass < 120; pass++) {
+      var moved = false;
+      for (var i = 0; i < leavesL.length; i++) {
+        for (var j = i + 1; j < leavesL.length; j++) {
+          var A = leavesL[i], B = leavesL[j];
+          if (Math.abs(A.R - B.R) > 140) continue;
+          if (!boxesHit(A, B, 2.5)) continue;
+          moved = true;
+          var da = B.ang - A.ang;
+          while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+          var sgn = da >= 0 ? 1 : -1;
+          var ox = (A.w + B.w + 7) / 2 - Math.abs(A.cx - B.cx);
+          var oy = (A.h + B.h + 7) / 2 - Math.abs(A.cy - B.cy);
+          var need = Math.min(ox, oy);
+          var step = Math.max(0.0025, (need * 0.6 + 0.5) / Math.max(40, Math.min(A.R, B.R) * YS));
+          A.ang -= sgn * step; B.ang += sgn * step;
+          A.cx = A.R * Math.cos(A.ang); A.cy = A.R * YS * Math.sin(A.ang);
+          B.cx = B.R * Math.cos(B.ang); B.cy = B.R * YS * Math.sin(B.ang);
+        }
+      }
+      if (!moved) break;
+    }
+  }
+  function collectBoxes() {
+    var all = leavesL.concat(Object.keys(hubRec).map(function (h) { return hubRec[h]; }));
+    var cx = CORE_R; // dummy
+    all.forEach(function (p) {
+      p.x = p.cx - p.w / 2; p.y = p.cy - p.h / 2;
+    });
+    return all;
+  }
+  var allP = [];
+  if (Rcnt > 0) {
+    for (var attempt = 0; attempt < 8; attempt++) {
+      placeAll(); relaxLeaves();
+      allP = collectBoxes();
+      var bad = 0;
+      for (var ai = 0; ai < allP.length; ai++) for (var aj = ai + 1; aj < allP.length; aj++) {
+        if (boxesHit(allP[ai], allP[aj], 2)) bad++;
+      }
+      if (!bad) break;
+      RL0 *= 1.035; R1 *= 1.015;
+      RL = []; for (var ka = 0; ka < Rcnt; ka++) RL.push(RL0 + ka * dRl);
+    }
+  } else {
+    placeAll(); allP = collectBoxes();
+  }
+  // write positions onto nodes
+  var pos = {};
+  if (centerId) pos[centerId] = { cx: CX, cy: CY, R: 0, ang: 0, tier: 'core', hub: null, w: CORE_R * 2, h: CORE_R * 2 };
+  allP.forEach(function (p) { pos[p.id] = p; });
+  NODES.forEach(function (n) {
+    var p = pos[n.i]; if (!p) return;
+    var box = p.tier === 'core'
+      ? { x: p.cx - CORE_R, y: p.cy - CORE_R, w: CORE_R * 2, h: CORE_R * 2 }
+      : { x: p.cx - p.w / 2, y: p.cy - p.h / 2, w: p.w, h: p.h };
+    n._atom = { box: box, tier: p.tier, R: p.R, ang: p.ang, hub: p.hub, m: M[n.i] || null };
+  });
+  var minx = -CORE_R, maxx = CORE_R, miny = -CORE_R, maxy = CORE_R;
+  NODES.forEach(function (n) {
+    var b = n._atom.box;
+    minx = Math.min(minx, b.x); maxx = Math.max(maxx, b.x + b.w);
+    miny = Math.min(miny, b.y); maxy = Math.max(maxy, b.y + b.h);
+  });
+  var pad = 14;
+  var bbox = [minx - pad, miny - pad, maxx + pad, maxy + pad];
+  var boxes = [];
+  NODES.forEach(function (n) { if (n._atom.tier !== 'core') boxes.push({ id: n.i, b: n._atom.box }); });
+  var overlaps = [];
+  for (var bi = 0; bi < boxes.length; bi++) for (var bj = bi + 1; bj < boxes.length; bj++) {
+    var ba = boxes[bi].b, bb = boxes[bj].b;
+    if (!(ba.x + ba.w + 2 <= bb.x || bb.x + bb.w + 2 <= ba.x || ba.y + ba.h + 2 <= bb.y || bb.y + bb.h + 2 <= ba.y)) overlaps.push([boxes[bi].id, boxes[bj].id]);
+  }
+  return { cx: CX, cy: CY, R1: R1, RL: RL, YS: YS, coreR: CORE_R, centerId: centerId, hubs: hubIds, sectors: sectors, parent: parent, M: M, pos: pos, bbox: bbox, overlaps: overlaps, maxHW: maxHW, maxLH: maxLH, needs: (Rcnt > 0 ? out.needs : null), sumN: sumN, slack: slack, ths: ths };
+}
+
+var nBox = {};
+var PAIR = {};
+EDGES.forEach(function (e, i) { var k = [e.a, e.b].sort().join('|'); (PAIR[k] = PAIR[k] || []).push(e); });
+
+function nodeGeom(n) {
+  if (state.layout === 'atom' && n._atom) return n._atom.box;
+  return { x: n.x, y: n.y, w: BW, h: BH };
+}
+function nodeCenter(n) { var b = nodeGeom(n); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; }
+function anchorOn(n, tx, ty) {
+  var c = nodeCenter(n), dx = tx - c.x, dy = ty - c.y;
+  if (!dx && !dy) return { x: c.x, y: c.y };
+  if (state.layout === 'atom' && n._atom && n._atom.tier === 'core') {
+    var d = Math.hypot(dx, dy) || 1;
+    return { x: c.x + dx / d * (CORE_R + 2), y: c.y + dy / d * (CORE_R + 2) };
+  }
+  var b = nodeGeom(n);
+  var sx = Math.abs(dx) < 1e-6 ? 1e9 : (b.w / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (b.h / 2) / Math.abs(dy);
+  var s = Math.min(sx, sy);
+  return { x: c.x + dx * s, y: c.y + dy * s };
+}
+function addTextLine(tx, text, x, y, n, colorNum) {
+  var ts = svgEl('tspan', { x: x, y: y });
+  var rest = String(text || '');
+  if (colorNum && n.n && n.n !== '개념' && rest.indexOf(n.n) === 0) {
+    var a = svgEl('tspan', { class: 'nnum' }); a.textContent = n.n; ts.appendChild(a);
+    rest = rest.slice(n.n.length);
+  }
+  if (rest.indexOf('⚡') >= 0) {
+    var parts = rest.split('⚡');
+    if (parts[0]) { var b2 = svgEl('tspan', {}); b2.textContent = parts[0]; ts.appendChild(b2); }
+    var rv = svgEl('tspan', { class: 'revb', fill: '#ff5470' }); rv.textContent = '⚡'; ts.appendChild(rv);
+    if (parts[1]) { var c2 = svgEl('tspan', {}); c2.textContent = parts[1]; ts.appendChild(c2); }
+  } else if (rest) { var sp = svgEl('tspan', {}); sp.textContent = rest; ts.appendChild(sp); }
+  tx.appendChild(ts);
+}
+function addNodeEvents(g, n) {
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectNode(n.i, {}); });
+  g.addEventListener('mouseenter', function () {
+    if (suppressClick || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+    if (state.hover !== n.i) { state.hover = n.i; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+  g.addEventListener('mouseleave', function () {
+    if (state.hover === n.i) { state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+  });
+}
+function buildGridNode(n) {
   var g = svgEl('g', { class: 'node', 'data-id': n.i });
   g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
   var head = n.n + '  ' + n.t;
@@ -376,31 +744,104 @@ NODES.forEach(function (n) {
     var rv = svgEl('text', { class: 'revb', x: n.x + BW - 8, y: n.y + 15, 'text-anchor': 'end' });
     rv.textContent = '⚡'; g.appendChild(rv);
   }
-  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectNode(n.i, {}); });
+  addNodeEvents(g, n);
   n._g = g; nodesG.appendChild(g);
-});
-var nBox = {}; NODES.forEach(function (n) { nBox[n.i] = { x: n.x - 2, y: n.y - 2, w: BW + 4, h: BH + 4 }; });
-
-/* ── sec view: edges ── */
-function anchor(n, tx, ty) {
-  var cx = n.x + BW / 2, cy = n.y + BH / 2, dx = tx - cx, dy = ty - cy;
-  if (!dx && !dy) return { x: cx, y: cy };
-  var sx = Math.abs(dx) < 1e-6 ? 1e9 : (BW / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (BH / 2) / Math.abs(dy);
-  var s = Math.min(sx, sy);
-  return { x: cx + dx * s, y: cy + dy * s };
 }
-var PAIR = {};
-EDGES.forEach(function (e, i) { var k = [e.a, e.b].sort().join('|'); (PAIR[k] = PAIR[k] || []).push(e); });
-EDGES.forEach(function (e, i) {
+function buildAtomNode(n) {
+  var a = n._atom, m = a.m, b = a.box;
+  var g = svgEl('g', { class: 'node atom ' + a.tier + (a.tier === 'core' ? ' nucleus' : ''), 'data-id': n.i });
+  if (a.tier === 'core') {
+    g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R + 24 }));
+    g.appendChild(svgEl('circle', { class: 'nuc', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R }));
+    g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R - 7 }));
+    var A = DATA.atom;
+    var t1 = svgEl('text', { class: 'nuct1', x: a.box.x + CORE_R, y: a.box.y + CORE_R - 13, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
+    var t2 = svgEl('text', { class: 'nuct2', x: a.box.x + CORE_R, y: a.box.y + CORE_R + 6, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
+    var t3 = svgEl('text', { class: 'nucts', x: a.box.x + CORE_R, y: a.box.y + CORE_R + 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
+    g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
+  } else {
+    var isHub = a.tier === 'hub';
+    var rx = Math.min(m.h / 2, isHub ? 17 : 13);
+    g.appendChild(svgEl('rect', { class: 'nb', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx }));
+    var tx = svgEl('text', { class: 'nl' });
+    var bx;
+    if (isHub) bx = m.lines.length === 1 ? [b.y + 19] : [b.y + 17, b.y + 32];
+    else bx = m.lines.length === 1 ? [b.y + 15.5] : [b.y + 13, b.y + 25];
+    var px = b.x + (isHub ? 11 : 8);
+    m.lines.forEach(function (ln, i) { addTextLine(tx, ln, px, bx[i], n, true); });
+    g.appendChild(tx);
+    if (n.pg) {
+      var pg = svgEl('text', { class: 'npg', x: b.x + b.w - 6.5, y: b.y + b.h - (isHub ? 5 : 4.5), 'text-anchor': 'end' });
+      pg.textContent = n.pg; g.appendChild(pg);
+    }
+    if (DATA.rev && DATA.rev[n.i]) {
+      var rvb = svgEl('text', { class: 'revb', x: b.x + b.w - 5, y: b.y + (isHub ? 15 : 13.5), 'text-anchor': 'end', 'font-size': isHub ? 11 : 10 });
+      rvb.textContent = '⚡'; g.appendChild(rvb);
+    }
+  }
+  addNodeEvents(g, n);
+  n._g = g; nodesG.appendChild(g);
+}
+function buildDecoNucleus() {
+  var A = DATA.atom;
+  var g = svgEl('g', { class: 'node atom nucleus deco' });
+  g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: 0, cy: 0, r: CORE_R + 24 }));
+  g.appendChild(svgEl('circle', { class: 'nuc', cx: 0, cy: 0, r: CORE_R }));
+  g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: 0, cy: 0, r: CORE_R - 7 }));
+  var t1 = svgEl('text', { class: 'nuct1', x: 0, y: -13, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
+  var t2 = svgEl('text', { class: 'nuct2', x: 0, y: 6, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
+  var t3 = svgEl('text', { class: 'nucts', x: 0, y: 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
+  g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; if (state.focus) clearFocus(); });
+  nodesG.appendChild(g);
+}
+function buildAtomOrbits() {
+  orbitsG.appendChild(svgEl('circle', { class: 'orbitglow', cx: 0, cy: 0, r: ATOM.R1 + 150, fill: 'url(#coreGlow)' }));
+  orbitsG.appendChild(svgEl('ellipse', { class: 'orbitring r1', cx: 0, cy: 0, rx: ATOM.R1, ry: ATOM.R1 * YS }));
+  ATOM.RL.forEach(function (r) { orbitsG.appendChild(svgEl('ellipse', { class: 'orbitring', cx: 0, cy: 0, rx: r, ry: r * YS })); });
+  ATOM.spokes = [];
+  ATOM.hubs.forEach(function (h) {
+    var hn = NODE[h]; if (!hn._atom || hn._atom.tier !== 'hub') return;
+    var ang = hn._atom.ang;
+    var p1 = { x: Math.cos(ang) * (CORE_R + 4), y: Math.sin(ang) * (CORE_R + 4) };
+    var p2 = anchorOn(hn, 0, 0);
+    var path = svgEl('path', { class: 'spoke', d: 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' L ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1), 'data-spoke': h });
+    orbitsG.appendChild(path); ATOM.spokes.push(path);
+  });
+  ATOM.tethers = [];
+  NODES.forEach(function (n) {
+    if (!n._atom || n._atom.tier !== 'leaf') return;
+    var hn = NODE[n._atom.hub]; if (!hn || !hn._atom) return;
+    var hc = nodeCenter(hn), nc = nodeCenter(n);
+    var p1 = anchorOn(hn, nc.x, nc.y), p2 = anchorOn(n, hc.x, hc.y);
+    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+    var q = { x: mx - dy / len * len * 0.07, y: my + dx / len * len * 0.07 };
+    var path = svgEl('path', { class: 'tether', d: 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1), 'data-th': n.i, 'data-hub': n._atom.hub });
+    orbitsG.appendChild(path); ATOM.tethers.push(path);
+  });
+  ATOM.hl = svgEl('ellipse', { class: 'orbithl', cx: 0, cy: 0, rx: 10, ry: 10, visibility: 'hidden' });
+  orbitsG.appendChild(ATOM.hl);
+}
+function buildEdge(e, i, isAtom) {
   e.i = i;
   var A = NODE[e.a], B = NODE[e.b];
-  var p1 = anchor(A, B.x + BW / 2, B.y + BH / 2), p2 = anchor(B, A.x + BW / 2, A.y + BH / 2);
+  var Ac = nodeCenter(A), Bc = nodeCenter(B);
+  var p1 = anchorOn(A, Bc.x, Bc.y), p2 = anchorOn(B, Ac.x, Ac.y);
   var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
   var nx = -dy / len, ny = dx / len;
   var list = PAIR[[e.a, e.b].sort().join('|')];
-  var sign = 1, mag = 0.16;
-  if (list.length > 1) { sign = (list.indexOf(e) % 2 === 0) ? 1 : -1; mag = 0.22; }
-  var q = { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign };
+  var q;
+  if (isAtom) {
+    var mg = list.length > 1 ? [0.15, 0.27, 0.07, 0.36][list.indexOf(e) % 4] : 0.15;
+    var q1 = { x: mx + nx * len * mg, y: my + ny * len * mg };
+    var q2 = { x: mx - nx * len * mg, y: my - ny * len * mg };
+    var d1 = Math.hypot(q1.x - ATOM.cx, q1.y - ATOM.cy), d2 = Math.hypot(q2.x - ATOM.cx, q2.y - ATOM.cy);
+    q = d1 >= d2 ? q1 : q2;
+  } else {
+    var sign = 1, mag = 0.16;
+    if (list.length > 1) { sign = (list.indexOf(e) % 2 === 0) ? 1 : -1; mag = 0.22; }
+    q = { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign };
+  }
   e._g = { p1: p1, p2: p2, q: q, len: len };
   var d = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
   var col = (TY[e.t] || {}).color || '#93a7c9';
@@ -409,7 +850,22 @@ EDGES.forEach(function (e, i) {
   var path = svgEl('path', { class: 'edge', d: d, stroke: col });
   e._el = path; e._hit = hit;
   edgesG.appendChild(hit); edgesG.appendChild(path);
-});
+}
+function buildSecScene() {
+  nodesG.innerHTML = ''; edgesG.innerHTML = ''; labelsG.innerHTML = ''; orbitsG.innerHTML = '';
+  nBox = {};
+  var isAtom = state.layout === 'atom' && !!ATOM;
+  svg.setAttribute('class', isAtom ? 'atom' : 'grid');
+  if (isAtom) { if (!ATOM.centerId) buildDecoNucleus(); buildAtomOrbits(); }
+  NODES.forEach(function (n) {
+    if (isAtom && n._atom) buildAtomNode(n); else buildGridNode(n);
+    var b = nodeGeom(n);
+    nBox[n.i] = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
+  });
+  EDGES.forEach(function (e, i) { buildEdge(e, i, isAtom); });
+  updateHint();
+}
+var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 
 /* edge label placement (quadratic) */
 function bezPt(g, t) { var u = 1 - t; return { x: u * u * g.p1.x + 2 * u * t * g.q.x + t * t * g.p2.x, y: u * u * g.p1.y + 2 * u * t * g.q.y + t * t * g.p2.y }; }
@@ -424,33 +880,39 @@ function drawEdgeLabels(focusNode, focusEdge) {
     return e.i === focusEdge;
   });
   if (!items.length) return;
+  var isAtom = state.layout === 'atom' && !!ATOM;
   var avoid = labelRects(), placed = [];
+  var fBox = focusNode && nBox[focusNode] ? nBox[focusNode] : null;
+  var font = isAtom ? '600 11px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' : '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  var maxLW = isAtom ? 132 : 148;
+  var lineH = isAtom ? 13 : 14;
   items.forEach(function (e) {
     var txt = e.s || e.l || '';
-    var font = '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-    var lines = wrapText(txt, 148, font);
+    var lines = wrapText(txt, maxLW, font);
     if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(4, lines[1].length - 1)) + '…'; }
     mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
-    var lw = Math.ceil(w) + 14, lh = lines.length * 14 + 8;
-    var ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
-    var rect = null;
-    for (var ti = 0; ti < ts.length && !rect; ti++) {
+    var lw = Math.ceil(w) + 14, lh = lines.length * lineH + 8;
+    var ts = [0.5, 0.44, 0.56, 0.38, 0.62, 0.32, 0.68, 0.26, 0.74, 0.2, 0.8, 0.14, 0.86];
+    var offs = [[0, 0], [0, -(lh / 2 + 6)], [0, (lh / 2 + 6)], [-(lw / 2 + 6), 0], [(lw / 2 + 6), 0], [0, -(lh + 10)], [0, (lh + 10)], [-(lw / 3), -(lh / 2 + 6)], [(lw / 3), -(lh / 2 + 6)], [-(lw / 3), (lh / 2 + 6)], [(lw / 3), (lh / 2 + 6)], [0, -(lh * 1.5 + 13)], [0, (lh * 1.5 + 13)]];
+    var bestR = null, bestS = 1e9;
+    for (var ti = 0; ti < ts.length; ti++) {
       var pt = bezPt(e._g, ts[ti]);
-      for (var oi = 0; oi < 6 && !rect; oi++) {
-        var off = [0, -(lh / 2 + 6), (lh / 2 + 6), -(lh + 10), (lh + 10), -(lh * 1.5 + 12)][oi];
-        var r = { x: pt.x - lw / 2, y: pt.y - lh / 2 + off, w: lw, h: lh };
-        var bad = false;
-        for (var pi = 0; pi < placed.length; pi++) if (rectsHit(r, placed[pi])) { bad = true; break; }
-        if (!bad) for (var ai = 0; ai < avoid.length; ai++) if (rectsHit(r, avoid[ai])) { bad = true; break; }
-        if (!bad) rect = r;
+      for (var oi = 0; oi < offs.length; oi++) {
+        var r = { x: pt.x + offs[oi][0] - lw / 2, y: pt.y + offs[oi][1] - lh / 2, w: lw, h: lh };
+        var sc = ti * 0.12 + oi * 0.15;
+        for (var pi = 0; pi < placed.length; pi++) if (rectsHit(r, placed[pi])) sc += 10;
+        for (var ai = 0; ai < avoid.length; ai++) if (rectsHit(r, avoid[ai])) sc += (fBox && avoid[ai] === fBox) ? 60 : 8;
+        if (sc < bestS) { bestS = sc; bestR = r; }
+        if (bestS < 1) break;
       }
+      if (bestS < 1) break;
     }
-    if (!rect) { var pm = bezPt(e._g, 0.5); rect = { x: pm.x - lw / 2, y: pm.y - lh / 2, w: lw, h: lh }; }
+    var rect = bestR || (function () { var pm = bezPt(e._g, 0.5); return { x: pm.x - lw / 2, y: pm.y - lh / 2, w: lw, h: lh }; })();
     placed.push(rect);
     var lg = svgEl('g', { class: 'elabel' });
     lg.appendChild(svgEl('rect', { x: rect.x.toFixed(1), y: rect.y.toFixed(1), width: rect.w, height: rect.h, stroke: (TY[e.t] || {}).color || '#3a4a66' }));
     var tx = svgEl('text', {});
-    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + 15 + i * 14).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
+    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + 12 + i * lineH).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
     lg.appendChild(tx); labelsG.appendChild(lg);
   });
 }
@@ -461,13 +923,13 @@ if (W) {
   W.mods.forEach(function (m) { WMOD[m.id] = m; });
   W.links.forEach(function (l) { WLINK[l.id] = l; });
   var CW = W.geo.CW, CH = W.geo.CH;
-  var HFONT = '500 10px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  var WHFONT = '500 10px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
   W.mods.forEach(function (m) {
     var g = svgEl('g', { class: 'wmod', 'data-id': m.id });
     g.appendChild(svgEl('rect', { class: 'wbox', x: m.x, y: m.y, width: CW, height: CH, rx: 10 }));
     g.appendChild(svgEl('rect', { x: m.x, y: m.y, width: 5, height: CH, rx: 2, fill: DATA.color }));
     var tt = svgEl('text', { class: 'wt', x: m.x + 16, y: m.y + 24 }); tt.textContent = m.t; g.appendChild(tt);
-    var hk = wrapText(m.h.join(' → '), CW - 30, HFONT);
+    var hk = wrapText(m.h.join(' → '), CW - 30, WHFONT);
     var one = hk.slice(0, 2); if (hk.length > 2) one[1] = one[1].slice(0, Math.max(4, one[1].length - 1)) + '…';
     var ht = svgEl('text', { class: 'wh' });
     one.forEach(function (ln, i) { var t2 = svgEl('tspan', { x: m.x + 16, y: m.y + 42 + i * 13 }); t2.textContent = ln; ht.appendChild(t2); });
@@ -529,6 +991,8 @@ function edgeVisible(e) {
 function renderSec() {
   var f = state.focus && state.focus.type === 'node' ? state.focus.id : null;
   var fe = state.focus && state.focus.type === 'edge' ? state.focus.idx : null;
+  if (state.hover && NODE[state.hover]) { f = state.hover; fe = null; }
+  var isAtom = state.layout === 'atom' && !!ATOM;
   var n1 = {}, n2 = {};
   if (f) {
     EDGES.forEach(function (e) { if (!edgeVisible(e)) return; if (e.a === f) n1[e.b] = 1; else if (e.b === f) n1[e.a] = 1; });
@@ -537,18 +1001,41 @@ function renderSec() {
   } else if (fe !== null) {
     var e0 = EDGES[fe]; n1[e0.a] = 1; n1[e0.b] = 1;
   }
+  var fn = f ? NODE[f] : null;
+  var parHub = (isAtom && fn && fn._atom && fn._atom.tier === 'leaf') ? fn._atom.hub : null;
   NODES.forEach(function (n) {
-    var cls = 'node';
+    var cls = isAtom ? ('node atom ' + n._atom.tier + (n._atom.tier === 'core' ? ' nucleus' : '')) : 'node';
     if (f || fe !== null) {
       if (f === n.i || (fe !== null && (EDGES[fe].a === n.i || EDGES[fe].b === n.i))) cls += ' sel';
       else if (n1[n.i]) cls += '';
       else if (n2[n.i]) cls += ' n2';
       else cls += ' dim';
+      if (isAtom && n.i === parHub) cls += ' par';
+      if (isAtom && fn && fn._atom && fn._atom.tier === 'leaf' && n._atom.hub === parHub && n.i !== f && cls.indexOf(' dim') >= 0) cls = cls.replace(' dim', ' n2');
     }
     if (state.hlRev && !(DATA.rev && DATA.rev[n.i])) cls += ' dim';
     if (done['n:' + n.i]) cls += ' done';
     n._g.setAttribute('class', cls);
   });
+  if (isAtom && ATOM.spokes) {
+    var hlN = f ? NODE[f] : null;
+    if (ATOM.hl) {
+      if (hlN && hlN._atom && hlN._atom.tier !== 'core') {
+        var R = hlN._atom.R;
+        ATOM.hl.setAttribute('rx', R.toFixed(1)); ATOM.hl.setAttribute('ry', (R * YS).toFixed(1)); ATOM.hl.setAttribute('visibility', 'visible');
+      } else ATOM.hl.setAttribute('visibility', 'hidden');
+    }
+    ATOM.spokes.forEach(function (sp) {
+      var hid = sp.getAttribute('data-spoke');
+      var on = !!f && (f === hid || parHub === hid);
+      sp.setAttribute('class', 'spoke' + (on ? ' on' : (f ? ' dim' : '')));
+    });
+    ATOM.tethers.forEach(function (tp) {
+      var leaf = tp.getAttribute('data-th'), hub = tp.getAttribute('data-hub');
+      var on = !!f && (f === leaf || f === hub);
+      tp.setAttribute('class', 'tether' + (on ? ' on' : (f ? ' dim' : '')));
+    });
+  }
   EDGES.forEach(function (e) {
     var vis = edgeVisible(e); var cls = 'edge';
     if (!vis) cls += ' off';
@@ -623,8 +1110,15 @@ function updateStat() {
     statTag.innerHTML = '<b>' + esc(DATA.short) + ' 와꾸</b> · 모듈 ' + nm + ' · W선 ' + nl + ' · 목차 ' + Object.keys(W.nodes).length;
   } else {
     var ne = EDGES.filter(edgeVisible).length;
-    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 연결선 ' + ne + '/' + EDGES.length;
+    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 연결선 ' + ne + '/' + EDGES.length + ' · ' + (state.layout === 'atom' ? '⚛️ 원자형' : '▦ 격자형');
   }
+}
+function updateHint() {
+  if (!hintEl) return;
+  if (state.view === 'w') { hintEl.textContent = '모듈 클릭 = 출발 단서·목차 트리 · W배지 클릭 = W선 · 드래그 = 이동 · 휠/핀치 = 확대'; return; }
+  hintEl.textContent = state.layout === 'atom'
+    ? '⚛️ 중심 핵 → 1차 궤도(허브) → 2차 궤도(절) · 클릭/호버 = 1촌 궤도 · 드래그 = 이동 · 휠·핀치 = 확대'
+    : '노드 클릭 = 이어진 결 보기 · 드래그 = 이동 · 휠/핀치 = 확대';
 }
 function render() {
   vp.style.display = (state.view === 'sec') ? '' : 'none';
@@ -667,7 +1161,7 @@ function introCard() {
   if (DATA.key === 'basic') {
     h += '<div class="sec"><h3>📄 국세기본법정리.pdf (4쪽)</h3><p class="small">Drive에서 확보한 요약 노트(국기법 총칙·성립·확정·제척기간·징수 순위·불복·조사·환급). 절 노드의 쪽수로 연결하고, 세부 수치는 2027.1.1. 개정(법률 제22143호) 배지로 교정했어요.</p></div>';
   }
-  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">절 클릭 → 이어진 이유 라벨 · 상단 칩으로 원하는 결만 보기 · 빈 곳 드래그=이동, 휠/핀치=확대. <b>🎓 수업 모드</b>로 한 겹씩 켜고, <b>🙈 라벨 가리기</b>로 복기해요.</p></div>';
+  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">기본은 <b>⚛️ 원자형</b> 배치 — 중심 핵 → 1차 궤도(핵심 허브) → 2차 궤도(절)예요. 상단 <b>[⚛️ 원자형 | ▦ 격자형]</b>으로 바꿔 볼 수 있어요. 절을 클릭/호버하면 1촌 궤도만 선명해지고 이유 라벨이 떠요. 상단 칩으로 원하는 결만 보기 · 빈 곳 드래그=이동, 휠/핀치=확대. <b>🎓 수업 모드</b>로 한 겹씩 켜고, <b>🙈 라벨 가리기</b>로 복기해요.</p></div>';
   h += progHtml();
   h += '<div class="footnote">기준: <b>2027.1.1. 시행 법령</b>(2027년 시험일 현재 시행 중인 법령). 원천: 세법워크북 마인드맵(절 208·pg·W 74) · 기출 논리 탑(논리선·계산조합·원자규칙) · 용어집계 26 · W축 재구조화(목차 963·38묶음·W 20). <b>(p.xxx) 목차 교차 참조 0건</b> — 맥북 OCR 연동 전.</div>';
   h += '</div>';
@@ -680,6 +1174,16 @@ function nodeCard(n) {
   h += '<span class="tb st">ch.' + esc(n.ch || '') + '</span>';
   if (n.pg) h += '<span class="tb pgb">📖 ' + esc(n.pg) + '</span>';
   if (rev) h += '<span class="tb revb">⚡ 2027 개정</span>';
+  if (state.layout === 'atom' && n._atom) {
+    if (n._atom.tier === 'core') h += '<span class="tb st">⚛️ 중심 핵</span>';
+    else if (n._atom.tier === 'hub') h += '<span class="tb st">1차 궤도 · 핵심 허브</span>';
+    else if (n._atom.tier === 'leaf') {
+      var ringI = 0;
+      for (var ri = 0; ri < ATOM.RL.length; ri++) if (Math.abs(ATOM.RL[ri] - n._atom.R) < 1) ringI = ri;
+      h += '<span class="tb st">' + (ringI === 0 ? '2차 궤도' : (ringI === 1 ? '3차 궤도' : '4차 궤도')) + '</span>';
+      if (n._atom.hub && NODE[n._atom.hub]) h += '<span class="tb pgb">🧲 허브 ' + esc(nodeLabel(NODE[n._atom.hub]).slice(0, 20)) + '</span>';
+    }
+  }
   h += '</div>';
   var tt = (DATA.key === 'etc' && DATA.concepts[n.i]) ? DATA.concepts[n.i].label.replace(/\n/g, ' ') : ((n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t);
   h += '<h2 class="ctitle">' + esc(tt) + '</h2>';
@@ -892,19 +1396,44 @@ var tabsEl = document.getElementById('tabs');
 function buildTabs() {
   var h = '<button type="button" class="tabbtn" role="tab" data-view="sec" aria-selected="' + (state.view === 'sec') + '">💠 절 거미줄 (' + NODES.length + ')</button>';
   if (W) h += '<button type="button" class="tabbtn" role="tab" data-view="w" aria-selected="' + (state.view === 'w') + '">🧱 와꾸·목차 (' + W.mods.length + ' 모듈)</button>';
+  if (state.view === 'sec' && DATA.atom) {
+    h += '<span class="lswrap" role="group" aria-label="배치 전환">'
+      + '<button type="button" class="lsbtn" data-layout="atom" aria-pressed="' + (state.layout === 'atom' ? 'true' : 'false') + '">⚛️ 원자형</button>'
+      + '<button type="button" class="lsbtn" data-layout="grid" aria-pressed="' + (state.layout === 'grid' ? 'true' : 'false') + '">▦ 격자형</button></span>';
+  }
   tabsEl.innerHTML = h;
+}
+function setLayout(l) {
+  if (!DATA.atom) l = 'grid';
+  l = l === 'grid' ? 'grid' : 'atom';
+  if (state.layout === l) return;
+  state.layout = l; saveLayout();
+  state.hover = null; revealOpen = false;
+  if (state.view !== 'sec') state.view = 'sec';
+  buildTabs();
+  buildSecScene();
+  render(); renderPanel();
+  fit(); if (l === 'grid') fitWidth();
+  if (window.innerWidth <= 760) { if (l === 'atom') mobileAtomHome(); else { var bb = curBBox(); var tf = curTF(); tf.k = Math.max(0.55, Math.min(0.9, fitK * 2.2)); tf.x = -(bb[0] + 300) * tf.k + 60; tf.y = -(bb[1] + 180) * tf.k + 20; userMoved = true; applyTf(); } }
+  toast(l === 'atom' ? '⚛️ 원자형(방사형) 배치' : '▦ 격자형 배치');
 }
 function setView(v) {
   if (v === 'w' && !W) return;
-  state.view = v; state.focus = null; revealOpen = false;
+  state.view = v; state.focus = null; state.hover = null; revealOpen = false;
   if (v === 'w' && state.cls) { state.cls = false; applyClassUI(); }
   buildTabs(); buildChips(); applyViewLabels();
   render(); renderPanel();
   fit(); fitWidth();
+  if (window.innerWidth <= 760) {
+    if (state.view === 'sec' && state.layout === 'atom') mobileAtomHome();
+    else if (state.view === 'sec') { var bb = curBBox(); var tf = curTF(); tf.k = Math.max(0.55, Math.min(0.9, fitK * 2.2)); tf.x = -(bb[0] + 300) * tf.k + 60; tf.y = -(bb[1] + 180) * tf.k + 20; userMoved = true; applyTf(); }
+  }
+  updateHint();
 }
 function applyViewLabels() {
   var g = document.getElementById('guideTxt');
   if (state.view === 'w') g.innerHTML = '<b>3초 사용법</b> — 모듈을 누르면 <b>출발 단서·목차 트리·W선</b>이 뜨고, 모듈 안 <b>W표 배지</b>를 누르면 그 W선만 추려요. <span style="color:#ffd76a">↗ 타 세목</span>은 다른 세목 거미줄로 점프.';
+  else if (state.layout === 'atom') g.innerHTML = '<b>3초 사용법</b> — <b>중심 핵 → 1차 궤도(핵심 허브) → 2차 궤도(절)</b> 원자형 지도예요. 절을 누르거나 마우스를 올리면 <b>1촌 궤도만 선명</b>해지고 <b>이어진 결(이유)</b>·<b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 결만 켜고 끌 수 있고, <b>[▦ 격자형]</b>으로 배치를 바꿔요.';
   else g.innerHTML = '<b>3초 사용법</b> — 절을 누르면 <b>이어진 결(이유)</b>과 <b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 <b>⚖️비교 · 🧲묶음 · ⛓️연쇄 · ⚠️동음이의 · 🏛️원칙↔예외</b> 같은 결만 켜고 끌 수 있어요.';
 }
 
@@ -1018,7 +1547,7 @@ document.getElementById('zoomIn').addEventListener('click', function () { zoomAt
 document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 0.8); });
 
 /* ── tabs click ── */
-tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.tabbtn'); if (b) setView(b.dataset.view); });
+tabsEl.addEventListener('click', function (e) { var l = e.target.closest('.lsbtn'); if (l) { setLayout(l.dataset.layout); return; } var b = e.target.closest('.tabbtn'); if (b) setView(b.dataset.view); });
 
 /* ── search ── */
 var suggItems = [], suggSel = -1;
@@ -1082,20 +1611,24 @@ document.getElementById('hSubj').textContent = DATA.short + ' ';
 document.getElementById('hSub').textContent = '2027 세무사 1차 · 절 ' + NODES.length + ' · 연결 ' + EDGES.length + (W ? ' · 와꾸 ' + W.mods.length : '');
 var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600;
 svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
+ATOM = computeAtom();
 buildTabs(); buildChips(); applyViewLabels(); applyGuide(); applyClassUI();
+buildSecScene();
 render(); renderPanel(); fit(); fitWidth();
 if (window.innerWidth <= 760) {
-  var bb = curBBox(); var cx = bb[0] + 300, cy = bb[1] + 180; var k0 = Math.max(0.55, Math.min(0.9, fitK * 2.2));
-  var tf = curTF(); tf.k = k0; tf.x = -cx * k0 + 60; tf.y = -cy * k0 + 20; userMoved = true; applyTf();
+  if (state.view === 'sec' && state.layout === 'atom') mobileAtomHome();
+  else { var bb = curBBox(); var cx = bb[0] + 300, cy = bb[1] + 180; var k0 = Math.max(0.55, Math.min(0.9, fitK * 2.2));
+  var tf = curTF(); tf.k = k0; tf.x = -cx * k0 + 60; tf.y = -cy * k0 + 20; userMoved = true; applyTf(); }
 }
 // hash deep link
 (function () {
   var h = decodeURIComponent(location.hash || '').replace(/^#/, '');
   if (!h) return;
-  var m1 = /^n=(.+)$/.exec(h); if (m1 && NODE[m1[1]]) { selectNode(m1[1], { center: false }); return; }
+  var m1 = /^n=(.+)$/.exec(h); if (m1 && NODE[m1[1]]) { selectNode(m1[1], { center: state.layout === 'atom' }); return; }
   var m2 = /^w=(W\d+)$/.exec(h); if (m2 && W && WLINK[m2[1]]) { setView('w'); selectWLink(m2[1]); return; }
 })();
-window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, setView: setView, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done };
+updateHint();
+window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, setView: setView, setLayout: setLayout, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done, getAtom: function () { return ATOM; } };
 })();
 
 </script>
