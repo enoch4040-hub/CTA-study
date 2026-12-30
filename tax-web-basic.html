@@ -1899,6 +1899,12 @@ function secCard(n) {
   } else {
     h += '<div class="sec"><p class="small">이 절에는 항목↔항목 실연결선이 없어요.</p></div>';
   }
+  var nl = (DATA.nodeLinks || {})[n.i];
+  if (nl && nl.length) {
+    h += '<div class="sec"><h3>깊게 보기</h3>';
+    nl.forEach(function (o) { h += '<a class="otlink" href="' + esc(o.h) + '">' + esc(o.t) + '</a>'; });
+    h += '</div>';
+  }
   // 이 절의 실연결선
   var ilSet = {};
   its.forEach(function (it) { (IL_BY_ITEM[it.i] || []).forEach(function (i) { ilSet[i] = 1; }); });
