@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="2027 세무사 1차 세법학개론 — 세목별 세법 거미줄. 세법워크북 절과 쪽수(pg), W축 와꾸 모듈·목차 963, W 연결, 논리탑 논리선, 용어집계를 비교·묶음·연쇄·동음이의·원칙예외 결로 잇는 인터랙티브 지도.">
+<title>🕸️ 부가가치세 거미줄 — 절 35 · 연결 48 · 2027 세무사 1차</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#0f1420; --card:#131a27; --card2:#101724; --line:#243049; --line2:#1b2436;
+  --ink:#eef2f8; --sub:#a9b6cc; --dim:#6f7d95; --acc:#79a8ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sc:#ffb86b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
+header#top{flex:none;background:rgba(12,16,24,.97);border-bottom:1px solid var(--line);z-index:30}
+.hrow{display:flex;align-items:center;gap:8px 10px;padding:8px 14px 6px;flex-wrap:wrap}
+h1{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:nowrap}
+h1 .sc{color:var(--sc)}
+.hsub{font-size:11.5px;color:var(--dim);white-space:nowrap}
+.hacts{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.searchbox{position:relative;display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;height:33px}
+.searchbox .ic{font-size:13px;color:var(--dim);flex:none}
+.searchbox input{width:210px;border:0;outline:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:500;padding:6px 0;-webkit-appearance:none;appearance:none}
+.searchbox input::placeholder{color:#647089}
+#sugg{position:absolute;top:38px;left:0;min-width:280px;max-width:380px;background:#141b2a;border:1px solid #34435f;border-radius:11px;box-shadow:0 14px 34px rgba(0,0,0,.55);z-index:80;padding:5px;max-height:340px;overflow:auto}
+.sugitem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:600 12.5px/1.4 inherit;padding:7px 8px;border-radius:8px;cursor:pointer}
+.sugitem:hover,.sugitem.sel{background:#22304a}
+.sugitem small{margin-left:auto;color:var(--dim);font-weight:600;font-size:11px}
+.sugempty{padding:8px 9px;font-size:12px;color:var(--dim)}
+.tbtn{display:inline-flex;align-items:center;gap:4px;height:33px;border:1px solid var(--line);background:#111825;color:#b9c6db;font:700 12.5px/1 inherit;padding:0 10px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.tbtn:hover{border-color:#3d5074;color:#fff}
+.tbtn[aria-pressed="true"]{background:#22344f;border-color:#5d84c4;color:#fff}
+#hideBtn[aria-pressed="true"]{background:#2b1f3d;border-color:#8463c4;color:#e3d2ff}
+#classBtn[aria-pressed="true"]{background:#1d3340;border-color:#4a94b0;color:#c9f0ff}
+#guide{display:flex;align-items:flex-start;gap:8px;margin:0 14px 7px;padding:7px 8px 7px 12px;background:#0f2032;border:1px solid #2a4868;border-radius:10px;color:#cfe1f5;font-size:12.5px;line-height:1.55}
+#guide .gtxt{flex:1 1 auto;min-width:0}
+#guide b{color:#fff;font-weight:700}
+#guideX{flex:0 0 auto;width:24px;height:24px;border:1px solid #2f4e70;border-radius:999px;background:#13263c;color:#cfe1f5;font-size:14px;line-height:1;cursor:pointer;padding:0}
+.tabs{display:flex;gap:6px;padding:0 14px 7px;flex-wrap:wrap}
+.tabbtn{height:32px;border:1px solid var(--line);background:#101825;color:#9fb0c9;font:800 12.5px/1 inherit;padding:0 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabbtn[aria-selected="true"]{background:#1c2c45;border-color:var(--sc);color:#fff}
+.tools{display:flex;align-items:center;gap:6px 8px;padding:0 14px 8px;flex-wrap:wrap}
+.chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tychip{display:inline-flex;align-items:center;gap:4px;border:1px solid #33415e;background:#111826;color:#a9b6cc;font:700 11.5px/1 inherit;padding:6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tychip .n{font-family:var(--mono);font-size:10.5px;opacity:.7}
+.tychip.on{color:#fff;background:#1a2538}
+.tychip:not(.on){opacity:.5}
+.tychip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.viewbtns{margin-left:auto;display:flex;align-items:center;gap:4px}
+.toolbtn{height:30px;border:1px solid var(--line);background:#111826;color:#b9c6db;font:700 12px/1 inherit;padding:0 9px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.toolbtn.sq{width:30px;padding:0;font-size:15px}
+.classbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.classbar .stage{font-size:12.5px;font-weight:800;color:#bfe9ff;background:#10222c;border:1px solid #2f596d;border-radius:9px;padding:6px 10px}
+#main{flex:1 1 auto;display:flex;min-height:0}
+#canvasWrap{flex:1 1 auto;min-width:0;position:relative;overflow:hidden;background:radial-gradient(700px 500px at 50% 45%,#121c2d 0%,rgba(18,28,45,0) 70%),var(--bg)}
+svg#web{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+svg#web.dragging{cursor:grabbing}
+svg#web text{font-family:inherit}
+#statTag{position:absolute;left:12px;top:10px;font-size:11.5px;font-weight:600;color:#9db0cc;background:rgba(11,15,23,.78);border:1px solid #223046;border-radius:9px;padding:5px 9px;pointer-events:none;line-height:1.4}
+#statTag b{color:#e6edf9}
+#hint{position:absolute;left:12px;bottom:10px;max-width:calc(100% - 110px);font-size:11.5px;color:#8997af;background:rgba(11,15,23,.78);border:1px solid #1f2b3f;border-radius:9px;padding:5px 9px;pointer-events:none;line-height:1.4}
+#zoomTag{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:11px;color:#8997af;background:rgba(11,15,23,.78);border:1px solid #1f2b3f;border-radius:8px;padding:4px 7px;pointer-events:none}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#182338;border:1px solid #3b5178;color:#dbe6f8;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;z-index:50;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+/* SVG */
+.edge{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s ease;pointer-events:none;opacity:.5;stroke-width:1.8}
+.edge.on{opacity:1!important;stroke-width:3}
+.edge.sel{stroke-width:4!important;opacity:1!important}
+.edge.soft{opacity:.32!important}
+.edge.dim{opacity:.06!important}
+.edge.off{display:none}
+.ehit{fill:none;stroke:transparent;stroke-width:15;cursor:pointer;pointer-events:stroke}
+.ehit.off{display:none}
+.node{cursor:pointer}
+.node .nb{fill:#131a27;stroke:#2c3a55;stroke-width:1.4}
+.node.sel .nb{stroke:#ffffff;stroke-width:2.4;fill:#1a2740}
+.node.dim{opacity:.16}
+.node.n2{opacity:.55}
+.node.hidden{display:none}
+.node .nl{fill:#e3eaf6;font-size:12px;font-weight:600}
+.node .nnum{font-weight:800;fill:#9fc1ff}
+.node .npg{fill:#6f7d95;font-size:9px}
+.node .revb{font-size:11px}
+.node.done .nb{stroke:#3f9b72}
+.elabel{pointer-events:none}
+.elabel rect{rx:6;fill:#0e1522;stroke:#3a4a66;stroke-width:1}
+.elabel text{font-size:11.5px;font-weight:600;fill:#dce6f6;text-anchor:middle}
+.wmod{cursor:pointer}
+.wmod .wbox{fill:#131a27;stroke:#2e3d59;stroke-width:1.4}
+.wmod.sel .wbox{stroke:#fff;stroke-width:2.6;fill:#1a2740}
+.wmod.dim{opacity:.2}
+.wmod.n2{opacity:.6}
+.wmod .wt{fill:#eef2f8;font-size:14.5px;font-weight:800}
+.wmod .wh{fill:#93a3bb;font-size:10px}
+.wmod .wc{fill:#6f7d95;font-size:9.5px}
+.wchip{cursor:pointer}
+.wchip rect{fill:#241c3d;stroke:#5a4a8a}
+.wchip text{fill:#cabcf5;font-size:9.5px;font-weight:700}
+.wchip.on rect{fill:#5a3fc0;stroke:#a98bff}
+.wchip.on text{fill:#fff}
+.wedge{fill:none;stroke-width:1.8;opacity:.4;pointer-events:none}
+.wedge.on{opacity:1!important;stroke-width:3}
+.wedge.sel{stroke-width:3.6!important;opacity:1!important}
+.wedge.dim{opacity:.07!important}
+.wedge.off{display:none}
+/* panel */
+aside#panel{flex:0 0 372px;width:372px;border-left:1px solid var(--line);background:var(--bg2);overflow-y:auto;padding:12px 12px 44px;min-height:0}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px 14px}
+.chead{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.tb{font-size:11px;font-weight:800;line-height:1.5;border-radius:6px;padding:2px 7px;border:1px solid transparent;white-space:nowrap}
+.tb.st{background:#1a2540;border-color:#3a5079;color:#a9c6f5}
+.tb.pgb{background:#1b2a22;border-color:#37624b;color:#a6e8c3}
+.tb.revb{background:#2e1219;border-color:#8b3348;color:#ffa5b5}
+.ctitle{font-size:18px;font-weight:800;margin:2px 0 8px;line-height:1.32}
+.revbox{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#26120f;border:1px solid #7d3a2c;color:#ffc8b2;font-size:12.5px;line-height:1.6}
+.revbox b{color:#ffd9a8}
+.pgbox{display:inline-block;margin:0 0 8px;padding:3px 8px;border-radius:8px;background:#14251d;border:1px solid #2f5b45;color:#9fe6c0;font-weight:800;font-size:12.5px}
+.sec{margin:10px 0 0;padding-top:9px;border-top:1px dashed #273450}
+.sec:first-of-type{border-top:0;padding-top:2px}
+.sec h3{margin:0 0 5px;font-size:12px;font-weight:800;color:#8fb2ea;letter-spacing:.02em}
+.mini{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:#b3c0d6}
+.conn{margin-top:10px}
+.cchip{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:#101724;border:1px solid #243049;border-radius:9px;padding:7px 9px;margin:0 0 6px;cursor:pointer;color:var(--ink)}
+.cchip:hover{border-color:#4a6290;background:#152033}
+.cchip .nm{display:flex;align-items:center;gap:6px;font:700 12.8px/1.35 inherit}
+.cchip .nm i{width:8px;height:8px;border-radius:50%;flex:none}
+.cchip .rs{font-size:11.8px;color:#93a2bc;line-height:1.5}
+.etag{font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;margin-left:auto;flex:none;white-space:nowrap;border:1px solid #3a4a66;color:#cfe0ff}
+.otlink{display:block;text-decoration:none;color:#cfe0ff;background:#132038;border:1px solid #2a4470;border-radius:9px;padding:7px 9px;font-size:12.5px;font-weight:700;line-height:1.45;margin:0 0 6px}
+.otlink small{display:block;font-weight:600;color:#93a2bc;font-size:11.5px}
+.doneRow{display:flex;align-items:center;gap:8px 10px;margin:12px 0 0;flex-wrap:wrap}
+.donebtn{display:inline-flex;align-items:center;gap:5px;height:34px;border:1px solid #2c4a3b;background:#122219;color:#a9e9c5;font:800 12.5px/1 inherit;padding:0 12px;border-radius:10px;cursor:pointer}
+.donebtn.off{border-color:#2b364a;background:#121927;color:#93a1b8}
+.progline{font-size:12px;color:#93a1b8;font-weight:600}
+.intro h2{font-size:16.5px;margin:0 0 6px;font-weight:800}
+.intro p{margin:0 0 8px;font-size:13px;line-height:1.68;color:#c8d3e6}
+.intro .small{font-size:12px;color:#93a1b8;line-height:1.6}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 2px}
+.statgrid div{background:#101725;border:1px solid #243049;border-radius:10px;padding:7px 6px;text-align:center}
+.statgrid b{display:block;font-size:16px;font-weight:800;color:#fff;font-family:var(--mono)}
+.statgrid small{font-size:10.5px;color:#8f9db5}
+.tyleg{display:grid;gap:5px;margin:8px 0 0;font-size:12px;color:#b7c4da}
+.tyleg div{display:flex;gap:6px;align-items:baseline}
+.tyleg b{color:#fff;font-weight:800}
+.mcontent.masked{filter:blur(6px);opacity:.32;pointer-events:none;user-select:none}
+.revealbtn{display:block;width:100%;margin:4px 0 8px;height:40px;border:1px solid #6a4c9a;background:#221a38;color:#dcc9ff;font:800 13px/1 inherit;border-radius:10px;cursor:pointer}
+details.tnode{margin:2px 0 2px 6px}
+details.tnode>summary{cursor:pointer;font-size:12px;color:#d5deee;line-height:1.5}
+details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93b3;margin-right:4px}
+.bdg{font-size:9.5px;font-weight:800;border-radius:4px;padding:0 4px;margin-right:3px}
+.bdg.core{background:#1c3350;color:#9fc3ff;border:1px solid #35557f}
+.bdg.check{background:#33260f;color:#ffc978;border:1px solid #6b4c1f}
+.bdg.wtag{background:#2a1f4d;color:#cabcf5;border:1px solid #56448c;cursor:pointer;margin-left:3px}
+.rhint{display:block;font-size:10.5px;color:#8697b3;font-weight:500;margin-left:14px}
+.inp{width:100%;height:36px;border:1px solid #33415e;border-radius:9px;background:#111826;color:#dfe7f4;font:600 12.5px/1 inherit;padding:0 10px;margin:4px 0 8px}
+.hookli{margin:0 0 3px;font-size:12.5px;color:#dbe4f2}
+.footnote{margin-top:10px;font-size:11.5px;color:#7d8aa2;line-height:1.6}
+.mobonly{display:none!important}
+@media (max-width:760px){
+  #app{display:block;height:auto;min-height:100dvh}
+  header#top{position:sticky;top:0}
+  .hrow{padding:6px 10px 5px;gap:5px 6px}
+  h1{font-size:14.5px}
+  .hsub{display:none}
+  .hacts{display:contents}
+  .searchbox{order:3;flex:1 0 100%;height:32px}
+  .searchbox input{width:100%;flex:1}
+  .tbtn{height:30px;font-size:11.5px;padding:0 8px}
+  #guide{margin:0 10px 5px;font-size:11.5px}
+  .tabs,.tools{padding:0 10px 6px}
+  #main{display:block}
+  #canvasWrap{height:56vh;min-height:320px;max-height:520px;border-bottom:1px solid var(--line)}
+  aside#panel{width:100%;flex:none;border-left:0;overflow:visible;padding:10px 10px 50px}
+  #hint{display:none}
+  .mobonly{display:inline-block!important}
+  #sugg{min-width:240px;max-width:calc(100vw - 40px)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="hrow">
+      <h1>🕸️ <span class="sc" id="hSubj">세법</span> 거미줄</h1>
+      <span class="hsub" id="hSub">2027 세무사 1차</span>
+      <div class="hacts">
+        <div class="searchbox">
+          <span class="ic" aria-hidden="true">🔍</span>
+          <input id="q" type="search" placeholder="절 검색 — 예: 감가상각, 대손, 계산구조" aria-label="절 검색" autocomplete="off">
+          <div id="sugg" hidden role="listbox"></div>
+        </div>
+        <a class="tbtn" href="tax-law-web.html" title="세목 선택으로 돌아가기">🗂 세목</a>
+        <button type="button" id="guideBtn" class="tbtn" aria-pressed="true">? 안내</button>
+        <button type="button" id="classBtn" class="tbtn" aria-pressed="false">🎓 수업 모드</button>
+        <button type="button" id="hideBtn" class="tbtn" aria-pressed="false">🙈 라벨 가리기</button>
+      </div>
+    </div>
+    <div id="guide" role="note">
+      <div class="gtxt" id="guideTxt"></div>
+      <button type="button" id="guideX" aria-label="안내 닫기">×</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tools">
+      <div class="chips" id="typeChips"></div>
+      <div class="viewbtns">
+        <button type="button" class="toolbtn sq" id="zoomOut" aria-label="축소">−</button>
+        <button type="button" class="toolbtn sq" id="zoomIn" aria-label="확대">＋</button>
+        <button type="button" class="toolbtn" id="fitBtn">⤢ 전체 보기</button>
+      </div>
+    </div>
+    <div class="classbar" id="classBar" hidden>
+      <button type="button" class="toolbtn sq" id="clsPrev" aria-label="이전 단계">◀</button>
+      <span class="stage" id="clsStage"></span>
+      <button type="button" class="toolbtn" id="clsNext">다음 ▶</button>
+      <button type="button" class="toolbtn" id="clsReset">↺ 처음</button>
+    </div>
+  </header>
+  <div id="main">
+    <section id="canvasWrap" aria-label="세법 거미줄 그래프">
+      <svg id="web" role="img" aria-label="세법 거미줄">
+        <g id="vp">
+          <g id="edges"></g>
+          <g id="nodes"></g>
+          <g id="edgeLabels"></g>
+        </g>
+        <g id="wvp">
+          <g id="wedges"></g>
+          <g id="wnodes"></g>
+          <g id="wlabels"></g>
+        </g>
+      </svg>
+      <div id="statTag"></div>
+      <div id="hint"></div>
+      <div id="zoomTag">100%</div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+    </section>
+    <aside id="panel" aria-label="상세 카드"></aside>
+  </div>
+</div>
+<script id="DATA" type="application/json">{"key":"vat","name":"부가가치세","short":"부가가치세","color":"#ffb86b","page":"tax-web-vat.html","types":{"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"}},"nodes":[{"i":"부가.1.1","n":"1.1","t":"부가가치세 기초이론","pg":"부가-3","ch":1,"x":172,"y":30},{"i":"부가.1.2","n":"1.2","t":"납세의무자","pg":"부가-9","ch":1,"x":432,"y":30},{"i":"부가.1.3","n":"1.3","t":"과세기간","pg":"부가-15","ch":1,"x":692,"y":30},{"i":"부가.1.4","n":"1.4","t":"납세지와 과세관할","pg":"부가-18","ch":1,"x":952,"y":30},{"i":"부가.1.5","n":"1.5","t":"사업자등록","pg":"부가-26","ch":1,"x":1212,"y":30},{"i":"부가.2.1","n":"2.1","t":"과세대상","pg":"부가-31","ch":2,"x":172,"y":136},{"i":"부가.2.2","n":"2.2","t":"재화의 공급","pg":"부가-35","ch":2,"x":432,"y":136},{"i":"부가.2.3","n":"2.3","t":"용역의 공급","pg":"부가-52","ch":2,"x":692,"y":136},{"i":"부가.2.4","n":"2.4","t":"재화의 수입","pg":"부가-55","ch":2,"x":952,"y":136},{"i":"부가.2.5","n":"2.5","t":"부수 재화 및 부수 용역의 공급","pg":"부가-56","ch":2,"x":1212,"y":136},{"i":"부가.2.6","n":"2.6","t":"공급시기","pg":"부가-58","ch":2,"x":172,"y":198},{"i":"부가.2.7","n":"2.7","t":"공급장소","pg":"부가-69","ch":2,"x":432,"y":198},{"i":"부가.3.1","n":"3.1","t":"영세율과 면세의 개념과 비교","pg":"부가-70","ch":3,"x":172,"y":304},{"i":"부가.3.2","n":"3.2","t":"영세율의 적용","pg":"부가-72","ch":3,"x":432,"y":304},{"i":"부가.3.3","n":"3.3","t":"면세","pg":"부가-84","ch":3,"x":692,"y":304},{"i":"부가.3.4","n":"3.4","t":"환수효과와 누적효과","pg":"부가-97","ch":3,"x":952,"y":304},{"i":"부가.4.1","n":"4.1","t":"세금계산서","pg":"부가-103","ch":4,"x":172,"y":410},{"i":"부가.4.2","n":"4.2","t":"수입세금계산서","pg":"부가-113","ch":4,"x":432,"y":410},{"i":"부가.4.3","n":"4.3","t":"영수증","pg":"부가-114","ch":4,"x":692,"y":410},{"i":"부가.4.4","n":"4.4","t":"세금계산서 발급의무 면제","pg":"부가-117","ch":4,"x":952,"y":410},{"i":"부가.5.1","n":"5.1","t":"매출세액의 계산구조","pg":"부가-119","ch":5,"x":172,"y":516},{"i":"부가.5.2","n":"5.2","t":"과세표준","pg":"부가-120","ch":5,"x":432,"y":516},{"i":"부가.5.3","n":"5.3","t":"대손세액공제","pg":"부가-141","ch":5,"x":692,"y":516},{"i":"부가.6.1","n":"6.1","t":"매입세액","pg":"부가-145","ch":6,"x":172,"y":622},{"i":"부가.6.2","n":"6.2","t":"납부세액과 차감·가감하여 납부할 세액","pg":"부가-168","ch":6,"x":432,"y":622},{"i":"부가.7.1","n":"7.1","t":"겸영사업자 세액 계산의 개요","pg":"부가-186","ch":7,"x":172,"y":728},{"i":"부가.7.2","n":"7.2","t":"공통사용재화 공급시 공급가액 안분계산","pg":"부가-187","ch":7,"x":432,"y":728},{"i":"부가.7.3","n":"7.3","t":"공통매입세액의 안분·정산 및 재계산","pg":"부가-192","ch":7,"x":692,"y":728},{"i":"부가.7.4","n":"7.4","t":"면세전용 및 과세전환","pg":"부가-197","ch":7,"x":952,"y":728},{"i":"부가.8.1","n":"8.1","t":"신고와 납부","pg":"부가-199","ch":8,"x":172,"y":834},{"i":"부가.8.2","n":"8.2","t":"환급","pg":"부가-214","ch":8,"x":432,"y":834},{"i":"부가.8.3","n":"8.3","t":"정부의 결정·경정 및 징수","pg":"부가-217","ch":8,"x":692,"y":834},{"i":"부가.9.1","n":"9.1","t":"간이과세 적용대상","pg":"부가-221","ch":9,"x":172,"y":940},{"i":"부가.9.2","n":"9.2","t":"간이과세자의 부가가치세 계산","pg":"부가-230","ch":9,"x":432,"y":940},{"i":"부가.9.3","n":"9.3","t":"간이과세자의 신고와 납부","pg":"부가-239","ch":9,"x":692,"y":940}],"edges":[{"a":"부가.3.3","b":"부가.7.3","t":"cascade","l":"겸영자산 취득·사용·공급","s":"겸영자산 취득·사용·공급","src":"워크북 W · 계산 연쇄","d":"출발점 · 공통사용 자산 취득 후 면세비율 변화·전용·양도가 주어지는 문제\n엮임 · 공급 분류 → 매입 안분 → 재계산 또는 전환 → 공급 시 과표 안분.\n구분 · 각 사건의 시점과 기초 금액이 다르다. 하나의 잔존율 식으로 합치지 않는다.","k":"계산 연쇄"},{"a":"부가.7.3","b":"부가.7.4","t":"cascade","l":"겸영자산 취득·사용·공급","s":"겸영자산 취득·사용·공급","src":"워크북 W · 계산 연쇄","d":"출발점 · 공통사용 자산 취득 후 면세비율 변화·전용·양도가 주어지는 문제\n엮임 · 공급 분류 → 매입 안분 → 재계산 또는 전환 → 공급 시 과표 안분.\n구분 · 각 사건의 시점과 기초 금액이 다르다. 하나의 잔존율 식으로 합치지 않는다.","k":"계산 연쇄"},{"a":"부가.7.4","b":"부가.7.2","t":"cascade","l":"겸영자산 취득·사용·공급","s":"겸영자산 취득·사용·공급","src":"워크북 W · 계산 연쇄","d":"출발점 · 공통사용 자산 취득 후 면세비율 변화·전용·양도가 주어지는 문제\n엮임 · 공급 분류 → 매입 안분 → 재계산 또는 전환 → 공급 시 과표 안분.\n구분 · 각 사건의 시점과 기초 금액이 다르다. 하나의 잔존율 식으로 합치지 않는다.","k":"계산 연쇄"},{"a":"부가.7.2","b":"부가.5.2","t":"cascade","l":"겸영자산 취득·사용·공급","s":"겸영자산 취득·사용·공급","src":"워크북 W · 계산 연쇄","d":"출발점 · 공통사용 자산 취득 후 면세비율 변화·전용·양도가 주어지는 문제\n엮임 · 공급 분류 → 매입 안분 → 재계산 또는 전환 → 공급 시 과표 안분.\n구분 · 각 사건의 시점과 기초 금액이 다르다. 하나의 잔존율 식으로 합치지 않는다.","k":"계산 연쇄"},{"a":"부가.9.1","b":"부가.9.2","t":"cascade","l":"일반↔간이 전환과 재고세액","s":"일반↔간이 전환과 재고세액","src":"워크북 W · 계산 연쇄","d":"출발점 · 과세유형 변경일과 재고·감가상각자산 자료가 함께 제시되는 문제\n엮임 · 전환 여부와 시점 → 재고매입/납부세액 → 해당 유형의 세액 계산.\n구분 · 간이과세 포기와 면세 포기는 별개 제도이다.","k":"계산 연쇄"},{"a":"부가.9.2","b":"부가.6.1","t":"cascade","l":"일반↔간이 전환과 재고세액","s":"일반↔간이 전환과 재고세액","src":"워크북 W · 계산 연쇄","d":"출발점 · 과세유형 변경일과 재고·감가상각자산 자료가 함께 제시되는 문제\n엮임 · 전환 여부와 시점 → 재고매입/납부세액 → 해당 유형의 세액 계산.\n구분 · 간이과세 포기와 면세 포기는 별개 제도이다.","k":"계산 연쇄"},{"a":"부가.9.1","b":"부가.3.3","t":"subject","l":"간이과세 포기 vs 면세포기","s":"간이과세 포기 vs 면세포기","src":"워크북 W · 탑 논리선","d":"출발점 · ‘포기’라는 같은 말을 쓰는 두 제도를 구분하는 객관식 (목차 7.2.3)\n구분 · 구분할 점: 간이과세 포기는 과세유형 선택, 면세포기는 면세 거래를 과세로 돌리는 선택입니다. 대상·효과·재적용 제한이 서로 다릅니다.","k":"탑 논리선"},{"a":"부가.3.3","b":"부가.6.1","t":"reversal","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"워크북 W · 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":"논리선"},{"a":"부가.6.1","b":"부가.7.3","t":"reversal","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"워크북 W · 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":"논리선"},{"a":"부가.7.3","b":"부가.7.4","t":"reversal","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"워크북 W · 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":"논리선"},{"a":"부가.7.4","b":"부가.7.2","t":"reversal","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"워크북 W · 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":"논리선"},{"a":"부가.4.1","b":"부가.6.1","t":"cascade","l":"사실과 다른 세금계산서 (명의위장)","s":"사실과 다른 세금계산서 (명의위장)","src":"워크북 W · 논리선","d":"· 필요적 기재사항 하자 — 실제 공급자와 세금계산서상 공급자가 달라 사실과 다른 세금계산서입니다.\n· 불공제 원칙 vs 선의·무과실 — 원칙은 불공제지만, 명의위장 사실을 몰랐고 모른 데 과실이 없음을 매입자가 증명하면 공제됩니다.\n· 가산세와 중복배제 — 세금계산서 관련 가산세와 신고·납부지연 가산세를 검토하고 중복적용 배제 규정을 확인합니다.","k":"논리선"},{"a":"부가.6.1","b":"부가.6.2","t":"cascade","l":"사실과 다른 세금계산서 (명의위장)","s":"사실과 다른 세금계산서 (명의위장)","src":"워크북 W · 논리선","d":"· 필요적 기재사항 하자 — 실제 공급자와 세금계산서상 공급자가 달라 사실과 다른 세금계산서입니다.\n· 불공제 원칙 vs 선의·무과실 — 원칙은 불공제지만, 명의위장 사실을 몰랐고 모른 데 과실이 없음을 매입자가 증명하면 공제됩니다.\n· 가산세와 중복배제 — 세금계산서 관련 가산세와 신고·납부지연 가산세를 검토하고 중복적용 배제 규정을 확인합니다.","k":"논리선"},{"a":"부가.2.2","b":"부가.5.2","t":"reversal","l":"간주공급과 상각자산 시가","s":"간주공급과 상각자산 시가","src":"워크북 W · 논리선","d":"· 공급의제 유형 판정 — 매입세액을 공제받은 재화만 대상입니다. 판매목적 타사업장 반출을 제외하면 세금계산서 발급 대상이 아닙니다.\n· 상각자산 시가 계산 — 시가 = 취득가액 × (1 − 체감률 × 경과된 과세기간 수). 건물·구축물 5%, 그 밖의 자산 25%.\n· 해당 과세기간 신고 반영 — 공급시기(사용·소비 시점, 폐업일)가 속하는 과세기간의 과세표준에 넣습니다.","k":"논리선"},{"a":"부가.5.2","b":"부가.8.1","t":"reversal","l":"간주공급과 상각자산 시가","s":"간주공급과 상각자산 시가","src":"워크북 W · 논리선","d":"· 공급의제 유형 판정 — 매입세액을 공제받은 재화만 대상입니다. 판매목적 타사업장 반출을 제외하면 세금계산서 발급 대상이 아닙니다.\n· 상각자산 시가 계산 — 시가 = 취득가액 × (1 − 체감률 × 경과된 과세기간 수). 건물·구축물 5%, 그 밖의 자산 25%.\n· 해당 과세기간 신고 반영 — 공급시기(사용·소비 시점, 폐업일)가 속하는 과세기간의 과세표준에 넣습니다.","k":"논리선"},{"a":"부가.3.3","b":"부가.5.2","t":"cascade","l":"토지·건물 일괄공급 안분","s":"토지·건물 일괄공급 안분","src":"워크북 W · 논리선","d":"· 과세·면세 구분 — 토지는 면세, 건물은 과세(국민주택 등은 면세)입니다.\n· 공급가액 안분 순서 — 구분이 불분명하거나 기준시가 등으로 안분한 금액과 30% 이상 차이 나면 감정가액 → 기준시가 → 장부가액 순으로 안분합니다(4.4.2).\n· 건물분 세금계산서 — 건물 공급가액에 대해서만 세금계산서를 발급합니다.","k":"논리선"},{"a":"부가.5.2","b":"부가.4.1","t":"cascade","l":"토지·건물 일괄공급 안분","s":"토지·건물 일괄공급 안분","src":"워크북 W · 논리선","d":"· 과세·면세 구분 — 토지는 면세, 건물은 과세(국민주택 등은 면세)입니다.\n· 공급가액 안분 순서 — 구분이 불분명하거나 기준시가 등으로 안분한 금액과 30% 이상 차이 나면 감정가액 → 기준시가 → 장부가액 순으로 안분합니다(4.4.2).\n· 건물분 세금계산서 — 건물 공급가액에 대해서만 세금계산서를 발급합니다.","k":"논리선"},{"a":"부가.9.2","b":"부가.6.1","t":"reversal","l":"간이과세 ↔ 일반과세 유형전환","s":"간이과세 ↔ 일반과세 유형전환","src":"워크북 W · 논리선","d":"· 변경 시점과 재고세액 — 일반 → 간이는 재고납부세액(재고금액 × 10/100 × (1 − 5.5%)), 간이 → 일반은 재고매입세액을 공제합니다.\n· 세금계산서 수취분 매입세액 방식 — 일반과세자는 매입세액 전액 공제, 간이과세자는 수취분 공급대가의 0.5%를 공제합니다.\n· 신고 반영 — 재고납부세액은 간이과세자로서 첫 신고 때 납부세액에 더합니다.","k":"논리선"},{"a":"부가.1.2","b":"부가.2.2","t":"homonym","l":"'신탁' — 위탁자·수탁자·수익자 중 누구를 납세의무자로 보느냐가 세목마다 다름 — 법인세는 수익자 원칙·수탁자 과세 특례, 부가세는 수탁자 원칙·위탁자 예외","s":"'신탁' 뜻 다름","src":"용어집계 · 파트마다 뜻 다름","d":"[부가가치세(납세의무자)] 원칙은 수탁자가 신탁재산별로 별도 납세의무자(공동수탁자는 연대, 대표수탁자가 신고·납부). 예외로 위탁자 명의 공급, 위탁자의 실질 지배·통제(부동산개발 신탁에서 수탁자가 사업비 조달의무 없음, 정비사업 사업대행자, 위탁자 지시로 특수관계인에 공급, 투자신탁)는 위탁자가 납세의무자. 수탁자 체납 시 수익자 제2차 납세의무(수익·재산 한도), 위탁자 체납 시 신탁재산 물적납세의무\n[부가가치세(공급 여부)] 신탁재산 소유권 이전 중 ① 위탁자→수탁자 ② 신탁 종료로 수탁자→위탁자 ③ 수탁자 변경은 재화의 공급이 아님(형식적 이전). 반면 위탁자 지위가 이전되면 기존 위탁자가 새 위탁자에게 신탁재산을 공급한 것으로 봄(집합투자업자 간 이전 등 실질 소유 변동 없는 경우 제외)","k":"용어"},{"a":"부가.3.3","b":"부가.6.1","t":"timing","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"논리탑 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":""},{"a":"부가.6.1","b":"부가.7.3","t":"timing","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"논리탑 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":""},{"a":"부가.7.3","b":"부가.5.2","t":"timing","l":"겸영사업자 공통사용재화 취득·재계산·매각","s":"겸영사업자 공통사용재화 취득·재계산·매각","src":"논리탑 논리선","d":"· 과세·면세 공급 분류 — 각 사업의 공급이 과세인지 면세인지 먼저 나눠야 안분 비율이 나옵니다.\n· 취득 시 공제 가능 여부 — 세금계산서 수취와 불공제 사유 해당 여부를 확인합니다.\n· 취득 과세기간 안분 → 이후 재계산 — 취득한 과세기간의 공급가액 비율로 매입세액을 안분합니다(5.5). 이후 과세기간마다 면세비율이 5%p 이상 증감했는지 보고, 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감 비율로 재계산합니다(5.6).\n· 면세 전용 시 공급의제 공급가액 — 과세사업 자산을 면세사업에 전용하면 공급의제이고, 공급가액 = 취득가액 × (1 − 체감률 × 경과 과세기간 수). 건물 5%, 기타 25%(4.3).\n· 매각 시 과세표준 안분 — 공통사용재화를 팔면 직전 과세기간 공급가액 비율로 과세표준을 안분합니다(5.4). 안분 생략 사유도 확인합니다.","k":""},{"a":"부가.4.1","b":"부가.6.1","t":"rule","l":"사실과 다른 세금계산서 (명의위장)","s":"사실과 다른 세금계산서 (명의위장)","src":"논리탑 논리선","d":"· 필요적 기재사항 하자 — 실제 공급자와 세금계산서상 공급자가 달라 사실과 다른 세금계산서입니다.\n· 불공제 원칙 vs 선의·무과실 — 원칙은 불공제지만, 명의위장 사실을 몰랐고 모른 데 과실이 없음을 매입자가 증명하면 공제됩니다.\n· 가산세와 중복배제 — 세금계산서 관련 가산세와 신고·납부지연 가산세를 검토하고 중복적용 배제 규정을 확인합니다.","k":""},{"a":"부가.6.1","b":"부가.6.2","t":"rule","l":"사실과 다른 세금계산서 (명의위장)","s":"사실과 다른 세금계산서 (명의위장)","src":"논리탑 논리선","d":"· 필요적 기재사항 하자 — 실제 공급자와 세금계산서상 공급자가 달라 사실과 다른 세금계산서입니다.\n· 불공제 원칙 vs 선의·무과실 — 원칙은 불공제지만, 명의위장 사실을 몰랐고 모른 데 과실이 없음을 매입자가 증명하면 공제됩니다.\n· 가산세와 중복배제 — 세금계산서 관련 가산세와 신고·납부지연 가산세를 검토하고 중복적용 배제 규정을 확인합니다.","k":""},{"a":"부가.2.2","b":"부가.5.2","t":"timing","l":"간주공급과 상각자산 시가","s":"간주공급과 상각자산 시가","src":"논리탑 논리선","d":"· 공급의제 유형 판정 — 매입세액을 공제받은 재화만 대상입니다. 판매목적 타사업장 반출을 제외하면 세금계산서 발급 대상이 아닙니다.\n· 상각자산 시가 계산 — 시가 = 취득가액 × (1 − 체감률 × 경과된 과세기간 수). 건물·구축물 5%, 그 밖의 자산 25%.\n· 해당 과세기간 신고 반영 — 공급시기(사용·소비 시점, 폐업일)가 속하는 과세기간의 과세표준에 넣습니다.","k":""},{"a":"부가.5.2","b":"부가.8.1","t":"timing","l":"간주공급과 상각자산 시가","s":"간주공급과 상각자산 시가","src":"논리탑 논리선","d":"· 공급의제 유형 판정 — 매입세액을 공제받은 재화만 대상입니다. 판매목적 타사업장 반출을 제외하면 세금계산서 발급 대상이 아닙니다.\n· 상각자산 시가 계산 — 시가 = 취득가액 × (1 − 체감률 × 경과된 과세기간 수). 건물·구축물 5%, 그 밖의 자산 25%.\n· 해당 과세기간 신고 반영 — 공급시기(사용·소비 시점, 폐업일)가 속하는 과세기간의 과세표준에 넣습니다.","k":""},{"a":"부가.3.3","b":"부가.5.2","t":"order","l":"토지·건물 일괄공급 안분","s":"토지·건물 일괄공급 안분","src":"논리탑 논리선","d":"· 과세·면세 구분 — 토지는 면세, 건물은 과세(국민주택 등은 면세)입니다.\n· 공급가액 안분 순서 — 구분이 불분명하거나 기준시가 등으로 안분한 금액과 30% 이상 차이 나면 감정가액 → 기준시가 → 장부가액 순으로 안분합니다(4.4.2).\n· 건물분 세금계산서 — 건물 공급가액에 대해서만 세금계산서를 발급합니다.","k":""},{"a":"부가.5.2","b":"부가.4.1","t":"order","l":"토지·건물 일괄공급 안분","s":"토지·건물 일괄공급 안분","src":"논리탑 논리선","d":"· 과세·면세 구분 — 토지는 면세, 건물은 과세(국민주택 등은 면세)입니다.\n· 공급가액 안분 순서 — 구분이 불분명하거나 기준시가 등으로 안분한 금액과 30% 이상 차이 나면 감정가액 → 기준시가 → 장부가액 순으로 안분합니다(4.4.2).\n· 건물분 세금계산서 — 건물 공급가액에 대해서만 세금계산서를 발급합니다.","k":""},{"a":"부가.5.3","b":"부가.6.1","t":"timing","l":"대손세액공제와 공급받은 자 차감","s":"대손세액공제와 공급받은 자 차감","src":"논리탑 논리선","d":"· 대손세액공제 요건 — 대손 사유와 확정기한(공급일부터 10년 경과일이 속하는 과세기간 확정신고기한)을 확인하고, 확정신고에서만 뺍니다. 대손세액 = 대손금액 × 10/110.\n· 공급받은 자 매입세액 차감 — 공급받은 사업자는 대손세액만큼 매입세액에서 빼고, 나중에 변제하면 다시 더합니다.\n· 회수 시 매출세액 가산 — 공급자가 대손금을 회수하면 회수일이 속하는 과세기간 매출세액에 더합니다.","k":""},{"a":"부가.6.1","b":"부가.8.1","t":"timing","l":"대손세액공제와 공급받은 자 차감","s":"대손세액공제와 공급받은 자 차감","src":"논리탑 논리선","d":"· 대손세액공제 요건 — 대손 사유와 확정기한(공급일부터 10년 경과일이 속하는 과세기간 확정신고기한)을 확인하고, 확정신고에서만 뺍니다. 대손세액 = 대손금액 × 10/110.\n· 공급받은 자 매입세액 차감 — 공급받은 사업자는 대손세액만큼 매입세액에서 빼고, 나중에 변제하면 다시 더합니다.\n· 회수 시 매출세액 가산 — 공급자가 대손금을 회수하면 회수일이 속하는 과세기간 매출세액에 더합니다.","k":""},{"a":"부가.9.1","b":"부가.6.1","t":"reversal","l":"간이과세 ↔ 일반과세 유형전환","s":"간이과세 ↔ 일반과세 유형전환","src":"논리탑 논리선","d":"· 변경 시점과 재고세액 — 일반 → 간이는 재고납부세액(재고금액 × 10/100 × (1 − 5.5%)), 간이 → 일반은 재고매입세액을 공제합니다.\n· 세금계산서 수취분 매입세액 방식 — 일반과세자는 매입세액 전액 공제, 간이과세자는 수취분 공급대가의 0.5%를 공제합니다.\n· 신고 반영 — 재고납부세액은 간이과세자로서 첫 신고 때 납부세액에 더합니다.","k":""},{"a":"부가.6.1","b":"부가.8.1","t":"reversal","l":"간이과세 ↔ 일반과세 유형전환","s":"간이과세 ↔ 일반과세 유형전환","src":"논리탑 논리선","d":"· 변경 시점과 재고세액 — 일반 → 간이는 재고납부세액(재고금액 × 10/100 × (1 − 5.5%)), 간이 → 일반은 재고매입세액을 공제합니다.\n· 세금계산서 수취분 매입세액 방식 — 일반과세자는 매입세액 전액 공제, 간이과세자는 수취분 공급대가의 0.5%를 공제합니다.\n· 신고 반영 — 재고납부세액은 간이과세자로서 첫 신고 때 납부세액에 더합니다.","k":""},{"a":"부가.9.1","b":"부가.3.3","t":"timing","l":"간이과세 포기 vs 면세포기","s":"간이과세 포기 vs 면세포기","src":"논리탑 논리선","d":"· 간이과세 포기 — 간이과세자가 일반과세를 적용받으려고 포기 신고하는 제도입니다. 포기 후 간이과세 재적용에 기간 제한이 있으니 현행 요건을 교재로 확인하세요.\n· 면세포기 — 영세율 적용 대상 등 법정 재화·용역에만 허용되고, 신고 후 3년간 면세를 다시 적용받지 못합니다.","k":""},{"a":"부가.2.2","b":"부가.5.2","t":"timing","l":"공급시기 → 예정신고 과세표준","s":"공급시기 → 예정신고 과세표준","src":"논리탑 논리선","d":"· 공급시기로 기간 귀속 — 재화는 인도·이용가능 시점, 장기할부·중간지급조건부·완성도기준은 대가 각 부분을 받기로 한 때, 용역은 역무 제공 완료 시점입니다. 대가를 받고 세금계산서를 먼저 발급하면 발급 시점이 공급시기입니다.\n· 공급가액 포함 · 불포함 — 에누리·환입·매출할인은 빼고, 판매장려금 지급액·대손금은 빼지 않습니다(대손은 세액공제). 외화는 공급시기 전에 환가했으면 환가액, 아니면 공급시기 기준환율입니다.\n· 간주공급 공급가액 — 자가공급·개인적공급·사업상증여·폐업 시 잔존재화는 시가(상각자산은 체감률 적용)로 더합니다.\n· 예정신고 반영 — 해당 예정신고기간에 공급시기가 속하는 금액만 과세표준에 넣습니다.","k":""},{"a":"부가.5.2","b":"부가.8.1","t":"timing","l":"공급시기 → 예정신고 과세표준","s":"공급시기 → 예정신고 과세표준","src":"논리탑 논리선","d":"· 공급시기로 기간 귀속 — 재화는 인도·이용가능 시점, 장기할부·중간지급조건부·완성도기준은 대가 각 부분을 받기로 한 때, 용역은 역무 제공 완료 시점입니다. 대가를 받고 세금계산서를 먼저 발급하면 발급 시점이 공급시기입니다.\n· 공급가액 포함 · 불포함 — 에누리·환입·매출할인은 빼고, 판매장려금 지급액·대손금은 빼지 않습니다(대손은 세액공제). 외화는 공급시기 전에 환가했으면 환가액, 아니면 공급시기 기준환율입니다.\n· 간주공급 공급가액 — 자가공급·개인적공급·사업상증여·폐업 시 잔존재화는 시가(상각자산은 체감률 적용)로 더합니다.\n· 예정신고 반영 — 해당 예정신고기간에 공급시기가 속하는 금액만 과세표준에 넣습니다.","k":""},{"a":"부가.9.1","b":"부가.6.1","t":"timing","l":"간이과세자 음식점 납부세액","s":"간이과세자 음식점 납부세액","src":"논리탑 논리선","d":"· 납부의무 면제부터 확인 — 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무가 면제됩니다. 계산 전에 먼저 봅니다.\n· 납부세액 — 공급대가 × 업종별 부가가치율(음식점 15%) × 10%.\n· 매입세금계산서 등 수취세액공제 — 세금계산서·신용카드전표 등으로 받은 매입 공급대가 × 0.5%. 간이과세자는 의제매입세액공제를 받을 수 없습니다.\n· 신용카드매출전표 발행세액공제 · 전자신고세액공제 — 카드·현금영수증 매출 × 1.3%(연 1,000만 원 한도), 전자신고 시 1만 원을 뺍니다.\n· 공제가 납부세액보다 크면 — 간이과세자는 공제 합계가 납부세액을 넘어도 넘는 부분을 환급하지 않습니다. 가산세는 마지막에 더합니다.","k":""},{"a":"부가.6.1","b":"부가.6.2","t":"timing","l":"간이과세자 음식점 납부세액","s":"간이과세자 음식점 납부세액","src":"논리탑 논리선","d":"· 납부의무 면제부터 확인 — 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무가 면제됩니다. 계산 전에 먼저 봅니다.\n· 납부세액 — 공급대가 × 업종별 부가가치율(음식점 15%) × 10%.\n· 매입세금계산서 등 수취세액공제 — 세금계산서·신용카드전표 등으로 받은 매입 공급대가 × 0.5%. 간이과세자는 의제매입세액공제를 받을 수 없습니다.\n· 신용카드매출전표 발행세액공제 · 전자신고세액공제 — 카드·현금영수증 매출 × 1.3%(연 1,000만 원 한도), 전자신고 시 1만 원을 뺍니다.\n· 공제가 납부세액보다 크면 — 간이과세자는 공제 합계가 납부세액을 넘어도 넘는 부분을 환급하지 않습니다. 가산세는 마지막에 더합니다.","k":""},{"a":"부가.6.2","b":"부가.9.1","t":"timing","l":"간이과세자 음식점 납부세액","s":"간이과세자 음식점 납부세액","src":"논리탑 논리선","d":"· 납부의무 면제부터 확인 — 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무가 면제됩니다. 계산 전에 먼저 봅니다.\n· 납부세액 — 공급대가 × 업종별 부가가치율(음식점 15%) × 10%.\n· 매입세금계산서 등 수취세액공제 — 세금계산서·신용카드전표 등으로 받은 매입 공급대가 × 0.5%. 간이과세자는 의제매입세액공제를 받을 수 없습니다.\n· 신용카드매출전표 발행세액공제 · 전자신고세액공제 — 카드·현금영수증 매출 × 1.3%(연 1,000만 원 한도), 전자신고 시 1만 원을 뺍니다.\n· 공제가 납부세액보다 크면 — 간이과세자는 공제 합계가 납부세액을 넘어도 넘는 부분을 환급하지 않습니다. 가산세는 마지막에 더합니다.","k":""},{"a":"부가.3.3","b":"부가.7.3","t":"timing","l":"의제매입세액 + 겸영 안분 + 한도","s":"의제매입세액 + 겸영 안분 + 한도","src":"논리탑 논리선","d":"· 면세 원재료 확인 — 면세로 공급받은 농·축·수·임산물을 과세 재화·용역의 원재료로 써야 합니다. 영세율로 수출하는 재화의 원재료도 됩니다.\n· 겸영이면 과세사업분만 — 과세·면세 공통으로 쓰는 원재료는 과세사업 사용분(공급가액 비율)만 대상입니다. 기말 재고·사용 시점은 공제시기 규정으로 판정합니다.\n· 공제율 × 매입가액, 한도 — 매입가액(운임 등 부대비용 제외) × 업종별 공제율(음식점 법인 6/106, 개인 8/108 등, 제조업 4/104 등). 과세표준 × 한도율(법인 50%, 개인은 규모별)을 넘지 못합니다.\n· 차가감납부세액 — 매출세액 − 매입세액 − 의제매입세액 − 신용카드발행세액공제(개인사업자) 순으로 정리합니다.","k":""},{"a":"부가.7.3","b":"부가.6.1","t":"timing","l":"의제매입세액 + 겸영 안분 + 한도","s":"의제매입세액 + 겸영 안분 + 한도","src":"논리탑 논리선","d":"· 면세 원재료 확인 — 면세로 공급받은 농·축·수·임산물을 과세 재화·용역의 원재료로 써야 합니다. 영세율로 수출하는 재화의 원재료도 됩니다.\n· 겸영이면 과세사업분만 — 과세·면세 공통으로 쓰는 원재료는 과세사업 사용분(공급가액 비율)만 대상입니다. 기말 재고·사용 시점은 공제시기 규정으로 판정합니다.\n· 공제율 × 매입가액, 한도 — 매입가액(운임 등 부대비용 제외) × 업종별 공제율(음식점 법인 6/106, 개인 8/108 등, 제조업 4/104 등). 과세표준 × 한도율(법인 50%, 개인은 규모별)을 넘지 못합니다.\n· 차가감납부세액 — 매출세액 − 매입세액 − 의제매입세액 − 신용카드발행세액공제(개인사업자) 순으로 정리합니다.","k":""},{"a":"부가.6.1","b":"부가.6.2","t":"timing","l":"의제매입세액 + 겸영 안분 + 한도","s":"의제매입세액 + 겸영 안분 + 한도","src":"논리탑 논리선","d":"· 면세 원재료 확인 — 면세로 공급받은 농·축·수·임산물을 과세 재화·용역의 원재료로 써야 합니다. 영세율로 수출하는 재화의 원재료도 됩니다.\n· 겸영이면 과세사업분만 — 과세·면세 공통으로 쓰는 원재료는 과세사업 사용분(공급가액 비율)만 대상입니다. 기말 재고·사용 시점은 공제시기 규정으로 판정합니다.\n· 공제율 × 매입가액, 한도 — 매입가액(운임 등 부대비용 제외) × 업종별 공제율(음식점 법인 6/106, 개인 8/108 등, 제조업 4/104 등). 과세표준 × 한도율(법인 50%, 개인은 규모별)을 넘지 못합니다.\n· 차가감납부세액 — 매출세액 − 매입세액 − 의제매입세액 − 신용카드발행세액공제(개인사업자) 순으로 정리합니다.","k":""},{"a":"부가.3.3","b":"부가.5.2","t":"timing","l":"부동산임대 과세표준: 겸용주택 · 간주임대료","s":"부동산임대 과세표준: 겸용주택 · 간주임대료","src":"논리탑 논리선","d":"· 주택 부분 면세 — 주택과 그 부수토지 임대는 면세입니다. 주택 면적이 상가보다 크면 건물 전체를 주택으로 보고, 부수토지는 도시지역 5배·그 밖 10배 한도로 봅니다.\n· 임대료 + 간주임대료 + 관리비 — 간주임대료 = 보증금 × 정기예금이자율 × 과세기간 일수 ÷ 365. 과세되는 부분만 면적 비율로 안분합니다.\n· 토지·건물 안분 — 과세 면적 중 토지분과 건물분을 나눠야 하면 기준시가 비율로 안분합니다.","k":""},{"a":"부가.4.1","b":"부가.6.1","t":"timing","l":"매입세액 공제·불공제 판정","s":"매입세액 공제·불공제 판정","src":"논리탑 논리선","d":"· 적격 증빙 — 세금계산서(필요적 기재사항 확인) 또는 신용카드매출전표 등을 받았는지 봅니다.\n· 불공제 사유 — 사업 무관, 비영업용 소형승용차, 기업업무추진비, 면세사업, 토지 관련, 등록 전 매입세액(공급시기가 속하는 과세기간 종료 후 20일 이내 등록신청분은 공제)을 걸러냅니다.\n· 공통매입은 안분 — 과세·면세 공통 매입은 공급가액 비율로 안분합니다.","k":""},{"a":"부가.6.1","b":"부가.7.3","t":"timing","l":"매입세액 공제·불공제 판정","s":"매입세액 공제·불공제 판정","src":"논리탑 논리선","d":"· 적격 증빙 — 세금계산서(필요적 기재사항 확인) 또는 신용카드매출전표 등을 받았는지 봅니다.\n· 불공제 사유 — 사업 무관, 비영업용 소형승용차, 기업업무추진비, 면세사업, 토지 관련, 등록 전 매입세액(공급시기가 속하는 과세기간 종료 후 20일 이내 등록신청분은 공제)을 걸러냅니다.\n· 공통매입은 안분 — 과세·면세 공통 매입은 공급가액 비율로 안분합니다.","k":""},{"a":"부가.7.3","b":"부가.8.1","t":"timing","l":"신규 겸영사업자 공통매입 정산","s":"신규 겸영사업자 공통매입 정산","src":"논리탑 논리선","d":"· 공급가액이 없을 때 안분 기준 — 매입가액 비율 → 예정공급가액 비율 → 예정사용면적 비율 순으로 씁니다(건물은 예정사용면적 우선).\n· 확정 후 정산 — 공급가액이 확정되는 과세기간에 실제 비율로 정산합니다. 이후 면세비율이 5%p 이상 변하면 재계산합니다.\n· 확정신고 반영 — 정산·재계산 금액을 확정신고 납부세액에 가감합니다.","k":""},{"a":"부가.8.1","b":"부가.7.3","t":"subject","l":"대리납부 + 공통매입 안분","s":"대리납부 + 공통매입 안분","src":"논리탑 논리선","d":"· 대리납부 대상 — 국내사업장이 없는 비거주자·외국법인에게서 용역을 공급받고 그 용역을 과세사업에 쓰지 않는 경우(면세사업 등) 공급받는 자가 대리납부합니다.\n· 공통 사용분 안분 — 과세·면세 공통으로 쓰면 면세사업 사용분(공급가액 비율)만 대리납부합니다.","k":""},{"a":"부가.6.1","b":"부가.7.3","t":"timing","l":"공통매입세액 안분 · 재계산","s":"공통매입세액 안분 · 재계산","src":"논리탑 논리선","d":"· 공제 가능 매입세액 거르기 — 불공제 사유(기업업무추진비, 비영업용 소형승용차 등)를 먼저 빼고, 과세사업 전용분은 전액 공제, 면세 전용분은 불공제.\n· 공통매입세액 안분 — 공통매입세액 × 해당 과세기간 면세공급가액 비율 = 불공제분. 예정신고는 예정기간 비율, 확정신고 때 과세기간 전체로 정산.\n· 재계산 여부 — 감가상각자산이고 면세비율이 5%p 이상 증감했으면 공통매입세액 × (1 − 체감률 × 경과 과세기간 수) × 증감률을 납부세액에 가감합니다.","k":""},{"a":"부가.5.3","b":"부가.6.1","t":"reversal","l":"대손세액 공제 · 매입세액 차감","s":"대손세액 공제 · 매입세액 차감","src":"논리탑 논리선","d":"· 공급자: 대손세액공제 — 대손금액 × 10/110을 확정신고 때 매출세액에서 뺍니다. 회수하면 다시 더합니다.\n· 공급받은 자: 매입세액 차감 — 공급받은 자는 대손세액만큼 매입세액에서 빼고, 나중에 변제하면 다시 더합니다.","k":""}],"bands":[{"id":"부가.F1","name":"총설 (납세의무자·과세기간·납세지·사업자등록)","y":0,"h":106},{"id":"부가.F2","name":"과세거래 (공급·공급시기)","y":106,"h":168},{"id":"부가.F3","name":"영세율·면세","y":274,"h":106},{"id":"부가.F4","name":"세금계산서·영수증","y":380,"h":106},{"id":"부가.F5","name":"과세표준과 매출세액","y":486,"h":106},{"id":"부가.F6","name":"매입세액과 납부세액","y":592,"h":106},{"id":"부가.F7","name":"겸영사업자 안분","y":698,"h":106},{"id":"부가.F8","name":"신고·납부·환급·결정","y":804,"h":106},{"id":"부가.F9","name":"간이과세","y":910,"h":106}],"bbox":[0,0,1468,1020],"out":{"부가.6.2":[{"to":"basic","kind":"흐름짝","t":"compare","title":"가산세","other":[{"i":"국기.6.3","n":"6.3","t":"가산세의 부과와 감면","pg":"국기-55"}],"detail":"엮임 · 국기법 공통 가산세 + 세목별 가산세"},{"to":"corp","kind":"흐름짝","t":"compare","title":"가산세","other":[{"i":"법인.15.7","n":"15.7","t":"가산세","pg":"법인-354"}],"detail":"엮임 · 국기법 공통 가산세 + 세목별 가산세"},{"to":"income","kind":"흐름짝","t":"compare","title":"가산세","other":[{"i":"소득.10.3","n":"10.3","t":"가산세","pg":"소득-342"}],"detail":"엮임 · 국기법 공통 가산세 + 세목별 가산세"},{"to":"basic","kind":"동음이의","t":"homonym","title":"'가산세' — 국세기본법(공통)","term":true,"other":[{"i":"국기.6.3","n":"6.3","t":"가산세의 부과와 감면","pg":"국기-55"}],"detail":"무신고 20%(부정 40%, 역외 부정 60%), 과소신고·초과환급신고 10%(부정 40%, 역외 부정 60%), 납부지연 1일 0.022%(고지 후 미납 3% 등). 법인세·복식부기의무자 소득세의 무신고는 Max(납부세액 20%, 수입금액 7/10,000), 부정은 14/10,000. 부가세는 영세율과세표준 0.5% 추가. 수정신고 1개월 이내 90% 감면 등, 기한 후 신고 1개월 이내 50% 감면. 의무위반 종류별 한도 "},{"to":"corp","kind":"동음이의","t":"homonym","title":"'가산세' — 법인세","term":true,"other":[{"i":"법인.15.7","n":"15.7","t":"가산세","pg":"법인-354"}],"detail":"국세기본법상 신고·납부 관련 가산세를 법인세에 적용. 법인세법상 가산세: 증명서류 수취불성실, 계산서등 제출불성실(1%·0.5%·2%), 장부 기록·보관 불성실 Max(산출세액 20%, 수입금액 7/10,000), 주주등 명세서 제출불성실 등. 산출세액이 없는 경우에도 적용"},{"to":"income","kind":"동음이의","t":"homonym","title":"'가산세' — 소득세","term":true,"other":[{"i":"소득.10.3","n":"10.3","t":"가산세","pg":"소득-342"}],"detail":"국세기본법상 가산세 적용. 소득세법상 가산세: 영수증수취명세서 제출불성실 1%, 성실신고확인서 미제출 Max(산출세액 비례 5%, 총수입금액 0.02%), 사업장 현황신고 불성실 0.5%, 사업용계좌 미사용 0.2%, 현금영수증 미가맹 1% 등. 산출세액이 없는 경우에도 적용"}],"부가.8.1":[{"to":"corp","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"법인.16.1","n":"16.1","t":"신고와 납부","pg":"법인-375"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"gift","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"상증.4.1","n":"4.1","t":"신고와 납부","pg":"상증-108"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"income","kind":"흐름짝","t":"compare","title":"신고와 납부","other":[{"i":"소득.10.1","n":"10.1","t":"신고와 납부","pg":"소득-330"}],"detail":"엮임 · 신고기한·분납·성실신고"},{"to":"corp","kind":"계산 연쇄","t":"cascade","title":"과세기간·귀속시기와 신고","other":[{"i":"법인.1.2","n":"1.2","t":"사업연도","pg":"법인-7"},{"i":"법인.9.1","n":"9.1","t":"손익귀속시기의 일반원칙","pg":"법인-202"},{"i":"법인.16.1","n":"16.1","t":"신고와 납부","pg":"법인-375"}],"detail":"출발점 · 거래일·대금회수·과세기간·신고일이 함께 제시되는 문제\n엮임 · 귀속 시기를 결정한 뒤 각 세목의 해당 기간과 신고에 연결.\n구분 · 공급시기·수입시기·귀속사업연도·신고기한은 서로 다른 질문이다."},{"to":"income","kind":"계산 연쇄","t":"cascade","title":"과세기간·귀속시기와 신고","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"},{"i":"소득.10.1","n":"10.1","t":"신고와 납부","pg":"소득-330"}],"detail":"출발점 · 거래일·대금회수·과세기간·신고일이 함께 제시되는 문제\n엮임 · 귀속 시기를 결정한 뒤 각 세목의 해당 기간과 신고에 연결.\n구분 · 공급시기·수입시기·귀속사업연도·신고기한은 서로 다른 질문이다."},{"to":"corp","kind":"논리선","t":"timing","title":"과세기간·귀속시기와 신고","other":[{"i":"법인.1.2","n":"1.2","t":"사업연도","pg":"법인-7"},{"i":"법인.9.1","n":"9.1","t":"손익귀속시기의 일반원칙","pg":"법인-202"},{"i":"법인.16.1","n":"16.1","t":"신고와 납부","pg":"법인-375"}],"detail":"· 법인: 사업연도 — 사업연도를 먼저 확정합니다.\n· 법인: 손익 귀속사업연도 — 권리의무확정주의로 귀속연도를 정합니다.\n· 법인: 신고·납부 — 사업연도 종료일 기준 신고기한을 적용합니다.\n· 개인: 사업소득 수입시기 — 같은 거래라도 소득세 수입시기 규정으로 귀속 연도를 정합니다(3.3).\n· 개인: 확정신고 — 귀속 과세기간의 확정신고에 넣습니다.\n· 부가세: 예정·확정신고 — 공급시기가 속하는 과세기간의 예정·확정신고에 넣습니다."},{"to":"income","kind":"논리선","t":"timing","title":"과세기간·귀속시기와 신고","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"},{"i":"소득.10.1","n":"10.1","t":"신고와 납부","pg":"소득-330"}],"detail":"· 법인: 사업연도 — 사업연도를 먼저 확정합니다.\n· 법인: 손익 귀속사업연도 — 권리의무확정주의로 귀속연도를 정합니다.\n· 법인: 신고·납부 — 사업연도 종료일 기준 신고기한을 적용합니다.\n· 개인: 사업소득 수입시기 — 같은 거래라도 소득세 수입시기 규정으로 귀속 연도를 정합니다(3.3).\n· 개인: 확정신고 — 귀속 과세기간의 확정신고에 넣습니다.\n· 부가세: 예정·확정신고 — 공급시기가 속하는 과세기간의 예정·확정신고에 넣습니다."}],"부가.8.3":[{"to":"basic","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"국기.6.2","n":"6.2","t":"수정신고, 경정 등의 청구","pg":"국기-50"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"corp","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"법인.16.2","n":"16.2","t":"결정·경정과 징수·환급","pg":"법인-380"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"gift","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"상증.4.2","n":"4.2","t":"결정과 경정","pg":"상증-117"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"},{"to":"income","kind":"흐름짝","t":"compare","title":"결정·경정과 징수·환급","other":[{"i":"소득.10.2","n":"10.2","t":"결정·경정과 징수·환급","pg":"소득-336"}],"detail":"엮임 · 정부 결정·경정, 납세자 경정청구"}],"부가.5.2":[{"to":"corp","kind":"흐름짝","t":"compare","title":"부당행위계산 부인과 시가","other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"},{"i":"법인.14.2","n":"14.2","t":"부당행위계산 부인의 주요 사례","pg":"법인-299"}],"detail":"엮임 · 특수관계인 거래의 시가 기준"},{"to":"income","kind":"흐름짝","t":"compare","title":"부당행위계산 부인과 시가","other":[{"i":"소득.5.1","n":"5.1","t":"부당행위계산의 부인","pg":"소득-163"}],"detail":"엮임 · 특수관계인 거래의 시가 기준"},{"to":"corp","kind":"흐름짝","t":"compare","title":"간주임대료","other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"엮임 · 법인·소득은 익금·총수입금액, 부가는 과세표준"},{"to":"income","kind":"흐름짝","t":"compare","title":"간주임대료","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"엮임 · 법인·소득은 익금·총수입금액, 부가는 과세표준"},{"to":"corp","kind":"동일 거래 연결","t":"cascade","title":"토지·건물 거래의 세법별 금액","other":[{"i":"법인.10.1","n":"10.1","t":"자산의 취득","pg":"법인-219"},{"i":"법인.19.1","n":"19.1","t":"토지 등 양도소득에 대한 법인세","pg":"법인-456"}],"detail":"출발점 · 토지·건물 일괄 거래와 비용 자료가 함께 있는 사례\n엮임 · VAT 공급가액 안분과 법인세 취득가액·양도 손익 또는 개인 양도를 구분.\n구분 · 양도자가 개인인지 법인인지부터 정한다. VAT 안분액이 모든 세법에서 같은 금액은 아니다."},{"to":"income","kind":"동일 거래 연결","t":"cascade","title":"토지·건물 거래의 세법별 금액","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":"출발점 · 토지·건물 일괄 거래와 비용 자료가 함께 있는 사례\n엮임 · VAT 공급가액 안분과 법인세 취득가액·양도 손익 또는 개인 양도를 구분.\n구분 · 양도자가 개인인지 법인인지부터 정한다. VAT 안분액이 모든 세법에서 같은 금액은 아니다."},{"to":"corp","kind":"비교 연결","t":"compare","title":"간주임대료: 법인세 vs 소득세 vs 부가세","other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"출발점 · 임대보증금이 있는 부동산 임대를 세목별로 비교하는 문제 (목차 소득 3.6.4)\n구분 · 구분할 점: 세목마다 적용 대상, 이자율 차감 여부, 산식이 다릅니다. 각 세목 산식은 교재 표로 대조하세요."},{"to":"income","kind":"비교 연결","t":"compare","title":"간주임대료: 법인세 vs 소득세 vs 부가세","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"출발점 · 임대보증금이 있는 부동산 임대를 세목별로 비교하는 문제 (목차 소득 3.6.4)\n구분 · 구분할 점: 세목마다 적용 대상, 이자율 차감 여부, 산식이 다릅니다. 각 세목 산식은 교재 표로 대조하세요."},{"to":"corp","kind":"논리선","t":"cascade","title":"토지·건물 거래의 세법별 금액","other":[{"i":"법인.10.1","n":"10.1","t":"자산의 취득","pg":"법인-219"},{"i":"법인.19.1","n":"19.1","t":"토지 등 양도소득에 대한 법인세","pg":"법인-456"}],"detail":"· 부가세: 공급가액 안분 — 토지(면세)와 건물(과세)을 안분해 건물분 공급가액을 구합니다.\n· 법인세: 취득가액 — 매수 법인은 세무상 취득가액을 정합니다. VAT 안분액이 그대로 법인세 금액이 되는 것은 아닙니다.\n· 법인 양도: 토지 등 양도소득 — 양도자가 법인이면 각사소득과 별도로 토지 등 양도소득 추가과세 대상인지 봅니다.\n· 개인 양도: 양도소득세 — 양도자가 개인이면 양도소득세로 갑니다(원본 목차는 jump)."},{"to":"income","kind":"논리선","t":"cascade","title":"토지·건물 거래의 세법별 금액","other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":"· 부가세: 공급가액 안분 — 토지(면세)와 건물(과세)을 안분해 건물분 공급가액을 구합니다.\n· 법인세: 취득가액 — 매수 법인은 세무상 취득가액을 정합니다. VAT 안분액이 그대로 법인세 금액이 되는 것은 아닙니다.\n· 법인 양도: 토지 등 양도소득 — 양도자가 법인이면 각사소득과 별도로 토지 등 양도소득 추가과세 대상인지 봅니다.\n· 개인 양도: 양도소득세 — 양도자가 개인이면 양도소득세로 갑니다(원본 목차는 jump)."},{"to":"corp","kind":"논리선","t":"cascade","title":"간주임대료: 법인세 vs 소득세 vs 부가세","other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"· 법인세: 차입금과다법인만 — 부동산임대업 주업 + 차입금 과다 등 요건을 갖춘 법인만 간주임대료를 익금산입합니다(2.5).\n· 소득세: 주택은 요건 충족 시만 — 상가 등은 보증금에 간주임대료를 계산하지만, 주택은 주택 수·보증금 합계 등 요건을 갖춘 경우만 계산합니다(3.6.3.2).\n· 부가세: 과세 임대 전반 — 과세되는 부동산 임대용역은 보증금에 대한 간주임대료를 공급가액에 넣습니다. 주택임대는 면세라 제외됩니다(4.4.3)."},{"to":"income","kind":"논리선","t":"cascade","title":"간주임대료: 법인세 vs 소득세 vs 부가세","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"· 법인세: 차입금과다법인만 — 부동산임대업 주업 + 차입금 과다 등 요건을 갖춘 법인만 간주임대료를 익금산입합니다(2.5).\n· 소득세: 주택은 요건 충족 시만 — 상가 등은 보증금에 간주임대료를 계산하지만, 주택은 주택 수·보증금 합계 등 요건을 갖춘 경우만 계산합니다(3.6.3.2).\n· 부가세: 과세 임대 전반 — 과세되는 부동산 임대용역은 보증금에 대한 간주임대료를 공급가액에 넣습니다. 주택임대는 면세라 제외됩니다(4.4.3)."},{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국세기본법","term":true,"other":[{"i":"국기.1.2","n":"1.2","t":"국세기본법 총칙","pg":"국기-4"}],"detail":"친족(4촌 이내 혈족·3촌 이내 인척·사실혼 포함 배우자 등), 경제적 연관(임원·사용인·생계유지자), 경영지배(30% 이상 출자 등 지배적 영향력) 관계. 본인도 상대의 특수관계인(쌍방)"},{"to":"income","kind":"동음이의","t":"homonym","title":"'특수관계인' — 소득세(부당행위)","term":true,"other":[{"i":"소득.5.1","n":"5.1","t":"부당행위계산의 부인","pg":"소득-163"}],"detail":"국기법 정의와 같은 틀. 다만 부당행위 적용 소득은 출자공동사업자 배당·사업·기타·양도소득만"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'특수관계인' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"법인세법 시행령의 열거 규정: 영향력행사자와 친족, 주주등(소액주주 제외)과 친족, 임원·직원·생계유지자, 지배적 영향력 법인, 30% 출자 연쇄 법인, 계열회사와 그 임원. 판정은 행위 당시"},{"to":"gift","kind":"동음이의","t":"homonym","title":"'특수관계인' — 상증세","term":true,"other":[{"i":"상증.2.6","n":"2.6","t":"증여추정 및 증여의제","pg":"상증-72"}],"detail":"국기법 친족 + 직계비속 배우자의 2촌 이내 혈족과 그 배우자, 출자로 지배하는 법인의 사용인, 기업집단 소속기업과 퇴직임원(3년, 공시대상 5년), 출연 비영리법인 등 — 가장 넓음"},{"to":"basic","kind":"동음이의","t":"homonym","title":"'특수관계인' — 국제조세조정법","term":true,"other":[{"i":"국조.1.1","n":"1.1","t":"정상가격·과세조정","pg":null}],"detail":"국외특수관계인 = 거주자·내국법인·국내사업장과 특수관계에 있는 비거주자·외국법인(그 국내사업장 제외). 지분 소유·실질 지배 기준"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'간주임대료' — 법인세","term":true,"other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"차입금 과다(차입금적수 > 자기자본적수 2배) + 부동산임대 주업(자산총액 50% 이상) 영리내국법인만. 주택 제외. (보증금적수 − 건설비적수) × 정기예금이자율 ÷ 365 − 금융수익. 기타사외유출"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'간주임대료' — 법인세(추계)","term":true,"other":[{"i":"법인.16.2","n":"16.2","t":"결정·경정과 징수·환급","pg":"법인-380"}],"detail":"추계하면 모든 법인, 주택 포함, 건설비·금융수익 차감 없음"},{"to":"income","kind":"동음이의","t":"homonym","title":"'간주임대료' — 소득세(주택)","term":true,"other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"3주택 이상(소형주택 제외) + 보증금 합계 3억 초과 → (보증금 − 3억) 적수 × 60% × 이자율 ÷ 365 − 금융수익. 2026년부터 2주택(기준시가 12억 이하 제외) + 보증금 12억 초과도 대상"},{"to":"income","kind":"동음이의","t":"homonym","title":"'간주임대료' — 소득세(주택 외)","term":true,"other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"모든 임대업자: (보증금 − 건설비) 적수 × 이자율 ÷ 365 − 금융수익"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'부당행위계산 부인' — 법인세","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"특수관계인과의 거래로 조세부담 부당 감소 → 소득금액만 재계산(사법상 효력 유지). 자산매매·금전대차·임대차는 시가 차이 3억 이상 또는 5% 이상. 부인액은 귀속자에 따라 소득처분"},{"to":"income","kind":"동음이의","t":"homonym","title":"'부당행위계산 부인' — 소득세","term":true,"other":[{"i":"소득.5.1","n":"5.1","t":"부당행위계산의 부인","pg":"소득-163"}],"detail":"출자공동사업자 배당·사업·기타·양도소득에만 적용(근로·이자·연금·퇴직 ×). 3억·5% 기준은 법인세와 같음"},{"to":"income","kind":"동음이의","t":"homonym","title":"'부당행위계산 부인' — 소득세(양도: 증여 후 양도)","term":true,"other":[{"i":"소득.9.5","n":"9.5","t":"양도소득금액 계산의 특례","pg":"소득-309"}],"detail":"특수관계인(이월과세 대상 배우자·직계존비속 제외)에게 증여한 자산을 수증자가 증여일부터 10년(2022년 이전 증여분은 5년) 안에 양도해 세금이 줄면, 증여자가 직접 양도한 것으로 보고 과세(우회양도 방지)"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'시가' — 법인세(부당행위)","term":true,"other":[{"i":"법인.14.1","n":"14.1","t":"부당행위계산 부인의 의의와 적용요건","pg":"법인-291"}],"detail":"특수관계인 외 불특정다수 거래가격 → 없으면 감정가(주식 제외) → 상증법 보충적 평가. 상장주식은 거래일 최종시세(경영권 이전 대량매매는 × 120%). 임대 시가 불분명 = (자산 시가 × 50% − 보증금) × 정기예금이자율"},{"to":"income","kind":"동음이의","t":"homonym","title":"'시가' — 소득세(양도)","term":true,"other":[{"i":"소득.9.4","n":"9.4","t":"양도소득세액 계산","pg":"소득-284"}],"detail":"실지거래가액이 원칙. 확인 불가 → 매매사례가·감정가(전후 3개월) → 환산·기준시가"},{"to":"gift","kind":"동음이의","t":"homonym","title":"'시가' — 상증세","term":true,"other":[{"i":"상증.3.1","n":"3.1","t":"재산평가의 기본구조","pg":"상증-91"}],"detail":"평가기준일 전후 일정 기간의 매매·감정·수용·경매가 등 → 없으면 보충적 평가방법"}],"부가.1.4":[{"to":"corp","kind":"흐름짝","t":"compare","title":"납세지","other":[{"i":"법인.1.3","n":"1.3","t":"납세지와 과세관할","pg":"법인-12"}],"detail":""},{"to":"income","kind":"흐름짝","t":"compare","title":"납세지","other":[{"i":"소득.1.2","n":"1.2","t":"소득세 총칙","pg":"소득-7"}],"detail":""}],"부가.1.3":[{"to":"corp","kind":"흐름짝","t":"compare","title":"사업연도·과세기간","other":[{"i":"법인.1.2","n":"1.2","t":"사업연도","pg":"법인-7"}],"detail":""},{"to":"income","kind":"흐름짝","t":"compare","title":"사업연도·과세기간","other":[{"i":"소득.1.2","n":"1.2","t":"소득세 총칙","pg":"소득-7"}],"detail":""},{"to":"corp","kind":"동음이의","t":"homonym","title":"'과세기간·사업연도' — 법인세(사업연도)","term":true,"other":[{"i":"법인.1.2","n":"1.2","t":"사업연도","pg":"법인-7"}],"detail":"법령·정관상 회계기간(1년 초과 불가). 없으면 신고, 무신고면 1.1~12.31. 변경은 직전 종료일부터 3개월 내 신고"},{"to":"income","kind":"동음이의","t":"homonym","title":"'과세기간·사업연도' — 소득세(과세기간)","term":true,"other":[{"i":"소득.1.2","n":"1.2","t":"소득세 총칙","pg":"소득-7"}],"detail":"1.1~12.31 고정. 사망 → 사망일까지, 출국 → 출국일까지"}],"부가.5.3":[{"to":"corp","kind":"동일 거래 연결","t":"cascade","title":"대손금·충당금과 VAT 대손","other":[{"i":"법인.12.2","n":"12.2","t":"대손금","pg":"법인-271"},{"i":"법인.12.3","n":"12.3","t":"대손충당금","pg":"법인-277"}],"detail":"출발점 · 외상매출채권의 대손 확정·회수와 충당금 잔액이 함께 있는 사례\n엮임 · 법인세 대손금/충당금과 부가세 대손세액공제·회수를 따로 검토.\n구분 · 법인세 손금과 VAT 공제의 시기·요건·금액은 자동 일치하지 않는다."},{"to":"corp","kind":"논리선","t":"reversal","title":"대손금·충당금과 VAT 대손","other":[{"i":"법인.12.2","n":"12.2","t":"대손금","pg":"법인-271"}],"detail":"· 법인세: 대손금 · 대손충당금 — 대손금 요건(신고/결산조정)과 충당금 한도·총액법을 법인세 기준으로 판정합니다.\n· 부가세: 대손세액공제 — 부가세 대손 사유·확정기한을 따로 확인하고 확정신고에서 매출세액에서 뺍니다. 회수하면 다시 더합니다."},{"to":"corp","kind":"동음이의","t":"homonym","title":"'대손' — 법인세(대손금)","term":true,"other":[{"i":"법인.12.2","n":"12.2","t":"대손금","pg":"법인-271"}],"detail":"대손사유 충족 채권 → 손금(결산조정·신고조정 구분). 특수관계인 업무무관 가지급금·보증 구상채권·대손세액공제 받은 매출세액미수금은 대손금 불가"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'출자전환' — 법인세(채무자: 채무면제이익)","term":true,"other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"발행가액이 주식 시가(시가가 액면에 미달하면 액면)를 초과하는 금액은 채무면제이익(익금). 시가~액면 구간은 주식발행액면초과액으로 익금불산입. 특정법인(회생계획인가·기업개선계획 약정 부실징후기업·경영정상화계획 협약·사업재편계획 승인)은 이월결손금 보전 후 잔액을 익금불산입(△유보 또는 기타)해 이후 결손금 보전에 충당 가능(과세이연). 충당 전 폐업·해산 시 전액 익금산입"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'출자전환' — 법인세(채권자: 취득가액)","term":true,"other":[{"i":"법인.10.1","n":"10.1","t":"자산의 취득","pg":"법인-219"}],"detail":"일반법인: 취득 당시 주식 시가. 채권가액이 주식가액을 초과하면 채권포기액으로 보아 기업업무추진비·기부금·대손금·부당행위 중 하나로 처리. 과세이연 요건 특정법인의 주식: 일반 채권은 출자전환된 채권의 장부가액, 대손불능채권(채무보증 구상채권·업무무관가지급금)은 시가 — 초과분은 손금불산입"}],"부가.3.3":[{"to":"income","kind":"비교 연결","t":"compare","title":"주택임대의 소득세와 VAT","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"},{"i":"소득.7.4","n":"7.4","t":"종합소득 결정세액 계산의 특례","pg":"소득-230"}],"detail":"출발점 · 주택임대의 과세·면세·분리과세를 구분하는 문제\n엮임 · 소득세 임대소득 과세와 VAT 주택임대 면세를 나란히 판정.\n구분 · VAT 면세라고 소득세 비과세가 되는 것은 아니다."},{"to":"income","kind":"논리선","t":"subject","title":"주택임대: 소득세와 VAT","other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"},{"i":"소득.7.4","n":"7.4","t":"종합소득 결정세액 계산의 특례","pg":"소득-230"}],"detail":"· 소득세: 주택임대 과세 여부 — 주택 수와 고가주택 여부로 비과세·과세를 판정합니다.\n· 소득세: 분리과세 선택 — 수입금액 기준 이하면 분리과세를 선택할 수 있습니다.\n· 부가세: 주택임대 면세 — 주택과 부수토지 임대는 면세입니다."},{"to":"income","kind":"동음이의","t":"homonym","title":"'주택' — 소득세(양도 1세대1주택)","term":true,"other":[{"i":"소득.9.2","n":"9.2","t":"비과세 양도소득","pg":"소득-273"}],"detail":"사실상 주거용 독립 구조. 양도일 국내 1주택 + 2년 보유(조정지역 취득은 2년 거주). 실지양도가 12억 초과분은 과세. 부수토지는 지역별 3·5·10배"},{"to":"income","kind":"동음이의","t":"homonym","title":"'주택' — 소득세(주택임대 사업소득)","term":true,"other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"1주택 임대는 비과세(기준시가 12억 초과·국외주택 제외). 주택 수는 본인·배우자 합산, 다가구는 1주택. 간주임대료는 3주택·3억 요건"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'주택' — 법인세(간주임대료)","term":true,"other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"주택은 간주임대료 계산에서 제외(추계는 포함)"},{"to":"income","kind":"동음이의","t":"homonym","title":"'주택' — 소득세(양도 1세대1주택)","term":true,"other":[{"i":"소득.9.2","n":"9.2","t":"비과세 양도소득","pg":"소득-273"}],"detail":"사실상 주거용 독립 구조. 양도일 국내 1주택 + 2년 보유(조정지역 취득은 2년 거주). 실지양도가 12억 초과분은 과세. 부수토지는 지역별 3·5·10배"},{"to":"income","kind":"동음이의","t":"homonym","title":"'주택' — 소득세(주택임대 사업소득)","term":true,"other":[{"i":"소득.3.1","n":"3.1","t":"사업소득","pg":"소득-67"}],"detail":"1주택 임대는 비과세(기준시가 12억 초과·국외주택 제외). 주택 수는 본인·배우자 합산, 다가구는 1주택. 간주임대료는 3주택·3억 요건"},{"to":"corp","kind":"동음이의","t":"homonym","title":"'주택' — 법인세(간주임대료)","term":true,"other":[{"i":"법인.3.2","n":"3.2","t":"주요 익금·익금불산입항목","pg":"법인-47"}],"detail":"주택은 간주임대료 계산에서 제외(추계는 포함)"}],"부가.1.2":[{"to":"corp","kind":"비교 연결","t":"compare","title":"신탁재산과 납세의무자","other":[{"i":"법인.19.4","n":"19.4","t":"신탁소득에 대한 법인세 과세","pg":"법인-474"}],"detail":"출발점 · 신탁재산 거래 또는 소득의 납세의무자를 묻는 문제\n엮임 · VAT 재화 공급·납세의무와 법인과세 신탁재산 소득 과세를 비교.\n구분 · 수탁자·위탁자 구분은 세목별로 판정한다."},{"to":"corp","kind":"논리선","t":"subject","title":"신탁재산과 납세의무자","other":[{"i":"법인.19.4","n":"19.4","t":"신탁소득에 대한 법인세 과세","pg":"법인-474"}],"detail":"· 부가세: 원칙 수탁자 — 신탁재산 관련 공급은 수탁자가 납세의무자이고, 위탁자 명의 공급 등 법정 사유만 위탁자입니다.\n· 부가세: 신탁 관련 기타 납세의무 — 제2차 납세의무·물적납세의무 구조를 확인합니다(6.7).\n· 법인세: 신탁소득 귀속 — 신탁소득은 원칙적으로 수익자에게 귀속하고, 위탁자가 실질 통제하는 신탁 등은 위탁자에게 과세합니다(1.3).\n· 법인세: 법인과세 신탁재산 — 요건을 갖춘 신탁은 신탁재산을 법인으로 보아 수탁자가 법인세를 냅니다(9.4)."},{"to":"corp","kind":"동음이의","t":"homonym","title":"'신탁' — 법인세(신탁소득)","term":true,"other":[{"i":"법인.19.4","n":"19.4","t":"신탁소득에 대한 법인세 과세","pg":"법인-474"}],"detail":"원칙은 수익자 과세(수익자가 신탁재산을 가진 것으로 봄). 목적신탁·수익증권발행신탁·유한책임신탁 등은 수탁자가 법인세 납부(신탁재산별로 하나의 내국법인, 투자신탁 등 제외). 위탁자가 신탁재산을 실질 지배·통제(해지권·수익자 지정·변경권·잔여재산 귀속권)하거나 원본 수익자는 위탁자·수익권 수익자는 지배주주등의 배우자·직계존비속인 신탁은 위탁자가 납세의무. 수익분배는 배당, 수익자는 분배받은 재산 한도로 제2차 납세의무"}],"부가.2.2":[{"to":"corp","kind":"동음이의","t":"homonym","title":"'신탁' — 법인세(신탁소득)","term":true,"other":[{"i":"법인.19.4","n":"19.4","t":"신탁소득에 대한 법인세 과세","pg":"법인-474"}],"detail":"원칙은 수익자 과세(수익자가 신탁재산을 가진 것으로 봄). 목적신탁·수익증권발행신탁·유한책임신탁 등은 수탁자가 법인세 납부(신탁재산별로 하나의 내국법인, 투자신탁 등 제외). 위탁자가 신탁재산을 실질 지배·통제(해지권·수익자 지정·변경권·잔여재산 귀속권)하거나 원본 수익자는 위탁자·수익권 수익자는 지배주주등의 배우자·직계존비속인 신탁은 위탁자가 납세의무. 수익분배는 배당, 수익자는 분배받은 재산 한도로 제2차 납세의무"}]},"terms":{"부가.5.2":[{"w":"특수관계인","type":"diff","sum":"뼈대(친족·경제적 연관·경영지배, 쌍방관계)는 같지만, 어느 법의 정의를 쓰느냐에 따라 범위가 넓어지거나 바뀜","part":"부가가치세(시가 공급가액)","def":"특수관계인에게 재화를 저가·무상 공급하거나 용역을 저가 공급하면 시가. 용역 무상공급은 원칙 과세 아님, 사업용 부동산 무상 임대만 시가 과세","src":"부가-120"},{"w":"간주임대료","type":"diff","sum":"보증금을 이자율로 환산해 임대료로 보는 것은 같지만, 대상·주택 포함 여부·건설비·금융수익 차감이 세목마다 다름","part":"부가가치세","def":"모든 부동산임대 사업자(주택 임대는 면세라 제외): 보증금 적수 × 정기예금이자율 ÷ 365. 건설비·금융수익 차감 없음. 이자율은 과세기간 종료일 현재. 세금계산서 발급 불가","src":"부가-133"},{"w":"부당행위계산 부인","type":"diff","sum":"특수관계인 거래로 조세부담을 부당하게 줄이면 시가로 다시 계산 — 적용 소득과 효과가 세목마다 다름","part":"부가가치세","def":"특수관계인에게 재화 저가·무상, 용역 저가 공급 → 시가가 공급가액. 용역 무상은 사업용 부동산 임대만 시가","src":"부가-120"},{"w":"시가","type":"diff","sum":"‘시가’를 정하는 순서가 법마다 다름 — 특히 상증세는 평가기간과 보충적 평가가 따로 있음","part":"부가가치세","def":"금전 외 대가: 자기가 공급한 것의 시가 → 받은 것의 시가 → 부당행위 시가 순","src":"부가-120"},{"w":"정기예금이자율","type":"same","sum":"보증금 등을 임대료로 환산할 때 세목 구분 없이 같은 고시 이자율을 씀","part":"부가세 간주임대료","def":"보증금 적수 × 정기예금이자율 ÷ 365, 과세기간 종료일 현재 이자율","src":"부가-133"}],"부가.2.2":[{"w":"신탁","type":"diff","sum":"위탁자·수탁자·수익자 중 누구를 납세의무자로 보느냐가 세목마다 다름 — 법인세는 수익자 원칙·수탁자 과세 특례, 부가세는 수탁자 원칙·위탁자 예외","part":"부가가치세(공급 여부)","def":"신탁재산 소유권 이전 중 ① 위탁자→수탁자 ② 신탁 종료로 수탁자→위탁자 ③ 수탁자 변경은 재화의 공급이 아님(형식적 이전). 반면 위탁자 지위가 이전되면 기존 위탁자가 새 위탁자에게 신탁재산을 공급한 것으로 봄(집합투자업자 간 이전 등 실질 소유 변동 없는 경우 제외)","src":"부가-49·50"}],"부가.1.3":[{"w":"과세기간·사업연도","type":"diff","sum":"세금을 계산하는 기간 단위가 세목마다 다름","part":"부가가치세(과세기간)","def":"일반과세자 1기 1.1~6.30, 2기 7.1~12.31(예정신고기간 따로). 간이과세자 1.1~12.31","src":"부가-15"}],"부가.3.3":[{"w":"주택","type":"diff","sum":"주택 여부·주택 수·부수토지 범위를 세목마다 따로 판단","part":"부가가치세(면세)","def":"상시 주거용 주택 임대 면세. 부수토지는 Max(주택 연면적, 건물정착면적 × 5배(도시 밖 10배))까지","src":"부가-84·92"},{"w":"주택","type":"diff","sum":"주택 여부·주택 수·부수토지 범위를 세목마다 따로 판단","part":"부가가치세(겸용주택)","def":"주택면적 > 사업용건물면적이면 전부 주택(면세), 이하이면 주택 부분만 주택. 부수토지 한도는 정착면적 × 5(도시 밖 10)배. 임대구분이 불분명하면 면적·기준시가로 주택분·상가분 공급가액 안분","src":"부가-93·136"}],"부가.6.2":[{"w":"가산세","type":"diff","sum":"국세기본법 가산세(신고·납부 관련)는 모든 세목 공통이고, 세목별 법에 따로 정한 가산세(영수증·계산서·세금계산서 등)가 더해짐","part":"부가가치세","def":"국세기본법상 가산세 + 부가세법상 가산세: 미등록 공급가액 1%, 타인 명의 등록 2%, 세금계산서 지연발급 1%, 미발급 2%, 가공 세금계산서 수수 4%, 위장 2%, 과다기재 2%, 매출처별 세금계산서합계표 0.5% 등. 일부 가산세끼리 중복 적용 배제","src":"부가-171·178~183"}],"부가.5.3":[{"w":"대손","type":"diff","sum":"법인세 대손금(손금)과 부가세 대손세액공제(매출세액 차감)는 사유는 같이 쓰지만 효과·기한이 다름","part":"부가가치세(대손세액공제)","def":"법인세·소득세법 대손사유(+ 회생계획 출자전환) 그대로 사용. 공급일부터 10년 지난 날이 속하는 과세기간 확정신고기한까지 확정된 것. 대손세액 = 대손금액 × 10/110","src":"부가-141"},{"w":"출자전환","type":"diff","sum":"채무를 주식으로 바꾸는 거래인데, 채무자는 채무면제이익, 채권자는 주식 취득가액, 부가세는 대손사유로 각각 다르게 다룸","part":"부가가치세(대손세액공제)","def":"회생계획인가 결정에 따른 출자전환은 대손사유. 대손금액 = 출자전환 시 채권 장부가액 − 취득 주식 시가(예: 채권 110, 주식 시가 77 → 33). 무상감자된 경우 감자된 주식 상당액도 대상","src":"부가-144"}],"부가.1.2":[{"w":"신탁","type":"diff","sum":"위탁자·수탁자·수익자 중 누구를 납세의무자로 보느냐가 세목마다 다름 — 법인세는 수익자 원칙·수탁자 과세 특례, 부가세는 수탁자 원칙·위탁자 예외","part":"부가가치세(납세의무자)","def":"원칙은 수탁자가 신탁재산별로 별도 납세의무자(공동수탁자는 연대, 대표수탁자가 신고·납부). 예외로 위탁자 명의 공급, 위탁자의 실질 지배·통제(부동산개발 신탁에서 수탁자가 사업비 조달의무 없음, 정비사업 사업대행자, 위탁자 지시로 특수관계인에 공급, 투자신탁)는 위탁자가 납세의무자. 수탁자 체납 시 수익자 제2차 납세의무(수익·재산 한도), 위탁자 체납 시 신탁재산 물적납세의무","src":"부가-12·13·14"}]},"logic":{"부가.5.2":[{"name":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"","t":"timing","lv":"2차"},{"name":"간주공급과 상각자산 시가","kind":"","t":"timing","lv":"2차"},{"name":"토지·건물 일괄공급 안분","kind":"","t":"order","lv":"2차"},{"name":"공급시기 → 예정신고 과세표준","kind":"","t":"timing","lv":"1차"},{"name":"부동산임대 과세표준: 겸용주택 · 간주임대료","kind":"","t":"timing","lv":"1차"}],"부가.2.2":[{"name":"간주공급과 상각자산 시가","kind":"","t":"timing","lv":"2차"},{"name":"공급시기 → 예정신고 과세표준","kind":"","t":"timing","lv":"1차"}],"부가.7.3":[{"name":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"","t":"timing","lv":"2차"},{"name":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"","t":"timing","lv":"2차"},{"name":"의제매입세액 + 겸영 안분 + 한도","kind":"","t":"timing","lv":"1차"},{"name":"매입세액 공제·불공제 판정","kind":"","t":"timing","lv":"1차"},{"name":"신규 겸영사업자 공통매입 정산","kind":"","t":"timing","lv":"1차"},{"name":"대리납부 + 공통매입 안분","kind":"","t":"subject","lv":"1차"},{"name":"공통매입세액 안분 · 재계산","kind":"","t":"timing","lv":"1차"}],"부가.4.1":[{"name":"사실과 다른 세금계산서 (명의위장)","kind":"","t":"rule","lv":"2차"},{"name":"토지·건물 일괄공급 안분","kind":"","t":"order","lv":"2차"},{"name":"매입세액 공제·불공제 판정","kind":"","t":"timing","lv":"1차"}],"부가.9.1":[{"name":"간이과세 ↔ 일반과세 유형전환","kind":"","t":"reversal","lv":"2차"},{"name":"간이과세 포기 vs 면세포기","kind":"","t":"timing","lv":"1차"},{"name":"간이과세자 음식점 납부세액","kind":"","t":"timing","lv":"1차"},{"name":"간이과세자 음식점 납부세액","kind":"","t":"timing","lv":"1차"}],"부가.6.1":[{"name":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"","t":"timing","lv":"2차"},{"name":"사실과 다른 세금계산서 (명의위장)","kind":"","t":"rule","lv":"2차"},{"name":"대손세액공제와 공급받은 자 차감","kind":"","t":"timing","lv":"2차"},{"name":"간이과세 ↔ 일반과세 유형전환","kind":"","t":"reversal","lv":"2차"},{"name":"간이과세자 음식점 납부세액","kind":"","t":"timing","lv":"1차"},{"name":"의제매입세액 + 겸영 안분 + 한도","kind":"","t":"timing","lv":"1차"},{"name":"매입세액 공제·불공제 판정","kind":"","t":"timing","lv":"1차"},{"name":"공통매입세액 안분 · 재계산","kind":"","t":"timing","lv":"1차"},{"name":"대손세액 공제 · 매입세액 차감","kind":"","t":"reversal","lv":"1차"}],"부가.3.3":[{"name":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"","t":"timing","lv":"2차"},{"name":"토지·건물 일괄공급 안분","kind":"","t":"order","lv":"2차"},{"name":"간이과세 포기 vs 면세포기","kind":"","t":"timing","lv":"1차"},{"name":"의제매입세액 + 겸영 안분 + 한도","kind":"","t":"timing","lv":"1차"},{"name":"부동산임대 과세표준: 겸용주택 · 간주임대료","kind":"","t":"timing","lv":"1차"}],"부가.6.2":[{"name":"사실과 다른 세금계산서 (명의위장)","kind":"","t":"rule","lv":"2차"},{"name":"간이과세자 음식점 납부세액","kind":"","t":"timing","lv":"1차"},{"name":"의제매입세액 + 겸영 안분 + 한도","kind":"","t":"timing","lv":"1차"}],"부가.5.3":[{"name":"대손세액공제와 공급받은 자 차감","kind":"","t":"timing","lv":"2차"},{"name":"대손세액 공제 · 매입세액 차감","kind":"","t":"reversal","lv":"1차"}],"부가.8.1":[{"name":"간주공급과 상각자산 시가","kind":"","t":"timing","lv":"2차"},{"name":"대손세액공제와 공급받은 자 차감","kind":"","t":"timing","lv":"2차"},{"name":"간이과세 ↔ 일반과세 유형전환","kind":"","t":"reversal","lv":"2차"},{"name":"공급시기 → 예정신고 과세표준","kind":"","t":"timing","lv":"1차"},{"name":"신규 겸영사업자 공통매입 정산","kind":"","t":"timing","lv":"1차"},{"name":"대리납부 + 공통매입 안분","kind":"","t":"subject","lv":"1차"}]},"wrec":{"부가.5.2":[{"id":"W7","title":"부당행위계산 부인과 시가","kind":"흐름짝"},{"id":"W15","title":"간주임대료","kind":"흐름짝"},{"id":"W30","title":"겸영자산 취득·사용·공급","kind":"계산 연쇄"},{"id":"W32","title":"토지·건물 거래의 세법별 금액","kind":"동일 거래 연결"},{"id":"W38","title":"간주임대료: 법인세 vs 소득세 vs 부가세","kind":"비교 연결"},{"id":"W52","title":"간주공급과 상각자산 시가","kind":"논리선"},{"id":"W53","title":"토지·건물 일괄공급 안분","kind":"논리선"},{"id":"W68","title":"토지·건물 거래의 세법별 금액","kind":"논리선"},{"id":"W70","title":"간주임대료: 법인세 vs 소득세 vs 부가세","kind":"논리선"}],"부가.2.2":[{"id":"W52","title":"간주공급과 상각자산 시가","kind":"논리선"}],"부가.1.3":[{"id":"W10","title":"사업연도·과세기간","kind":"흐름짝"}],"부가.7.3":[{"id":"W30","title":"겸영자산 취득·사용·공급","kind":"계산 연쇄"},{"id":"W50","title":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"논리선"}],"부가.8.3":[{"id":"W4","title":"결정·경정과 징수·환급","kind":"흐름짝"}],"부가.4.1":[{"id":"W51","title":"사실과 다른 세금계산서 (명의위장)","kind":"논리선"},{"id":"W53","title":"토지·건물 일괄공급 안분","kind":"논리선"}],"부가.9.1":[{"id":"W31","title":"일반↔간이 전환과 재고세액","kind":"계산 연쇄"},{"id":"W40","title":"간이과세 포기 vs 면세포기","kind":"탑 논리선"},{"id":"W56","title":"간이과세 포기 vs 면세포기","kind":"논리선"}],"부가.6.1":[{"id":"W31","title":"일반↔간이 전환과 재고세액","kind":"계산 연쇄"},{"id":"W50","title":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"논리선"},{"id":"W51","title":"사실과 다른 세금계산서 (명의위장)","kind":"논리선"},{"id":"W55","title":"간이과세 ↔ 일반과세 유형전환","kind":"논리선"}],"부가.3.3":[{"id":"W30","title":"겸영자산 취득·사용·공급","kind":"계산 연쇄"},{"id":"W33","title":"주택임대의 소득세와 VAT","kind":"비교 연결"},{"id":"W40","title":"간이과세 포기 vs 면세포기","kind":"탑 논리선"},{"id":"W50","title":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"논리선"},{"id":"W53","title":"토지·건물 일괄공급 안분","kind":"논리선"},{"id":"W56","title":"간이과세 포기 vs 면세포기","kind":"논리선"},{"id":"W69","title":"주택임대: 소득세와 VAT","kind":"논리선"}],"부가.6.2":[{"id":"W2","title":"가산세","kind":"흐름짝"},{"id":"W51","title":"사실과 다른 세금계산서 (명의위장)","kind":"논리선"}],"부가.9.2":[{"id":"W31","title":"일반↔간이 전환과 재고세액","kind":"계산 연쇄"},{"id":"W55","title":"간이과세 ↔ 일반과세 유형전환","kind":"논리선"}],"부가.5.3":[{"id":"W28","title":"대손금·충당금과 VAT 대손","kind":"동일 거래 연결"},{"id":"W66","title":"대손금·충당금과 VAT 대손","kind":"논리선"}],"부가.7.4":[{"id":"W30","title":"겸영자산 취득·사용·공급","kind":"계산 연쇄"},{"id":"W50","title":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"논리선"}],"부가.1.2":[{"id":"W35","title":"신탁재산과 납세의무자","kind":"비교 연결"},{"id":"W72","title":"신탁재산과 납세의무자","kind":"논리선"}],"부가.7.2":[{"id":"W30","title":"겸영자산 취득·사용·공급","kind":"계산 연쇄"},{"id":"W50","title":"겸영사업자 공통사용재화 취득·재계산·매각","kind":"논리선"}],"부가.1.4":[{"id":"W9","title":"납세지","kind":"흐름짝"}],"부가.8.1":[{"id":"W3","title":"신고와 납부","kind":"흐름짝"},{"id":"W37","title":"과세기간·귀속시기와 신고","kind":"계산 연쇄"},{"id":"W52","title":"간주공급과 상각자산 시가","kind":"논리선"},{"id":"W74","title":"과세기간·귀속시기와 신고","kind":"논리선"}]},"rev":{"부가.6.2":"2027.1.1.부터 가공세금계산서(사실과 다른 세금계산서) 발급 가산세 3%→4% (부가가치세법 제60조 제3항, 법률 제21218호)."},"recipes":[{"id":"P07","title":"겸영사업자 VAT 취득→재계산→공급","cat":"부가가치세","tgt":["vat"],"trigger":["공통매입","면세전용","재계산","겸영"],"nodes":["1. 세금계산서 수취분 매입세액","3. 의제매입세액","5. 공통사용재화 공통매입세액 안분계산","6. 납부세액 또는 환급세액의 재계산 : 요건, 방법, 재계산 배제","7. 면세전용 감가상각자산의 과세 전환 매입세액 : 공제액, 안분계산","4. 공통사용 재화 공급의 안분계산","3. 재화의 공급의제에 대한 공급가액"],"steps":[["취득","실지귀속 우선; 불분명 공통분만 안분.",""],["예외","안분생략 요건 확인.",""],["사후변동","면세사용 비율 변동/재계산 요건·기간 확인.",""],["전용·공급","면세전용/공급시 별도 과표 규정 판단.",""]]},{"id":"P09","title":"법인 대손금 ↔ 부가세 대손세액공제","cat":"법인세·부가가치세","tgt":["corp","vat"],"trigger":["대손","외상매출","부가세","회수"],"nodes":["4. 대손금과 대손충당금","2) 대손충당금","2) 대손세액공제","3) 대손세액공제 요건(요건, 확정기한)","7. 소득처분"],"steps":[["채권 분류","대손의 대상이 과세공급 매출채권인지 먼저 판정.",""],["부가세","대손세액공제는 매출세액 차감. 대손금액 부가세 포함 시 별도 계산.","대손 1,100만원×10/110=100만원"],["법인비용","부가세 공제받을 권리를 별도 자산으로 잡은 경우 법인세 대손비용과 중복 제거.","문항 전제에서 1,000만원"],["회수","대손금액 중 회수한 금액에 해당하는 부가세를 회수 시기에 가산.","330만원 회수 시 330×10/110=30만원"]]}],"w":{"mods":[{"id":"v-scope","st":0,"t":"특징·사업자・등록","h":["사업자인가?","사업장·등록 기준은?","누구에게 납세의무가 있나?"],"ids":["n3","n10","n19"],"x":132,"y":78,"cnt":20,"crossOut":true},{"id":"v-supply","st":0,"t":"재화·용역 / 과세거래 판정","h":["재화·용역의 공급인가?","간주공급인가?","공급시기·장소는?"],"ids":["n24","n35"],"x":578,"y":78,"cnt":22,"crossOut":false},{"id":"v-exempt","st":0,"t":"영세율·면세 / 거래 분류","h":["과세·영세율·면세인가?","공급인지 수입인지 구분","면세 포기 대상인가?"],"ids":["n47","n50","n64"],"x":132,"y":182,"cnt":26,"crossOut":true},{"id":"v-base","st":1,"t":"공급가액 / 수입·간주공급","h":["금액은 VAT 포함인가?","시가·안분·잔존율을 쓰나?","토지·건물 구분했나?"],"ids":["n74","n88","n91","n94"],"x":132,"y":340,"cnt":25,"crossOut":true},{"id":"v-output","st":1,"t":"매출세액·대손세액","h":["매출세액은 얼마인가?","대손이 법정 시기에 확정됐나?","회수되었으면 무엇을 되돌리나?"],"ids":["n99"],"x":578,"y":340,"cnt":4,"crossOut":true},{"id":"v-invoice","st":1,"t":"세금계산서·영수증","h":["발급·수취 주체는?","발급·전송·수정 시기는?","매입 공제와 가산세를 따로"],"ids":["n103","n112"],"x":132,"y":444,"cnt":13,"crossOut":false},{"id":"v-input","st":2,"t":"매입세액 / 불공제·의제매입","h":["공제되는 매입인가?","불공제 사유가 있는가?","의제매입 요건·한도는?"],"ids":["n117","n122","n123"],"x":132,"y":602,"cnt":15,"crossOut":false},{"id":"v-common","st":2,"t":"겸영 / 안분·재계산·전환","h":["안분·재계산·전환 중 무엇?","기초 금액과 기준비율은?","취득시점·경과기수는?"],"ids":["n132","n136","n142","n143"],"x":578,"y":602,"cnt":12,"crossOut":false},{"id":"v-tax","st":3,"t":"공제・가산세 / 차가감 세액","h":["경감·공제세액은?","가산세는 어떤 위반인가?","차가감 납부세액은?"],"ids":["n145","n149"],"x":132,"y":760,"cnt":16,"crossOut":false},{"id":"v-return","st":4,"t":"신고·환급·대리납부","h":["해당 과세기간·신고 유형은?","환급·대리납부 대상인가?","납세의무자를 다시 확인"],"ids":["n161","n166","n171","n174","n181"],"x":132,"y":918,"cnt":23,"crossOut":true},{"id":"v-mini","st":5,"t":"간이과세 / 판정·변경·세액","h":["일반·간이 판정은?","변경일과 재고세액은?","해당 과세유형의 산식을 선택"],"ids":["n185","n188","n195"],"x":132,"y":1076,"cnt":18,"crossOut":false}],"links":[{"id":"W11","k":"deal","kt":"동일 거래 연결","t":"대손금·충당금과 VAT 대손","ids":["n453","n462","n101","n102"],"g":"외상매출채권의 대손 확정·회수와 충당금 잔액이 함께 있는 사례","r":"법인세 대손금/충당금과 부가세 대손세액공제·회수를 따로 검토.","w":"법인세 손금과 VAT 공제의 시기·요건·금액은 자동 일치하지 않는다.","chain":["c-prov","v-output"],"cross":true,"others":["corp"]},{"id":"W13","k":"calc","kt":"계산 연쇄","t":"겸영자산 취득·사용·공급","ids":["n64","n136","n142","n143","n132","n91"],"g":"공통사용 자산 취득 후 면세비율 변화·전용·양도가 주어지는 문제","r":"공급 분류 → 매입 안분 → 재계산 또는 전환 → 공급 시 과표 안분.","w":"각 사건의 시점과 기초 금액이 다르다. 하나의 잔존율 식으로 합치지 않는다.","chain":["v-exempt","v-common","v-base"],"cross":false,"others":[]},{"id":"W14","k":"calc","kt":"계산 연쇄","t":"일반↔간이 전환과 재고세액","ids":["n188","n202","n195","n117"],"g":"과세유형 변경일과 재고·감가상각자산 자료가 함께 제시되는 문제","r":"전환 여부와 시점 → 재고매입/납부세액 → 해당 유형의 세액 계산.","w":"간이과세 포기와 면세 포기는 별개 제도이다.","chain":["v-mini","v-input"],"cross":false,"others":[]},{"id":"W15","k":"deal","kt":"동일 거래 연결","t":"토지·건물 거래의 세법별 금액","ids":["n94","n353","n961","n586"],"g":"토지·건물 일괄 거래와 비용 자료가 함께 있는 사례","r":"VAT 공급가액 안분과 법인세 취득가액·양도 손익 또는 개인 양도를 구분.","w":"양도자가 개인인지 법인인지부터 정한다. VAT 안분액이 모든 세법에서 같은 금액은 아니다.","chain":["v-base","c-asset","i-transfer","c-special"],"cross":true,"others":["corp","income"]},{"id":"W16","k":"compare","kt":"비교 연결","t":"주택임대의 소득세와 VAT","ids":["n739","n877","n64"],"g":"주택임대의 과세·면세·분리과세를 구분하는 문제","r":"소득세 임대소득 과세와 VAT 주택임대 면세를 나란히 판정.","w":"VAT 면세라고 소득세 비과세가 되는 것은 아니다.","chain":["i-rent","i-taxspecial","v-exempt"],"cross":true,"others":["income"]},{"id":"W18","k":"compare","kt":"비교 연결","t":"신탁재산과 납세의무자","ids":["n16","n181","n217","n583"],"g":"신탁재산 거래 또는 소득의 납세의무자를 묻는 문제","r":"VAT 재화 공급·납세의무와 법인과세 신탁재산 소득 과세를 비교.","w":"수탁자·위탁자 구분은 세목별로 판정한다.","chain":["v-scope","v-return","c-scope","c-return"],"cross":true,"others":["corp"]},{"id":"W20","k":"calc","kt":"계산 연쇄","t":"과세기간·귀속시기와 신고","ids":["n221","n336","n570","n718","n945","n161"],"g":"거래일·대금회수·과세기간·신고일이 함께 제시되는 문제","r":"귀속 시기를 결정한 뒤 각 세목의 해당 기간과 신고에 연결.","w":"공급시기·수입시기·귀속사업연도·신고기한은 서로 다른 질문이다.","chain":["c-scope","c-asset","c-return","i-biz","i-return","v-return"],"cross":true,"others":["corp","income"]}],"wedges":[{"w":"W13","a":"v-exempt","b":"v-common","k":"calc"},{"w":"W13","a":"v-common","b":"v-base","k":"calc"},{"w":"W14","a":"v-mini","b":"v-input","k":"calc"},{"w":"W18","a":"v-scope","b":"v-return","k":"compare"}],"tree":[{"i":"n1","c":[{"i":"n2","c":[{"i":"n3","c":[{"i":"n4","c":[{"i":"n5","c":[]},{"i":"n6","c":[]},{"i":"n7","c":[]},{"i":"n8","c":[]}]},{"i":"n9","c":[]}]},{"i":"n10","c":[{"i":"n11","c":[{"i":"n12","c":[]},{"i":"n13","c":[]}]},{"i":"n14","c":[]},{"i":"n15","c":[]},{"i":"n16","c":[{"i":"n17","c":[]},{"i":"n18","c":[]}]}]},{"i":"n19","c":[{"i":"n20","c":[]},{"i":"n21","c":[]},{"i":"n22","c":[]}]}]},{"i":"n23","c":[{"i":"n24","c":[{"i":"n25","c":[]},{"i":"n26","c":[{"i":"n27","c":[]},{"i":"n28","c":[]},{"i":"n29","c":[]},{"i":"n30","c":[]},{"i":"n31","c":[]},{"i":"n32","c":[]},{"i":"n33","c":[]},{"i":"n34","c":[]}]}]},{"i":"n35","c":[{"i":"n36","c":[{"i":"n37","c":[]},{"i":"n38","c":[]},{"i":"n39","c":[]},{"i":"n40","c":[{"i":"n41","c":[]},{"i":"n42","c":[]},{"i":"n43","c":[]},{"i":"n44","c":[]}]}]},{"i":"n45","c":[]}]}]},{"i":"n46","c":[{"i":"n47","c":[{"i":"n48","c":[]},{"i":"n49","c":[]}]},{"i":"n50","c":[{"i":"n51","c":[{"i":"n52","c":[]},{"i":"n53","c":[]},{"i":"n54","c":[]}]},{"i":"n55","c":[{"i":"n56","c":[]},{"i":"n57","c":[]}]},{"i":"n58","c":[{"i":"n59","c":[]},{"i":"n60","c":[]},{"i":"n61","c":[]},{"i":"n62","c":[]},{"i":"n63","c":[]}]}]},{"i":"n64","c":[{"i":"n65","c":[{"i":"n66","c":[]},{"i":"n67","c":[]},{"i":"n68","c":[]},{"i":"n69","c":[]},{"i":"n70","c":[]}]},{"i":"n71","c":[]},{"i":"n72","c":[]}]}]},{"i":"n73","c":[{"i":"n74","c":[{"i":"n75","c":[{"i":"n76","c":[]},{"i":"n77","c":[]},{"i":"n78","c":[]},{"i":"n79","c":[]}]},{"i":"n80","c":[]},{"i":"n81","c":[{"i":"n82","c":[]},{"i":"n83","c":[]}]},{"i":"n84","c":[{"i":"n85","c":[]},{"i":"n86","c":[]},{"i":"n87","c":[]}]}]},{"i":"n88","c":[{"i":"n89","c":[]},{"i":"n90","c":[]}]},{"i":"n91","c":[{"i":"n92","c":[]},{"i":"n93","c":[]}]},{"i":"n94","c":[{"i":"n95","c":[]},{"i":"n96","c":[]},{"i":"n97","c":[]},{"i":"n98","c":[]}]},{"i":"n99","c":[{"i":"n100","c":[]},{"i":"n101","c":[]},{"i":"n102","c":[]}]},{"i":"n103","c":[{"i":"n104","c":[]},{"i":"n105","c":[{"i":"n106","c":[]},{"i":"n107","c":[]}]},{"i":"n108","c":[]},{"i":"n109","c":[]},{"i":"n110","c":[]},{"i":"n111","c":[]}]},{"i":"n112","c":[{"i":"n113","c":[]},{"i":"n114","c":[{"i":"n115","c":[]}]}]}]},{"i":"n116","c":[{"i":"n117","c":[{"i":"n118","c":[]},{"i":"n119","c":[{"i":"n120","c":[]},{"i":"n121","c":[]}]}]},{"i":"n122","c":[]},{"i":"n123","c":[{"i":"n124","c":[]},{"i":"n125","c":[{"i":"n126","c":[]},{"i":"n127","c":[]}]},{"i":"n128","c":[]},{"i":"n129","c":[]},{"i":"n130","c":[]},{"i":"n131","c":[]}]},{"i":"n132","c":[{"i":"n133","c":[]},{"i":"n134","c":[]},{"i":"n135","c":[]}]},{"i":"n136","c":[{"i":"n137","c":[{"i":"n138","c":[]},{"i":"n139","c":[]},{"i":"n140","c":[]}]},{"i":"n141","c":[]}]},{"i":"n142","c":[]},{"i":"n143","c":[]}]},{"i":"n144","c":[{"i":"n145","c":[{"i":"n146","c":[]},{"i":"n147","c":[]},{"i":"n148","c":[]}]},{"i":"n149","c":[{"i":"n150","c":[{"i":"n151","c":[]},{"i":"n152","c":[]},{"i":"n153","c":[]}]},{"i":"n154","c":[{"i":"n155","c":[]},{"i":"n156","c":[]},{"i":"n157","c":[]},{"i":"n158","c":[]},{"i":"n159","c":[]},{"i":"n160","c":[]}]}]},{"i":"n161","c":[{"i":"n162","c":[{"i":"n163","c":[]},{"i":"n164","c":[]}]},{"i":"n165","c":[]}]},{"i":"n166","c":[{"i":"n167","c":[{"i":"n168","c":[]},{"i":"n169","c":[]},{"i":"n170","c":[]}]}]},{"i":"n171","c":[{"i":"n172","c":[]},{"i":"n173","c":[]}]},{"i":"n174","c":[{"i":"n175","c":[{"i":"n176","c":[]},{"i":"n177","c":[]},{"i":"n178","c":[]}]},{"i":"n179","c":[]},{"i":"n180","c":[]}]},{"i":"n181","c":[{"i":"n182","c":[]},{"i":"n183","c":[]}]}]},{"i":"n184","c":[{"i":"n185","c":[{"i":"n186","c":[]},{"i":"n187","c":[]}]},{"i":"n188","c":[{"i":"n189","c":[{"i":"n190","c":[]},{"i":"n191","c":[]},{"i":"n192","c":[]}]},{"i":"n193","c":[]},{"i":"n194","c":[]}]},{"i":"n195","c":[{"i":"n196","c":[]},{"i":"n197","c":[]},{"i":"n198","c":[{"i":"n199","c":[]},{"i":"n200","c":[]},{"i":"n201","c":[]}]},{"i":"n202","c":[]}]}]}]}],"nodes":{"n1":{"l":"Part 1. 부가가치세법","a":""},"n2":{"l":"Chapter 01. 총론","a":"1.0"},"n3":{"l":"특징","a":"1.1"},"n4":{"l":"과세구조","a":"1.1.1"},"n5":{"l":"부가가치?","a":"1.1.1.1"},"n6":{"l":"다단계 과세","a":"1.1.1.2"},"n7":{"l":"간접세","a":"1.1.1.3"},"n8":{"l":"전단계세액공제법","a":"1.1.1.4","rk":"core","rt":"세액공제 구조·납세자 판정"},"n9":{"l":"기타 : 소비지국 과세원칙","a":"1.1.2"},"n10":{"l":"납세의무자","a":"1.2"},"n11":{"l":"납세의무자","a":"1.2.1","rk":"core","rt":"세액공제 구조·납세자 판정"},"n12":{"l":"사업자 : 국가 / 지방자치단체 포함","a":"1.2.1.1","rk":"core","rt":"세액공제 구조·납세자 판정"},"n13":{"l":"재화를 수입하는 자","a":"1.2.1.2","rk":"core","rt":"세액공제 구조·납세자 판정"},"n14":{"l":"실질과세원칙 관련","a":"1.2.2","rk":"check","rt":"납세자 재판정","rq":"실질과세·합병·신탁 거래 해당"},"n15":{"l":"합병관련","a":"1.2.3","rk":"check","rt":"납세자 재판정","rq":"실질과세·합병·신탁 거래 해당"},"n16":{"l":"신탁관련","a":"1.2.4","rk":"check","rt":"납세자 재판정","rq":"실질과세·합병·신탁 거래 해당"},"n17":{"l":"원칙","a":"1.2.4.1","rk":"check","rt":"납세자 재판정","rq":"실질과세·합병·신탁 거래 해당"},"n18":{"l":"예외","a":"1.2.4.2","rk":"check","rt":"납세자 재판정","rq":"실질과세·합병·신탁 거래 해당"},"n19":{"l":"사업자 등록","a":"1.3"},"n20":{"l":"신청 절차 및 기한","a":"1.3.1","rk":"core","rt":"등록 기한 → 발급 → 사후관리","rq":"사업자등록 문제"},"n21":{"l":"발급","a":"1.3.2","rk":"core","rt":"등록 기한 → 발급 → 사후관리","rq":"사업자등록 문제"},"n22":{"l":"사후관리","a":"1.3.3","rk":"core","rt":"등록 기한 → 발급 → 사후관리","rq":"사업자등록 문제"},"n23":{"l":"Chapter 02. 과세거래","a":"2.0"},"n24":{"l":"재화의 공급","a":"2.1"},"n25":{"l":"재화의 공급","a":"2.1.1","rk":"core","rt":"재화·용역·공급 제외 판정"},"n26":{"l":"보지 않는 것","a":"2.1.2","rk":"core","rt":"재화·용역·공급 제외 판정"},"n27":{"l":"담보제공","a":"2.1.2.1","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n28":{"l":"사업양도","a":"2.1.2.2","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n29":{"l":"조세의 물납","a":"2.1.2.3","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n30":{"l":"법에 따른 공매와 경매","a":"2.1.2.4","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n31":{"l":"법에 따른 수용","a":"2.1.2.5","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n32":{"l":"원자재의 위탁가공","a":"2.1.2.6","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n33":{"l":"비축석유의 소비대차","a":"2.1.2.7","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n34":{"l":"신탁재산의 소유권 이전","a":"2.1.2.8","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n35":{"l":"용역의 공급","a":"2.2"},"n36":{"l":"용역의 공급","a":"2.2.1","rk":"core","rt":"재화·용역·공급 제외 판정"},"n37":{"l":"건설업, 숙박, 음식점업","a":"2.2.1.1","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n38":{"l":"부동산업 중 임대 / 단순가공","a":"2.2.1.2","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n39":{"l":"재화 · 권리 등의 사용","a":"2.2.1.3","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n40":{"l":"불포함","a":"2.2.1.4","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n41":{"l":"전 · 답","a":"2.2.1.4.1","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n42":{"l":"공익사업 등 / 근로제공","a":"2.2.1.4.2","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n43":{"l":"무상임대 중 특정사항","a":"2.2.1.4.3","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n44":{"l":"반환되는 입회금","a":"2.2.1.4.4","rk":"check","rt":"공급 유형·제외 여부 확인","rq":"해당 거래 유형 제시"},"n45":{"l":"재화의 공급 vs 용역의 공급","a":"2.2.2","rk":"core","rt":"재화·용역·공급 제외 판정"},"n46":{"l":"Chapter 03. 영세율과 면세","a":"3.0"},"n47":{"l":"영세율 제도","a":"3.1"},"n48":{"l":"영세율의 이해 : 소비지국 과세원칙, 완전면세","a":"3.1.1"},"n49":{"l":"영세율 적용대상자 : 과세사업자 / 상호면세주의(거주자 및 내국법인)","a":"3.1.2","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n50":{"l":"영세율 적용대상거래","a":"3.2"},"n51":{"l":"수출하는 재화","a":"3.2.1","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n52":{"l":"직수출","a":"3.2.1.1","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n53":{"l":"위탁판매수출, 외국인도수출 등","a":"3.2.1.2","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n54":{"l":"내국신용장(구매확인서)에 의한 공급, 수탁가공무역","a":"3.2.1.3","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n55":{"l":"수출하는 용역","a":"3.2.2","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n56":{"l":"국외에서 제공하는 용역","a":"3.2.2.1","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n57":{"l":"선박 또는 항공기의 외국항행용역","a":"3.2.2.2","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n58":{"l":"기타 외화 획득 재화·용역","a":"3.2.3","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n59":{"l":"국내에서 비거주자 또는 외국법인에 제공하는 재화·용역","a":"3.2.3.1","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n60":{"l":"수출재화 임가공무역","a":"3.2.3.2","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n61":{"l":"* 조세특례제한법에 따른 영세율 적용대상거래","a":"3.2.3.3","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n62":{"l":"* 외국환은행에서 원화인출 요건이 있을 때 영세율 적용하는 거래","a":"3.2.3.4","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n63":{"l":"* 사업자가 부가가치세를 별도로 적은 세금계산서를 발급하는 경우 인정하는 거래","a":"3.2.3.5","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n64":{"l":"면세제도","a":"3.3"},"n65":{"l":"재화 또는 용역의 공급에 대한 면세","a":"3.3.1","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n66":{"l":"기초생활 필수품","a":"3.3.1.1","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n67":{"l":"국민후생 및 문화관련","a":"3.3.1.2","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n68":{"l":"부가가치세 구성요소","a":"3.3.1.3","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n69":{"l":"기타","a":"3.3.1.4","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n70":{"l":"조세특례제한법상 주요 면세대상","a":"3.3.1.5","rk":"check","rt":"적용 요건 확인","rq":"해당 수출·외화획득·면세 거래 제시"},"n71":{"l":"재화의 수입에 대한면세","a":"3.3.2","rk":"core","rt":"영세율 적용자·거래 / 면세 구분"},"n72":{"l":"면세포기 : 포기 대상, 절차, 재변경","a":"3.3.3","rk":"check","rt":"과세 유형 전환 확인","rq":"면세포기·재변경 발생"},"n73":{"l":"Chapter 04. 과세표준 및 매출세액의 계산","a":"4.0"},"n74":{"l":"재화 또는 용역의 공급에 대한 과세표준","a":"4.1"},"n75":{"l":"일반적인 원칙","a":"4.1.1","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n76":{"l":"금전으로 대가를 받는 경우, 금전 이외의 대가를 받는 경우","a":"4.1.1.1","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n77":{"l":"대가수령액에 부가가치세가 포함되었는지 불분명한 경우","a":"4.1.1.2","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n78":{"l":"부당행위 계산의 부인, 대가를 외화로 받은 경우","a":"4.1.1.3","rk":"check","rt":"공급가액 평가·시기 확인","rq":"부당행위·외화·특수 거래방식"},"n79":{"l":"*시가의 적용순서","a":"4.1.1.4","rk":"check","rt":"공급가액 평가·시기 확인","rq":"부당행위·외화·특수 거래방식"},"n80":{"l":"거래형태별 공급가액 : 외상 및 할부판매, 장기할부판매, 중간지급조건부, 완성도 기준지급 공급. 계속적 공급 등","a":"4.1.2","rk":"check","rt":"공급가액 평가·시기 확인","rq":"부당행위·외화·특수 거래방식"},"n81":{"l":"공급가액에 포함여부 및 불공제","a":"4.1.3","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n82":{"l":"수령액 중 포함하는 것 vs 포함하지 않는 것","a":"4.1.3.1","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n83":{"l":"지급액 중 공제하지 않는 것","a":"4.1.3.2","rk":"core","rt":"대가·VAT 포함 여부 → 공급가액 포함·차감"},"n84":{"l":"마일리지 등으로 결제를 받은 경우 공급가액","a":"4.1.4"},"n85":{"l":"마일리지 등으로 대금의 전부 또는 일부를 결제받은 경우","a":"4.1.4.1","rk":"core","rt":"적립 유형별 공급가액","rq":"마일리지 결제"},"n86":{"l":"자기적립 마일리지 등 외의 마일리지 등으로 전부 또는 일부를 결제받은 경우","a":"4.1.4.2","rk":"core","rt":"적립 유형별 공급가액","rq":"마일리지 결제"},"n87":{"l":"자기적립마일리지등으로 전부를 결제받은 경우","a":"4.1.4.3","rk":"core","rt":"적립 유형별 공급가액","rq":"마일리지 결제"},"n88":{"l":"수입 재화에 대한 과세표준","a":"4.2"},"n89":{"l":"과세표준","a":"4.2.1","rk":"core","rt":"수입 과세표준 계산","rq":"재화 수입"},"n90":{"l":"보세구역","a":"4.2.2","rk":"check","rt":"수입 과세표준 적용 확인","rq":"보세구역 거래"},"n91":{"l":"재화의 공급의제에 대한 공급가액","a":"4.3"},"n92":{"l":"자기생산·취득재화의 공급의제(비상각자산, 감가상각자산)","a":"4.3.1","rk":"core","rt":"공급의제 유형별 공급가액","rq":"자기생산·취득재화 또는 타사업장 반출"},"n93":{"l":"판매목적 타사업장반출의 공급의제","a":"4.3.2","rk":"core","rt":"공급의제 유형별 공급가액","rq":"자기생산·취득재화 또는 타사업장 반출"},"n94":{"l":"공급가액 계산의 특례","a":"4.4"},"n95":{"l":"공통사용재화 공급","a":"4.4.1","rk":"core","rt":"해당 거래의 안분·임대 공급가액","rq":"공통재화·일괄공급·임대·겸용주택 거래"},"n96":{"l":"토지와 건물 등 일괄공급 : 실지거래가액 구분이 분명할 때, 실지거래가액 구분이 불분명할 때","a":"4.4.2","rk":"core","rt":"해당 거래의 안분·임대 공급가액","rq":"공통재화·일괄공급·임대·겸용주택 거래"},"n97":{"l":"부동산 임대용역 공급 : 임대료, 간주임대료, 관리비","a":"4.4.3","rk":"core","rt":"해당 거래의 안분·임대 공급가액","rq":"공통재화·일괄공급·임대·겸용주택 거래"},"n98":{"l":"겸용주택 임대용역 공급 : 과세면적비율, 총 임대료 계산, 공급가액 계산","a":"4.4.4","rk":"core","rt":"해당 거래의 안분·임대 공급가액","rq":"공통재화·일괄공급·임대·겸용주택 거래"},"n99":{"l":"매출세액과 대손세액공제","a":"4.5"},"n100":{"l":"매출세액","a":"4.5.1","rk":"core","rt":"매출세액 계산"},"n101":{"l":"대손세액공제","a":"4.5.2","rk":"core","rt":"공제요건 → 대손세액","rq":"대손 발생"},"n102":{"l":"대손세액공제 요건(요건, 확정기한)","a":"4.5.3","rk":"core","rt":"공제요건 → 대손세액","rq":"대손 발생"},"n103":{"l":"세금계산서","a":"4.6"},"n104":{"l":"세금계산서의 발급과 작성사항 : 발급의무자, 필요적 기재사항, 임의적 기재사항","a":"4.6.1","rk":"core","rt":"발급의무·기재 → 시기 → 제출·전송"},"n105":{"l":"세금계산서 발급시기와 발급특례","a":"4.6.2"},"n106":{"l":"발급시기 : 원칙, 후발급 특례","a":"4.6.2.1","rk":"core","rt":"발급의무·기재 → 시기 → 제출·전송"},"n107":{"l":"발급특례 : 위탁판매, 위탁매입, 리스거래","a":"4.6.2.2","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n108":{"l":"수정세금계산서 : 수정 사유 발생일에 발급, 당초 세금계산서 작성일로 발급","a":"4.6.3","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n109":{"l":"세금계산서 합계표 제출","a":"4.6.4","rk":"core","rt":"발급의무·기재 → 시기 → 제출·전송"},"n110":{"l":"전자세금계산서 : 발급대상자, 전송기한, 발급명세 미전송 가산세","a":"4.6.5","rk":"core","rt":"발급의무·기재 → 시기 → 제출·전송"},"n111":{"l":"매입자발행세금계산서 : 발급사유, 발행사업자, 발행대상 사업자","a":"4.6.6","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n112":{"l":"영수증","a":"4.7"},"n113":{"l":"영수증 발급대상 업종","a":"4.7.1","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n114":{"l":"간이과세자의 영수증 발급","a":"4.7.2","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n115":{"l":"* 간이과세자의 영수증 발급적용시기 통지","a":"4.7.2.1","rk":"check","rt":"증빙 발급 경로 변경","rq":"위탁·리스·수정사유·매입자발행·영수증 해당"},"n116":{"l":"Chapter 05. 매입세액 및 납부세액 계산","a":"5.0"},"n117":{"l":"세금계산서 수취분 매입세액","a":"5.1"},"n118":{"l":"매입세액 공제 원칙","a":"5.1.1","rk":"core","rt":"매입세액 공제·불공제 판정"},"n119":{"l":"공제받지 못할 매입세액","a":"5.1.2","rk":"core","rt":"매입세액 공제·불공제 판정"},"n120":{"l":"정책적 목적의 제재","a":"5.1.2.1","rk":"core","rt":"매입세액 공제·불공제 판정"},"n121":{"l":"의무불이행 또는 업무무관","a":"5.1.2.2","rk":"core","rt":"매입세액 공제·불공제 판정"},"n122":{"l":"신용카드매출전표 등 매입세액공제 : 요건, 효과","a":"5.2","rk":"core","rt":"전표 수취 공제","rq":"신용카드매출전표 등 수취"},"n123":{"l":"의제매입세액","a":"5.3"},"n124":{"l":"취지","a":"5.3.1"},"n125":{"l":"공제액","a":"5.3.2","rk":"core","rt":"요건 → 공제율·한도 → 공제시기","rq":"의제매입세액 문제"},"n126":{"l":"음식점업(2/102, 8(9)/108(109), 6/106), 제조업(6/106, 4/104, 2/102), 이외(2/102)","a":"5.3.2.1","rk":"core","rt":"요건 → 공제율·한도 → 공제시기","rq":"의제매입세액 문제"},"n127":{"l":"한도시 적용률","a":"5.3.2.2","rk":"core","rt":"요건 → 공제율·한도 → 공제시기","rq":"의제매입세액 문제"},"n128":{"l":"요건","a":"5.3.3","rk":"core","rt":"요건 → 공제율·한도 → 공제시기","rq":"의제매입세액 문제"},"n129":{"l":"공제시기","a":"5.3.4","rk":"core","rt":"요건 → 공제율·한도 → 공제시기","rq":"의제매입세액 문제"},"n130":{"l":"추징","a":"5.3.5","rk":"check","rt":"의제매입 공제 조정","rq":"추징사유 또는 제조업 특례 해당"},"n131":{"l":"제조업 의제매입세액 공제특례","a":"5.3.6","rk":"check","rt":"의제매입 공제 조정","rq":"추징사유 또는 제조업 특례 해당"},"n132":{"l":"공통사용 재화 공급의 안분계산","a":"5.4"},"n133":{"l":"공급가액","a":"5.4.1","rk":"core","rt":"공급 시 과세 공급가액 안분","rq":"공통사용재화 공급"},"n134":{"l":"유의사항","a":"5.4.2","rk":"check","rt":"유의사항·안분 생략 확인","rq":"공통사용재화 공급 문제"},"n135":{"l":"안분계산 생략","a":"5.4.3","rk":"check","rt":"유의사항·안분 생략 확인","rq":"공통사용재화 공급 문제"},"n136":{"l":"공통사용재화 공통매입세액 안분계산","a":"5.5"},"n137":{"l":"안분계산","a":"5.5.1","rk":"core","rt":"취득·공급 시점별 매입세액 안분","rq":"과세·면세 겸영 공통매입"},"n138":{"l":"매입한 과세기간 이후의 과세기간에 공급","a":"5.5.1.1","rk":"core","rt":"취득·공급 시점별 매입세액 안분","rq":"과세·면세 겸영 공통매입"},"n139":{"l":"매입한 과세기간에 공급","a":"5.5.1.2","rk":"core","rt":"취득·공급 시점별 매입세액 안분","rq":"과세·면세 겸영 공통매입"},"n140":{"l":"과세공급가액 또는 면세공급가액이 없는 경우","a":"5.5.1.3","rk":"check","rt":"안분 기준 변경·생략 확인","rq":"공급가액 없음 또는 안분 생략 해당"},"n141":{"l":"안분계산 생략","a":"5.5.2","rk":"check","rt":"안분 기준 변경·생략 확인","rq":"공급가액 없음 또는 안분 생략 해당"},"n142":{"l":"납부세액 또는 환급세액의 재계산 : 요건, 방법, 재계산 배제","a":"5.6","rk":"core","rt":"재계산 요건 → 계산·배제","rq":"겸영 감가상각자산 재계산 사건"},"n143":{"l":"면세전용 감가상각자산의 과세 전환 매입세액 : 공제액, 안분계산","a":"5.7","rk":"core","rt":"과세 전환 공제액·안분","rq":"면세전용 자산 과세 전환"},"n144":{"l":"Chapter 06. 차가감 납부세액과 가산세, 신고･납부 절차","a":"6.0"},"n145":{"l":"경감 ･ 공제세액","a":"6.1","rk":"core","rt":"경감·공제 차감 및 가산세 반영"},"n146":{"l":"전자신고세액공제","a":"6.1.1","rk":"core","rt":"해당 공제세액 계산","rq":"전자신고·전자발급·전표발행 공제 해당"},"n147":{"l":"전자세금계산서 발급 전송에 대한 세액공제","a":"6.1.2","rk":"core","rt":"해당 공제세액 계산","rq":"전자신고·전자발급·전표발행 공제 해당"},"n148":{"l":"신용카드 매출전표 등 발행세액공제","a":"6.1.3","rk":"core","rt":"해당 공제세액 계산","rq":"전자신고·전자발급·전표발행 공제 해당"},"n149":{"l":"가산세","a":"6.2","rk":"core","rt":"경감·공제 차감 및 가산세 반영"},"n150":{"l":"국세기본법상 가산세","a":"6.2.1"},"n151":{"l":"무신고","a":"6.2.1.1","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n152":{"l":"과소신고 · 초과환급신고","a":"6.2.1.2","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n153":{"l":"납부지연: 지연이자& 체납제재","a":"6.2.1.3","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n154":{"l":"부가가치세법상 가산세","a":"6.2.2"},"n155":{"l":"미등록","a":"6.2.2.1","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n156":{"l":"세금계산서 불성실(공급자)","a":"6.2.2.2","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n157":{"l":"세금계산서 불성실(매입자)","a":"6.2.2.3","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n158":{"l":"세금계산서 합계표 불성실","a":"6.2.2.4","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n159":{"l":"전자세금계산서 발급명세 전송 불성실","a":"6.2.2.5","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n160":{"l":"가산세 중복배제","a":"6.2.2.6","rk":"core","rt":"위반 유형 → 가산세 → 중복배제","rq":"신고·납부·등록·증빙 의무 위반"},"n161":{"l":"예정신고 ･ 확정신고 납부 및 절차","a":"6.3"},"n162":{"l":"예정신고 ･ 납부","a":"6.3.1","rk":"core","rt":"예정·확정 신고·납부"},"n163":{"l":"일반","a":"6.3.1.1","rk":"core","rt":"예정·확정 신고·납부"},"n164":{"l":"예외","a":"6.3.1.2","rk":"check","rt":"신고·납부 경로 확인","rq":"예정신고 예외 해당"},"n165":{"l":"확정신고 ･ 납부","a":"6.3.2","rk":"core","rt":"예정·확정 신고·납부"},"n166":{"l":"환급 및 결정 ･ 경정, 징수","a":"6.4"},"n167":{"l":"환급","a":"6.4.1"},"n168":{"l":"일반환급","a":"6.4.1.1","rk":"core","rt":"환급 유형별 절차","rq":"환급 발생"},"n169":{"l":"조기환급","a":"6.4.1.2","rk":"core","rt":"환급 유형별 절차","rq":"환급 발생"},"n170":{"l":"결정 ･ 경정 시 환급","a":"6.4.1.3","rk":"core","rt":"환급 유형별 절차","rq":"환급 발생"},"n171":{"l":"재화의 수입에 대한 신고 ･ 납부","a":"6.5"},"n172":{"l":"재화를 수입하는 자가 관세법에 따라 관세를 신고 ･ 납부 하는 경우","a":"6.5.1","rk":"core","rt":"수입 신고·납부","rq":"재화 수입"},"n173":{"l":"재화의 수입에 대한 부가가치세 납부유예","a":"6.5.2","rk":"check","rt":"유예 적용 확인","rq":"수입 VAT 납부유예 대상"},"n174":{"l":"대리납부","a":"6.6"},"n175":{"l":"비거주자 등이 제공하는 용역 등에 대한 대리납부","a":"6.6.1"},"n176":{"l":"적용대상, 공급자, 공급받는자","a":"6.6.1.1","rk":"core","rt":"대리납부 대상 → 세액·신고","rq":"비거주자 제공 용역 등"},"n177":{"l":"대리납부세액 신고 · 납부","a":"6.6.1.2","rk":"core","rt":"대리납부 대상 → 세액·신고","rq":"비거주자 제공 용역 등"},"n178":{"l":"* 전자적 용역을 공급하는 국외사업자의 사업자등록 및 납부 등에 관한 특례","a":"6.6.1.3","rk":"check","rt":"별도 납세·징수 경로 확인","rq":"전자적 용역·사업양수·카드결제·신탁 해당"},"n179":{"l":"사업양수시 양수자의 부가가치세 대리납부","a":"6.6.2","rk":"check","rt":"별도 납세·징수 경로 확인","rq":"전자적 용역·사업양수·카드결제·신탁 해당"},"n180":{"l":"신용카드 등 결제금액에 대한 부가가치세 대리납부","a":"6.6.3","rk":"check","rt":"별도 납세·징수 경로 확인","rq":"전자적 용역·사업양수·카드결제·신탁 해당"},"n181":{"l":"신탁 관련 기타 납세의무(원칙 : 수탁자, 특정한 경우 위탁자)","a":"6.7"},"n182":{"l":"수익자의 제 2 차 납세의무","a":"6.7.1","rk":"check","rt":"별도 납세·징수 경로 확인","rq":"전자적 용역·사업양수·카드결제·신탁 해당"},"n183":{"l":"수탁자의 물적납세의무","a":"6.7.2","rk":"check","rt":"별도 납세·징수 경로 확인","rq":"전자적 용역·사업양수·카드결제·신탁 해당"},"n184":{"l":"Chapter 07. 간이과세","a":"7.0"},"n185":{"l":"간이과세자의 범위와 특징","a":"7.1"},"n186":{"l":"적용대상","a":"7.1.1","rk":"core","rt":"적용·배제 판정 → 변경시기·절차"},"n187":{"l":"배제대상","a":"7.1.2","rk":"core","rt":"적용·배제 판정 → 변경시기·절차"},"n188":{"l":"과세유형의 변경","a":"7.2"},"n189":{"l":"변경시기","a":"7.2.1","rk":"core","rt":"적용·배제 판정 → 변경시기·절차"},"n190":{"l":"일반적인 경우","a":"7.2.1.1","rk":"core","rt":"적용·배제 판정 → 변경시기·절차"},"n191":{"l":"신규사업자의 경우","a":"7.2.1.2","rk":"check","rt":"과세 유형·변경시점 조정","rq":"신규사업자·기타 변경·간이 포기"},"n192":{"l":"기타","a":"7.2.1.3","rk":"check","rt":"과세 유형·변경시점 조정","rq":"신규사업자·기타 변경·간이 포기"},"n193":{"l":"변경절차","a":"7.2.2","rk":"core","rt":"적용·배제 판정 → 변경시기·절차"},"n194":{"l":"간이과세 포기 (*면세포기와 비교)","a":"7.2.3","rk":"check","rt":"과세 유형·변경시점 조정","rq":"신규사업자·기타 변경·간이 포기"},"n195":{"l":"간이과세자의 부가가치세 과세표준과 세액의 계산","a":"7.3"},"n196":{"l":"납부세액: 과세표준 × 업종별 부가가치율×10%(0%) + 재고납부세액","a":"7.3.1","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n197":{"l":"공제세액 : 매입세금계산서 등 수취세액공제, 전자신고 세액공제, 신용카드 매출전표등 발행세액공제","a":"7.3.2","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n198":{"l":"신고와 납부","a":"7.3.3","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n199":{"l":"예정부과와 납부","a":"7.3.3.1","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n200":{"l":"확정신고와 납부","a":"7.3.3.2","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n201":{"l":"납부의무 면제","a":"7.3.3.3","rk":"core","rt":"납부세액 → 공제 → 신고·면제"},"n202":{"l":"재고매입세액 ･ 재고납부세액 [일반과세자 vs 간이과세자: 차이가 있는 경우]","a":"7.3.4","rk":"core","rt":"전환 재고세액 계산","rq":"일반·간이 과세유형 전환"}},"skel":{"n10":1,"n19":2,"n24":1,"n35":2,"n47":1,"n50":2,"n64":3,"n74":1,"n88":2,"n91":3,"n94":4,"n99":1,"n103":1,"n112":2,"n117":1,"n122":2,"n123":3,"n136":1,"n142":2,"n143":3,"n132":4,"n145":1,"n149":2,"n161":1,"n166":2,"n174":3,"n185":1,"n188":2,"n195":3},"bbox":[0,0,1006,1218],"geo":{"CW":420,"CH":92,"GUT":132,"TOP":54,"LINKGUT":0},"stages":[{"no":"01","name":"범위·유형 판정","desc":"누구에게 / 어떤 소득·거래인가"},{"no":"02","name":"금액 계산","desc":"수입·비용 / 익금·손금 / 공급가액"},{"no":"03","name":"조정·통산","desc":"세무상 금액 / 공제 전 단계"},{"no":"04","name":"과표·세액","desc":"일반·특례 / 세액공제"},{"no":"05","name":"신고·사후관리","desc":"기납부세액 / 신고 / 경정"},{"no":"별도","name":"별도 체계","desc":"종합 계산과 구분"}],"subjects":{"vat":"부가가치세","corp":"법인세","income":"소득세"}},"geo":{"BW":250,"BH":54},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{}}</script>
+<script>
+(function () {
+'use strict';
+var DATA = JSON.parse(document.getElementById('DATA').textContent);
+var NODES = DATA.nodes, EDGES = DATA.edges, TY = DATA.allTypes || DATA.types || {};
+var NODE = {}; NODES.forEach(function (n) { NODE[n.i] = n; });
+var BW = (DATA.geo && DATA.geo.BW) || 250, BH = (DATA.geo && DATA.geo.BH) || 54;
+var W = DATA.w || null;
+var svg = document.getElementById('web'), vp = document.getElementById('vp'), wvp = document.getElementById('wvp');
+var edgesG = document.getElementById('edges'), nodesG = document.getElementById('nodes'), labelsG = document.getElementById('edgeLabels');
+var wedgesG = document.getElementById('wedges'), wnodesG = document.getElementById('wnodes'), wlabelsG = document.getElementById('wlabels');
+var panel = document.getElementById('panel'), statTag = document.getElementById('statTag'), zoomTag = document.getElementById('zoomTag');
+var toastEl = document.getElementById('toast'), qInput = document.getElementById('q'), sugg = document.getElementById('sugg');
+
+var LS = 'taxWeb_subj_' + DATA.key, GUIDE_KEY = 'taxWeb_subj_guide';
+var done = {};
+try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); if (p && p.done) done = p.done; } } catch (e) {}
+function saveDone() { try { localStorage.setItem(LS, JSON.stringify({ done: done })); } catch (e) {} }
+function doneCount() { var c = 0; Object.keys(done).forEach(function (k) { if (done[k]) c++; }); return c; }
+
+var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hide: false, cls: false, stage: 0, hlRev: false };
+Object.keys(DATA.types || {}).forEach(function (t) { state.typeOn[t] = true; });
+var typeCounts = {};
+EDGES.forEach(function (e) { typeCounts[e.t] = (typeCounts[e.t] || 0) + 1; });
+var typeList = Object.keys(typeCounts).sort(function (a, b) { return typeCounts[b] - typeCounts[a]; });
+var CLS_STAGES = typeList.length >= 3 ? [0, Math.min(3, typeList.length), Math.min(6, typeList.length), typeList.length] : [0, typeList.length];
+if (CLS_STAGES[1] === 0) CLS_STAGES[1] = typeList.length;
+
+/* ── utils ── */
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function hexA(hex, a) { var h = (hex || '#888').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return 'rgba(' + parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16) + ',' + a + ')'; }
+function svgEl(tag, attrs) { var el = document.createElementNS('http://www.w3.org/2000/svg', tag); if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]); return el; }
+var toastTimer = null;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); toastTimer = null; }, 2200); }
+var mc = document.createElement('canvas').getContext('2d');
+function wrapText(text, maxW, font) {
+  mc.font = font; text = String(text || '');
+  if (mc.measureText(text).width <= maxW) return [text];
+  var out = [], cur = '';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (mc.measureText(cur + ch).width <= maxW || !cur) cur += ch;
+    else { out.push(cur); cur = ch; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/* ── transforms ── */
+var TF = { sec: { x: 0, y: 0, k: 1 }, w: { x: 0, y: 0, k: 1 } };
+var fitK = 1, userMoved = false;
+function actv() { return state.view === 'w' ? wvp : vp; }
+function curTF() { return TF[state.view]; }
+function curBBox() { return state.view === 'w' ? W.bbox : DATA.bbox; }
+function applyTf() {
+  var tf = curTF();
+  actv().setAttribute('transform', 'translate(' + tf.x.toFixed(2) + ' ' + tf.y.toFixed(2) + ') scale(' + tf.k.toFixed(4) + ')');
+  zoomTag.textContent = Math.round(tf.k * 100) + '%';
+}
+function fit() {
+  var SW = svg.clientWidth || 900, SH = svg.clientHeight || 600, bb = curBBox();
+  var bw = bb[2] - bb[0], bh = bb[3] - bb[1], pad = 16;
+  var k = Math.min(SW / (bw + pad * 2), SH / (bh + pad * 2));
+  k = Math.max(0.18, Math.min(k, 1.15));
+  fitK = k;
+  var tf = curTF(); tf.k = k; tf.x = (SW - bw * k) / 2 - bb[0] * k; tf.y = (SH - bh * k) / 2 - bb[1] * k;
+  userMoved = false; applyTf();
+}
+function fitWidth() {
+  if (window.innerWidth <= 760) return;
+  var SW = svg.clientWidth || 900, bb = curBBox(), bw = bb[2] - bb[0];
+  var k = Math.max(fitK, Math.min(1.0, SW / (bw + 24)));
+  var tf = curTF(); tf.k = k; tf.x = (SW - bw * k) / 2 - bb[0] * k; tf.y = 10 - bb[1] * k;
+  userMoved = true; applyTf();
+}
+function zoomAt(px, py, f) {
+  var tf = curTF(); var nk = Math.max(Math.min(fitK * 0.5, 0.2), Math.min(4.5, tf.k * f));
+  if (nk === tf.k) return;
+  tf.x = px - (px - tf.x) * (nk / tf.k); tf.y = py - (py - tf.y) * (nk / tf.k); tf.k = nk; userMoved = true; applyTf();
+}
+var animId = null;
+function animateTf(tx, ty, tk) {
+  if (animId) cancelAnimationFrame(animId);
+  var tf = curTF(), sx = tf.x, sy = tf.y, sk = tf.k, t0 = null, dur = 300;
+  function step(ts) { if (t0 === null) t0 = ts; var p2 = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p2, 3); tf.x = sx + (tx - sx) * e; tf.y = sy + (ty - sy) * e; tf.k = sk + (tk - sk) * e; applyTf(); if (p2 < 1) animId = requestAnimationFrame(step); else animId = null; }
+  animId = requestAnimationFrame(step); userMoved = true;
+}
+function centerOnNode(n) {
+  var SW = svg.clientWidth, SH = svg.clientHeight; var k = Math.max(0.95, Math.min(1.35, fitK * 1.5));
+  if (SW < 600) k = Math.max(0.95, Math.min(1.15, 1.0));
+  animateTf(SW / 2 - (n.x + BW / 2) * k, SH / 2 - (n.y + BH / 2) * k, k);
+}
+function centerOnWMod(m) {
+  var SW = svg.clientWidth, SH = svg.clientHeight, CW = W.geo.CW, CH = W.geo.CH;
+  var k = Math.max(0.9, Math.min(1.15, SW < 600 ? 0.9 : 1.0));
+  animateTf(SW / 2 - (m.x + CW / 2) * k, SH / 2 - (m.y + CH / 2) * k, k);
+}
+
+/* ── sec view: nodes ── */
+var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+NODES.forEach(function (n) {
+  var g = svgEl('g', { class: 'node', 'data-id': n.i });
+  g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
+  var head = n.n + '  ' + n.t;
+  if (DATA.key === 'etc') head = DATA.concepts[n.i].label.replace(/\n/g, ' ') || n.i;
+  var lines = wrapText(head, BW - 20, NFONT);
+  var tx = svgEl('text', { class: 'nl' });
+  var y0 = lines.length > 2 ? n.y + 17 : (lines.length === 1 ? n.y + BH / 2 + 4 : n.y + 20);
+  var show = lines.slice(0, 2);
+  if (lines.length > 2) show[1] = show[1].slice(0, Math.max(4, show[1].length - 1)) + '…';
+  show.forEach(function (ln, i) {
+    var ts = svgEl('tspan', { class: 'nnum', x: n.x + 10, y: y0 + i * 15 });
+    if (i === 0 && n.n && n.n !== '개념') {
+      var k = ln.indexOf('  '); if (k < 0) k = ln.length;
+      var a = svgEl('tspan', { class: 'nnum' }); a.textContent = ln.slice(0, k); ts.appendChild(a);
+      var b = svgEl('tspan', { class: '' }); b.textContent = ln.slice(k); ts.appendChild(b);
+    } else ts.textContent = ln;
+    tx.appendChild(ts);
+  });
+  g.appendChild(tx);
+  if (n.pg) {
+    var pg = svgEl('text', { class: 'npg', x: n.x + BW - 8, y: n.y + BH - 6, 'text-anchor': 'end' });
+    pg.textContent = n.pg; g.appendChild(pg);
+  }
+  if (DATA.rev && DATA.rev[n.i]) {
+    var rv = svgEl('text', { class: 'revb', x: n.x + BW - 8, y: n.y + 15, 'text-anchor': 'end' });
+    rv.textContent = '⚡'; g.appendChild(rv);
+  }
+  g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectNode(n.i, {}); });
+  n._g = g; nodesG.appendChild(g);
+});
+var nBox = {}; NODES.forEach(function (n) { nBox[n.i] = { x: n.x - 2, y: n.y - 2, w: BW + 4, h: BH + 4 }; });
+
+/* ── sec view: edges ── */
+function anchor(n, tx, ty) {
+  var cx = n.x + BW / 2, cy = n.y + BH / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return { x: cx, y: cy };
+  var sx = Math.abs(dx) < 1e-6 ? 1e9 : (BW / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (BH / 2) / Math.abs(dy);
+  var s = Math.min(sx, sy);
+  return { x: cx + dx * s, y: cy + dy * s };
+}
+var PAIR = {};
+EDGES.forEach(function (e, i) { var k = [e.a, e.b].sort().join('|'); (PAIR[k] = PAIR[k] || []).push(e); });
+EDGES.forEach(function (e, i) {
+  e.i = i;
+  var A = NODE[e.a], B = NODE[e.b];
+  var p1 = anchor(A, B.x + BW / 2, B.y + BH / 2), p2 = anchor(B, A.x + BW / 2, A.y + BH / 2);
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+  var nx = -dy / len, ny = dx / len;
+  var list = PAIR[[e.a, e.b].sort().join('|')];
+  var sign = 1, mag = 0.16;
+  if (list.length > 1) { sign = (list.indexOf(e) % 2 === 0) ? 1 : -1; mag = 0.22; }
+  var q = { x: mx + nx * len * mag * sign, y: my + ny * len * mag * sign };
+  e._g = { p1: p1, p2: p2, q: q, len: len };
+  var d = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+  var col = (TY[e.t] || {}).color || '#93a7c9';
+  var hit = svgEl('path', { class: 'ehit', d: d });
+  hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectEdge(e.i); });
+  var path = svgEl('path', { class: 'edge', d: d, stroke: col });
+  e._el = path; e._hit = hit;
+  edgesG.appendChild(hit); edgesG.appendChild(path);
+});
+
+/* edge label placement (quadratic) */
+function bezPt(g, t) { var u = 1 - t; return { x: u * u * g.p1.x + 2 * u * t * g.q.x + t * t * g.p2.x, y: u * u * g.p1.y + 2 * u * t * g.q.y + t * t * g.p2.y }; }
+function rectsHit(a, b) { return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y); }
+function labelRects() { return NODES.map(function (n) { return nBox[n.i]; }); }
+function drawEdgeLabels(focusNode, focusEdge) {
+  labelsG.innerHTML = '';
+  if (!focusNode && focusEdge === null) return;
+  var items = EDGES.filter(function (e) {
+    if (!edgeVisible(e)) return false;
+    if (focusNode) return e.a === focusNode || e.b === focusNode;
+    return e.i === focusEdge;
+  });
+  if (!items.length) return;
+  var avoid = labelRects(), placed = [];
+  items.forEach(function (e) {
+    var txt = e.s || e.l || '';
+    var font = '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    var lines = wrapText(txt, 148, font);
+    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(4, lines[1].length - 1)) + '…'; }
+    mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
+    var lw = Math.ceil(w) + 14, lh = lines.length * 14 + 8;
+    var ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
+    var rect = null;
+    for (var ti = 0; ti < ts.length && !rect; ti++) {
+      var pt = bezPt(e._g, ts[ti]);
+      for (var oi = 0; oi < 6 && !rect; oi++) {
+        var off = [0, -(lh / 2 + 6), (lh / 2 + 6), -(lh + 10), (lh + 10), -(lh * 1.5 + 12)][oi];
+        var r = { x: pt.x - lw / 2, y: pt.y - lh / 2 + off, w: lw, h: lh };
+        var bad = false;
+        for (var pi = 0; pi < placed.length; pi++) if (rectsHit(r, placed[pi])) { bad = true; break; }
+        if (!bad) for (var ai = 0; ai < avoid.length; ai++) if (rectsHit(r, avoid[ai])) { bad = true; break; }
+        if (!bad) rect = r;
+      }
+    }
+    if (!rect) { var pm = bezPt(e._g, 0.5); rect = { x: pm.x - lw / 2, y: pm.y - lh / 2, w: lw, h: lh }; }
+    placed.push(rect);
+    var lg = svgEl('g', { class: 'elabel' });
+    lg.appendChild(svgEl('rect', { x: rect.x.toFixed(1), y: rect.y.toFixed(1), width: rect.w, height: rect.h, stroke: (TY[e.t] || {}).color || '#3a4a66' }));
+    var tx = svgEl('text', {});
+    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + 15 + i * 14).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
+    lg.appendChild(tx); labelsG.appendChild(lg);
+  });
+}
+
+/* ── W view (와꾸·목차 963) ── */
+var WEDGES = [], WMOD = {}, WLINK = {};
+if (W) {
+  W.mods.forEach(function (m) { WMOD[m.id] = m; });
+  W.links.forEach(function (l) { WLINK[l.id] = l; });
+  var CW = W.geo.CW, CH = W.geo.CH;
+  var HFONT = '500 10px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  W.mods.forEach(function (m) {
+    var g = svgEl('g', { class: 'wmod', 'data-id': m.id });
+    g.appendChild(svgEl('rect', { class: 'wbox', x: m.x, y: m.y, width: CW, height: CH, rx: 10 }));
+    g.appendChild(svgEl('rect', { x: m.x, y: m.y, width: 5, height: CH, rx: 2, fill: DATA.color }));
+    var tt = svgEl('text', { class: 'wt', x: m.x + 16, y: m.y + 24 }); tt.textContent = m.t; g.appendChild(tt);
+    var hk = wrapText(m.h.join(' → '), CW - 30, HFONT);
+    var one = hk.slice(0, 2); if (hk.length > 2) one[1] = one[1].slice(0, Math.max(4, one[1].length - 1)) + '…';
+    var ht = svgEl('text', { class: 'wh' });
+    one.forEach(function (ln, i) { var t2 = svgEl('tspan', { x: m.x + 16, y: m.y + 42 + i * 13 }); t2.textContent = ln; ht.appendChild(t2); });
+    g.appendChild(ht);
+    var ct = svgEl('text', { class: 'wc', x: m.x + CW - 10, y: m.y + 22, 'text-anchor': 'end' }); ct.textContent = '목차 ' + m.cnt + '개'; g.appendChild(ct);
+    // W chips
+    var ws = W.links.filter(function (l) { return l.chain.indexOf(m.id) >= 0; });
+    ws.slice(0, 5).forEach(function (l, k) {
+      var cg = svgEl('g', { class: 'wchip', 'data-w': l.id });
+      cg.appendChild(svgEl('rect', { x: m.x + 14 + k * 38, y: m.y + 66, width: 34, height: 17, rx: 5 }));
+      var t3 = svgEl('text', { x: m.x + 31 + k * 38, y: m.y + 78, 'text-anchor': 'middle' }); t3.textContent = l.id; cg.appendChild(t3);
+      cg.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectWLink(l.id); });
+      g.appendChild(cg); l._chips = l._chips || []; l._chips.push(cg);
+    });
+    if (ws.length > 5) { var more = svgEl('text', { class: 'wc', x: m.x + 14 + 5 * 38, y: m.y + 78 }); more.textContent = '+' + (ws.length - 5); g.appendChild(more); }
+    if (m.crossOut) { var oc = svgEl('text', { class: 'wc', x: m.x + CW - 10, y: m.y + 78, 'text-anchor': 'end' }); oc.textContent = '↗ 타 세목 W'; oc.setAttribute('fill', '#8fb2ea'); g.appendChild(oc); }
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectWMod(m.id); });
+    m._g = g; wnodesG.appendChild(g);
+  });
+  W.wedges.forEach(function (w, i) {
+    var A = WMOD[w.a], B = WMOD[w.b]; if (!A || !B) return;
+    var p1, p2, q;
+    if (Math.abs(A.x - B.x) < 1) {
+      var lane = 16 + (i % 4) * 9;
+      p1 = { x: A.x + CW, y: A.y + CH / 2 }; p2 = { x: B.x + CW, y: B.y + CH / 2 };
+      q = { x: A.x + CW + lane, y: (p1.y + p2.y) / 2 };
+      var d = 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + lane) + ' ' + p1.y + ',' + (p2.x + lane) + ' ' + p2.y + ',' + p2.x + ' ' + p2.y;
+      var mid = { x: (p1.x + p2.x + lane * 1.5) / 2, y: (p1.y + p2.y) / 2 };
+      var wg = { p1: p1, p2: p2, q: mid, d: d };
+    } else {
+      p1 = anchorW(A, B); p2 = anchorW(B, A);
+      var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+      var bend = 0.12 * len * (w.a < w.b ? 1 : -1);
+      q = { x: mx - dy / len * bend, y: my + dx / len * bend };
+      var d2 = 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      wg = { p1: p1, p2: p2, q: q, d: d2 };
+    }
+    var col = w.k === 'compare' ? '#ff8fb1' : w.k === 'deal' ? '#ffb454' : w.k === 'fact' ? '#ffd76a' : '#b18cff';
+    var path = svgEl('path', { class: 'wedge', d: wg.d, stroke: col, 'data-w': w.w });
+    wg._path = path; wg._w = w;
+    wedgesG.appendChild(path);
+    WEDGES.push(wg);
+  });
+  function anchorW(m, o) {
+    var cx = m.x + CW / 2, cy = m.y + CH / 2, ox = o.x + CW / 2, oy = o.y + CH / 2, dx = ox - cx, dy = oy - cy;
+    var sx = Math.abs(dx) < 1e-6 ? 1e9 : (CW / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (CH / 2) / Math.abs(dy);
+    var s = Math.min(sx, sy); return { x: cx + dx * s, y: cy + dy * s };
+  }
+}
+
+/* ── visibility / render ── */
+function suppressX() {}
+var suppressClick = false;
+function typeVisible(t) { return !!state.typeOn[t]; }
+function edgeVisible(e) {
+  if (state.cls) { var idx = CLS_STAGES[state.stage]; return typeList.indexOf(e.t) >= 0 && typeList.indexOf(e.t) < idx; }
+  return typeVisible(e.t);
+}
+function renderSec() {
+  var f = state.focus && state.focus.type === 'node' ? state.focus.id : null;
+  var fe = state.focus && state.focus.type === 'edge' ? state.focus.idx : null;
+  var n1 = {}, n2 = {};
+  if (f) {
+    EDGES.forEach(function (e) { if (!edgeVisible(e)) return; if (e.a === f) n1[e.b] = 1; else if (e.b === f) n1[e.a] = 1; });
+    n1[f] = 1;
+    EDGES.forEach(function (e) { if (!edgeVisible(e)) return; if (n1[e.a] && n2[e.b] === undefined && e.b !== f) n2[e.b] = 1; if (n1[e.b] && n2[e.a] === undefined && e.a !== f) n2[e.a] = 1; });
+  } else if (fe !== null) {
+    var e0 = EDGES[fe]; n1[e0.a] = 1; n1[e0.b] = 1;
+  }
+  NODES.forEach(function (n) {
+    var cls = 'node';
+    if (f || fe !== null) {
+      if (f === n.i || (fe !== null && (EDGES[fe].a === n.i || EDGES[fe].b === n.i))) cls += ' sel';
+      else if (n1[n.i]) cls += '';
+      else if (n2[n.i]) cls += ' n2';
+      else cls += ' dim';
+    }
+    if (state.hlRev && !(DATA.rev && DATA.rev[n.i])) cls += ' dim';
+    if (done['n:' + n.i]) cls += ' done';
+    n._g.setAttribute('class', cls);
+  });
+  EDGES.forEach(function (e) {
+    var vis = edgeVisible(e); var cls = 'edge';
+    if (!vis) cls += ' off';
+    else if (fe !== null) {
+      if (e.i === fe) cls += ' on sel';
+      else if (e.a === EDGES[fe].a || e.a === EDGES[fe].b || e.b === EDGES[fe].a || e.b === EDGES[fe].b) cls += ' soft';
+      else cls += ' dim';
+    } else if (f) {
+      if (e.a === f || e.b === f) cls += ' on';
+      else if (n1[e.a] || n1[e.b]) cls += ' soft';
+      else cls += ' dim';
+    }
+    e._el.setAttribute('class', cls); e._hit.style.display = vis ? '' : 'none';
+  });
+  drawEdgeLabels(f, fe);
+  updateStat();
+}
+function renderW() {
+  if (!W) return;
+  var fw = state.focus && state.focus.type === 'wlink' ? state.focus.id : null;
+  var fmod = state.focus && state.focus.type === 'wmod' ? state.focus.id : null;
+  var onLinks = null;
+  if (fw) onLinks = { id: fw };
+  else if (fmod) { onLinks = {}; W.links.forEach(function (l) { if (l.chain.indexOf(fmod) >= 0) onLinks[l.id] = 1; }); }
+  W.mods.forEach(function (m) {
+    var cls = 'wmod';
+    if (fw) { var l = WLINK[fw]; if (l && l.chain.indexOf(m.id) >= 0) cls += ' sel'; else cls += ' dim'; }
+    else if (fmod) { if (m.id === fmod) cls += ' sel'; else if (W.links.some(function (l) { return l.chain.indexOf(fmod) >= 0 && l.chain.indexOf(m.id) >= 0; })) cls += ' n2'; else cls += ' dim'; }
+    m._g.setAttribute('class', cls);
+  });
+  W.links.forEach(function (l) {
+    if (l._chips) l._chips.forEach(function (c) { c.setAttribute('class', 'wchip' + (fw === l.id ? ' on' : '')); });
+  });
+  WEDGES.forEach(function (g) {
+    var w = g._w, vis = state.wOn; var cls = 'wedge';
+    if (!vis) cls += ' off';
+    else if (fw) { if (w.w === fw) cls += ' on sel'; else cls += ' dim'; }
+    else if (fmod) { if (onLinks && onLinks[w.w]) cls += ' on'; else cls += ' dim'; }
+    else cls += '';
+    g._path.setAttribute('class', cls);
+  });
+  drawWLabels(fw, fmod, onLinks);
+  updateStat();
+}
+function drawWLabels(fw, fmod, onLinks) {
+  wlabelsG.innerHTML = '';
+  if (!fw && !fmod) return;
+  var placed = [];
+  WEDGES.forEach(function (g) {
+    var w = g._w;
+    if (fw && w.w !== fw) return;
+    if (!fw && fmod && !(onLinks && onLinks[w.w])) return;
+    if (!state.wOn) return;
+    var txt = w.w + ' · ' + (WLINK[w.w] ? WLINK[w.w].t : '');
+    var font = '600 11px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+    var lines = wrapText(txt, 150, font); if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(4, lines[1].length - 1)) + '…'; }
+    mc.font = font; var wd = 0; lines.forEach(function (l) { wd = Math.max(wd, mc.measureText(l).width); });
+    var lw = Math.ceil(wd) + 14, lh = lines.length * 13 + 8;
+    var r = { x: g.q.x - lw / 2, y: g.q.y - lh / 2, w: lw, h: lh };
+    var tries = 0; while (placed.some(function (p) { return rectsHit(r, p); }) && tries < 8) { r.y += lh + 4; tries++; }
+    placed.push(r);
+    var lg = svgEl('g', { class: 'elabel' });
+    lg.appendChild(svgEl('rect', { x: r.x.toFixed(1), y: r.y.toFixed(1), width: r.w, height: r.h }));
+    var tx = svgEl('text', {});
+    lines.forEach(function (ln, i) { var t = svgEl('tspan', { x: (r.x + r.w / 2).toFixed(1), y: (r.y + 14.5 + i * 13).toFixed(1) }); t.textContent = ln; tx.appendChild(t); });
+    lg.appendChild(tx); wlabelsG.appendChild(lg);
+  });
+}
+function updateStat() {
+  if (state.view === 'w') {
+    var nm = W.mods.length, nl = W.links.length;
+    statTag.innerHTML = '<b>' + esc(DATA.short) + ' 와꾸</b> · 모듈 ' + nm + ' · W선 ' + nl + ' · 목차 ' + Object.keys(W.nodes).length;
+  } else {
+    var ne = EDGES.filter(edgeVisible).length;
+    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 연결선 ' + ne + '/' + EDGES.length;
+  }
+}
+function render() {
+  vp.style.display = (state.view === 'sec') ? '' : 'none';
+  wvp.style.display = (state.view === 'w') ? '' : 'none';
+  if (state.view === 'sec') renderSec(); else renderW();
+  applyTf();
+}
+
+/* ── panel ── */
+function typeBadge(t) { var ty = TY[t] || { icon: '', name: t, color: '#8fa8ff' }; return '<span class="etag" style="border-color:' + hexA(ty.color, .7) + ';color:' + ty.color + '">' + ty.icon + ' ' + esc(ty.name) + '</span>'; }
+function progHtml() {
+  var total = NODES.length, cnt = 0; NODES.forEach(function (n) { if (done['n:' + n.i]) cnt++; });
+  return '<div class="doneRow"><span class="progline">✅ 복기 완료 <b>' + cnt + '/' + total + '</b></span></div>';
+}
+function introCard() {
+  var h = '<div class="pcard intro">';
+  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(DATA.color, .6) + ';color:' + DATA.color + '">' + esc(DATA.short) + '</span></div>';
+  h += '<h2>🕸️ ' + esc(DATA.short) + ' 거미줄</h2>';
+  if (DATA.key === 'etc') {
+    h += '<p>세법학개론 <b>조특·개소·지방세</b> 핵심 개념 <b>' + NODES.length + '개</b>를 검증된 기존 데이터(2027.1.1. 기준)로 이은 거미줄이에요. 워크북·논리탑에는 이 세목의 절 데이터가 없어 <b>확보된 핵심 노드 기준 · 맥북 OCR 연동 전</b>이에요.</p>';
+  } else {
+    h += '<p><b>세법워크북 ' + NODES.length + '절</b>을 쪽수(pg)와 함께 엮고' + (W ? ', <b>W축 와꾸 모듈 ' + W.mods.length + '</b>·' + '<b>목차 ' + Object.keys(W.nodes).length + '</b>' : '') + '를 얹은 세목 전용 지도예요. 절을 누르면 쪽수·이어진 결·아웃링크가 옆에 떠요.</p>';
+  }
+  h += '<div class="statgrid"><div><b>' + NODES.length + '</b><small>절</small></div><div><b>' + EDGES.length + '</b><small>연결선</small></div><div><b>' + Object.keys(DATA.out || {}).length + '</b><small>아웃링크 절</small></div></div>';
+  if (typeList.length) {
+    h += '<div class="sec"><h3>연결의 결 — 상단 칩으로 켜고 끄기</h3><div class="tyleg">';
+    typeList.forEach(function (t) { var ty = TY[t] || {}; h += '<div>' + (ty.icon || '') + ' <b>' + esc(ty.name || t) + '</b> ' + typeCounts[t] + '</div>'; });
+    h += '</div></div>';
+  }
+  if (DATA.rev && Object.keys(DATA.rev).length) {
+    h += '<div class="sec"><h3>⚡ 2027.1.1. 시행 개정 (보조 배지)</h3><div class="tyleg">';
+    Object.keys(DATA.rev).forEach(function (id) { h += '<div>⚡ <b>' + esc(id) + '</b> ' + esc(DATA.rev[id].slice(0, 60)) + '…</div>'; });
+    h += '</div></div>';
+  }
+  if (DATA.recipes && DATA.recipes.length) {
+    h += '<div class="sec"><h3>🧮 계산 조합 (논리탑 P01~P12)</h3><ul class="mini">';
+    DATA.recipes.forEach(function (r) { h += '<li><b>' + esc(r.id) + '</b> ' + esc(r.title) + ' <span style="color:#7d8aa2">· ' + esc(r.cat) + '</span></li>'; });
+    h += '</ul></div>';
+  }
+  if (DATA.key === 'basic') {
+    h += '<div class="sec"><h3>📄 국세기본법정리.pdf (4쪽)</h3><p class="small">Drive에서 확보한 요약 노트(국기법 총칙·성립·확정·제척기간·징수 순위·불복·조사·환급). 절 노드의 쪽수로 연결하고, 세부 수치는 2027.1.1. 개정(법률 제22143호) 배지로 교정했어요.</p></div>';
+  }
+  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">절 클릭 → 이어진 이유 라벨 · 상단 칩으로 원하는 결만 보기 · 빈 곳 드래그=이동, 휠/핀치=확대. <b>🎓 수업 모드</b>로 한 겹씩 켜고, <b>🙈 라벨 가리기</b>로 복기해요.</p></div>';
+  h += progHtml();
+  h += '<div class="footnote">기준: <b>2027.1.1. 시행 법령</b>(2027년 시험일 현재 시행 중인 법령). 원천: 세법워크북 마인드맵(절 208·pg·W 74) · 기출 논리 탑(논리선·계산조합·원자규칙) · 용어집계 26 · W축 재구조화(목차 963·38묶음·W 20). <b>(p.xxx) 목차 교차 참조 0건</b> — 맥북 OCR 연동 전.</div>';
+  h += '</div>';
+  return h;
+}
+function nodeCard(n) {
+  var rev = DATA.rev && DATA.rev[n.i];
+  var h = '<div class="pcard nodecard">';
+  h += '<div class="chead">';
+  h += '<span class="tb st">ch.' + esc(n.ch || '') + '</span>';
+  if (n.pg) h += '<span class="tb pgb">📖 ' + esc(n.pg) + '</span>';
+  if (rev) h += '<span class="tb revb">⚡ 2027 개정</span>';
+  h += '</div>';
+  var tt = (DATA.key === 'etc' && DATA.concepts[n.i]) ? DATA.concepts[n.i].label.replace(/\n/g, ' ') : ((n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t);
+  h += '<h2 class="ctitle">' + esc(tt) + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
+  if (rev) h += '<div class="revbox"><b>⚡ 2027 개정 주의</b><br>' + esc(rev) + '</div>';
+  if (DATA.key === 'etc' && DATA.concepts[n.i]) {
+    var c = DATA.concepts[n.i];
+    h += '<div class="sec"><h3>① 연결 원리</h3><p class="small">' + esc(c.principle) + '</p></div>';
+    h += '<div class="sec"><h3>② 헷갈리는 차이·함정</h3><p class="small">' + esc(c.trap) + '</p></div>';
+    h += '<div class="sec"><h3>③ 시험장 체크</h3><p class="small">' + esc(c.check) + '</p></div>';
+    if (c.rev) h += '<div class="revbox">' + esc(c.rev) + '</div>';
+    if (c.case) h += '<div class="sec"><p class="small">📌 ' + esc(c.case) + '</p></div>';
+    if (c.links) { h += '<div class="sec"><h3>기존 자료에서 더 보기</h3>'; c.links.forEach(function (l) { h += '<a class="otlink" href="' + l.h + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>'; }); h += '</div>'; }
+  }
+  // 이어진 결
+  var es = [];
+  EDGES.forEach(function (e) { if (e.a === n.i || e.b === n.i) es.push(e); });
+  if (es.length) {
+    h += '<div class="sec conn"><h3>이어진 결 ' + es.length + '개 — 누르면 점프</h3>';
+    es.sort(function (a, b) { return typeList.indexOf(a.t) - typeList.indexOf(b.t); });
+    es.forEach(function (e) {
+      var o = NODE[e.a === n.i ? e.b : e.a]; if (!o) return;
+      h += '<button type="button" class="cchip" data-goto="' + o.i + '">'
+        + '<span class="nm">' + typeBadge(e.t) + ' <span>' + esc((o.n && o.n !== '개념' ? o.n + ' ' : '') + o.t) + (o.pg ? ' <small style="color:#6f7d95">(' + esc(o.pg) + ')</small>' : '') + '</span></span>'
+        + '<span class="rs">' + esc(e.l || e.s) + (e.src ? ' <span style="color:#6b7a92">· ' + esc(e.src) + '</span>' : '') + '</span>';
+      if (e.d) h += '<span class="rs" style="color:#7f90ab">' + esc(e.d.split('\n')[0].slice(0, 90)) + '</span>';
+      h += '</button>';
+    });
+    h += '</div>';
+  }
+  // 아웃링크
+  var outs = (DATA.out || {})[n.i] || [];
+  if (outs.length) {
+    h += '<div class="sec"><h3>🔗 다른 세목으로</h3>';
+    var seenO = {};
+    outs.forEach(function (o) {
+      var key = o.to + '|' + o.title;
+      if (seenO[key]) return; seenO[key] = 1;
+      var pgg = (DATA.otherPages || {});
+      var tp = { corp: 'tax-web-corp.html', income: 'tax-web-income.html', vat: 'tax-web-vat.html', basic: 'tax-web-basic.html', gift: 'tax-web-gift.html', etc: 'tax-web-etc.html' }[o.to] || 'tax-law-web.html';
+      var tn = { corp: '법인세', income: '소득세', vat: '부가가치세', basic: '기타세법', gift: '상증세', etc: '조특·개소·지방' }[o.to] || o.to;
+      h += '<a class="otlink" href="' + tp + '#n=' + encodeURIComponent(o.other[0].i) + '">' + typeBadge(o.t) + ' ' + esc(tn) + ' — ' + esc(o.title) + '<small>' + o.other.map(function (x) { return esc(x.n + ' ' + x.t + (x.pg ? ' (' + x.pg + ')' : '')); }).join(' · ') + '</small></a>';
+    });
+    h += '</div>';
+  }
+  // 용어집계
+  var terms = (DATA.terms || {})[n.i] || [];
+  if (terms.length) {
+    h += '<div class="sec"><h3>⚠️ 용어집계 — 같은 용어 다른 뜻</h3>';
+    terms.forEach(function (t) {
+      h += '<div style="margin:0 0 7px"><b style="color:#ffd0a0">' + esc(t.w) + '</b> <span style="color:#7d8aa2;font-size:11px">' + esc(t.part || '') + (t.src ? ' · ' + esc(t.src) : '') + '</span><div style="font-size:12px;color:#c3cfe2;line-height:1.55">' + esc(t.def) + '</div></div>';
+    });
+    h += '</div>';
+  }
+  // 논리탑 논리선
+  var log = (DATA.logic || {})[n.i] || [];
+  if (log.length) {
+    var seenL = {};
+    h += '<div class="sec"><h3>🧭 논리탑 논리선 ' + log.length + '</h3><ul class="mini">';
+    log.forEach(function (l) { if (seenL[l.name]) return; seenL[l.name] = 1; h += '<li>· ' + esc(l.name) + (l.kind ? ' <span style="color:#7d8aa2">(' + esc(l.kind) + ')</span>' : '') + '</li>'; });
+    h += '</ul></div>';
+  }
+  var wr = (DATA.wrec || {})[n.i] || [];
+  if (wr.length) {
+    h += '<div class="sec"><h3>🔗 워크북 W 연결</h3><ul class="mini">';
+    wr.forEach(function (w) { h += '<li>· <b>' + esc(w.id) + '</b> ' + esc(w.title) + ' <span style="color:#7d8aa2">(' + esc(w.kind) + ')</span></li>'; });
+    h += '</ul></div>';
+  }
+  h += '</div>';
+  var isDone = !!done['n:' + n.i];
+  h += '<div class="doneRow"><button type="button" class="donebtn' + (isDone ? '' : ' off') + '" id="doneBtn" aria-pressed="' + (isDone ? 'true' : 'false') + '">' + (isDone ? '✅ 복기 완료' : '☐ 복기 완료로 표시') + '</button></div>';
+  h += '</div>';
+  return h;
+}
+function edgeCard(idx) {
+  var e = EDGES[idx], A = NODE[e.a], B = NODE[e.b], ty = TY[e.t] || {};
+  var h = '<div class="pcard edgecard">';
+  h += '<div class="chead">' + typeBadge(e.t) + (e.src ? '<span class="tb st">' + esc(e.src) + '</span>' : '') + '</div>';
+  h += '<h2 class="ctitle">' + esc(e.l) + '</h2>';
+  h += '<div class="mcontent">';
+  if (e.d) { e.d.split('\n').forEach(function (ln) { h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6">' + esc(ln) + '</p>'; }); }
+  h += '<div class="sec"><h3>양 끝</h3>';
+  [A, B].forEach(function (n) {
+    h += '<button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc((n.n !== '개념' ? n.n + ' ' : '') + n.t) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span></button>';
+  });
+  h += '</div></div></div>';
+  return h;
+}
+function wIntroCard() {
+  var h = '<div class="pcard intro">';
+  h += '<h2>🧱 ' + esc(DATA.short) + ' W축 와꾸</h2>';
+  h += '<p>목차 <b>' + Object.keys(W.nodes).length + '개</b>를 문제풀이 6단계로 묶은 <b>와꾸 모듈 ' + W.mods.length + '개</b>와 <b>W선 ' + W.links.length + '개</b>예요. 모듈을 누르면 출발 단서와 목차 트리가, W표 배지를 누르면 W선 카드가 떠요.</p>';
+  h += '<div class="statgrid"><div><b>' + W.mods.length + '</b><small>와꾸 모듈</small></div><div><b>' + W.links.length + '</b><small>W선</small></div><div><b>' + Object.keys(W.nodes).length + '</b><small>목차</small></div></div>';
+  h += '<div class="sec"><h3>범례</h3><p class="small">■ 파랑 뼈대(판단·계산 경로) · ■ 분기 뼈대(조건부) · ■ 주황 고려사항(조건에 따른 확인) — 모듈을 열면 표시돼요. W선 색: 보라 계산 연쇄 · 분홍 비교 · 주황 동일 거래 · 노랑 동일 사실.</p></div>';
+  h += '<div class="footnote">원천: Google Drive 『최종 세법_목차_structure_W축_재구조화.html』(목차 963·묶음 38·W 20·역할 936) + 이전 판 skeleton(단계 순서). W축은 원본 목차를 근거로 한 문제풀이 연결 제안이에요.</div>';
+  h += '</div>';
+  return h;
+}
+function wModCard(m) {
+  var h = '<div class="pcard wmodcard">';
+  h += '<div class="chead"><span class="tb st">' + (W.stages[m.st] ? W.stages[m.st].no + ' ' + W.stages[m.st].name : '단계 ' + m.st) + '</span><span class="tb pgb">목차 ' + m.cnt + '개</span></div>';
+  h += '<h2 class="ctitle">' + esc(m.t) + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '">';
+  h += '<div class="sec"><h3>출발 단서</h3>';
+  m.h.forEach(function (hk, i) { h += '<p class="hookli">' + (i + 1) + '. ' + esc(hk) + '</p>'; });
+  h += '</div>';
+  // W links
+  var ws = W.links.filter(function (l) { return l.chain.indexOf(m.id) >= 0; });
+  if (ws.length) {
+    h += '<div class="sec"><h3>이 모듈의 W선 ' + ws.length + '</h3>';
+    ws.forEach(function (l) { h += '<button type="button" class="cchip" data-wlink="' + l.id + '"><span class="nm"><span>' + l.id + ' ' + esc(l.t) + '</span><span class="etag">' + esc(l.kt) + '</span></span><span class="rs">' + esc(l.g) + '</span></button>'; });
+    h += '</div>';
+  }
+  // 목차 tree
+  h += '<div class="sec"><h3>목차 트리 — 절·항·목</h3>';
+  m.ids.forEach(function (id) { if (W.nodes[id]) h += treeHtml(id, 1); });
+  h += '</div>';
+  h += '</div></div>';
+  return h;
+}
+function treeHtml(id, depth) {
+  var nd = W.nodes[id]; if (!nd) return '';
+  var rk = nd.rk; var bdg = '';
+  if (rk === 'core') bdg = '<span class="bdg core">' + (nd.rq ? '분기 뼈대' : '뼈대') + '</span>';
+  else if (rk === 'check') bdg = '<span class="bdg check">고려사항</span>';
+  var step = W.skel && W.skel[id] ? ['①', '②', '③', '④', '⑤', '⑥'][W.skel[id] - 1] || '' : '';
+  var wtags = '';
+  W.links.forEach(function (l) { if (l.ids.indexOf(id) >= 0) wtags += '<span class="bdg wtag" data-wlink="' + l.id + '">' + l.id + '</span>'; });
+  var hint = (rk && (nd.rq || nd.rt)) ? '<span class="rhint">' + (nd.rq ? '조건: ' + esc(nd.rq) + ' · ' : '') + esc(nd.rt || '') + '</span>' : '';
+  var kids = (W.childMap && W.childMap[id]) || [];
+  var sum = '<summary>' + bdg + '<span class="addr">' + esc(nd.a || '') + '</span>' + (step ? step + ' ' : '') + esc(nd.l) + wtags + '</summary>' + hint;
+  if (!kids.length) return '<details class="tnode" data-node="' + id + '" open>' + sum + '</details>';
+  var inner = '';
+  kids.forEach(function (c) { inner += treeHtml(c, depth + 1); });
+  return '<details class="tnode" data-node="' + id + '"' + (depth <= 2 ? ' open' : '') + '>' + sum + inner + '</details>';
+}
+function wLinkCard(id) {
+  var l = WLINK[id]; if (!l) return introCard();
+  var h = '<div class="pcard wlinkcard">';
+  h += '<div class="chead"><span class="tb st">' + l.id + '</span><span class="tb st">' + esc(l.kt) + '</span>' + (l.cross ? '<span class="tb revb">↗ 타 세목</span>' : '') + '</div>';
+  h += '<h2 class="ctitle">' + esc(l.t) + '</h2>';
+  h += '<div class="mcontent">';
+  h += '<div class="sec"><h3>문제의 출발점</h3><p class="small">' + esc(l.g) + '</p></div>';
+  h += '<div class="sec"><h3>엮이는 이유</h3><p class="small">' + esc(l.r) + '</p></div>';
+  h += '<div class="revbox"><b>구분할 점</b><br>' + esc(l.w) + '</div>';
+  h += '<div class="sec"><h3>거쳐 가는 묶음</h3>';
+  l.chain.forEach(function (mid) {
+    var mm = WMOD[mid];
+    if (mm) h += '<button type="button" class="cchip" data-wmod="' + mid + '"><span class="nm"><span>' + esc(mm.t) + '</span></span></button>';
+    else h += '<span class="small">→ 다른 세목 모듈 (' + esc(mid) + ')</span>';
+  });
+  h += '</div>';
+  if (l.cross) {
+    h += '<div class="sec"><h3>다른 세목으로 점프</h3>';
+    l.others.forEach(function (o) {
+      var pg = { vat: 'tax-web-vat.html', corp: 'tax-web-corp.html', income: 'tax-web-income.html' }[o];
+      var nm = { vat: '부가가치세', corp: '법인세', income: '소득세' }[o];
+      h += '<a class="otlink" href="' + pg + '#w=' + l.id + '">↗ ' + nm + ' 거미줄에서 이 W선 보기</a>';
+    });
+    h += '</div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+var revealOpen = false;
+function renderPanel() {
+  var h;
+  if (state.view === 'w' && W) {
+    if (state.focus && state.focus.type === 'wmod') h = wModCard(WMOD[state.focus.id]);
+    else if (state.focus && state.focus.type === 'wlink') h = wLinkCard(state.focus.id);
+    else h = wIntroCard();
+  } else {
+    if (state.focus && state.focus.type === 'node' && NODE[state.focus.id]) h = nodeCard(NODE[state.focus.id]);
+    else if (state.focus && state.focus.type === 'edge' && EDGES[state.focus.idx]) h = edgeCard(state.focus.idx);
+    else h = introCard();
+  }
+  panel.innerHTML = h;
+  if (state.view === 'w' && W && state.pendingNode) {
+    var el = panel.querySelector('[data-node="' + state.pendingNode + '"]');
+    if (el) {
+      var cur = el; while (cur && cur !== panel) { if (cur.tagName === 'DETAILS') cur.open = true; cur = cur.parentElement; }
+      el.style.outline = '2px solid #7c3aed';
+      setTimeout(function () { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+    }
+    state.pendingNode = null;
+  }
+}
+
+/* ── selection ── */
+function selectNode(id, opt) {
+  if (!NODE[id]) return;
+  state.focus = { type: 'node', id: id }; revealOpen = false;
+  render(); renderPanel();
+  if ((opt && opt.center) || window.innerWidth <= 760) centerOnNode(NODE[id]);
+}
+function selectEdge(i) { if (!EDGES[i]) return; state.focus = { type: 'edge', idx: i }; revealOpen = false; render(); renderPanel(); }
+function selectWMod(id) { if (!WMOD[id]) return; state.focus = { type: 'wmod', id: id }; revealOpen = false; render(); renderPanel(); if (window.innerWidth <= 760) centerOnWMod(WMOD[id]); }
+function selectWLink(id) {
+  if (!WLINK[id]) return;
+  state.focus = { type: 'wlink', id: id }; revealOpen = false;
+  state.wOn = true; syncChips();
+  render(); renderPanel();
+}
+function clearFocus() { state.focus = null; revealOpen = false; render(); renderPanel(); }
+
+/* ── tabs (sec/w) ── */
+var tabsEl = document.getElementById('tabs');
+function buildTabs() {
+  var h = '<button type="button" class="tabbtn" role="tab" data-view="sec" aria-selected="' + (state.view === 'sec') + '">💠 절 거미줄 (' + NODES.length + ')</button>';
+  if (W) h += '<button type="button" class="tabbtn" role="tab" data-view="w" aria-selected="' + (state.view === 'w') + '">🧱 와꾸·목차 (' + W.mods.length + ' 모듈)</button>';
+  tabsEl.innerHTML = h;
+}
+function setView(v) {
+  if (v === 'w' && !W) return;
+  state.view = v; state.focus = null; revealOpen = false;
+  if (v === 'w' && state.cls) { state.cls = false; applyClassUI(); }
+  buildTabs(); buildChips(); applyViewLabels();
+  render(); renderPanel();
+  fit(); fitWidth();
+}
+function applyViewLabels() {
+  var g = document.getElementById('guideTxt');
+  if (state.view === 'w') g.innerHTML = '<b>3초 사용법</b> — 모듈을 누르면 <b>출발 단서·목차 트리·W선</b>이 뜨고, 모듈 안 <b>W표 배지</b>를 누르면 그 W선만 추려요. <span style="color:#ffd76a">↗ 타 세목</span>은 다른 세목 거미줄로 점프.';
+  else g.innerHTML = '<b>3초 사용법</b> — 절을 누르면 <b>이어진 결(이유)</b>과 <b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 <b>⚖️비교 · 🧲묶음 · ⛓️연쇄 · ⚠️동음이의 · 🏛️원칙↔예외</b> 같은 결만 켜고 끌 수 있어요.';
+}
+
+/* ── chips ── */
+var chipsEl = document.getElementById('typeChips');
+function buildChips() {
+  var h = '';
+  if (state.view === 'w') {
+    h += '<button type="button" class="tychip on" data-wtoggle aria-pressed="true"><i style="background:#b18cff"></i>W선 표시 <span class="n">' + W.links.length + '</span></button>';
+  } else {
+    typeList.forEach(function (t) {
+      var ty = TY[t] || {};
+      h += '<button type="button" class="tychip on" data-type="' + t + '" aria-pressed="true"><i style="background:' + (ty.color || '#888') + '"></i>' + (ty.icon || '') + ' ' + esc(ty.name || t) + ' <span class="n">' + typeCounts[t] + '</span></button>';
+    });
+    if (DATA.rev && Object.keys(DATA.rev).length) {
+      h += '<button type="button" class="tychip' + (state.hlRev ? ' on' : '') + '" data-revhl aria-pressed="' + (state.hlRev ? 'true' : 'false') + '"><i style="background:#ff5470"></i>⚡ 2027 개정 강조 <span class="n">' + Object.keys(DATA.rev).length + '</span></button>';
+    }
+  }
+  chipsEl.innerHTML = h;
+}
+function syncChips() {
+  Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-type]'), function (b) { var on = !!state.typeOn[b.dataset.type]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-wtoggle]'), function (b) { b.classList.toggle('on', state.wOn); b.setAttribute('aria-pressed', state.wOn ? 'true' : 'false'); });
+  Array.prototype.forEach.call(chipsEl.querySelectorAll('[data-revhl]'), function (b) { b.classList.toggle('on', state.hlRev); b.setAttribute('aria-pressed', state.hlRev ? 'true' : 'false'); });
+}
+chipsEl.addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.type) {
+    if (state.cls) { state.cls = false; applyClassUI(); }
+    state.typeOn[b.dataset.type] = !state.typeOn[b.dataset.type]; syncChips();
+    if (state.focus && state.focus.type === 'edge' && !edgeVisible(EDGES[state.focus.idx])) state.focus = null;
+    render(); if (state.focus && state.focus.type !== 'edge') renderPanel();
+  } else if (b.hasAttribute('data-wtoggle')) { state.wOn = !state.wOn; syncChips(); render(); }
+  else if (b.hasAttribute('data-revhl')) { state.hlRev = !state.hlRev; syncChips(); render(); }
+});
+
+/* ── class mode ── */
+var classBtn = document.getElementById('classBtn'), classBar = document.getElementById('classBar'), clsStageEl = document.getElementById('clsStage');
+function classStageLabel(i) {
+  if (!typeList.length) return '연결선 없음';
+  var k = CLS_STAGES[i];
+  if (k === 0) return '0단계 · 절만 (연결선 숨김)';
+  return i + '단계 · 결 상위 ' + k + '종 (' + typeList.slice(0, k).map(function (t) { return (TY[t] || {}).icon || ''; }).join('') + ')';
+}
+function applyClassUI() {
+  classBtn.setAttribute('aria-pressed', state.cls ? 'true' : 'false');
+  classBtn.textContent = state.cls ? '🎓 수업 모드 ON' : '🎓 수업 모드';
+  classBar.hidden = !state.cls;
+  clsStageEl.textContent = classStageLabel(state.stage);
+  document.getElementById('clsNext').disabled = state.stage >= CLS_STAGES.length - 1;
+}
+function setClass(on) {
+  if (on && state.view === 'w') setView('sec');
+  state.cls = !!on; if (on) { state.stage = 0; state.focus = null; }
+  applyClassUI(); render(); renderPanel();
+  if (on) toast('🎓 수업 모드 — 절만 켰어요. 다음으로 연결의 결을 한 겹씩 켜 보세요.');
+}
+function setStage(s) { state.stage = Math.max(0, Math.min(CLS_STAGES.length - 1, s)); if (state.focus && state.focus.type === 'edge' && !edgeVisible(EDGES[state.focus.idx])) state.focus = null; applyClassUI(); render(); if (state.focus) renderPanel(); }
+classBtn.addEventListener('click', function () { setClass(!state.cls); });
+document.getElementById('clsNext').addEventListener('click', function () { if (state.cls) setStage(state.stage + 1); });
+document.getElementById('clsPrev').addEventListener('click', function () { if (state.cls) setStage(state.stage - 1); });
+document.getElementById('clsReset').addEventListener('click', function () { if (state.cls) setStage(0); });
+
+/* ── hide labels ── */
+var hideBtn = document.getElementById('hideBtn');
+hideBtn.addEventListener('click', function () { state.hide = !state.hide; hideBtn.setAttribute('aria-pressed', state.hide ? 'true' : 'false'); hideBtn.textContent = state.hide ? '🙈 라벨 가리기 ON' : '🙈 라벨 가리기'; revealOpen = false; renderPanel(); });
+
+/* ── guide ── */
+var guideBtn = document.getElementById('guideBtn'), guideEl = document.getElementById('guide');
+function applyGuide() { var on = true; try { on = localStorage.getItem(GUIDE_KEY) !== '0'; } catch (e) {} guideEl.hidden = !on; guideBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+function setGuide(on) { guideEl.hidden = !on; guideBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem(GUIDE_KEY, on ? '1' : '0'); } catch (e) {} }
+guideBtn.addEventListener('click', function () { setGuide(guideEl.hidden); });
+document.getElementById('guideX').addEventListener('click', function () { setGuide(false); });
+
+/* ── zoom / pan ── */
+function svgLocal(cx, cy) { var r = svg.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; }
+var ptrs = new Map(), drag = { moved: false, sx: 0, sy: 0, tx: 0, ty: 0 }, pinch = null;
+svg.addEventListener('pointerdown', function (e) {
+  suppressClick = false;
+  if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1) { var tf = curTF(); drag.moved = false; drag.sx = e.clientX; drag.sy = e.clientY; drag.tx = tf.x; drag.ty = tf.y; }
+  else if (ptrs.size === 2) { var arr = Array.from(ptrs.values()); var mid = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 }; var tf2 = curTF(); pinch = { d: Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y), mid: svgLocal(mid.x, mid.y), snap: { x: tf2.x, y: tf2.y, k: tf2.k } }; drag.moved = true; }
+});
+window.addEventListener('pointermove', function (e) {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  var tf = curTF();
+  if (ptrs.size === 1 && !pinch) {
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (Math.hypot(dx, dy) > 5) drag.moved = true;
+    if (drag.moved) { tf.x = drag.tx + dx; tf.y = drag.ty + dy; userMoved = true; svg.classList.add('dragging'); applyTf(); }
+  } else if (ptrs.size === 2 && pinch) {
+    var arr = Array.from(ptrs.values()); var mid = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 };
+    var d = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y) || 1;
+    var sm = svgLocal(mid.x, mid.y); var k = Math.max(0.15, Math.min(4.5, pinch.snap.k * (d / (pinch.d || 1))));
+    var lx = (pinch.mid.x - pinch.snap.x) / pinch.snap.k, ly = (pinch.mid.y - pinch.snap.y) / pinch.snap.k;
+    tf.k = k; tf.x = sm.x - lx * k; tf.y = sm.y - ly * k; userMoved = true; applyTf();
+  }
+});
+function endPointer(e) {
+  if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+  if (ptrs.size === 0) { suppressClick = drag.moved; drag.moved = false; pinch = null; svg.classList.remove('dragging'); }
+  else if (ptrs.size === 1) { pinch = null; var p = Array.from(ptrs.values())[0]; drag.sx = p.x; drag.sy = p.y; var tf = curTF(); drag.tx = tf.x; drag.ty = tf.y; drag.moved = true; }
+}
+window.addEventListener('pointerup', endPointer); window.addEventListener('pointercancel', endPointer);
+svg.addEventListener('wheel', function (e) { e.preventDefault(); var p = svgLocal(e.clientX, e.clientY); zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+svg.addEventListener('click', function (e) { if (e.target.closest && (e.target.closest('.node') || e.target.closest('.ehit') || e.target.closest('.wmod') || e.target.closest('.wchip'))) return; if (suppressClick) return; if (state.cls) { setStage(state.stage + 1); return; } if (state.focus) clearFocus(); });
+document.getElementById('fitBtn').addEventListener('click', fit);
+document.getElementById('zoomIn').addEventListener('click', function () { zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 1.25); });
+document.getElementById('zoomOut').addEventListener('click', function () { zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 0.8); });
+
+/* ── tabs click ── */
+tabsEl.addEventListener('click', function (e) { var b = e.target.closest('.tabbtn'); if (b) setView(b.dataset.view); });
+
+/* ── search ── */
+var suggItems = [], suggSel = -1;
+function hideSugg() { sugg.hidden = true; sugg.innerHTML = ''; suggItems = []; suggSel = -1; }
+function matchNodes(v) {
+  var toks = v.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return [];
+  var res = NODES.filter(function (n) { var hay = ((n.n || '') + ' ' + n.t + ' ' + (n.pg || '')).toLowerCase(); return toks.every(function (t) { return hay.indexOf(t) >= 0; }); }).map(function (n) { return { kind: 'node', id: n.i, label: (n.n !== '개념' ? n.n + ' ' : '') + n.t, sub: n.pg || '' }; });
+  if (W) W.mods.forEach(function (m) { var hay = (m.t + ' ' + m.h.join(' ')).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wmod', id: m.id, label: m.t, sub: '와꾸 모듈' }); });
+  if (W) W.links.forEach(function (l) { var hay = (l.id + ' ' + l.t + ' ' + l.g).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wlink', id: l.id, label: l.id + ' ' + l.t, sub: 'W선' }); });
+  return res;
+}
+function renderSugg(list) {
+  var lim = list.slice(0, 9);
+  if (!lim.length) { sugg.innerHTML = '<div class="sugempty">맞는 절이 없어요 — 다른 낱말로 찾아보세요 (예: 감가상각, 대손, 계산구조).</div>'; sugg.hidden = false; suggItems = []; return; }
+  var h = '';
+  lim.forEach(function (n) { h += '<button type="button" class="sugitem" data-kind="' + n.kind + '" data-id="' + esc(n.id) + '">' + esc(n.label) + '<small>' + esc(n.sub) + '</small></button>'; });
+  if (list.length > 9) h += '<div class="sugempty">외 ' + (list.length - 9) + '개 — 낱말을 좁혀 보세요.</div>';
+  sugg.innerHTML = h; sugg.hidden = false; suggItems = lim; suggSel = -1;
+}
+function pick(it) {
+  hideSugg(); qInput.value = it.label;
+  if (it.kind === 'node') { if (state.view !== 'sec') setView('sec'); selectNode(it.id, { center: true }); }
+  else if (it.kind === 'wmod') { if (state.view !== 'w') setView('w'); selectWMod(it.id); }
+  else if (it.kind === 'wlink') { if (state.view !== 'w') setView('w'); selectWLink(it.id); }
+}
+sugg.addEventListener('click', function (e) { var b = e.target.closest('.sugitem'); if (b) pick({ kind: b.dataset.kind, id: b.dataset.id, label: b.textContent }); });
+qInput.addEventListener('input', function () { if (!qInput.value.trim()) { hideSugg(); return; } renderSugg(matchNodes(qInput.value)); });
+qInput.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown' && suggItems.length) { e.preventDefault(); suggSel = (suggSel + 1) % suggItems.length; }
+  else if (e.key === 'ArrowUp' && suggItems.length) { e.preventDefault(); suggSel = (suggSel - 1 + suggItems.length) % suggItems.length; }
+  else if (e.key === 'Enter') { e.preventDefault(); var pk = suggSel >= 0 ? suggItems[suggSel] : suggItems[0]; if (!pk) { var l = matchNodes(qInput.value); pk = l[0]; } if (pk) pick(pk); return; }
+  else if (e.key === 'Escape') { hideSugg(); return; }
+  Array.prototype.forEach.call(sugg.querySelectorAll('.sugitem'), function (el, i) { el.classList.toggle('sel', i === suggSel); });
+});
+qInput.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
+
+/* ── panel delegation ── */
+panel.addEventListener('click', function (e) {
+  var wl = e.target.closest('[data-wlink]'); if (wl) { selectWLink(wl.dataset.wlink); return; }
+  var wm = e.target.closest('[data-wmod]'); if (wm) { selectWMod(wm.dataset.wmod); return; }
+  var go = e.target.closest('[data-goto]'); if (go) { selectNode(go.dataset.goto, { center: true }); return; }
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'doneBtn') { var id = state.focus && state.focus.type === 'node' ? state.focus.id : null; if (!id) return; if (done['n:' + id]) delete done['n:' + id]; else done['n:' + id] = 1; saveDone(); render(); renderPanel(); return; }
+  if (t.id === 'revealBtn') { revealOpen = !revealOpen; renderPanel(); return; }
+});
+document.addEventListener('keydown', function (e) {
+  var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : ''; if (tag === 'input' || tag === 'textarea') return;
+  if (state.cls) { if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); setStage(state.stage + 1); return; } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); setStage(state.stage - 1); return; } }
+  if (e.key === 'Escape') { if (!sugg.hidden) { hideSugg(); qInput.blur(); return; } if (state.focus) clearFocus(); }
+});
+var resizeTimer = null;
+window.addEventListener('resize', function () { if (resizeTimer) clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600; svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0); if (!userMoved) fit(); else applyTf(); }, 60); });
+
+/* ── boot ── */
+// child map for W tree
+if (W) {
+  W.childMap = {};
+  (function walk(list) { list.forEach(function (t) { W.childMap[t.i] = (t.c || []).map(function (c) { return c.i; }); walk(t.c || []); }); })(W.tree);
+}
+document.getElementById('hSubj').textContent = DATA.short + ' ';
+document.getElementById('hSub').textContent = '2027 세무사 1차 · 절 ' + NODES.length + ' · 연결 ' + EDGES.length + (W ? ' · 와꾸 ' + W.mods.length : '');
+var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600;
+svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
+buildTabs(); buildChips(); applyViewLabels(); applyGuide(); applyClassUI();
+render(); renderPanel(); fit(); fitWidth();
+if (window.innerWidth <= 760) {
+  var bb = curBBox(); var cx = bb[0] + 300, cy = bb[1] + 180; var k0 = Math.max(0.55, Math.min(0.9, fitK * 2.2));
+  var tf = curTF(); tf.k = k0; tf.x = -cx * k0 + 60; tf.y = -cy * k0 + 20; userMoved = true; applyTf();
+}
+// hash deep link
+(function () {
+  var h = decodeURIComponent(location.hash || '').replace(/^#/, '');
+  if (!h) return;
+  var m1 = /^n=(.+)$/.exec(h); if (m1 && NODE[m1[1]]) { selectNode(m1[1], { center: false }); return; }
+  var m2 = /^w=(W\d+)$/.exec(h); if (m2 && W && WLINK[m2[1]]) { setView('w'); selectWLink(m2[1]); return; }
+})();
+window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, setView: setView, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done };
+})();
+
+</script>
+</body>
+</html>
