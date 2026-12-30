@@ -100,41 +100,67 @@ svg#web text{font-family:inherit}
 .elabel{pointer-events:none}
 .elabel rect{rx:6;fill:#0e1522;stroke:#3a4a66;stroke-width:1}
 .elabel text{font-size:11.5px;font-weight:600;fill:#dce6f6;text-anchor:middle}
-/* ⚛️ 원자형(방사형) 레이아웃 */
-svg#web .orbitring{fill:none;stroke:#33486b;stroke-width:1.2;stroke-dasharray:2.5 8;opacity:.6;pointer-events:none}
-svg#web .orbitring.r1{stroke:#4a6390;opacity:.72}
-svg#web .orbitglow{pointer-events:none;opacity:.85}
-svg#web .spoke{fill:none;stroke:var(--sc);stroke-width:2;opacity:.5;pointer-events:none;stroke-linecap:round;transition:opacity .15s ease}
-svg#web .spoke.on{opacity:1;stroke-width:3}
-svg#web .spoke.dim{opacity:.12}
-svg#web .tether{fill:none;stroke:#42577c;stroke-width:1;stroke-dasharray:2 6;opacity:.36;pointer-events:none}
-svg#web .tether.on{opacity:.85;stroke:#7392c6}
-svg#web .tether.dim{opacity:.06}
-svg#web .orbithl{fill:none;stroke:var(--sc);stroke-width:1.8;stroke-dasharray:6 8;opacity:.6;pointer-events:none}
-svg#web.atom .edge{opacity:.34;stroke-width:1.5}
-svg#web.atom .edge.on{opacity:1!important;stroke-width:2.8}
-svg#web.atom .edge.sel{stroke-width:3.6!important}
-svg#web.atom .edge.soft{opacity:.2!important}
-svg#web.atom .edge.dim{opacity:.045!important}
-.node.atom .nb{fill:#121b2b;stroke:#30415e;stroke-width:1.3}
-.node.atom.hub .nb{fill:#152741;stroke:#4f74ad;stroke-width:1.6}
-.node.atom.par .nb{stroke:var(--sc);stroke-width:2.2;fill:#182e4c}
-.node.atom.sel .nb{stroke:#ffffff;stroke-width:2.6;fill:#1b2c49}
-.node.atom.hub.sel .nb{fill:#1d3559}
-.node.atom.done .nb{stroke:#3f9b72;stroke-width:1.8}
-.node.atom.done.sel .nb{stroke:#fff}
-.node.atom .nl{fill:#dfe7f5;font-size:11px;font-weight:600}
-.node.atom.hub .nl{font-size:12.5px;font-weight:800;fill:#f1f5fc}
-.node.atom .npg{fill:#6f7d95;font-size:7.5px;font-weight:600}
-.node.atom .nuc-halo{fill:var(--sc);opacity:.1;pointer-events:none}
-.node.atom .nuc{fill:#112038;stroke:var(--sc);stroke-width:2.4}
-.node.atom .nuc-ring{fill:none;stroke:var(--sc);stroke-width:1;stroke-dasharray:3 5;opacity:.55;pointer-events:none}
-.node.atom.sel .nuc{fill:#16294a;stroke-width:3.2}
-.node.atom .nuct1{font-size:16px;font-weight:800;fill:#fff}
-.node.atom .nuct2{font-size:11.5px;font-weight:700;fill:var(--sc)}
-.node.atom .nucts{font-size:8px;font-weight:700;fill:#8ea2c2}
+/* ⚛️ 원자형 — 행성 구슬 + 위성 별자리 (대단원 색) */
+svg#web.atom .edge{opacity:.24;stroke-width:1.15;stroke:#7e95b8}
+svg#web.atom .edge.on{stroke-width:2.6;opacity:1!important}
+svg#web.atom .edge.sel{stroke-width:3.4!important}
+svg#web.atom .edge.soft{opacity:.12!important}
+svg#web.atom .edge.dim{opacity:.035!important}
+.node.atom{cursor:pointer}
+.node.atom .bead-halo,.node.atom .bead-halo2,.node.atom .bead-hi{pointer-events:none}
+.node.atom .bead{stroke:#0b0f16;stroke-width:1.7}
+.node.atom.hub .bead{stroke-width:2.1}
+.node.atom.sel .bead{stroke:#ffffff;stroke-width:3}
+.node.atom.par .bead{stroke:#ffffff;stroke-width:1.8;stroke-dasharray:4 3}
+.node.atom .revring{fill:none;stroke:#ff9f43;stroke-width:1.6;pointer-events:none}
+.node.atom .revdot{fill:#ff9f43;stroke:#0b0f16;stroke-width:1;pointer-events:none}
+.node.atom .chk{display:none;font-size:12px;font-weight:800;fill:#5fe3a1;pointer-events:none;stroke:#0b0f16;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.node.atom.done .chk{display:block}
+.node.atom.dim{opacity:.15}
+.node.atom.n2{opacity:.55}
+.node.atom .nl{fill:#f3f7fe;font-weight:700;paint-order:stroke;stroke:#0a0e16;stroke-width:2.8px;stroke-linejoin:round}
+.node.atom.hub .nl{font-weight:800;fill:#ffffff;stroke-width:3px}
+.node.atom .nl .nnum{fill:#a9c6ff}
+.node.atom.hub .nl .nnum{fill:#bcd4ff}
+.node.atom .nl .npg{fill:#8ea0bb;font-weight:600}
+.node.atom .nuc-halo{fill:var(--sc);opacity:.12;pointer-events:none}
+.node.atom .nuc-glow{pointer-events:none}
+.node.atom .nuc{fill:url(#coreGrad);stroke:var(--sc);stroke-width:2.6}
+.node.atom .nuc-ring{fill:none;stroke:var(--sc);stroke-width:1.1;stroke-dasharray:3 5;opacity:.6;pointer-events:none}
+.node.atom.sel .nuc{stroke-width:3.4}
+.node.atom .nuct1{font-size:17px;font-weight:800;fill:#fff}
+.node.atom .nuct2{font-size:12.5px;font-weight:800;fill:var(--sc)}
+.node.atom .nucts{font-size:8.5px;font-weight:700;fill:#93a6c4}
 .node.atom.nucleus{cursor:pointer}
 .node.atom.nucleus.deco{cursor:default}
+/* 🛰️ 위성 구슬 */
+.sat{cursor:pointer}
+.sat .sbead{stroke:#0b0f16;stroke-width:1.1}
+.sat .sat-halo{pointer-events:none;opacity:.26}
+.sat.sel .sbead{stroke:#fff;stroke-width:2}
+.sat.hov .sbead{stroke:#fff;stroke-width:1.6}
+.sat.dim{opacity:.2}
+.sat.n2{opacity:.62}
+.satlink{fill:none;stroke-width:1;opacity:.34;pointer-events:none}
+.satlink.on{opacity:.95;stroke-width:1.7}
+.satlink.dim{opacity:.06}
+svg#web.nosat .sat,svg#web.nosat .satlink{display:none}
+#satLabels{pointer-events:none}
+#satLabels text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;font-size:10.5px;font-weight:600;fill:#eef4ff;paint-order:stroke;stroke:#0a0e16;stroke-width:2.6px;stroke-linejoin:round}
+#satLabels .spg{fill:#96a8c4;font-weight:600}
+/* 대단원 색 범례 */
+.chleg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:0 14px 8px}
+.chleg .lt{font-size:11px;font-weight:800;color:#7d8ea8;margin-right:2px}
+.chipg{display:inline-flex;align-items:center;gap:5px;height:25px;border:1px solid #2a3a55;background:#101826;color:#cfd9ea;font:700 11.5px/1 inherit;padding:0 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chipg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chipg .n{font-family:var(--mono);font-size:10px;opacity:.6}
+.chipg:hover{border-color:#4a6290;color:#fff}
+.chipg.on{background:#1e2c44;border-color:#8fb0e0;color:#fff}
+.chipg.off{opacity:.42}
+@media (max-width:760px){
+  .chleg{padding:0 10px 6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chipg{flex:none}
+}
 .wmod{cursor:pointer}
 .wmod .wbox{fill:#131a27;stroke:#2e3d59;stroke-width:1.4}
 .wmod.sel .wbox{stroke:#fff;stroke-width:2.6;fill:#1a2740}
@@ -253,11 +279,13 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     <div class="tools">
       <div class="chips" id="typeChips"></div>
       <div class="viewbtns">
+        <button type="button" class="toolbtn" id="satBtn" aria-pressed="true" title="행성 주위의 위성(절 안 항·목) 구슬 표시">🛰️ 위성 전체</button>
         <button type="button" class="toolbtn sq" id="zoomOut" aria-label="축소">−</button>
         <button type="button" class="toolbtn sq" id="zoomIn" aria-label="확대">＋</button>
         <button type="button" class="toolbtn" id="fitBtn">⤢ 전체 보기</button>
       </div>
     </div>
+    <div class="chleg" id="chLeg" hidden></div>
     <div class="classbar" id="classBar" hidden>
       <button type="button" class="toolbtn sq" id="clsPrev" aria-label="이전 단계">◀</button>
       <span class="stage" id="clsStage"></span>
@@ -274,10 +302,16 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
             <stop offset="55%" style="stop-color:var(--sc);stop-opacity:.10"></stop>
             <stop offset="100%" style="stop-color:var(--sc);stop-opacity:0"></stop>
           </radialGradient>
+          <radialGradient id="coreGrad" cx="36%" cy="30%" r="80%">
+            <stop offset="0%" style="stop-color:#a8cdff;stop-opacity:.55"></stop>
+            <stop offset="45%" style="stop-color:var(--sc);stop-opacity:.20"></stop>
+            <stop offset="100%" style="stop-color:#0c1a30;stop-opacity:.98"></stop>
+          </radialGradient>
         </defs>
         <g id="vp">
           <g id="orbits"></g>
           <g id="edges"></g>
+          <g id="sats"><g id="satlinks"></g><g id="satnodes"></g></g>
           <g id="nodes"></g>
           <g id="edgeLabels"></g>
         </g>
@@ -286,6 +320,7 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
           <g id="wnodes"></g>
           <g id="wlabels"></g>
         </g>
+        <g id="satLabels"></g>
       </svg>
       <div id="statTag"></div>
       <div id="hint"></div>
@@ -295,7 +330,7 @@ details.tnode>summary .addr{font-family:var(--mono);font-size:10.5px;color:#7f93
     <aside id="panel" aria-label="상세 카드"></aside>
   </div>
 </div>
-<script id="DATA" type="application/json">{"key":"etc","name":"조세특례제한법 · 개별소비세 · 지방세","short":"조특·개소·지방","color":"#ffe066","page":"tax-web-etc.html","types":{"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"nodes":[{"i":"o_startup","n":"개념","t":"o_startup","x":520.0,"y":113.0,"pg":""},{"i":"o_invest","n":"개념","t":"o_invest","x":829.1,"y":283.7,"pg":""},{"i":"o_employ","n":"개념","t":"o_employ","x":711.0,"y":559.8,"pg":""},{"i":"o_excise","n":"개념","t":"o_excise","x":329.0,"y":559.8,"pg":""},{"i":"l_acq","n":"개념","t":"l_acq","x":210.9,"y":283.7,"pg":""}],"edges":[{"a":"o_startup","b":"o_invest","t":"rule","l":"창업중소기업 감면에 통합투자세액공제 — 조특법 세액감면·공제 두 축이에요.","s":"감면 + 통합투자세액공제","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"},{"a":"o_invest","b":"o_employ","t":"rev2027","l":"2027년 통합투자는 투자지역별 비율, 통합고용은 중소·중견기업만이에요.","s":"투자지역별 비율 · 고용은 중소·중견","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"l_acq","t":"rev2027","l":"2027년 창업감면율 지방우대권역 1~4권역 — 감면 취득세 추징과 이어져요.","s":"지방우대권역 1~4권역","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"o_employ","t":"rule","l":"창업 감면과 고용 세액공제는 기업 규모·업종 요건을 공유해요.","s":"규모·업종 요건을 공유","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"}],"bands":[],"bbox":[120,80,1000,640],"out":{},"terms":{},"logic":{},"wrec":{},"rev":{},"recipes":[],"w":null,"geo":{"BW":250,"BH":54},"atom":{"center":null,"title":["조특·개소","지방세"],"sub":"개념 5 · 연결 4"},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{"o_startup":{"id":"o_startup","label":"창업중소기업 감면","tax":"etc","hub":false,"kw":"창업중소기업 세액감면 지방우대권역 1권역 2권역 3권역 4권역 25% 50% 60% 70% 창업일 조세특례제한법 6조","principle":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요.","trap":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요.","check":"① 창업일·실질 경영자 → ② 업종(감면 대상) → ③ 지역(지방우대권역 1~4권역) → ④ 감면기간·감면율.","rev":"2027.1.1. 이후 창업분 — 지방우대권역 1권역 25%·2권역 50%·3권역 60%·4권역 70% (조세특례제한법 제6조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_invest":{"id":"o_invest","label":"통합투자 세액공제","tax":"etc","hub":false,"kw":"통합투자세액공제 기본공제 투자지역별 비율 공제한도 이월공제 10년 최저한세 조세특례제한법 24조","principle":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요.","trap":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제).","check":"① 투자자산·투자시기 → ② 기본공제율 × 투자지역별 비율 → ③ 공제한도·최저한세.","rev":"2027년 — 통합투자 기본공제율에 투자지역별 비율을 곱해 계산 (조세특례제한법 제24조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_employ":{"id":"o_employ","label":"통합고용 세액공제","tax":"etc","hub":false,"kw":"통합고용세액공제 고용증감 중소기업 중견기업 일반기업 폐지 조세특례제한법 29조의8","principle":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8).","trap":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지).","check":"① 기업 규모(중소·중견) → ② 고용증감 인원 계산 → ③ 공제액·공제한도.","rev":"2027년 — 통합고용세액공제는 중소·중견기업만 (조세특례제한법 제29조의8, 법률 제22152호 부칙 제11조).","links":[{"t":"⚖️ 세법학 20 — 조특-2 통합고용세액공제","h":"tax-law-20.html?v=20261229d#조특-2"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_excise":{"id":"o_excise","label":"조건부면세 ·미납세반출","tax":"etc","hub":false,"kw":"조건부면세 미납세반출 개별소비세 렌터카 6개월 용도변경 징수 반입자 반출자 박람회 개별소비세법 14조 18조","principle":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조).","trap":"조건부면세 물품을 정해진 용도와 다르게 쓰거나 대여하면 반입자가 면제세액을 내야 해요(렌터카: 구입일부터 3년 이내 같은 법인에 6개월 초과 대여 등).","check":"① 과세물품·제조장 반출 → ② 면세 조건 → ③ 용도변경·증명 미비 시 징수(반입자 vs 반출자).","links":[{"t":"✍️ 쓸세 답안 카드 — 개소-01 조건부면세와 용도변경 시 징수","h":"tax-law-write.html?v=20261229b#개소-01"},{"t":"⚖️ 세법학 20 — 개소-1 과세요건","h":"tax-law-20.html?v=20261229d#개소-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"l_acq":{"id":"l_acq","label":"과점주주 간주취득","tax":"etc","hub":false,"kw":"취득세 과점주주 간주취득 지방세법 7조 취득시기 잔금 등기 감면 취득세 추징","principle":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항).","trap":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요.","check":"① 취득 시기(잔금·등기·사용승낙) → ② 과점주주 지분 변동 → ③ 간주취득세 과세표준(시가표준액).","links":[{"t":"⚖️ 세법학 20 — 지방-2 과점주주의 간주취득","h":"tax-law-20.html?v=20261229d#지방-2"},{"t":"✍️ 쓸세 답안 카드 — 지방-01 취득세의 취득시기와 계약 해제","h":"tax-law-write.html?v=20261229b#지방-01"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]}}}</script>
+<script id="DATA" type="application/json">{"key":"etc","name":"조세특례제한법 · 개별소비세 · 지방세","short":"조특·개소·지방","color":"#ffe066","page":"tax-web-etc.html","types":{"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"nodes":[{"i":"o_startup","n":"개념","t":"o_startup","x":520.0,"y":113.0,"pg":""},{"i":"o_invest","n":"개념","t":"o_invest","x":829.1,"y":283.7,"pg":""},{"i":"o_employ","n":"개념","t":"o_employ","x":711.0,"y":559.8,"pg":""},{"i":"o_excise","n":"개념","t":"o_excise","x":329.0,"y":559.8,"pg":""},{"i":"l_acq","n":"개념","t":"l_acq","x":210.9,"y":283.7,"pg":""}],"edges":[{"a":"o_startup","b":"o_invest","t":"rule","l":"창업중소기업 감면에 통합투자세액공제 — 조특법 세액감면·공제 두 축이에요.","s":"감면 + 통합투자세액공제","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"},{"a":"o_invest","b":"o_employ","t":"rev2027","l":"2027년 통합투자는 투자지역별 비율, 통합고용은 중소·중견기업만이에요.","s":"투자지역별 비율 · 고용은 중소·중견","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"l_acq","t":"rev2027","l":"2027년 창업감면율 지방우대권역 1~4권역 — 감면 취득세 추징과 이어져요.","s":"지방우대권역 1~4권역","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"rev2027"},{"a":"o_startup","b":"o_employ","t":"rule","l":"창업 감면과 고용 세액공제는 기업 규모·업종 요건을 공유해요.","s":"규모·업종 요건을 공유","src":"기존 세법 거미줄(검증 데이터)","d":"","k":"core"}],"bands":[],"bbox":[120,80,1000,640],"out":{},"terms":{},"logic":{},"wrec":{},"rev":{},"recipes":[],"w":null,"geo":{"BW":250,"BH":54},"atom":{"center":null,"title":["조특·개소","지방세"],"sub":"개념 5 · 연결 4"},"allTypes":{"compare":{"name":"비교 짝","icon":"⚖️","color":"#ff8fb1"},"bucket":{"name":"묶음 집합","icon":"🧲","color":"#7cc4ff"},"cascade":{"name":"연쇄 파급","icon":"⛓️","color":"#b18cff"},"homonym":{"name":"동음이의","icon":"⚠️","color":"#ffb454"},"rule":{"name":"원칙↔예외","icon":"🏛️","color":"#ffd76a"},"timing":{"name":"시기·기한","icon":"⏳","color":"#5fd3c8"},"order":{"name":"순서·경계","icon":"🔢","color":"#8fa8ff"},"subject":{"name":"주체·귀속","icon":"👤","color":"#e0a0ff"},"reversal":{"name":"추인·정산","icon":"🔁","color":"#9fe28f"},"rev2027":{"name":"2027 개정","icon":"⚡","color":"#ff5470"}},"concepts":{"o_startup":{"id":"o_startup","label":"창업중소기업 감면","tax":"etc","hub":false,"kw":"창업중소기업 세액감면 지방우대권역 1권역 2권역 3권역 4권역 25% 50% 60% 70% 창업일 조세특례제한법 6조","principle":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요.","trap":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요.","check":"① 창업일·실질 경영자 → ② 업종(감면 대상) → ③ 지역(지방우대권역 1~4권역) → ④ 감면기간·감면율.","rev":"2027.1.1. 이후 창업분 — 지방우대권역 1권역 25%·2권역 50%·3권역 60%·4권역 70% (조세특례제한법 제6조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_invest":{"id":"o_invest","label":"통합투자 세액공제","tax":"etc","hub":false,"kw":"통합투자세액공제 기본공제 투자지역별 비율 공제한도 이월공제 10년 최저한세 조세특례제한법 24조","principle":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요.","trap":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제).","check":"① 투자자산·투자시기 → ② 기본공제율 × 투자지역별 비율 → ③ 공제한도·최저한세.","rev":"2027년 — 통합투자 기본공제율에 투자지역별 비율을 곱해 계산 (조세특례제한법 제24조, 법률 제22152호).","links":[{"t":"⚖️ 세법학 20 — 조특-1 창업중소기업 세액감면과 통합투자세액공제","h":"tax-law-20.html?v=20261229d#조특-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_employ":{"id":"o_employ","label":"통합고용 세액공제","tax":"etc","hub":false,"kw":"통합고용세액공제 고용증감 중소기업 중견기업 일반기업 폐지 조세특례제한법 29조의8","principle":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8).","trap":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지).","check":"① 기업 규모(중소·중견) → ② 고용증감 인원 계산 → ③ 공제액·공제한도.","rev":"2027년 — 통합고용세액공제는 중소·중견기업만 (조세특례제한법 제29조의8, 법률 제22152호 부칙 제11조).","links":[{"t":"⚖️ 세법학 20 — 조특-2 통합고용세액공제","h":"tax-law-20.html?v=20261229d#조특-2"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"o_excise":{"id":"o_excise","label":"조건부면세 ·미납세반출","tax":"etc","hub":false,"kw":"조건부면세 미납세반출 개별소비세 렌터카 6개월 용도변경 징수 반입자 반출자 박람회 개별소비세법 14조 18조","principle":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조).","trap":"조건부면세 물품을 정해진 용도와 다르게 쓰거나 대여하면 반입자가 면제세액을 내야 해요(렌터카: 구입일부터 3년 이내 같은 법인에 6개월 초과 대여 등).","check":"① 과세물품·제조장 반출 → ② 면세 조건 → ③ 용도변경·증명 미비 시 징수(반입자 vs 반출자).","links":[{"t":"✍️ 쓸세 답안 카드 — 개소-01 조건부면세와 용도변경 시 징수","h":"tax-law-write.html?v=20261229b#개소-01"},{"t":"⚖️ 세법학 20 — 개소-1 과세요건","h":"tax-law-20.html?v=20261229d#개소-1"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]},"l_acq":{"id":"l_acq","label":"과점주주 간주취득","tax":"etc","hub":false,"kw":"취득세 과점주주 간주취득 지방세법 7조 취득시기 잔금 등기 감면 취득세 추징","principle":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항).","trap":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요.","check":"① 취득 시기(잔금·등기·사용승낙) → ② 과점주주 지분 변동 → ③ 간주취득세 과세표준(시가표준액).","links":[{"t":"⚖️ 세법학 20 — 지방-2 과점주주의 간주취득","h":"tax-law-20.html?v=20261229d#지방-2"},{"t":"✍️ 쓸세 답안 카드 — 지방-01 취득세의 취득시기와 계약 해제","h":"tax-law-write.html?v=20261229b#지방-01"},{"t":"🎯 전과목 SBC 초컴팩트 보드","h":"sbc-master.html?v=20261229c"}]}},"groups":[{"n":"조특 세액감면·공제","c":"#60a5fa","ids":["o_startup","o_invest","o_employ"]},{"n":"개별소비세","c":"#fb923c","ids":["o_excise"]},{"n":"지방세","c":"#4ade80","ids":["l_acq"]}],"sats":{"o_startup":[{"t":"① 창업일·실질 경영자","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"② 업종(감면 대상)","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"③ 지역(지방우대권역 1~4권역)","pg":"","k":"체크","s":"창업중소기업이 일정 요건을 갖추면 5년간 법인세·소득세를 일정 비율로 감면받아요(조세특례제한법 제6조). 2027.1.1. 이후 창업분부터 감면율은 '지방우대권역 1~4권역' 기준으로 달라져요."},{"t":"함정","pg":"","k":"함정","s":"창업 판단은 사업 개시일이 아니라 실질 경영자 기준이에요. 폐업 후 같은 종류의 사업을 다시 하거나 종전 사업용 자산을 인수·임차해 같은 업종을 하면 창업이 아니에요."}],"o_invest":[{"t":"① 투자자산·투자시기","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"② 기본공제율 × 투자지역별 비율","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"③ 공제한도·최저한세.","pg":"","k":"체크","s":"사업용 자산에 투자하면 투자금액의 일정 비율을 법인세·소득세에서 공제해요(조세특례제한법 제24조). 2027년부터는 기본공제율에 '투자지역별 비율'을 곱해서 계산해요."},{"t":"함정","pg":"","k":"함정","s":"공제 한도·이월공제·최저한세를 함께 확인해요. 창업중소기업 감면과 통합투자세액공제가 둘 다 되면 하나만 고를 수 있어요(중복 배제)."}],"o_employ":[{"t":"① 기업 규모(중소·중견)","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"② 고용증감 인원 계산","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"③ 공제액·공제한도.","pg":"","k":"체크","s":"고용을 늘린 사업자가 고용증감 인원에 따라 세액을 공제받는 제도예요(조세특례제한법 제29조의8)."},{"t":"함정","pg":"","k":"함정","s":"2027년부터 통합고용세액공제는 중소·중견기업만 받아요(일반기업 공제는 폐지)."}],"o_excise":[{"t":"① 과세물품·제조장 반출","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"② 면세 조건","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"③ 용도변경·증명 미비 시 징수(반입자 vs 반출자).","pg":"","k":"체크","s":"개별소비세는 제조·반입·반출 시 과세되지만, 수출·박람회 출품·특수 용도 사용 같은 경우 조건을 걸어 면제(조건부면세)하거나 징수를 미뤄요(미납세반출)(개별소비세법 제14조·제18조)."},{"t":"함정","pg":"","k":"함정","s":"조건부면세 물품을 정해진 용도와 다르게 쓰거나 대여하면 반입자가 면제세액을 내야 해요(렌터카: 구입일부터 3년 이내 같은 법인에 6개월 초과 대여 등)."}],"l_acq":[{"t":"① 취득 시기(잔금·등기·사용승낙)","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"② 과점주주 지분 변동","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"③ 간주취득세 과세표준(시가표준액).","pg":"","k":"체크","s":"지방세법상 취득세는 재산을 취득하는 때에 부과되고(지방세법 제7조·제10조), 법인이 주식을 취득해 과점주주가 되면 그 법인의 부동산을 취득한 것으로 봐요(제7조 제5항)."},{"t":"함정","pg":"","k":"함정","s":"과점주주 간주취득은 지분이 과반을 넘게 되거나 증가할 때 그 초과분에 대해 과세하고, 감면받은 취득세는 사후관리 위반 사유가 생기면 추징해요."}]}}</script>
 <script>
 (function () {
 'use strict';
@@ -307,6 +342,7 @@ var W = DATA.w || null;
 var svg = document.getElementById('web'), vp = document.getElementById('vp'), wvp = document.getElementById('wvp');
 var edgesG = document.getElementById('edges'), nodesG = document.getElementById('nodes'), labelsG = document.getElementById('edgeLabels');
 var orbitsG = document.getElementById('orbits'), hintEl = document.getElementById('hint');
+var satLayer = document.getElementById('satLabels'), satLinksG = document.getElementById('satlinks'), satNodesG = document.getElementById('satnodes');
 var wedgesG = document.getElementById('wedges'), wnodesG = document.getElementById('wnodes'), wlabelsG = document.getElementById('wlabels');
 var panel = document.getElementById('panel'), statTag = document.getElementById('statTag'), zoomTag = document.getElementById('zoomTag');
 var toastEl = document.getElementById('toast'), qInput = document.getElementById('q'), sugg = document.getElementById('sugg');
@@ -317,7 +353,7 @@ try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); if
 function saveDone() { try { localStorage.setItem(LS, JSON.stringify({ done: done })); } catch (e) {} }
 function doneCount() { var c = 0; Object.keys(done).forEach(function (k) { if (done[k]) c++; }); return c; }
 
-var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hover: null, hide: false, cls: false, stage: 0, hlRev: false, layout: 'atom' };
+var state = { view: 'sec', typeOn: {}, wOn: true, focus: null, hover: null, hide: false, cls: false, stage: 0, hlRev: false, layout: 'atom', sats: true, chap: null, hoverSat: null };
 try { if (localStorage.getItem('taxWeb_subj_layout') === 'grid') state.layout = 'grid'; } catch (e) {}
 if (!DATA.atom) state.layout = 'grid';
 function saveLayout() { try { localStorage.setItem('taxWeb_subj_layout', state.layout); } catch (e) {} }
@@ -354,10 +390,40 @@ var fitK = 1, userMoved = false;
 function actv() { return state.view === 'w' ? wvp : vp; }
 function curTF() { return TF[state.view]; }
 function curBBox() { return state.view === 'w' ? W.bbox : (state.layout === 'atom' && ATOM ? ATOM.bbox : DATA.bbox); }
+var lastZoomEdgeLbl = null;
 function applyTf() {
   var tf = curTF();
+  var vw = Math.round(svg.clientWidth), vh = Math.round(svg.clientHeight);
+  if (vw && vh && svg.getAttribute('viewBox') !== '0 0 ' + vw + ' ' + vh) svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
   actv().setAttribute('transform', 'translate(' + tf.x.toFixed(2) + ' ' + tf.y.toFixed(2) + ') scale(' + tf.k.toFixed(4) + ')');
   zoomTag.textContent = Math.round(tf.k * 100) + '%';
+  if (state.view === 'sec' && state.layout === 'atom' && ATOM && !state.focus && !state.hover && !state.cls) {
+    var zi = tf.k >= EDGE_K;
+    if (lastZoomEdgeLbl !== zi) { lastZoomEdgeLbl = zi; if (typeof nBox !== 'undefined' && nBox && NODES[0] && nBox[NODES[0].i]) drawEdgeLabels(null, null); }
+  }
+  counterScaleLabels(tf.k);
+  scheduleSatLabels();
+}
+/* 줌인(k>1)에서도 라벨은 화면 크기 고정(시맨틱 줌) */
+function counterScaleLabels(k) {
+  if (state.view !== 'sec' || state.layout !== 'atom' || !ATOM) return;
+  var s = k > 1 ? 1 / k : 1;
+  var ss = s.toFixed(4);
+  NODES.forEach(function (n) {
+    if (!n._labelG) return;
+    var a = n._atom; if (!a) return;
+    if (s >= 1) { if (n._lsc !== 1) { n._labelG.removeAttribute('transform'); n._lsc = 1; } return; }
+    n._labelG.setAttribute('transform', 'translate(' + a.lax.toFixed(1) + ' ' + a.lay.toFixed(1) + ') scale(' + ss + ') translate(' + (-a.lax).toFixed(1) + ' ' + (-a.lay).toFixed(1) + ')');
+    n._lsc = s;
+  });
+  if (labelsG) {
+    Array.prototype.forEach.call(labelsG.children, function (g) {
+      var cx = g.getAttribute('data-cx'), cy = g.getAttribute('data-cy');
+      if (cx === null) return;
+      if (s >= 1) g.removeAttribute('transform');
+      else g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(' + ss + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    });
+  }
 }
 function fit() {
   var SW = svg.clientWidth || 900, SH = svg.clientHeight || 600, bb = curBBox();
@@ -390,10 +456,14 @@ function animateTf(tx, ty, tk) {
 }
 function centerOnNode(n) {
   var SW = svg.clientWidth, SH = svg.clientHeight;
-  var k = Math.max(0.95, Math.min(1.35, fitK * 1.5));
-  if (SW < 600) k = state.layout === 'atom' ? 1.0 : Math.max(0.95, Math.min(1.15, 1.0));
-  var b = nodeGeom(n);
-  animateTf(SW / 2 - (b.x + b.w / 2) * k, SH / 2 - (b.y + b.h / 2) * k, k);
+  var k = Math.max(1.0, Math.min(1.7, fitK * 1.6));
+  if (state.layout === 'atom' && ATOM) {
+    var ck = curTF().k;
+    k = Math.max(1.95, Math.min(2.6, Math.max(fitK * 2.6, ck > 1.4 ? Math.min(ck, 2.6) : 0)));
+    if (SW < 600) k = 1.3;
+  } else if (SW < 600) k = Math.max(0.95, Math.min(1.15, 1.0));
+  var c = nodeCenter(n);
+  animateTf(SW / 2 - c.x * k, SH / 2 - c.y * k, k);
 }
 function mobileAtomHome() {
   if (!ATOM) return;
@@ -407,12 +477,15 @@ function centerOnWMod(m) {
   animateTf(SW / 2 - (m.x + CW / 2) * k, SH / 2 - (m.y + CH / 2) * k, k);
 }
 
-/* ══════════ ⚛️ 원자형(방사형) 레이아웃 계산 ══════════ */
-var YS = 0.84, CORE_R = 60, ATOM = null;
-var LFONT = '600 10.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-var HFONT = '800 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-var LGAP = 8, HGAP = 11;
-var LEAF_H = [28, 40], HUB_H = [34, 49];
+/* ══════════ ⚛️ 원자형(구슬 별자리 — 행성 절 + 위성 항·목) 레이아웃 계산 ══════════ */
+var YS = 0.72, CORE_R = 52, ATOM = null;
+var NF = '-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+var L_FONT = '600 11.5px ' + NF, H_FONT = '800 13px ' + NF;
+var L_FS = 11.5, H_FS = 13, L_LH = 14, H_LH = 16, L_PG_FS = 8.5, H_PG_FS = 9.5;
+var L_MAXW = 78, H_MAXW = 90, L_GAP = 4, H_GAP = 5;
+var LGAP = 4.5, HGAP = 6.5;
+var SAT_R = 3.0, SAT_K = 1.75, EDGE_K = 1.6;
+var NSAT_MAX = 5;
 function nodeLabel(n) {
   if (DATA.key === 'etc' && DATA.concepts && DATA.concepts[n.i]) return DATA.concepts[n.i].label.replace(/\n/g, ' ');
   return (n.n && n.n !== '개념' ? n.n + ' ' : '') + n.t;
@@ -423,14 +496,28 @@ function ellipLines(lines, max) {
   out[max - 1] = out[max - 1].slice(0, Math.max(3, out[max - 1].length - 1)) + '…';
   return out;
 }
-function pillMeasure(label, o) {
-  var lines = wrapText(label, o.maxW, o.font);
-  if (lines.length > o.maxLines) lines = wrapText(label, o.maxW2, o.font);
-  lines = ellipLines(lines, o.maxLines).map(function (l) { return l.replace(/^\s+|\s+$/g, ''); });
-  mc.font = o.font;
-  var tw = 0;
-  lines.forEach(function (l) { var x = mc.measureText(l).width; if (x > tw) tw = x; });
-  return { lines: lines, w: Math.max(o.minW, Math.ceil(tw) + o.padX * 2 + (o.extra || 0)), h: o.hs[lines.length - 1] };
+function mixHex(hex, t) {
+  var h = String(hex || '#6ea8ff').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t);
+  return '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+}
+function groupColor(gi) { var g = (DATA.groups || [])[gi]; return (g && g.c) || DATA.color || '#6ea8ff'; }
+function chapIds() { return (state.chap !== null && state.chap !== undefined && DATA.groups && DATA.groups[state.chap]) ? DATA.groups[state.chap].ids : null; }
+function beadMeasure(n, isHub) {
+  var label = nodeLabel(n), font = isHub ? H_FONT : L_FONT, maxW = isHub ? H_MAXW : L_MAXW;
+  var lines = wrapText(label, maxW, font);
+  if (lines.length > 2) lines = wrapText(label, maxW + 26, font);
+  lines = ellipLines(lines, 2).map(function (l) { return l.replace(/^\s+|\s+$/g, ''); });
+  mc.font = font;
+  var tw = 0; lines.forEach(function (l) { tw = Math.max(tw, mc.measureText(l).width); });
+  var pg = n.pg || '', pgFs = isHub ? H_PG_FS : L_PG_FS, pgw = 0;
+  if (pg) { mc.font = '600 ' + pgFs + 'px ' + NF; pgw = Math.ceil(mc.measureText(pg).width) + 5; }
+  var lastW = 0; if (lines.length) { mc.font = font; lastW = mc.measureText(lines[lines.length - 1]).width; }
+  var showPg = !!pg && (lastW + pgw <= maxW + 10);
+  var w = Math.ceil(Math.max(tw, showPg ? lastW + pgw : 0));
+  var lh = isHub ? H_LH : L_LH;
+  return { lines: lines, w: w, h: lines.length * lh, lh: lh, fs: isHub ? H_FS : L_FS, pg: pg, pgw: pgw, showPg: showPg };
 }
 function computeAtom() {
   if (!DATA.atom) return null;
@@ -440,64 +527,59 @@ function computeAtom() {
   EDGES.forEach(function (e) {
     if (idx[e.a] === undefined || idx[e.b] === undefined) return;
     deg[e.a]++; deg[e.b]++;
-    adj[e.a][e.b] = (adj[e.a][e.b] || 0) + 1;
-    adj[e.b][e.a] = (adj[e.b][e.a] || 0) + 1;
+    adj[e.a][e.b] = (adj[e.a][e.b] || 0) + 1; adj[e.b][e.a] = (adj[e.b][e.a] || 0) + 1;
   });
   var centerId = (A.center && NODE[A.center]) ? A.center : null;
-  var pool = NODES.filter(function (n) { return n.i !== centerId; });
-  var hubIds;
-  if (DATA.key === 'etc') hubIds = pool.map(function (n) { return n.i; });
-  else {
-    var byDeg = pool.slice().sort(function (a, b) { return (deg[b.i] - deg[a.i]) || (idx[a.i] - idx[b.i]); });
-    var H = Math.max(4, Math.min(10, Math.round(Math.sqrt(N) * 1.1)));
-    if (H > byDeg.length - 1) H = Math.max(1, byDeg.length - 1);
-    hubIds = byDeg.slice(0, H).map(function (n) { return n.i; });
-  }
-  var hubSet = {}; hubIds.forEach(function (h) { hubSet[h] = 1; });
-  var clusters = {}; hubIds.forEach(function (h) { clusters[h] = []; });
-  var parent = {};
-  function cd(i, j) { var d = Math.abs(i - j); return Math.min(d, N - d); }
-  NODES.forEach(function (n, i) {
-    if (n.i === centerId || hubSet[n.i]) return;
-    var best = null, bw = 0, bdeg = -1, bd = 1e9;
-    hubIds.forEach(function (h) {
-      var w = adj[n.i][h] || 0; if (!w) return;
-      var d = cd(i, idx[h]);
-      if (w > bw || (w === bw && (deg[h] > bdeg || (deg[h] === bdeg && d < bd)))) { best = h; bw = w; bdeg = deg[h]; bd = d; }
-    });
-    if (!best) {
-      hubIds.forEach(function (h) {
-        var d = cd(i, idx[h]);
-        if (d < bd || (d === bd && deg[h] > (best ? deg[best] : -1))) { bd = d; best = h; }
-      });
-    }
-    parent[n.i] = best; clusters[best].push(n.i);
-  });
-  var M = {};
-  hubIds.forEach(function (h) {
-    var n = NODE[h];
-    M[h] = pillMeasure(nodeLabel(n), { font: HFONT, padX: 10, maxW: 98, maxW2: 126, maxLines: 2, minW: 60, hs: HUB_H, extra: (DATA.rev && DATA.rev[n.i]) ? 13 : 0 });
-  });
+  var gmap = {};
+  (DATA.groups || []).forEach(function (g, gi) { (g.ids || []).forEach(function (id) { gmap[id] = gi; }); });
+  var satSrc = DATA.sats || {};
   NODES.forEach(function (n) {
-    if (n.i === centerId || hubSet[n.i]) return;
-    M[n.i] = pillMeasure(nodeLabel(n), { font: LFONT, padX: 7, maxW: 80, maxW2: 116, maxLines: 2, minW: 44, hs: LEAF_H, extra: (DATA.rev && DATA.rev[n.i]) ? 12 : 0 });
+    n._gi = gmap[n.i] !== undefined ? gmap[n.i] : 0;
+    n._deg = deg[n.i] || 0;
+    n._sats = (satSrc[n.i] || []).slice(0, NSAT_MAX).map(function (s, si) { return { t: s.t, pg: s.pg || '', k: s.k || '항', s: s.s || '', si: si }; });
   });
-  var sectors = hubIds.map(function (h) {
-    var leaves = clusters[h].slice().sort(function (a, b) { return idx[a] - idx[b]; });
-    var sum = idx[h], cnt = 1;
-    leaves.forEach(function (id) { sum += idx[id]; cnt++; });
-    return { hub: h, leaves: leaves, mean: sum / cnt };
+  /* 섹터 = 대단원 그룹(색) — 그룹별로 가장 연결 많은 절이 핵심 허브 행성, 나머지는 궤도 행성 */
+  var sectors = [];
+  if (DATA.key === 'etc' || N <= 8) {
+    NODES.forEach(function (n) { if (n.i !== centerId) sectors.push({ hub: n.i, leaves: [], gi: n._gi }); });
+  } else {
+    (DATA.groups || []).forEach(function (g, gi) {
+      var ids = (g.ids || []).filter(function (id) { return NODE[id] && id !== centerId; });
+      if (!ids.length) return;
+      ids = ids.slice().sort(function (a, b) { return (deg[b] - deg[a]) || (idx[a] - idx[b]); });
+      var leaves = ids.slice(1).sort(function (a, b) { return idx[a] - idx[b]; });
+      sectors.push({ hub: ids[0], leaves: leaves, gi: gi });
+    });
+  }
+  var hubSet = {}; sectors.forEach(function (s) { hubSet[s.hub] = 1; });
+  var hubIds = sectors.map(function (s) { return s.hub; });
+  var parent = {};
+  sectors.forEach(function (s) { s.leaves.forEach(function (id) { parent[id] = s.hub; }); });
+  /* 치수: 행성 구슬 + 바깥 라벨 + 위성 궤도 */
+  var M = {};
+  NODES.forEach(function (n) {
+    if (n.i === centerId) return;
+    var isHub = !!hubSet[n.i];
+    var r = isHub ? (17 + Math.min(5, Math.max(0, n._deg - 1) * 0.55)) : (8 + Math.min(2.4, Math.max(0, n._deg - 1) * 0.7));
+    var ns = n._sats.length;
+    var RS = ns ? Math.max(7.5 + ns * 1.6, r + SAT_R + 3.2) : 0;
+    var rorb = ns ? (RS + SAT_R + 0.8) : 0;
+    var mm = beadMeasure(n, isHub);
+    var gap = isHub ? H_GAP : L_GAP;
+    var w = Math.max(mm.w, 2 * r, 2 * rorb);
+    var h = mm.h + gap + r + rorb;
+    var dy = (rorb - r - gap - mm.h) / 2;
+    M[n.i] = { w: w, h: h, dy: dy, r: r, RS: RS, rorb: rorb, isHub: isHub, lines: mm.lines, lh: mm.lh, fs: mm.fs, pg: mm.pg, pgw: mm.pgw, showPg: mm.showPg, txw: mm.w, txh: mm.h };
   });
-  sectors.sort(function (a, b) { return a.mean - b.mean; });
   var Ltot = 0; sectors.forEach(function (s) { Ltot += s.leaves.length; });
   var Rcnt = Ltot === 0 ? 0 : (Ltot <= 8 ? 1 : (Ltot <= 27 ? 2 : 3));
   var EFF = (1 + YS) / 2 * 0.95;
   var maxHW = 0, maxHH = 0, maxLW = 0, maxLH = 0;
   hubIds.forEach(function (h) { maxHW = Math.max(maxHW, M[h].w / 2); maxHH = Math.max(maxHH, M[h].h / 2); });
   NODES.forEach(function (n) { if (M[n.i] && !hubSet[n.i]) { maxLW = Math.max(maxLW, M[n.i].w / 2); maxLH = Math.max(maxLH, M[n.i].h / 2); } });
-  var R1min = Math.max(CORE_R + maxHW + 14, (CORE_R + maxHH + 14) / YS, 120);
-  var dR0 = Math.max(84, maxHW + maxLW + 8);
-  var dRl = Math.max(68, (maxLH * 2 + 14) / YS);
+  var R1min = Math.max(CORE_R + maxHW + 10, (CORE_R + maxHH + 10) / YS, 120);
+  var dR0 = Math.max(64, maxHH + maxLH + 5);
+  var dRl = Math.max(56, (maxLH * 2 + 6) / YS);
   var R1 = R1min, RL0 = R1 + dR0, RL = [];
   for (var k0 = 0; k0 < Rcnt; k0++) RL.push(RL0 + k0 * dRl);
   function assignAndNeeds() {
@@ -515,7 +597,7 @@ function computeAtom() {
         loads[bestR] += (w + LGAP) / (RL[bestR] * EFF);
         rings[bestR].push(id);
       });
-      var need = (M[s.hub].w + HGAP) / (R1 * EFF);
+      var need = (Math.max(M[s.hub].w, 0.72 * (M[s.hub].w + M[s.hub].h)) + HGAP) / (R1 * EFF);
       for (r = 0; r < Rcnt; r++) {
         var l = loads[r];
         if ((r % 2) === 1 && rings[r].length) {
@@ -538,7 +620,7 @@ function computeAtom() {
     return sum;
   }
   var out = null, sumN = 0;
-  var target = Math.PI * 2 * 0.965;
+  var target = Math.PI * 2 * 0.985;
   if (Rcnt > 0) {
     var best = null;
     var r1Top = R1min + 360;
@@ -549,21 +631,25 @@ function computeAtom() {
       var outer = hi + (Rcnt - 1) * dRl;
       if (!best || outer < best.outer - 0.3) best = { R1: r1v, RL0: hi, outer: outer };
     }
-    if (best) {
-      R1 = best.R1; RL0 = best.RL0;
-    }
+    if (best) { R1 = best.R1; RL0 = best.RL0; }
+    else { R1 = R1min; var lg = 0; while (sumAt(R1, RL0) > target && lg < 80) { RL0 *= 1.04; lg++; } }
     RL = [];
     for (var kk = 0; kk < Rcnt; kk++) RL.push(RL0 + kk * dRl);
     out = assignAndNeeds(); sumN = 0; out.needs.forEach(function (x) { sumN += x; });
   } else {
-    sumN = 0; sectors.forEach(function (s) { sumN += (M[s.hub].w + HGAP) / (R1 * EFF); });
+    var gcost = 0;
+    while (gcost < 80) {
+      var tot = 0; sectors.forEach(function (s) { tot += (Math.max(M[s.hub].w, 0.72 * (M[s.hub].w + M[s.hub].h)) + HGAP) / (R1 * EFF); });
+      if (tot <= target) break;
+      R1 *= 1.04; gcost++;
+    }
+    sumN = 0; sectors.forEach(function (s) { sumN += (Math.max(M[s.hub].w, 0.72 * (M[s.hub].w + M[s.hub].h)) + HGAP) / (R1 * EFF); });
   }
   var slack = (Math.PI * 2) / sumN;
-  var ths = Rcnt > 0 ? out.needs.map(function (x) { return x * slack; }) : sectors.map(function (s) { return (M[s.hub].w + HGAP) / (R1 * EFF) * slack; });
-  var leavesL = [];  // movable leaf records for relaxation
+  var ths = Rcnt > 0 ? out.needs.map(function (x) { return x * slack; }) : sectors.map(function (s) { return (Math.max(M[s.hub].w, 0.72 * (M[s.hub].w + M[s.hub].h)) + HGAP) / (R1 * EFF) * slack; });
+  var leavesL = [];
   var hubRec = {};
   var CX = 0, CY = 0;
-
   function placeAll() {
     var ang0 = -Math.PI / 2;
     leavesL.length = 0;
@@ -593,13 +679,25 @@ function computeAtom() {
   function boxesHit(a, b, m) {
     return Math.abs(a.cx - b.cx) * 2 < (a.w + b.w + m * 2) && Math.abs(a.cy - b.cy) * 2 < (a.h + b.h + m * 2);
   }
+  function pushAway(A, H, margin) {
+    var da = A.ang - H.ang;
+    while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    var sgn = da >= 0 ? 1 : -1;
+    var ox = (A.w + H.w + margin * 2) / 2 - Math.abs(A.cx - H.cx);
+    var oy = (A.h + H.h + margin * 2) / 2 - Math.abs(A.cy - H.cy);
+    var need = Math.min(ox, oy);
+    var step = Math.max(0.0025, (need * 0.6 + 0.6) / Math.max(40, A.R * YS));
+    A.ang += sgn * step;
+    A.cx = A.R * Math.cos(A.ang); A.cy = A.R * YS * Math.sin(A.ang);
+  }
   function relaxLeaves() {
-    for (var pass = 0; pass < 120; pass++) {
+    var hubsArr = Object.keys(hubRec).map(function (h) { return hubRec[h]; });
+    for (var pass = 0; pass < 160; pass++) {
       var moved = false;
       for (var i = 0; i < leavesL.length; i++) {
         for (var j = i + 1; j < leavesL.length; j++) {
           var A = leavesL[i], B = leavesL[j];
-          if (Math.abs(A.R - B.R) > 140) continue;
+          if (Math.abs(A.R - B.R) > 150) continue;
           if (!boxesHit(A, B, 2.5)) continue;
           moved = true;
           var da = B.ang - A.ang;
@@ -614,60 +712,109 @@ function computeAtom() {
           B.cx = B.R * Math.cos(B.ang); B.cy = B.R * YS * Math.sin(B.ang);
         }
       }
+      for (var li = 0; li < leavesL.length; li++) {
+        var L = leavesL[li];
+        for (var hi = 0; hi < hubsArr.length; hi++) {
+          if (boxesHit(L, hubsArr[hi], 3)) { moved = true; pushAway(L, hubsArr[hi], 3); }
+        }
+      }
       if (!moved) break;
+    }
+    /* 끈질긴 겹침(허브에 낀 잎 등)은 바깥 궤도로 살짝 밀어 해소 */
+    for (var ex = 0; ex < 40; ex++) {
+      var any = false;
+      for (var i2 = 0; i2 < leavesL.length; i2++) {
+        var P = leavesL[i2];
+        for (var h2 = 0; h2 < hubsArr.length; h2++) {
+          if (boxesHit(P, hubsArr[h2], 3)) { P.R += 4; P.cx = P.R * Math.cos(P.ang); P.cy = P.R * YS * Math.sin(P.ang); any = true; }
+        }
+        for (var j2 = i2 + 1; j2 < leavesL.length; j2++) {
+          var Q = leavesL[j2];
+          if (Math.abs(P.R - Q.R) > 150) continue;
+          if (boxesHit(P, Q, 2.5)) {
+            var outer = P.R >= Q.R ? P : Q;
+            outer.R += 4; outer.cx = outer.R * Math.cos(outer.ang); outer.cy = outer.R * YS * Math.sin(outer.ang); any = true;
+          }
+        }
+      }
+      if (!any) break;
     }
   }
   function collectBoxes() {
     var all = leavesL.concat(Object.keys(hubRec).map(function (h) { return hubRec[h]; }));
-    var cx = CORE_R; // dummy
-    all.forEach(function (p) {
-      p.x = p.cx - p.w / 2; p.y = p.cy - p.h / 2;
-    });
+    all.forEach(function (p) { p.x = p.cx - p.w / 2; p.y = p.cy - p.h / 2; });
     return all;
   }
   var allP = [];
+  var DBG = { attempts: 0, firstBad: -1 };
   if (Rcnt > 0) {
-    for (var attempt = 0; attempt < 8; attempt++) {
+    for (var attempt = 0; attempt < 12; attempt++) {
+      DBG.attempts = attempt + 1;
       placeAll(); relaxLeaves();
       allP = collectBoxes();
       var bad = 0;
       for (var ai = 0; ai < allP.length; ai++) for (var aj = ai + 1; aj < allP.length; aj++) {
         if (boxesHit(allP[ai], allP[aj], 2)) bad++;
       }
+      if (attempt === 0) DBG.firstBad = bad;
       if (!bad) break;
       RL0 *= 1.035; R1 *= 1.015;
       RL = []; for (var ka = 0; ka < Rcnt; ka++) RL.push(RL0 + ka * dRl);
     }
-  } else {
-    placeAll(); allP = collectBoxes();
-  }
-  // write positions onto nodes
+  } else { placeAll(); allP = collectBoxes(); }
   var pos = {};
-  if (centerId) pos[centerId] = { cx: CX, cy: CY, R: 0, ang: 0, tier: 'core', hub: null, w: CORE_R * 2, h: CORE_R * 2 };
+  if (centerId) pos[centerId] = { cx: 0, cy: 0, R: 0, ang: 0, tier: 'core', hub: null, w: CORE_R * 2, h: CORE_R * 2 };
   allP.forEach(function (p) { pos[p.id] = p; });
   NODES.forEach(function (n) {
+    if (n.i === centerId) return;
     var p = pos[n.i]; if (!p) return;
-    var box = p.tier === 'core'
-      ? { x: p.cx - CORE_R, y: p.cy - CORE_R, w: CORE_R * 2, h: CORE_R * 2 }
-      : { x: p.cx - p.w / 2, y: p.cy - p.h / 2, w: p.w, h: p.h };
-    n._atom = { box: box, tier: p.tier, R: p.R, ang: p.ang, hub: p.hub, m: M[n.i] || null };
+    var m = M[n.i];
+    var bx = p.cx, by = p.cy + (p.cy < 0 ? -m.dy : m.dy);
+    n._atom = { tier: p.tier, gi: n._gi, col: groupColor(n._gi), r: m.r, RS: m.RS, rorb: m.rorb, m: m,
+      R: p.R, ang: p.ang, hub: p.hub, cx: bx, cy: by, upper: p.cy < 0,
+      box: { x: p.cx - m.w / 2, y: p.cy - m.h / 2, w: m.w, h: m.h } };
   });
-  var minx = -CORE_R, maxx = CORE_R, miny = -CORE_R, maxy = CORE_R;
+  if (centerId) {
+    var cn = NODE[centerId], cm = cn._sats || [];
+    var cr = CORE_R + (cm.length ? 22 : 4);
+    cn._atom = { tier: 'core', gi: cn._gi, col: groupColor(cn._gi), r: CORE_R, RS: 0, rorb: 0, m: null,
+      R: 0, ang: 0, hub: null, cx: 0, cy: 0, upper: false, box: { x: -cr, y: -cr, w: cr * 2, h: cr * 2 } };
+  }
+  /* 위성 궤도 좌표: 라벨(바깥) 여백을 피해 240° 호에 균등 배치 */
   NODES.forEach(function (n) {
-    var b = n._atom.box;
-    minx = Math.min(minx, b.x); maxx = Math.max(maxx, b.x + b.w);
-    miny = Math.min(miny, b.y); maxy = Math.max(maxy, b.y + b.h);
+    var a = n._atom; if (!a || !n._sats.length) return;
+    var ns = n._sats.length;
+    if (a.tier === 'core') {
+      var rr = CORE_R + 22;
+      n._sats.forEach(function (s, i) {
+        var ang = -Math.PI / 2 + (i / ns) * Math.PI * 2;
+        s.bx = Math.cos(ang) * rr; s.by = Math.sin(ang) * rr; s.ang = ang;
+      });
+      return;
+    }
+    var th = Math.atan2(a.cy, a.cx);
+    var start = th + Math.PI / 3, span = Math.PI * 4 / 3;
+    n._sats.forEach(function (s, i) {
+      var ang = ns === 1 ? th + Math.PI : start + span * i / (ns - 1);
+      s.bx = a.cx + Math.cos(ang) * a.RS; s.by = a.cy + Math.sin(ang) * a.RS; s.ang = ang;
+    });
+  });
+  var minx = -(CORE_R + 4), maxx = CORE_R + 4, miny = -(CORE_R + 4), maxy = CORE_R + 4;
+  NODES.forEach(function (n) {
+    var a = n._atom; if (!a) return;
+    minx = Math.min(minx, a.box.x); maxx = Math.max(maxx, a.box.x + a.box.w);
+    miny = Math.min(miny, a.box.y); maxy = Math.max(maxy, a.box.y + a.box.h);
   });
   var pad = 14;
   var bbox = [minx - pad, miny - pad, maxx + pad, maxy + pad];
   var boxes = [];
-  NODES.forEach(function (n) { if (n._atom.tier !== 'core') boxes.push({ id: n.i, b: n._atom.box }); });
+  NODES.forEach(function (n) { if (n._atom && n._atom.tier !== 'core') boxes.push({ id: n.i, b: n._atom.box }); });
   var overlaps = [];
   for (var bi = 0; bi < boxes.length; bi++) for (var bj = bi + 1; bj < boxes.length; bj++) {
     var ba = boxes[bi].b, bb = boxes[bj].b;
     if (!(ba.x + ba.w + 2 <= bb.x || bb.x + bb.w + 2 <= ba.x || ba.y + ba.h + 2 <= bb.y || bb.y + bb.h + 2 <= ba.y)) overlaps.push([boxes[bi].id, boxes[bj].id]);
   }
-  return { cx: CX, cy: CY, R1: R1, RL: RL, YS: YS, coreR: CORE_R, centerId: centerId, hubs: hubIds, sectors: sectors, parent: parent, M: M, pos: pos, bbox: bbox, overlaps: overlaps, maxHW: maxHW, maxLH: maxLH, needs: (Rcnt > 0 ? out.needs : null), sumN: sumN, slack: slack, ths: ths };
+  return { cx: CX, cy: CY, R1: R1, RL: RL, YS: YS, coreR: CORE_R, centerId: centerId, hubs: hubIds, sectors: sectors, parent: parent, M: M, pos: pos, bbox: bbox, overlaps: overlaps, maxHW: maxHW, maxLH: maxLH, maxHH: maxHH, dbg: DBG, dR0: dR0, dRl: dRl, R1min: R1min };
 }
 
 var nBox = {};
@@ -678,19 +825,24 @@ function nodeGeom(n) {
   if (state.layout === 'atom' && n._atom) return n._atom.box;
   return { x: n.x, y: n.y, w: BW, h: BH };
 }
-function nodeCenter(n) { var b = nodeGeom(n); return { x: b.x + b.w / 2, y: b.y + b.h / 2 }; }
+function nodeCenter(n) {
+  if (state.layout === 'atom' && n._atom) return { x: n._atom.cx, y: n._atom.cy };
+  var b = nodeGeom(n); return { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+}
 function anchorOn(n, tx, ty) {
   var c = nodeCenter(n), dx = tx - c.x, dy = ty - c.y;
   if (!dx && !dy) return { x: c.x, y: c.y };
-  if (state.layout === 'atom' && n._atom && n._atom.tier === 'core') {
+  if (state.layout === 'atom' && n._atom) {
     var d = Math.hypot(dx, dy) || 1;
-    return { x: c.x + dx / d * (CORE_R + 2), y: c.y + dy / d * (CORE_R + 2) };
+    var rt = n._atom.tier === 'core' ? CORE_R + 2 : n._atom.r + 1.5;
+    return { x: c.x + dx / d * rt, y: c.y + dy / d * rt };
   }
   var b = nodeGeom(n);
   var sx = Math.abs(dx) < 1e-6 ? 1e9 : (b.w / 2) / Math.abs(dx), sy = Math.abs(dy) < 1e-6 ? 1e9 : (b.h / 2) / Math.abs(dy);
   var s = Math.min(sx, sy);
   return { x: c.x + dx * s, y: c.y + dy * s };
 }
+
 function addTextLine(tx, text, x, y, n, colorNum) {
   var ts = svgEl('tspan', { x: x, y: y });
   var rest = String(text || '');
@@ -720,6 +872,7 @@ function buildGridNode(n) {
   var g = svgEl('g', { class: 'node', 'data-id': n.i });
   var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : ''); g.appendChild(ttl);
   g.appendChild(svgEl('rect', { class: 'nb', x: n.x, y: n.y, width: BW, height: BH, rx: 9 }));
+  if (DATA.groups && DATA.groups.length) { var gcol0 = groupColor(n._gi); g.appendChild(svgEl('rect', { class: 'nbar', x: n.x + 1.5, y: n.y + 1.5, width: 5, height: BH - 3, rx: 2.5, fill: gcol0 })); }
   var head = n.n + '  ' + n.t;
   if (DATA.key === 'etc') head = DATA.concepts[n.i].label.replace(/\n/g, ' ') || n.i;
   var lines = wrapText(head, BW - 20, NFONT);
@@ -748,38 +901,58 @@ function buildGridNode(n) {
   addNodeEvents(g, n);
   n._g = g; nodesG.appendChild(g);
 }
+function buildBeadLabel(n, a) {
+  var m = a.m, isHub = a.tier === 'hub';
+  var tx = svgEl('text', { class: 'nl', 'text-anchor': 'middle' });
+  var lg = svgEl('g', { class: 'plabel' });
+  var lgap = isHub ? H_GAP : L_GAP;
+  a.lax = a.cx; a.lay = a.upper ? (a.cy - a.r - lgap) : (a.cy + a.r + lgap);
+  var fs = isHub ? H_FS : L_FS, lh = m.lh;
+  var top = a.box.y;
+  if (!a.upper) top = a.cy + a.r + (isHub ? H_GAP : L_GAP);
+  m.lines.forEach(function (ln, i) {
+    var ts = svgEl('tspan', { x: a.cx.toFixed(1), y: (top + lh * i + fs * 0.92).toFixed(1) });
+    if (i === 0 && n.n && n.n !== '개념' && ln.indexOf(n.n) === 0) {
+      var nu = svgEl('tspan', { class: 'nnum' }); nu.textContent = n.n; ts.appendChild(nu);
+      var rest = ln.slice(n.n.length);
+      if (rest) { var sp = svgEl('tspan', {}); sp.textContent = rest; ts.appendChild(sp); }
+    } else { ts.textContent = ln; }
+    if (i === m.lines.length - 1 && m.showPg) {
+      var pg = svgEl('tspan', { class: 'npg', 'font-size': (isHub ? H_PG_FS : L_PG_FS) });
+      pg.setAttribute('dx', '3'); pg.textContent = m.pg; ts.appendChild(pg);
+    }
+    tx.appendChild(ts);
+  });
+  lg.appendChild(tx);
+  n._labelG = lg;
+  return lg;
+}
 function buildAtomNode(n) {
-  var a = n._atom, m = a.m, b = a.box;
+  var a = n._atom, m = a.m;
   var g = svgEl('g', { class: 'node atom ' + a.tier + (a.tier === 'core' ? ' nucleus' : ''), 'data-id': n.i });
   var ttl = svgEl('title'); ttl.textContent = nodeLabel(n) + (n.pg ? ' · ' + n.pg : '') + (DATA.rev && DATA.rev[n.i] ? ' ⚡ 2027 개정' : ''); g.appendChild(ttl);
   if (a.tier === 'core') {
-    g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R + 24 }));
-    g.appendChild(svgEl('circle', { class: 'nuc', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R }));
-    g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: a.box.x + CORE_R, cy: a.box.y + CORE_R, r: CORE_R - 7 }));
+    g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: 0, cy: 0, r: CORE_R + 28 }));
+    g.appendChild(svgEl('circle', { class: 'nuc', cx: 0, cy: 0, r: CORE_R }));
+    g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: 0, cy: 0, r: CORE_R - 7 }));
     var A = DATA.atom;
-    var t1 = svgEl('text', { class: 'nuct1', x: a.box.x + CORE_R, y: a.box.y + CORE_R - 13, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
-    var t2 = svgEl('text', { class: 'nuct2', x: a.box.x + CORE_R, y: a.box.y + CORE_R + 6, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
-    var t3 = svgEl('text', { class: 'nucts', x: a.box.x + CORE_R, y: a.box.y + CORE_R + 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
+    var t1 = svgEl('text', { class: 'nuct1', x: 0, y: -12, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
+    var t2 = svgEl('text', { class: 'nuct2', x: 0, y: 7, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
+    var t3 = svgEl('text', { class: 'nucts', x: 0, y: 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
     g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
   } else {
-    var isHub = a.tier === 'hub';
-    var rx = Math.min(m.h / 2, isHub ? 17 : 13);
-    g.appendChild(svgEl('rect', { class: 'nb', x: b.x, y: b.y, width: b.w, height: b.h, rx: rx }));
-    var tx = svgEl('text', { class: 'nl' });
-    var bx;
-    if (isHub) bx = m.lines.length === 1 ? [b.y + 19] : [b.y + 17, b.y + 32];
-    else bx = m.lines.length === 1 ? [b.y + 15.5] : [b.y + 13, b.y + 25];
-    var px = b.x + (isHub ? 11 : 8);
-    m.lines.forEach(function (ln, i) { addTextLine(tx, ln, px, bx[i], n, true); });
-    g.appendChild(tx);
-    if (n.pg) {
-      var pg = svgEl('text', { class: 'npg', x: b.x + b.w - 6.5, y: b.y + b.h - (isHub ? 5 : 4.5), 'text-anchor': 'end' });
-      pg.textContent = n.pg; g.appendChild(pg);
-    }
+    var isHub = a.tier === 'hub', col = a.col;
+    g.appendChild(svgEl('circle', { class: 'bead-halo2', cx: a.cx, cy: a.cy, r: a.r + (isHub ? 12 : 6), fill: col, opacity: isHub ? .10 : .13 }));
+    g.appendChild(svgEl('circle', { class: 'bead-halo', cx: a.cx, cy: a.cy, r: a.r + (isHub ? 5.5 : 2.8), fill: col, opacity: isHub ? .22 : .26 }));
+    g.appendChild(svgEl('circle', { class: 'bead', cx: a.cx, cy: a.cy, r: a.r, fill: col }));
+    g.appendChild(svgEl('circle', { class: 'bead-hi', cx: (a.cx - a.r * .28).toFixed(1), cy: (a.cy - a.r * .32).toFixed(1), r: (a.r * .34).toFixed(1) }));
     if (DATA.rev && DATA.rev[n.i]) {
-      var rvb = svgEl('text', { class: 'revb', x: b.x + b.w - 5, y: b.y + (isHub ? 15 : 13.5), 'text-anchor': 'end', 'font-size': isHub ? 11 : 10 });
-      rvb.textContent = '⚡'; g.appendChild(rvb);
+      g.appendChild(svgEl('circle', { class: 'revring', cx: a.cx, cy: a.cy, r: (a.r + 3.2).toFixed(1) }));
+      var da = -Math.PI / 4;
+      g.appendChild(svgEl('circle', { class: 'revdot', cx: (a.cx + Math.cos(da) * (a.r + 3.2)).toFixed(1), cy: (a.cy + Math.sin(da) * (a.r + 3.2)).toFixed(1), r: 3 }));
     }
+    var ck = svgEl('text', { class: 'chk', x: (a.cx + a.r * .78).toFixed(1), y: (a.cy - a.r * .62 + 4).toFixed(1), 'text-anchor': 'start' }); ck.textContent = '✓'; g.appendChild(ck);
+    g.appendChild(buildBeadLabel(n, a));
   }
   addNodeEvents(g, n);
   n._g = g; nodesG.appendChild(g);
@@ -787,43 +960,49 @@ function buildAtomNode(n) {
 function buildDecoNucleus() {
   var A = DATA.atom;
   var g = svgEl('g', { class: 'node atom nucleus deco' });
-  g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: 0, cy: 0, r: CORE_R + 24 }));
+  g.appendChild(svgEl('circle', { class: 'nuc-halo', cx: 0, cy: 0, r: CORE_R + 28 }));
   g.appendChild(svgEl('circle', { class: 'nuc', cx: 0, cy: 0, r: CORE_R }));
   g.appendChild(svgEl('circle', { class: 'nuc-ring', cx: 0, cy: 0, r: CORE_R - 7 }));
-  var t1 = svgEl('text', { class: 'nuct1', x: 0, y: -13, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
-  var t2 = svgEl('text', { class: 'nuct2', x: 0, y: 6, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
+  var t1 = svgEl('text', { class: 'nuct1', x: 0, y: -12, 'text-anchor': 'middle' }); t1.textContent = A.title[0];
+  var t2 = svgEl('text', { class: 'nuct2', x: 0, y: 7, 'text-anchor': 'middle' }); t2.textContent = A.title[1];
   var t3 = svgEl('text', { class: 'nucts', x: 0, y: 25, 'text-anchor': 'middle' }); t3.textContent = A.sub;
   g.appendChild(t1); g.appendChild(t2); g.appendChild(t3);
   g.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; if (state.focus) clearFocus(); });
   nodesG.appendChild(g);
 }
-function buildAtomOrbits() {
-  orbitsG.appendChild(svgEl('circle', { class: 'orbitglow', cx: 0, cy: 0, r: ATOM.R1 + 150, fill: 'url(#coreGlow)' }));
-  orbitsG.appendChild(svgEl('ellipse', { class: 'orbitring r1', cx: 0, cy: 0, rx: ATOM.R1, ry: ATOM.R1 * YS }));
-  ATOM.RL.forEach(function (r) { orbitsG.appendChild(svgEl('ellipse', { class: 'orbitring', cx: 0, cy: 0, rx: r, ry: r * YS })); });
-  ATOM.spokes = [];
-  ATOM.hubs.forEach(function (h) {
-    var hn = NODE[h]; if (!hn._atom || hn._atom.tier !== 'hub') return;
-    var ang = hn._atom.ang;
-    var p1 = { x: Math.cos(ang) * (CORE_R + 4), y: Math.sin(ang) * (CORE_R + 4) };
-    var p2 = anchorOn(hn, 0, 0);
-    var path = svgEl('path', { class: 'spoke', d: 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' L ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1), 'data-spoke': h });
-    orbitsG.appendChild(path); ATOM.spokes.push(path);
-  });
-  ATOM.tethers = [];
+function buildSatellites() {
+  var total = 0;
   NODES.forEach(function (n) {
-    if (!n._atom || n._atom.tier !== 'leaf') return;
-    var hn = NODE[n._atom.hub]; if (!hn || !hn._atom) return;
-    var hc = nodeCenter(hn), nc = nodeCenter(n);
-    var p1 = anchorOn(hn, nc.x, nc.y), p2 = anchorOn(n, hc.x, hc.y);
-    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
-    var q = { x: mx - dy / len * len * 0.07, y: my + dx / len * len * 0.07 };
-    var path = svgEl('path', { class: 'tether', d: 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1), 'data-th': n.i, 'data-hub': n._atom.hub });
-    orbitsG.appendChild(path); ATOM.tethers.push(path);
+    var a = n._atom; if (!a || !n._sats || !n._sats.length) return;
+    var col = a.tier === 'core' ? (DATA.color || '#6ea8ff') : a.col;
+    var lcol = mixHex(col, .30);
+    n._sats.forEach(function (s, si) {
+      var dx = s.bx - a.cx, dy = s.by - a.cy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      var rr = a.tier === 'core' ? CORE_R + 2 : a.r + 1;
+      var x1 = a.cx + ux * rr, y1 = a.cy + uy * rr;
+      var x2 = s.bx - ux * SAT_R, y2 = s.by - uy * SAT_R;
+      var ln = svgEl('line', { class: 'satlink', x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: col, 'data-of': n.i });
+      satLinksG.appendChild(ln);
+      var sg = svgEl('g', { class: 'sat', 'data-of': n.i, 'data-si': si });
+      var ttl = svgEl('title'); ttl.textContent = s.t + (s.pg ? ' · ' + s.pg : '') + ' · ' + s.k; sg.appendChild(ttl);
+      sg.appendChild(svgEl('circle', { class: 'sat-halo', cx: s.bx.toFixed(1), cy: s.by.toFixed(1), r: SAT_R + 2.6, fill: col }));
+      sg.appendChild(svgEl('circle', { class: 'sbead', cx: s.bx.toFixed(1), cy: s.by.toFixed(1), r: SAT_R, fill: lcol }));
+      sg.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectSat(n.i, si, {}); });
+      sg.addEventListener('mouseenter', function () {
+        if (suppressClick || (typeof ptrs !== 'undefined' && ptrs.size > 0)) return;
+        state.hover = n.i; state.hoverSat = n.i + ':' + si;
+        if (state.view === 'sec' && !state.cls) renderSec();
+      });
+      sg.addEventListener('mouseleave', function () {
+        if (state.hoverSat === n.i + ':' + si) { state.hoverSat = null; if (state.hover === n.i) state.hover = null; if (state.view === 'sec' && !state.cls) renderSec(); }
+      });
+      s._g = sg; s._ln = ln;
+      satNodesG.appendChild(sg); total++;
+    });
   });
-  ATOM.hl = svgEl('ellipse', { class: 'orbithl', cx: 0, cy: 0, rx: 10, ry: 10, visibility: 'hidden' });
-  orbitsG.appendChild(ATOM.hl);
+  if (ATOM) ATOM.satCount = total;
 }
+
 function buildEdge(e, i, isAtom) {
   e.i = i;
   var A = NODE[e.a], B = NODE[e.b];
@@ -850,23 +1029,30 @@ function buildEdge(e, i, isAtom) {
   var hit = svgEl('path', { class: 'ehit', d: d });
   hit.addEventListener('click', function (ev) { ev.stopPropagation(); if (suppressClick) return; selectEdge(e.i); });
   var path = svgEl('path', { class: 'edge', d: d, stroke: col });
-  e._el = path; e._hit = hit;
+  e._col = col; e._el = path; e._hit = hit;
   edgesG.appendChild(hit); edgesG.appendChild(path);
 }
 function buildSecScene() {
   nodesG.innerHTML = ''; edgesG.innerHTML = ''; labelsG.innerHTML = ''; orbitsG.innerHTML = '';
+  satLinksG.innerHTML = ''; satNodesG.innerHTML = ''; satLayer.innerHTML = '';
   nBox = {};
   var isAtom = state.layout === 'atom' && !!ATOM;
   svg.setAttribute('class', isAtom ? 'atom' : 'grid');
-  if (isAtom) { if (!ATOM.centerId) buildDecoNucleus(); buildAtomOrbits(); }
+  if (!state.sats) svg.classList.add('nosat');
+  if (isAtom) {
+    if (!ATOM.centerId) buildDecoNucleus();
+    orbitsG.appendChild(svgEl('circle', { class: 'orbitglow', cx: 0, cy: 0, r: ATOM.R1 + 150, fill: 'url(#coreGlow)' }));
+  }
   NODES.forEach(function (n) {
     if (isAtom && n._atom) buildAtomNode(n); else buildGridNode(n);
     var b = nodeGeom(n);
     nBox[n.i] = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
   });
+  if (isAtom) buildSatellites();
   EDGES.forEach(function (e, i) { buildEdge(e, i, isAtom); });
   updateHint();
 }
+
 var NFONT = '600 12px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 
 /* edge label placement (quadratic) */
@@ -875,19 +1061,28 @@ function rectsHit(a, b) { return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a
 function labelRects() { return NODES.map(function (n) { return nBox[n.i]; }); }
 function drawEdgeLabels(focusNode, focusEdge) {
   labelsG.innerHTML = '';
-  if (!focusNode && focusEdge === null) return;
+  var isAtom = state.layout === 'atom' && !!ATOM;
+  var zoomIn = isAtom && state.view === 'sec' && curTF().k >= EDGE_K;
+  if (!focusNode && focusEdge === null && !zoomIn) return;
+  var cs = chapIds();
+  var tf0 = curTF(), SW0 = svg.clientWidth || 900, SH0 = svg.clientHeight || 600;
   var items = EDGES.filter(function (e) {
     if (!edgeVisible(e)) return false;
     if (focusNode) return e.a === focusNode || e.b === focusNode;
-    return e.i === focusEdge;
+    if (focusEdge !== null) return e.i === focusEdge;
+    if (zoomIn) {
+      if (cs && cs.indexOf(e.a) < 0 && cs.indexOf(e.b) < 0) return false;
+      var pm = bezPt(e._g, 0.5), sx = pm.x * tf0.k + tf0.x, sy = pm.y * tf0.k + tf0.y;
+      return sx > -60 && sy > -40 && sx < SW0 + 60 && sy < SH0 + 40;
+    }
+    return false;
   });
   if (!items.length) return;
-  var isAtom = state.layout === 'atom' && !!ATOM;
   var avoid = labelRects(), placed = [];
   var fBox = focusNode && nBox[focusNode] ? nBox[focusNode] : null;
-  var font = isAtom ? '600 11px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' : '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-  var maxLW = isAtom ? 132 : 148;
-  var lineH = isAtom ? 13 : 14;
+  var font = isAtom ? '600 9.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' : '600 11.5px -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+  var maxLW = isAtom ? 118 : 148;
+  var lineH = isAtom ? 11.5 : 14;
   items.forEach(function (e) {
     var txt = e.s || e.l || '';
     var lines = wrapText(txt, maxLW, font);
@@ -909,12 +1104,13 @@ function drawEdgeLabels(focusNode, focusEdge) {
       }
       if (bestS < 1) break;
     }
+    if (zoomIn && !focusNode && focusEdge === null && bestS >= 6) return;
     var rect = bestR || (function () { var pm = bezPt(e._g, 0.5); return { x: pm.x - lw / 2, y: pm.y - lh / 2, w: lw, h: lh }; })();
     placed.push(rect);
-    var lg = svgEl('g', { class: 'elabel' });
+    var lg = svgEl('g', { class: 'elabel', 'data-edge': e.i, 'data-cx': (rect.x + rect.w / 2).toFixed(1), 'data-cy': (rect.y + rect.h / 2).toFixed(1) });
     lg.appendChild(svgEl('rect', { x: rect.x.toFixed(1), y: rect.y.toFixed(1), width: rect.w, height: rect.h, stroke: (TY[e.t] || {}).color || '#3a4a66' }));
     var tx = svgEl('text', {});
-    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + 12 + i * lineH).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
+    lines.forEach(function (ln, i) { var ts2 = svgEl('tspan', { x: (rect.x + rect.w / 2).toFixed(1), y: (rect.y + (isAtom ? 10 : 12) + i * lineH).toFixed(1) }); ts2.textContent = ln; tx.appendChild(ts2); });
     lg.appendChild(tx); labelsG.appendChild(lg);
   });
 }
@@ -991,7 +1187,8 @@ function edgeVisible(e) {
   return typeVisible(e.t);
 }
 function renderSec() {
-  var f = state.focus && state.focus.type === 'node' ? state.focus.id : null;
+  var focSat = state.focus && state.focus.type === 'sat' ? state.focus : null;
+  var f = state.focus && (state.focus.type === 'node' || state.focus.type === 'sat') ? state.focus.id : null;
   var fe = state.focus && state.focus.type === 'edge' ? state.focus.idx : null;
   if (state.hover && NODE[state.hover]) { f = state.hover; fe = null; }
   var isAtom = state.layout === 'atom' && !!ATOM;
@@ -1005,6 +1202,7 @@ function renderSec() {
   }
   var fn = f ? NODE[f] : null;
   var parHub = (isAtom && fn && fn._atom && fn._atom.tier === 'leaf') ? fn._atom.hub : null;
+  var cs = isAtom ? chapIds() : null;
   NODES.forEach(function (n) {
     var cls = isAtom ? ('node atom ' + n._atom.tier + (n._atom.tier === 'core' ? ' nucleus' : '')) : 'node';
     if (f || fe !== null) {
@@ -1014,30 +1212,27 @@ function renderSec() {
       else cls += ' dim';
       if (isAtom && n.i === parHub) cls += ' par';
       if (isAtom && fn && fn._atom && fn._atom.tier === 'leaf' && n._atom.hub === parHub && n.i !== f && cls.indexOf(' dim') >= 0) cls = cls.replace(' dim', ' n2');
+    } else if (cs) {
+      if (cs.indexOf(n.i) < 0) cls += ' dim';
     }
     if (state.hlRev && !(DATA.rev && DATA.rev[n.i])) cls += ' dim';
     if (done['n:' + n.i]) cls += ' done';
     n._g.setAttribute('class', cls);
   });
-  if (isAtom && ATOM.spokes) {
-    var hlN = f ? NODE[f] : null;
-    if (ATOM.hl) {
-      if (hlN && hlN._atom && hlN._atom.tier !== 'core') {
-        var R = hlN._atom.R;
-        ATOM.hl.setAttribute('rx', R.toFixed(1)); ATOM.hl.setAttribute('ry', (R * YS).toFixed(1)); ATOM.hl.setAttribute('visibility', 'visible');
-      } else ATOM.hl.setAttribute('visibility', 'hidden');
-    }
-    ATOM.spokes.forEach(function (sp) {
-      var hid = sp.getAttribute('data-spoke');
-      var on = !!f && (f === hid || parHub === hid);
-      sp.setAttribute('class', 'spoke' + (on ? ' on' : (f ? ' dim' : '')));
+  /* 🛰️ 위성 클래스 — 소속 행성 상태(sel/dim/n2)를 따라감 */
+  NODES.forEach(function (n) {
+    if (!n._sats || !n._sats.length) return;
+    var pc = n._g ? n._g.getAttribute('class') : '';
+    var pdim = pc.indexOf(' dim') >= 0, pn2 = pc.indexOf(' n2') >= 0;
+    n._sats.forEach(function (s, si) {
+      var sc = 'sat';
+      if (focSat && focSat.id === n.i && focSat.idx === si) sc += ' sel';
+      else if (state.hoverSat === n.i + ':' + si) sc += ' hov';
+      if (pdim) sc += ' dim'; else if (pn2 && !(focSat && focSat.id === n.i)) sc += ' n2';
+      if (s._g) s._g.setAttribute('class', sc);
+      if (s._ln) s._ln.setAttribute('class', 'satlink' + (f === n.i ? ' on' : (f ? ' dim' : (cs && cs.indexOf(n.i) < 0 ? ' dim' : ''))));
     });
-    ATOM.tethers.forEach(function (tp) {
-      var leaf = tp.getAttribute('data-th'), hub = tp.getAttribute('data-hub');
-      var on = !!f && (f === leaf || f === hub);
-      tp.setAttribute('class', 'tether' + (on ? ' on' : (f ? ' dim' : '')));
-    });
-  }
+  });
   EDGES.forEach(function (e) {
     var vis = edgeVisible(e); var cls = 'edge';
     if (!vis) cls += ' off';
@@ -1049,12 +1244,20 @@ function renderSec() {
       if (e.a === f || e.b === f) cls += ' on';
       else if (n1[e.a] || n1[e.b]) cls += ' soft';
       else cls += ' dim';
+    } else if (cs) {
+      var inA = cs.indexOf(e.a) >= 0, inB = cs.indexOf(e.b) >= 0;
+      if (!inA && !inB) cls += ' dim';
+      else if (!inA || !inB) cls += ' soft';
     }
-    e._el.setAttribute('class', cls); e._hit.style.display = vis ? '' : 'none';
+    e._el.setAttribute('class', cls);
+    if (isAtom) e._el.style.stroke = (cls.indexOf(' on') >= 0) ? (e._col || '#93a7c9') : '';
+    e._hit.style.display = vis ? '' : 'none';
   });
   drawEdgeLabels(f, fe);
   updateStat();
+  scheduleSatLabels();
 }
+
 function renderW() {
   if (!W) return;
   var fw = state.focus && state.focus.type === 'wlink' ? state.focus.id : null;
@@ -1106,22 +1309,118 @@ function drawWLabels(fw, fmod, onLinks) {
     lg.appendChild(tx); wlabelsG.appendChild(lg);
   });
 }
+var satRaf = null;
+function scheduleSatLabels() {
+  if (satRaf) return;
+  satRaf = requestAnimationFrame(function () { satRaf = null; updateSatLabels(); });
+}
+/* 화면 좌표 오버레이 — 확대(줌 배율 ≥ SAT_K)하면 위성 흰 라벨 + pg가 나타남 */
+function updateSatLabels() {
+  if (!satLayer) return;
+  while (satLayer.firstChild) satLayer.removeChild(satLayer.firstChild);
+  if (!ATOM || state.view !== 'sec' || state.layout !== 'atom' || !state.sats) return;
+  var tf = curTF(), k = tf.k;
+  var SW = svg.clientWidth || 900, SH = svg.clientHeight || 600;
+  var focSat = state.focus && state.focus.type === 'sat' ? state.focus : null;
+  var f = state.focus && (state.focus.type === 'node' || state.focus.type === 'sat') ? state.focus.id : null;
+  if (state.hover && NODE[state.hover]) f = state.hover;
+  var zoomIn = k >= SAT_K;
+  if (!zoomIn && !f && !state.hoverSat) return;
+  var placed = [], obst = [];
+  var lblS = k > 1 ? 1 : k;   /* 화면 기준 라벨 배율: k>1 이면 고정(1), k<1 이면 k */
+  NODES.forEach(function (n) {
+    var a = n._atom; if (!a) return;
+    var px0 = a.cx * k + tf.x, py0 = a.cy * k + tf.y;
+    if (px0 < -160 || py0 < -160 || px0 > SW + 160 || py0 > SH + 160) return;
+    if (a.tier === 'core') { obst.push({ x: px0 - CORE_R * k, y: py0 - CORE_R * k, w: CORE_R * 2 * k, h: CORE_R * 2 * k, of: n.i + ':bead' }); return; }
+    if (!a.m) return;
+    var up = a.upper, lgap = a.tier === 'hub' ? H_GAP : L_GAP;
+    var ay = (a.cy + (up ? -1 : 1) * (a.r + lgap)) * k + tf.y;
+    var bw2 = a.m.txw * lblS, bh2 = a.m.txh * lblS;
+    obst.push({ x: px0 - bw2 / 2 - 3, y: (up ? ay - bh2 : ay) - 3, w: bw2 + 6, h: bh2 + 6, of: n.i + ':lbl' });
+    var br = a.r * k + 1;
+    obst.push({ x: px0 - br, y: py0 - br, w: br * 2, h: br * 2, of: n.i + ':bead' });
+  });
+  var font = '600 10.5px ' + NF, pgFont = '600 8.5px ' + NF;
+  var cands = [];
+  NODES.forEach(function (n) {
+    var a = n._atom; if (!a || !n._sats || !n._sats.length) return;
+    var show = zoomIn ? (!f || f === n.i) : (f === n.i || (state.hoverSat && state.hoverSat.indexOf(n.i + ':') === 0));
+    if (!show) return;
+    var px = a.cx * k + tf.x, py = a.cy * k + tf.y;
+    if (px < -140 || py < -140 || px > SW + 140 || py > SH + 140) return;
+    n._sats.forEach(function (s, si) {
+      var sx = s.bx * k + tf.x, sy = s.by * k + tf.y;
+      if (sx < -140 || sy < -140 || sx > SW + 140 || sy > SH + 140) return;
+      var pri = (focSat && focSat.id === n.i && focSat.idx === si) ? 0 : ((state.hoverSat === n.i + ':' + si) ? 1 : (a.tier === 'hub' ? 2 : 3));
+      cands.push({ n: n, s: s, si: si, sx: sx, sy: sy, px: px, py: py, pri: pri });
+    });
+  });
+  cands.sort(function (a, b) { return a.pri - b.pri; });
+  cands.forEach(function (c) {
+    var txt = c.s.t;
+    var lines = wrapText(txt, 62, font);
+    if (lines.length > 2) lines = wrapText(txt, 84, font);
+    if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] = lines[1].slice(0, Math.max(3, lines[1].length - 1)) + '…'; }
+    mc.font = font; var w = 0; lines.forEach(function (l) { w = Math.max(w, mc.measureText(l).width); });
+    var pg = c.s.pg || '';
+    mc.font = pgFont; var pgw = pg ? Math.ceil(mc.measureText(pg).width) + 4 : 0;
+    mc.font = font;
+    var lastW = lines.length ? mc.measureText(lines[lines.length - 1]).width : 0;
+    var bw = Math.ceil(Math.max(w, lastW + pgw)) + 4, bh = lines.length * 12.5 + 2;
+    var dx = c.sx - c.px, dy = c.sy - c.py, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    var gx = c.sx + ux * (SAT_R * k + 3), gy = c.sy + uy * (SAT_R * k + 3);
+    var order = [];
+    if (Math.abs(ux) >= Math.abs(uy)) { order.push(ux > 0 ? 'r' : 'l'); order.push(uy > 0 ? 'b' : 't'); order.push(uy > 0 ? 't' : 'b'); order.push(ux > 0 ? 'l' : 'r'); }
+    else { order.push(uy > 0 ? 'b' : 't'); order.push(ux > 0 ? 'r' : 'l'); order.push(ux > 0 ? 'l' : 'r'); order.push(uy > 0 ? 't' : 'b'); }
+    var chosen = null;
+    for (var ci = 0; ci < 8 && !chosen; ci++) {
+      var dir = order[ci % 4], extra = ci >= 4 ? 15 : 0;
+      var r;
+      if (dir === 'r') r = { x: gx + extra, y: gy - bh / 2, w: bw, h: bh, anchor: 'start', tx: gx + extra, ty: gy + 3.5 };
+      else if (dir === 'l') r = { x: gx - extra - bw, y: gy - bh / 2, w: bw, h: bh, anchor: 'end', tx: gx - extra, ty: gy + 3.5 };
+      else if (dir === 'b') r = { x: gx - bw / 2, y: gy + extra, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy + extra + 10 };
+      else r = { x: gx - bw / 2, y: gy - extra - bh, w: bw, h: bh, anchor: 'middle', tx: gx, ty: gy - extra - bh + 10 };
+      if (r.x < 2 || r.y < 2 || r.x + r.w > SW - 2 || r.y + r.h > SH - 2) continue;
+      var hit = false;
+      var rr = { x: r.x - 2, y: r.y - 2, w: r.w + 4, h: r.h + 4 };
+      for (var oi = 0; oi < obst.length && !hit; oi++) { var o = obst[oi]; if (rectsHit(rr, o)) hit = true; }
+      for (var pi = 0; pi < placed.length && !hit; pi++) if (rectsHit(rr, { x: placed[pi].x - 2, y: placed[pi].y - 2, w: placed[pi].w + 4, h: placed[pi].h + 4 })) hit = true;
+      if (!hit) chosen = r;
+    }
+    if (!chosen) return;
+    placed.push(chosen);
+    var lg = svgEl('g', { class: 'satl', 'data-of': c.n.i, 'data-si': c.si, 'data-x': chosen.x.toFixed(1), 'data-y': chosen.y.toFixed(1), 'data-w': chosen.w, 'data-h': chosen.h });
+    var tx = svgEl('text', { 'text-anchor': chosen.anchor });
+    lines.forEach(function (ln, i) {
+      var ts = svgEl('tspan', { x: chosen.tx.toFixed(1), y: (chosen.ty + i * 12.5).toFixed(1) });
+      if (i === lines.length - 1 && pg) {
+        var sp = svgEl('tspan', {}); sp.textContent = ln; ts.appendChild(sp);
+        var p2 = svgEl('tspan', { class: 'spg', 'font-size': '8.5' }); p2.setAttribute('dx', '3'); p2.textContent = pg; ts.appendChild(p2);
+      } else ts.textContent = ln;
+      tx.appendChild(ts);
+    });
+    lg.appendChild(tx); satLayer.appendChild(lg);
+  });
+}
 function updateStat() {
   if (state.view === 'w') {
     var nm = W.mods.length, nl = W.links.length;
     statTag.innerHTML = '<b>' + esc(DATA.short) + ' 와꾸</b> · 모듈 ' + nm + ' · W선 ' + nl + ' · 목차 ' + Object.keys(W.nodes).length;
   } else {
     var ne = EDGES.filter(edgeVisible).length;
-    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 연결선 ' + ne + '/' + EDGES.length + ' · ' + (state.layout === 'atom' ? '⚛️ 원자형' : '▦ 격자형');
+    var nsat = 0; if (state.sats) NODES.forEach(function (n) { nsat += (n._sats ? n._sats.length : 0); });
+    statTag.innerHTML = '<b>' + esc(DATA.short) + '</b> · 절 ' + NODES.length + ' · 🛰️ 위성 ' + nsat + ' · 연결선 ' + ne + '/' + EDGES.length + ' · ' + (state.layout === 'atom' ? '⚛️ 구슬형' : '▦ 격자형');
   }
 }
 function updateHint() {
   if (!hintEl) return;
   if (state.view === 'w') { hintEl.textContent = '모듈 클릭 = 출발 단서·목차 트리 · W배지 클릭 = W선 · 드래그 = 이동 · 휠/핀치 = 확대'; return; }
   hintEl.textContent = state.layout === 'atom'
-    ? '⚛️ 중심 핵 → 1차 궤도(허브) → 2차 궤도(절) · 클릭/호버 = 1촌 궤도 · 드래그 = 이동 · 휠·핀치 = 확대'
+    ? '🪐 구슬 = 절(대단원 색) · 🛰️ 작은 점 = 절 안의 항·목 위성 · 확대하면 위성 라벨 · 클릭/호버 = 1촌 강조 · 드래그 = 이동 · 휠·핀치 = 확대'
     : '노드 클릭 = 이어진 결 보기 · 드래그 = 이동 · 휠/핀치 = 확대';
 }
+
 function render() {
   vp.style.display = (state.view === 'sec') ? '' : 'none';
   wvp.style.display = (state.view === 'w') ? '' : 'none';
@@ -1145,6 +1444,11 @@ function introCard() {
     h += '<p><b>세법워크북 ' + NODES.length + '절</b>을 쪽수(pg)와 함께 엮고' + (W ? ', <b>W축 와꾸 모듈 ' + W.mods.length + '</b>·' + '<b>목차 ' + Object.keys(W.nodes).length + '</b>' : '') + '를 얹은 세목 전용 지도예요. 절을 누르면 쪽수·이어진 결·아웃링크가 옆에 떠요.</p>';
   }
   h += '<div class="statgrid"><div><b>' + NODES.length + '</b><small>절</small></div><div><b>' + EDGES.length + '</b><small>연결선</small></div><div><b>' + Object.keys(DATA.out || {}).length + '</b><small>아웃링크 절</small></div></div>';
+  if (DATA.groups && DATA.groups.length) {
+    h += '<div class="sec"><h3>대단원 색 범례 — 구슬 색 = 대단원(층)</h3><div class="tyleg">';
+    DATA.groups.forEach(function (g) { h += '<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + g.c + ';margin-right:4px;vertical-align:-1px"></span><b>' + esc(g.n) + '</b> <span style="color:#7d8aa2">' + (g.ids ? g.ids.length : 0) + '</span></div>'; });
+    h += '</div></div>';
+  }
   if (typeList.length) {
     h += '<div class="sec"><h3>연결의 결 — 상단 칩으로 켜고 끄기</h3><div class="tyleg">';
     typeList.forEach(function (t) { var ty = TY[t] || {}; h += '<div>' + (ty.icon || '') + ' <b>' + esc(ty.name || t) + '</b> ' + typeCounts[t] + '</div>'; });
@@ -1163,7 +1467,7 @@ function introCard() {
   if (DATA.key === 'basic') {
     h += '<div class="sec"><h3>📄 국세기본법정리.pdf (4쪽)</h3><p class="small">Drive에서 확보한 요약 노트(국기법 총칙·성립·확정·제척기간·징수 순위·불복·조사·환급). 절 노드의 쪽수로 연결하고, 세부 수치는 2027.1.1. 개정(법률 제22143호) 배지로 교정했어요.</p></div>';
   }
-  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">기본은 <b>⚛️ 원자형</b> 배치 — 중심 핵 → 1차 궤도(핵심 허브) → 2차 궤도(절)예요. 상단 <b>[⚛️ 원자형 | ▦ 격자형]</b>으로 바꿔 볼 수 있어요. 절을 클릭/호버하면 1촌 궤도만 선명해지고 이유 라벨이 떠요. 상단 칩으로 원하는 결만 보기 · 빈 곳 드래그=이동, 휠/핀치=확대. <b>🎓 수업 모드</b>로 한 겹씩 켜고, <b>🙈 라벨 가리기</b>로 복기해요.</p></div>';
+  h += '<div class="sec"><h3>쓰는 법</h3><p class="small">기본은 <b>⚛️ 구슬 별자리</b> — 중심 핵 옆에 <b>대단원 색 행성 구슬(절)</b>이 궤도 순으로 놓이고, 행성마다 <b>🛰️ 작은 위성 구슬 = 그 절 안의 항·목</b>이 둘러싸요(처음부터 모두 표시). <b>휠·핀치로 확대</b>하면 위성의 흰 라벨과 쪽수(pg)가 선명하게 나타나요. 행성/위성/선을 클릭·호버하면 1촌만 강조되고 이유 라벨이 떠요. 색 범례를 누르면 그 대단원만 강조 · <b>[▦ 격자형]</b>으로 박스 배치 전환 · <b>🎓 수업 모드</b> · <b>🙈 라벨 가리기</b>.</p></div>';
   h += progHtml();
   h += '<div class="footnote">기준: <b>2027.1.1. 시행 법령</b>(2027년 시험일 현재 시행 중인 법령). 원천: 세법워크북 마인드맵(절 208·pg·W 74) · 기출 논리 탑(논리선·계산조합·원자규칙) · 용어집계 26 · W축 재구조화(목차 963·38묶음·W 20). <b>(p.xxx) 목차 교차 참조 0건</b> — 맥북 OCR 연동 전.</div>';
   h += '</div>';
@@ -1263,18 +1567,72 @@ function nodeCard(n) {
 }
 function edgeCard(idx) {
   var e = EDGES[idx], A = NODE[e.a], B = NODE[e.b], ty = TY[e.t] || {};
+  var lines = (e.d || '').split('\n').filter(function (x) { return x.trim(); });
+  var why = [], trap = [];
+  lines.forEach(function (ln) {
+    if (/^\s*구분/.test(ln)) trap.push(ln.replace(/^\s*구분\s*[·:：]?\s*/, ''));
+    else why.push(ln);
+  });
   var h = '<div class="pcard edgecard">';
   h += '<div class="chead">' + typeBadge(e.t) + (e.src ? '<span class="tb st">' + esc(e.src) + '</span>' : '') + '</div>';
-  h += '<h2 class="ctitle">' + esc(e.l) + '</h2>';
+  h += '<h2 class="ctitle">' + esc(e.l || e.s) + '</h2>';
   h += '<div class="mcontent">';
-  if (e.d) { e.d.split('\n').forEach(function (ln) { h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6">' + esc(ln) + '</p>'; }); }
-  h += '<div class="sec"><h3>양 끝</h3>';
+  h += '<div class="sec"><h3>① 연결 이유</h3>';
+  if (e.s && e.s !== e.l) h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6"><b>' + esc(e.s) + '</b></p>';
+  if (why.length) why.forEach(function (ln) { h += '<p style="margin:0 0 6px;font-size:12.8px;color:#dbe4f2;line-height:1.6">' + esc(ln) + '</p>'; });
+  else if (!e.s) h += '<p class="small" style="margin:0">이유 문장이 따로 없어요 — 결 유형: ' + esc(ty.name || e.t) + '.</p>';
+  h += '</div>';
+  h += '<div class="sec"><h3>② 헷갈리는 차이·함정</h3>';
+  if (trap.length) trap.forEach(function (ln) { h += '<div class="revbox" style="margin:0 0 6px;background:#1d1a10;border-color:#6b5a2c;color:#ffe2a8"><b>⚠ 구분 포인트</b><br>' + esc(ln) + '</div>'; });
+  else h += '<p class="small" style="margin:0">원천에 따로 적힌 함정 문구는 없어요. 쪽수를 열어 확인해요.</p>';
+  h += '</div>';
+  h += '<div class="sec"><h3>③ 양쪽 쪽수(pg)</h3>';
   [A, B].forEach(function (n) {
-    h += '<button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc((n.n !== '개념' ? n.n + ' ' : '') + n.t) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span></button>';
+    var a = n._atom;
+    h += '<button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc((n.n !== '개념' ? n.n + ' ' : '') + n.t) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span>' + (a ? '<span class="rs">' + esc(a.tier === 'hub' ? '1차 궤도 · 핵심 허브 행성' : (a.tier === 'leaf' ? '궤도 행성' : '중심 핵')) + (n._sats && n._sats.length ? ' · 🛰️ 위성 ' + n._sats.length : '') + '</span>' : '') + '</button>';
   });
   h += '</div></div></div>';
   return h;
 }
+function satCard(n, si) {
+  var s = n._sats[si], gcol = groupColor(n._gi);
+  var h = '<div class="pcard satcard">';
+  h += '<div class="chead"><span class="tb st" style="border-color:' + hexA(gcol, .75) + ';color:' + gcol + '">🛰️ 위성 · ' + esc(s.k) + '</span>';
+  h += '<span class="tb st">🪐 ' + esc(nodeLabel(n).slice(0, 24)) + '</span>';
+  if (s.pg) h += '<span class="tb pgb">📖 ' + esc(s.pg) + '</span>';
+  h += '</div>';
+  h += '<h2 class="ctitle">' + esc(s.t) + '</h2>';
+  if (state.hide) h += '<button type="button" class="revealbtn" id="revealBtn">' + (revealOpen ? '다시 가리기' : '🙈 눌러서 정답 보기') + '</button>';
+  h += '<div class="mcontent' + (state.hide && !revealOpen ? ' masked' : '') + '" id="maskArea">';
+  h += '<div class="sec"><h3>요지</h3><p style="margin:0;font-size:13px;line-height:1.65;color:#d3dcec">' + (s.s ? esc(s.s) : '원천에 짧은 요지가 없어요 — 아래 절 카드에서 본문을 확인해요.') + '</p></div>';
+  h += '<div class="sec"><h3>🪐 이 절 (행성)</h3><button type="button" class="cchip" data-goto="' + n.i + '"><span class="nm"><span>' + esc(nodeLabel(n)) + '</span>' + (n.pg ? '<span class="etag">' + esc(n.pg) + '</span>' : '') + '</span>' + (n._atom ? '<span class="rs">' + (n._atom.tier === 'hub' ? '1차 궤도 · 핵심 허브 행성' : (n._atom.tier === 'leaf' ? '궤도 행성' : '중심 핵')) + ' · 🛰️ 위성 ' + n._sats.length + '개' + (DATA.groups && DATA.groups[n._gi] ? ' · ' + esc(DATA.groups[n._gi].n) : '') + '</span>' : '') + '</button></div>';
+  /* 연관 결 — 이 절의 연결 */
+  var es = [];
+  EDGES.forEach(function (e) { if (e.a === n.i || e.b === n.i) es.push(e); });
+  if (es.length) {
+    h += '<div class="sec conn"><h3>연관 결 — 이 절의 연결 ' + es.length + '개 (누르면 점프)</h3>';
+    es.sort(function (a, b) { return typeList.indexOf(a.t) - typeList.indexOf(b.t); });
+    es.forEach(function (e) {
+      var o = NODE[e.a === n.i ? e.b : e.a]; if (!o) return;
+      h += '<button type="button" class="cchip" data-goto="' + o.i + '">'
+        + '<span class="nm">' + typeBadge(e.t) + ' <span>' + esc((o.n && o.n !== '개념' ? o.n + ' ' : '') + o.t) + (o.pg ? ' <small style="color:#6f7d95">(' + esc(o.pg) + ')</small>' : '') + '</span></span>'
+        + '<span class="rs">' + esc(e.l || e.s) + (e.src ? ' <span style="color:#6b7a92">· ' + esc(e.src) + '</span>' : '') + '</span></button>';
+    });
+    h += '</div>';
+  }
+  if (DATA.rev && DATA.rev[n.i]) h += '<div class="sec"><div class="revbox"><b>⚡ 2027 개정 주의</b><br>' + esc(DATA.rev[n.i]) + '</div></div>';
+  h += '</div>';
+  if (n._sats.length > 1) {
+    h += '<div class="sec"><h3>같은 절의 위성 ' + n._sats.length + '</h3>';
+    n._sats.forEach(function (x, i) {
+      h += '<button type="button" class="cchip' + (i === si ? ' cur' : '') + '" data-sat="' + n.i + '|' + i + '"><span class="nm"><span>' + esc(x.t) + '</span>' + (x.pg ? '<span class="etag">' + esc(x.pg) + '</span>' : '') + '</span><span class="rs">' + esc(x.k) + '</span></button>';
+    });
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
 function wIntroCard() {
   var h = '<div class="pcard intro">';
   h += '<h2>🧱 ' + esc(DATA.short) + ' W축 와꾸</h2>';
@@ -1361,6 +1719,7 @@ function renderPanel() {
     else h = wIntroCard();
   } else {
     if (state.focus && state.focus.type === 'node' && NODE[state.focus.id]) h = nodeCard(NODE[state.focus.id]);
+    else if (state.focus && state.focus.type === 'sat' && NODE[state.focus.id] && NODE[state.focus.id]._sats && NODE[state.focus.id]._sats[state.focus.idx]) h = satCard(NODE[state.focus.id], state.focus.idx);
     else if (state.focus && state.focus.type === 'edge' && EDGES[state.focus.idx]) h = edgeCard(state.focus.idx);
     else h = introCard();
   }
@@ -1381,9 +1740,21 @@ function selectNode(id, opt) {
   if (!NODE[id]) return;
   state.focus = { type: 'node', id: id }; revealOpen = false;
   render(); renderPanel();
-  if ((opt && opt.center) || window.innerWidth <= 760) centerOnNode(NODE[id]);
+  if ((opt && opt.center) || window.innerWidth <= 760 || (state.layout === 'atom' && ATOM && !(opt && opt.center === false))) centerOnNode(NODE[id]);
 }
 function selectEdge(i) { if (!EDGES[i]) return; state.focus = { type: 'edge', idx: i }; revealOpen = false; render(); renderPanel(); }
+function centerOnSat(n, si) {
+  var s = n._sats && n._sats[si]; if (!s) return;
+  var SW = svg.clientWidth, SH = svg.clientHeight;
+  var k = Math.max(2.0, Math.min(3.2, fitK * 2.6));
+  animateTf(SW / 2 - s.bx * k, SH / 2 - s.by * k, k);
+}
+function selectSat(id, si, opt) {
+  var n = NODE[id]; if (!n || !n._sats || !n._sats[si]) return;
+  state.focus = { type: 'sat', id: id, idx: si }; revealOpen = false;
+  render(); renderPanel();
+  if (!opt || opt.noCenter !== true) centerOnSat(n, si);
+}
 function selectWMod(id) { if (!WMOD[id]) return; state.focus = { type: 'wmod', id: id }; revealOpen = false; render(); renderPanel(); if (window.innerWidth <= 760) centerOnWMod(WMOD[id]); }
 function selectWLink(id) {
   if (!WLINK[id]) return;
@@ -1412,7 +1783,7 @@ function setLayout(l) {
   state.layout = l; saveLayout();
   state.hover = null; revealOpen = false;
   if (state.view !== 'sec') state.view = 'sec';
-  buildTabs();
+  buildTabs(); buildLegend();
   buildSecScene();
   render(); renderPanel();
   fit(); if (l === 'grid') fitWidth();
@@ -1423,7 +1794,7 @@ function setView(v) {
   if (v === 'w' && !W) return;
   state.view = v; state.focus = null; state.hover = null; revealOpen = false;
   if (v === 'w' && state.cls) { state.cls = false; applyClassUI(); }
-  buildTabs(); buildChips(); applyViewLabels();
+  buildTabs(); buildChips(); buildLegend(); applyViewLabels();
   render(); renderPanel();
   fit(); fitWidth();
   if (window.innerWidth <= 760) {
@@ -1435,7 +1806,7 @@ function setView(v) {
 function applyViewLabels() {
   var g = document.getElementById('guideTxt');
   if (state.view === 'w') g.innerHTML = '<b>3초 사용법</b> — 모듈을 누르면 <b>출발 단서·목차 트리·W선</b>이 뜨고, 모듈 안 <b>W표 배지</b>를 누르면 그 W선만 추려요. <span style="color:#ffd76a">↗ 타 세목</span>은 다른 세목 거미줄로 점프.';
-  else if (state.layout === 'atom') g.innerHTML = '<b>3초 사용법</b> — <b>중심 핵 → 1차 궤도(핵심 허브) → 2차 궤도(절)</b> 원자형 지도예요. 절을 누르거나 마우스를 올리면 <b>1촌 궤도만 선명</b>해지고 <b>이어진 결(이유)</b>·<b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 결만 켜고 끌 수 있고, <b>[▦ 격자형]</b>으로 배치를 바꿔요.';
+  else if (state.layout === 'atom') g.innerHTML = '<b>3초 사용법</b> — <b>구슬 = 절(대단원 색) · 🛰️ 작은 구슬 = 그 절 안의 항·목 위성</b>이에요. <b>휠·핀치로 확대</b>하면 위성 라벨과 쪽수가 선명해지고, 구슬·선을 누르거나 마우스를 올리면 <b>1촌 연결선 + 이유 라벨</b>이 떠요. 위 <b>대단원 색 칩</b>으로 한 단원만 강조 · <b>[▦ 격자형]</b>으로 배치 전환.';
   else g.innerHTML = '<b>3초 사용법</b> — 절을 누르면 <b>이어진 결(이유)</b>과 <b>쪽수(pg)</b>가 옆에 떠요. 위 칩으로 <b>⚖️비교 · 🧲묶음 · ⛓️연쇄 · ⚠️동음이의 · 🏛️원칙↔예외</b> 같은 결만 켜고 끌 수 있어요.';
 }
 
@@ -1470,6 +1841,34 @@ chipsEl.addEventListener('click', function (ev) {
     render(); if (state.focus && state.focus.type !== 'edge') renderPanel();
   } else if (b.hasAttribute('data-wtoggle')) { state.wOn = !state.wOn; syncChips(); render(); }
   else if (b.hasAttribute('data-revhl')) { state.hlRev = !state.hlRev; syncChips(); render(); }
+});
+
+/* ── 대단원 색 범례 + 🛰️ 위성 토글 ── */
+var chLegEl = document.getElementById('chLeg'), satBtn = document.getElementById('satBtn');
+function buildLegend() {
+  if (!chLegEl) return;
+  if (state.view !== 'sec' || !DATA.groups || !DATA.groups.length) { chLegEl.hidden = true; chLegEl.innerHTML = ''; return; }
+  chLegEl.hidden = false;
+  var h = '<span class="lt">대단원 색</span>';
+  DATA.groups.forEach(function (g, gi) {
+    var on = state.chap === gi ? ' on' : (state.chap !== null && state.chap !== undefined ? ' off' : '');
+    h += '<button type="button" class="chipg' + on + '" data-gi="' + gi + '" aria-pressed="' + (state.chap === gi ? 'true' : 'false') + '"><i style="background:' + g.c + '"></i>' + esc(g.n) + ' <span class="n">' + (g.ids ? g.ids.length : 0) + '</span></button>';
+  });
+  chLegEl.innerHTML = h;
+}
+if (chLegEl) chLegEl.addEventListener('click', function (ev) {
+  var b = ev.target.closest('.chipg'); if (!b) return;
+  var gi = +b.dataset.gi;
+  state.chap = (state.chap === gi) ? null : gi;
+  buildLegend(); render();
+});
+if (satBtn) satBtn.addEventListener('click', function () {
+  state.sats = !state.sats;
+  satBtn.setAttribute('aria-pressed', state.sats ? 'true' : 'false');
+  satBtn.textContent = state.sats ? '🛰️ 위성 전체' : '🛰️ 위성 끄기';
+  svg.classList.toggle('nosat', !state.sats);
+  updateStat(); updateSatLabels();
+  toast(state.sats ? '🛰️ 위성 구슬 표시' : '🛰️ 위성 숨김');
 });
 
 /* ── class mode ── */
@@ -1557,6 +1956,7 @@ function hideSugg() { sugg.hidden = true; sugg.innerHTML = ''; suggItems = []; s
 function matchNodes(v) {
   var toks = v.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return [];
   var res = NODES.filter(function (n) { var hay = ((n.n || '') + ' ' + n.t + ' ' + (n.pg || '')).toLowerCase(); return toks.every(function (t) { return hay.indexOf(t) >= 0; }); }).map(function (n) { return { kind: 'node', id: n.i, label: (n.n !== '개념' ? n.n + ' ' : '') + n.t, sub: n.pg || '' }; });
+  NODES.forEach(function (n) { (n._sats || []).forEach(function (s, si) { var hay = (s.t + ' ' + (s.s || '')).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'sat', id: n.i, si: si, label: s.t, sub: '🛰️ 위성 · ' + (s.pg || '') }); }); });
   if (W) W.mods.forEach(function (m) { var hay = (m.t + ' ' + m.h.join(' ')).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wmod', id: m.id, label: m.t, sub: '와꾸 모듈' }); });
   if (W) W.links.forEach(function (l) { var hay = (l.id + ' ' + l.t + ' ' + l.g).toLowerCase(); if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) res.push({ kind: 'wlink', id: l.id, label: l.id + ' ' + l.t, sub: 'W선' }); });
   return res;
@@ -1565,17 +1965,18 @@ function renderSugg(list) {
   var lim = list.slice(0, 9);
   if (!lim.length) { sugg.innerHTML = '<div class="sugempty">맞는 절이 없어요 — 다른 낱말로 찾아보세요 (예: 감가상각, 대손, 계산구조).</div>'; sugg.hidden = false; suggItems = []; return; }
   var h = '';
-  lim.forEach(function (n) { h += '<button type="button" class="sugitem" data-kind="' + n.kind + '" data-id="' + esc(n.id) + '">' + esc(n.label) + '<small>' + esc(n.sub) + '</small></button>'; });
+  lim.forEach(function (n) { h += '<button type="button" class="sugitem" data-kind="' + n.kind + '" data-id="' + esc(n.id) + '"' + (n.si !== undefined ? ' data-si="' + n.si + '"' : '') + '>' + esc(n.label) + '<small>' + esc(n.sub) + '</small></button>'; });
   if (list.length > 9) h += '<div class="sugempty">외 ' + (list.length - 9) + '개 — 낱말을 좁혀 보세요.</div>';
   sugg.innerHTML = h; sugg.hidden = false; suggItems = lim; suggSel = -1;
 }
 function pick(it) {
   hideSugg(); qInput.value = it.label;
   if (it.kind === 'node') { if (state.view !== 'sec') setView('sec'); selectNode(it.id, { center: true }); }
+  else if (it.kind === 'sat') { if (state.view !== 'sec') setView('sec'); selectSat(it.id, it.si, { center: true }); }
   else if (it.kind === 'wmod') { if (state.view !== 'w') setView('w'); selectWMod(it.id); }
   else if (it.kind === 'wlink') { if (state.view !== 'w') setView('w'); selectWLink(it.id); }
 }
-sugg.addEventListener('click', function (e) { var b = e.target.closest('.sugitem'); if (b) pick({ kind: b.dataset.kind, id: b.dataset.id, label: b.textContent }); });
+sugg.addEventListener('click', function (e) { var b = e.target.closest('.sugitem'); if (b) pick({ kind: b.dataset.kind, id: b.dataset.id, si: b.dataset.si !== undefined ? +b.dataset.si : undefined, label: b.textContent }); });
 qInput.addEventListener('input', function () { if (!qInput.value.trim()) { hideSugg(); return; } renderSugg(matchNodes(qInput.value)); });
 qInput.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowDown' && suggItems.length) { e.preventDefault(); suggSel = (suggSel + 1) % suggItems.length; }
@@ -1590,6 +1991,7 @@ qInput.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
 panel.addEventListener('click', function (e) {
   var wl = e.target.closest('[data-wlink]'); if (wl) { selectWLink(wl.dataset.wlink); return; }
   var wm = e.target.closest('[data-wmod]'); if (wm) { selectWMod(wm.dataset.wmod); return; }
+  var st2 = e.target.closest('[data-sat]'); if (st2) { var sp = st2.dataset.sat.split('|'); selectSat(sp[0], +sp[1], {}); return; }
   var go = e.target.closest('[data-goto]'); if (go) { selectNode(go.dataset.goto, { center: true }); return; }
   var t = e.target.closest('button'); if (!t) return;
   if (t.id === 'doneBtn') { var id = state.focus && state.focus.type === 'node' ? state.focus.id : null; if (!id) return; if (done['n:' + id]) delete done['n:' + id]; else done['n:' + id] = 1; saveDone(); render(); renderPanel(); return; }
@@ -1614,9 +2016,11 @@ document.getElementById('hSub').textContent = '2027 세무사 1차 · 절 ' + NO
 var W0 = svg.clientWidth || 800, H0 = svg.clientHeight || 600;
 svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
 ATOM = computeAtom();
-buildTabs(); buildChips(); applyViewLabels(); applyGuide(); applyClassUI();
+buildTabs(); buildChips(); buildLegend(); applyViewLabels(); applyGuide(); applyClassUI();
+if (satBtn) { satBtn.setAttribute('aria-pressed', 'true'); satBtn.textContent = '🛰️ 위성 전체'; }
 buildSecScene();
 render(); renderPanel(); fit(); fitWidth();
+requestAnimationFrame(function () { if (!userMoved) { fit(); fitWidth(); if (window.innerWidth <= 760 && state.view === 'sec' && state.layout === 'atom') mobileAtomHome(); } });
 if (window.innerWidth <= 760) {
   if (state.view === 'sec' && state.layout === 'atom') mobileAtomHome();
   else { var bb = curBBox(); var cx = bb[0] + 300, cy = bb[1] + 180; var k0 = Math.max(0.55, Math.min(0.9, fitK * 2.2));
@@ -1630,7 +2034,7 @@ if (window.innerWidth <= 760) {
   var m2 = /^w=(W\d+)$/.exec(h); if (m2 && W && WLINK[m2[1]]) { setView('w'); selectWLink(m2[1]); return; }
 })();
 updateHint();
-window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, setView: setView, setLayout: setLayout, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done, getAtom: function () { return ATOM; } };
+window.__subjWeb = { state: state, DATA: DATA, NODES: NODES, EDGES: EDGES, selectNode: selectNode, selectEdge: selectEdge, selectSat: selectSat, setView: setView, setLayout: setLayout, selectWMod: selectWMod, selectWLink: selectWLink, fit: fit, tf: curTF, done: done, getAtom: function () { return ATOM; }, updateSatLabels: updateSatLabels, applyTf: applyTf };
 })();
 
 </script>
