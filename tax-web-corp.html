@@ -3719,10 +3719,19 @@ setupSearch();
 initChainSel();
 buildLaneJump();
 bind();
+var cw = document.getElementById('canvasWrap');
+/* #w=Wnn 딥링크(타 세목의 "↗ 법인세 거미줄에서 이 W선 보기")는 파이프라인 대신 와꾸·목차 W선으로 바로 연다 (2027-01-01) */
+var hBoot = decodeURIComponent(location.hash || '').replace(/^#/, '');
+var mBootW = /^w=(W\d+)$/.exec(hBoot);
+var bootWlink = (mBootW && CW.DATA && CW.DATA.w && (CW.DATA.w.links || []).some(function (l) { return l.id === mBootW[1]; })) ? mBootW[1] : null;
+if (bootWlink) {
+  showMode('w');
+  CW.selectWLink(bootWlink);
+} else {
 document.body.classList.add('pipeline');
 pipeWrap.hidden = false;
 pipeBar.hidden = false;
-var cw = document.getElementById('canvasWrap'); if (cw) cw.style.display = 'none';
+if (cw) cw.style.display = 'none';
 buildPipeTabs();
 syncBar();
 renderBoard();
@@ -3733,6 +3742,7 @@ if (hintEl) hintEl.innerHTML = '절 69 · 항목 102 · 실연결선 <b>120</b> 
   var m = /^n=(.+)$/.exec(h);
   if (m && NODE[m[1]]) select(m[1], { scroll: true });
 })();
+}
 window.__corpPipe = { state: ps, startChain: startChain, stopChain: stopChain, gotoStep: gotoStep, select: select, showMode: showMode,
   renderBoard: renderBoard, drawEdges: drawEdges, renderPipePanel: renderPipePanel, visibleSet: visibleSet, buildEdges: buildEdges,
   jumpLane: jumpLane, lane: function () { return curLane; }, toggleAuto: toggleAuto, auto: function () { return { on: auto.on, armed: !!auto.timer, ms: AUTO_MS }; },
