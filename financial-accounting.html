@@ -102,43 +102,66 @@ html.ov-open,body.ov-open{overflow:hidden!important;overscroll-behavior:none}
 #ovl button.rty,#fvl button.rty{background:#FFD23F;color:#12151C}
 #ovl button.cls,#fvl button.cls{background:#2A2F3A;color:#fff}
 
-/* ── 장 · 절 · 항 체계도 (2027-01-01) ── */
+/* ── 장 · 절 · 항 체계도 (2027-01-01 · 버튼 벽 정리) ── */
 #fmap .lvbd,.lvb{display:inline-flex;align-items:center;justify-content:center;flex:none;font:900 9.5px/1 -apple-system,"Noto Sans KR",sans-serif;border-radius:5px;padding:3px 4px;letter-spacing:.3px}
 #fmap .lvd{display:inline-block;font:900 9.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;border-radius:5px;padding:1px 4px;margin:0 1px;letter-spacing:.3px}
-#fmap .lvbd.lj,#fmap .lvd.lj{background:#1F4E99;color:#fff}
-#fmap .lvbd.ljl,#fmap .lvd.ljl{background:#DCE9FF;color:#1F4E99;border:1px solid #9FBEF0}
-#fmap .lvbd.lx,#fmap .lvd.lx{background:#FFF3C4;color:#7A5A00;border:1px solid #E8C95A}
-#fmap .fmc .fmar{flex:none;font:900 13px/1 sans-serif;color:#1F4E99;margin-left:2px}
-#fmap .fmc b{background:#1F4E99}
-#fmap .fmrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;border-top:1px dashed #DDD8CC;padding:5px 1px 4px}
-#fmap .fmsb{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:4px;border:1.5px solid #C9D6E8;border-radius:8px;background:#F5F9FF;padding:4px 6px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;text-align:left;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2940}
-#fmap .fmsb:hover{background:#E2EDFB;border-color:#5E87C4}
-#fmap .fmsb:active{background:#D2E3F8}
-#fmap .fmsb:focus-visible,#fmap .fmss:focus-visible,#fmap .fmtg:focus-visible,#fmap .fmq:focus-visible,#fmap .fmc:focus-visible{outline:3px solid #FFB300;outline-offset:1px}
-#fmap .fmsn{flex:1 1 auto;min-width:0;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2940;overflow-wrap:anywhere}
-#fmap .fmsid{font-style:normal;font-weight:900;color:#1F4E99;margin-right:2px}
-#fmap .fmsb .fmar{flex:none;font:900 12px/1 sans-serif;color:#2F6FD0}
-#fmap .fmsc{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:2px 3px}
-#fmap .fmss{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#fff;background:#1F4E99;border:0;border-radius:999px;padding:4px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
-#fmap .fmss:hover{background:#163C7A}
-#fmap .fmtg{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#1F4E99;background:#EAF2FE;border:1.5px solid #B9CFF3;border-radius:999px;padding:3px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
-#fmap .fmtg[aria-expanded="true"]{background:#1F4E99;color:#fff;border-color:#1F4E99}
-#fmap .fmcaprow{display:flex;align-items:flex-start;gap:4px;margin:0 2px 2px}
-#fmap .fmcaprow .fmcap{margin:0;flex:1 1 auto;min-width:0}
-#fmap .fmks{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#1F4E99;background:#fff;border:1.5px solid #1F4E99;border-radius:999px;padding:2px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
-#fmap .fmks:hover{background:#EAF2FE}
-#fmap .fmks:focus-visible{outline:3px solid #FFB300;outline-offset:1px}
-#fmap .fmz{flex:none;font:700 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#8A909A;background:#F1F2F4;border:1px solid #D9DCE1;border-radius:999px;padding:3px 6px}
-#fmap .fmqs{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:3px;margin:1px 0 2px 4px;padding:3px 0 2px 7px;border-left:3px solid #B9CFF3}
+#fmap .lvbd.lj,#fmap .lvd.lj{background:#EEF2F7;color:#4E5E75;border:1px solid #D8E0EA}
+#fmap .lvbd.ljl,#fmap .lvd.ljl{background:#EEF4FC;color:#2F5A9E;border:1px solid #D3E0F2}
+#fmap .lvbd.lx,#fmap .lvd.lx{background:#FFF7DC;color:#7A5A00;border:1px solid #E9D588}
+/* 인트로 · 범례: 2줄 */
+#fmap .fmap-t{font:900 18px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2430;margin:2px 0 1px}
+#fmap .fmap-s{font:600 11px/1.45 -apple-system,"Noto Sans KR",sans-serif;color:#6B7280;margin:0 0 6px}
+#fmap .fmap-leg{font:600 10.5px/1.55 -apple-system,"Noto Sans KR",sans-serif;color:#4A5260;background:#F7F5EF;border:1px solid #E4E0D4;border-radius:8px;padding:4px 8px;margin:0 0 7px}
+#fmap .fmap-leg .lgc{display:inline-block;border-radius:4px;padding:0 5px;font:700 9px/1.5 -apple-system,"Noto Sans KR",sans-serif}
+#fmap .fmap-leg .lgc.l1{background:#EBF2FC;color:#2C5AA0;border:1px solid #D2E0F3}
+#fmap .fmap-leg .lgc.l2{background:#FAF0EE;color:#A0453B;border:1px solid #EFD6D1}
+#fmap .fmap-leg .lgc.ly{background:#FFF7DC;color:#7A5A00;border:1px solid #E9D588}
+#fmap .fmap-leg .lgw{color:#1F4E99;font-weight:800;text-decoration:underline;cursor:pointer}
+/* 장 헤더: 장 태그 + 제목 + 고스트 ▶ */
+#fmap .fmcw{padding:0 0 4px}
+#fmap .fmh{display:flex;align-items:center;gap:3px;min-width:0}
+#fmap .fmc{flex:1 1 auto;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:5px;border:0;border-radius:7px;background:transparent;padding:3px 4px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;text-align:left;font:800 13px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2430}
+#fmap .fmc:hover{background:#EDF4FD;border-color:transparent}
+#fmap .fmc:active{background:#E1ECFA}
+#fmap .fmc b{flex:none;font:900 9.5px/1 sans-serif;color:#33578F;background:#E8F0FA;border:1px solid #C9D9EE;border-radius:4px;padding:2px 4px;letter-spacing:.2px}
+#fmap .fmc .nm{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+#fmap .fmc em{flex:none;font-style:normal;font-size:11px;line-height:1}
+#fmap .fmcap{font:600 10.5px/1.4 -apple-system,"Noto Sans KR",sans-serif;color:#7A828E;margin:0 4px 3px}
+#fmap .fmc:focus-visible,#fmap .fmks:focus-visible,#fmap .fmss:focus-visible,#fmap .fmtg:focus-visible,#fmap .fmq:focus-visible,#fmap .fmsb:focus-visible{outline:3px solid #FFB300;outline-offset:1px}
+/* 고스트 아이콘 버튼 ▶ = 첫 슬라이드 (파란 알약 아님) */
+#fmap .fmks,#fmap .fmss{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:1px solid #D9E0E9;border-radius:7px;background:#fff;color:#71809A;font:700 8px/1 sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none}
+#fmap .fmks:hover,#fmap .fmss:hover{background:#EAF2FE;border-color:#8FB0DE;color:#1F4E99}
+#fmap .fmks:active,#fmap .fmss:active{background:#DCE9FB}
+/* 절 행: 제목 버튼 + 작은 기출 칩 + [항 N ▾][▶] */
+#fmap .fmrow{display:flex;flex-wrap:wrap;align-items:center;gap:1px 4px;border-top:1px solid #EEEAE0;padding:2px 0}
+#fmap .fmsb{flex:1 1 120px;min-width:0;display:flex;align-items:center;gap:4px;border:0;border-radius:6px;background:transparent;padding:3px 4px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;text-align:left;font:600 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#28313F}
+#fmap .fmsb:hover{background:#F0F6FD;color:#153E7E}
+#fmap .fmsb:active{background:#E1ECFA}
+#fmap .fmsb .lvbd.lj{font-size:8.5px;padding:2px 3px;border-radius:4px}
+#fmap .fmsn{flex:1 1 auto;min-width:0;font:inherit;color:inherit;overflow-wrap:anywhere}
+#fmap .fmsid{font-style:normal;font-weight:800;color:#4E74A8;margin-right:3px}
+#fmap .fmsc{flex:0 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 3px}
+#fmap .ap{font:700 8.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;border-radius:4px;padding:1px 5px;word-break:keep-all;white-space:nowrap}
+#fmap .ap1{background:#EBF2FC;color:#2C5AA0;border:1px solid #D2E0F3}
+#fmap .ap2{background:#FAF0EE;color:#A0453B;border:1px solid #EFD6D1}
+#fmap .apy{background:#FFF7DC;color:#7A5A00;border:1px solid #E9D588}
+#fmap .fma{flex:none;display:inline-flex;align-items:center;gap:3px;margin-left:auto}
+#fmap .fmtg{flex:none;font:700 9px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#5A6A80;background:#fff;border:1px solid #D9E0E9;border-radius:6px;padding:3px 6px;cursor:pointer;-webkit-appearance:none;appearance:none}
+#fmap .fmtg:hover{color:#1F4E99;border-color:#8FB0DE;background:#F3F8FE}
+#fmap .fmtg[aria-expanded="true"]{background:#EAF2FE;color:#1F4E99;border-color:#9DB9E4}
+#fmap .fmz{flex:none;font:600 8.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#9AA1AB;background:transparent;border:0;padding:2px 3px}
+/* 항 펼침: 들여쓴 조용한 줄 */
+#fmap .fmqs{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:0;margin:0 0 3px 14px;padding:1px 0 2px 7px;border-left:2px solid #E2E8F1}
 #fmap .fmqs[hidden]{display:none}
-#fmap .fmq{display:flex;align-items:center;gap:4px;width:100%;min-width:0;text-align:left;border:1px solid #DCE3EC;border-radius:7px;background:#fff;padding:4px 5px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#374151}
-#fmap .fmq:hover{background:#FFF8DC;border-color:#E8C95A}
-#fmap .fmq:active{background:#FFEFB0}
-#fmap .fmqe{flex:none;font:800 9.5px/1.2 sans-serif;color:#0E7C86;background:#E0F4F6;border-radius:5px;padding:2px 4px;white-space:nowrap}
-#fmap .fmq.ej .fmqe{color:#6B7280;background:#EEF0F3}
+#fmap .fmq{display:flex;align-items:center;gap:4px;width:100%;min-width:0;text-align:left;border:0;border-radius:5px;background:transparent;padding:3px 4px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;font:500 10.5px/1.35 -apple-system,"Noto Sans KR",sans-serif;color:#3A4350}
+#fmap .fmq:hover{background:#F0F6FD;color:#153E7E}
+#fmap .fmq:active{background:#E1ECFA}
+#fmap .fmq .lvbd.lx{font-size:8px;padding:2px 3px;border-radius:4px}
+#fmap .fmqe{flex:none;font:700 8.5px/1.2 sans-serif;color:#0E7C86;background:#EAF6F8;border-radius:4px;padding:1px 4px;white-space:nowrap}
+#fmap .fmq.ej .fmqe{color:#7A828E;background:#F1F3F6}
 #fmap .fmqn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-#fmap .fmqg{flex:none;font:900 10px/1 sans-serif;color:#1F4E99}
-@media (max-width:520px){#fmap .fmsb{font-size:10px;padding:4px 5px}#fmap .fmsn{font-size:10px}#fmap .fmss,#fmap .fmtg{font-size:9px;padding:3px 6px}#fmap .fmq{font-size:10px;padding:4px}#fmap .fmar{font-size:11px}}
+#fmap .fmqg{flex:none;font:700 8px/1 sans-serif;color:#B3BDCA}
+@media (max-width:520px){#fmap .fmc{font-size:12px;padding:3px 4px}#fmap .fmc em{display:inline}#fmap .fmc b{font-size:9px;padding:2px 4px}#fmap .fmsb{padding:4px 4px;font-size:10px}#fmap .ap{font-size:8px;padding:1px 4px}#fmap .fmss,#fmap .fmks{width:26px;height:26px}#fmap .fmtg{padding:4px 6px}#fmap .fmq{padding:5px 4px}#fmap .fmap-s{font-size:10.5px}#fmap .fmap-leg{font-size:10px}}
 /* 본문(#m) 장·절·항 배지 */
 h2 .lbj{flex:none;background:#fff;color:#1F4E99;font:900 12px/1 sans-serif;border-radius:6px;padding:4px 6px;align-self:center}
 h3{display:flex;align-items:center;flex-wrap:wrap;gap:3px;scroll-margin-top:52px}
@@ -244,12 +267,15 @@ function fmYegamOf(c){
 }
 function fmChip(c){
  const k=c.k,w=E('div','fmcw');w.dataset.k=k;
- const b=E('button','fmc');b.type='button';b.appendChild(E('b','','장 '+k));b.appendChild(E('span','nm',shortT(c)));if(FM.k&&FM.k[k])b.appendChild(E('em','','🎬'));b.appendChild(E('span','fmar','→'));
+ const hd=E('div','fmh');
+ const b=E('button','fmc');b.type='button';b.appendChild(E('b','','장 '+k));b.appendChild(E('span','nm',shortT(c)));if(FM.k&&FM.k[k])b.appendChild(E('em','','🎬'));
  b.title='장 '+k+' '+shortT(c)+' — 누르면 본문 이 장으로 이동해요';b.onclick=()=>flowK(k);
- w.appendChild(b);
- const cap=(c.th&&c.th[0])||'';
+ hd.appendChild(b);
  const gd=startDeckOf(k);
- if(cap||gd){const cr=E('div','fmcaprow');cr.appendChild(E('div','fmcap',cap));if(gd){const gs=E('button','fmks','▶ 슬라이드');gs.type='button';gs.title='장 '+k+' '+shortT(c)+' — 이 장 첫 슬라이드('+gd[0]+' '+gd[1]+'번 슬라이드) 열기';gs.onclick=()=>openStart(k);cr.appendChild(gs)}w.appendChild(cr)}
+ if(gd){const gs=E('button','fmks','▶');gs.type='button';gs.title='첫 슬라이드 열기 — '+gd[0]+' '+gd[1]+'번 슬라이드';gs.setAttribute('aria-label','장 '+k+' '+shortT(c)+' 첫 슬라이드 열기');gs.onclick=()=>openStart(k);hd.appendChild(gs)}
+ w.appendChild(hd);
+ const cap=(c.th&&c.th[0])||'';
+ if(cap)w.appendChild(E('div','fmcap',cap));
  const secs=chapterSecs(c);
  if(secs.length){
   const box=E('div','fmsec');const YG=(k==='00')?{}:fmYegamOf(c);
@@ -257,7 +283,7 @@ function fmChip(c){
    const r=E('div','fmrow');r.dataset.sid=s.sid;
    const sb=E('button','fmsb');sb.type='button';sb.appendChild(E('span','lvbd lj','절'));
    const sn=E('span','fmsn');sn.appendChild(E('i','fmsid',s.sid));sn.appendChild(document.createTextNode(' '+s.nm));
-   sb.appendChild(sn);sb.appendChild(E('span','fmar','→'));
+   sb.appendChild(sn);
    sb.title='절 '+s.sid+' '+s.nm+' — 누르면 본문 이 절로 이동해요';sb.onclick=()=>jumpSec(k,s.sid);
    r.appendChild(sb);
    const ch=E('span','fmsc');
@@ -267,17 +293,23 @@ function fmChip(c){
    }
    const yg=YG[s.sid];if(yg&&yg.keys.length){const a=E('span','ap apy','2차 예감');a.title='2차 출제 예감 — '+yg.txt+' (슬라이드 '+yg.keys.join(' · ')+')';ch.appendChild(a)}
    if(ch.childNodes.length)r.appendChild(ch);
-   const sl=secSlide(k,s.sid);
-   if(sl){const ss=E('button','fmss','▶ 슬라이드');ss.type='button';ss.title='절 '+s.sid+' '+s.nm+' — 첫 슬라이드('+sl[0]+' '+sl[1]+'번 슬라이드) 열기';ss.onclick=()=>openStart(k,sl[0],sl[1],'절 '+s.sid+' '+s.nm);r.appendChild(ss)}
+   const ac=E('span','fma');
+   let qbox=null;
    const qv=s.q.filter(q=>!RO||GI(q));
    if(qv.length){
     const key=k+':'+s.sid,open=!!OPENQ[key];
     const tg=E('button','fmtg','항 '+qv.length+(open?' ▴':' ▾'));tg.type='button';tg.setAttribute('aria-expanded',open?'true':'false');
-    tg.title='이 절의 항(문항) '+qv.length+'개 — 누르면 펼쳐요';tg.onclick=()=>{const now=!OPENQ[key];OPENQ[key]=now;qbox.hidden=!now;tg.textContent='항 '+qv.length+(now?' ▴':' ▾');tg.setAttribute('aria-expanded',now?'true':'false')};
-    const qbox=E('div','fmqs');qbox.hidden=!open;
+    tg.title='문항 '+qv.length+'개 펼치기';tg.onclick=()=>{const now=!OPENQ[key];OPENQ[key]=now;qbox.hidden=!now;tg.textContent='항 '+qv.length+(now?' ▴':' ▾');tg.setAttribute('aria-expanded',now?'true':'false')};
+    ac.appendChild(tg);
+   }
+   const sl=secSlide(k,s.sid);
+   if(sl){const ss=E('button','fmss','▶');ss.type='button';ss.title='절 첫 슬라이드 열기 — '+sl[0]+' '+sl[1]+'번 슬라이드';ss.setAttribute('aria-label','절 '+s.sid+' '+s.nm+' 첫 슬라이드 열기');ss.onclick=()=>openStart(k,sl[0],sl[1],'절 '+s.sid+' '+s.nm);ac.appendChild(ss)}
+   if(ac.childNodes.length)r.appendChild(ac);
+   if(qv.length){
+    qbox=E('div','fmqs');qbox.hidden=!OPENQ[k+':'+s.sid];
     qv.forEach(q=>{const qb=E('button','fmq'+(/^\d\d-/.test(q.e)?' gi':' ej'));qb.type='button';qb.appendChild(E('span','lvbd lx','항'));qb.appendChild(E('b','fmqe',q.e));qb.appendChild(E('span','fmqn',q.n));qb.appendChild(E('span','fmqg','▶'));qb.title='항 '+q.e+' '+q.n+' — 누르면 이 슬라이드가 열려요';qb.onclick=()=>show(q.i);qbox.appendChild(qb)});
-    r.appendChild(tg);r.appendChild(qbox);
-   } else if(s.q.length){const z=E('span','fmz','항 0 · 1차 기출 숨김');z.title='예제 '+s.q.length+'개 — 「1차 기출만 보기」를 풀면 항으로 보여요';r.appendChild(z)}
+    r.appendChild(qbox);
+   } else if(s.q.length){const z=E('span','fmz','1차 기출 숨김');z.title='예제 '+s.q.length+'개 — 「1차 기출만 보기」를 풀면 항으로 보여요';r.appendChild(z)}
    box.appendChild(r);
   });
   w.appendChild(box);
@@ -288,8 +320,8 @@ function fmBlock(i,sub){const g=FMAP[i],b=E('div','fmb'),h=E('div','fmb-h');h.ap
  const cs=E('div','fmchips');g[2].forEach(k=>cs.appendChild(fmChip(byK[k])));b.appendChild(cs);return b}
 function buildMap(m){const S=document.createElement('section');S.id='fmap';
  S.appendChild(E('div','fmap-t','🗺️ 재무회계 한눈에 보기 — 장 · 절 · 항 체계도'));
- S.appendChild(E('div','fmap-s','장을 누르면 본문 그 장으로, 절을 누르면 본문 그 절로, 항을 누르면 그 슬라이드가 바로 열려요. ▶ 슬라이드는 그 장 · 절의 첫 슬라이드를 열어요. T계정처럼 왼쪽은 차변(자산), 오른쪽은 대변(부채 · 자본 · 수익)이에요.'));
- const _lg=E('div','fmap-leg','');_lg.innerHTML='<b>장 → 절 → 항 세 단계예요.</b> <span class="lvd lj">장</span> 이름 · <span class="lvd ljl">절</span> 이름 · <span class="lvd lx">항</span> 문항(누르면 슬라이드) · <b>절 옆의 색 표시는 실제 기출이에요.</b> <span class="lgc l1">1차 해마다 N문제</span> 2022~2026년 1차 120문제를 절별로 센 횟수 · <span class="lgc l2">2차 \x2717·\x2722</span> 2차 시험에 나온 해 · <span class=\"lgc ly\">2차 예감</span> 다음 2차에 나올 수 있어 눈여겨볼 절. 표시가 없으면 확인된 기출이 없다는 뜻이에요. <span class="lgw" id="lgw">출제 비중 전체 보기</span>';S.appendChild(_lg);const _lw=_lg.querySelector('#lgw');if(_lw)_lw.onclick=()=>{const i=Q.findIndex(q=>q.h==='d00.html#28');if(i>=0)show(i)};
+ S.appendChild(E('div','fmap-s','장·절 이름을 누르면 본문으로, 항을 누르면 그 슬라이드가 열려요. 오른쪽 ▶는 그 장·절 첫 슬라이드.'));
+ const _lg=E('div','fmap-leg','');_lg.innerHTML='<span class="lvd lj">장</span> <span class="lvd ljl">절</span> <span class="lvd lx">항</span> 3단계 · <span class="lgc l1">1차 해마다 N문제</span> <span class="lgc l2">2차 \'17·\'22</span> <span class="lgc ly">2차 예감</span> = 실제 기출 · <span class="lgw" id="lgw">출제 비중 전체 보기</span>';S.appendChild(_lg);const _lw=_lg.querySelector('#lgw');if(_lw)_lw.onclick=()=>{const i=Q.findIndex(q=>q.h==='d00.html#28');if(i>=0)show(i)};
  S.appendChild(fmBlock(0));
  const tw=E('div','tacc');
  const L=E('div','tcol fmb'),Lh=E('div','fmb-h');Lh.appendChild(E('b','',FMAP[1][0]));Lh.appendChild(E('span','',FMAP[1][1]));L.appendChild(Lh);
