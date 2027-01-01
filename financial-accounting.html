@@ -101,10 +101,61 @@ html.ov-open,body.ov-open{overflow:hidden!important;overscroll-behavior:none}
 #ovl button,#fvl button{font:800 13px/1 sans-serif;border:0;border-radius:999px;padding:11px 16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 #ovl button.rty,#fvl button.rty{background:#FFD23F;color:#12151C}
 #ovl button.cls,#fvl button.cls{background:#2A2F3A;color:#fff}
+
+/* ── 장 · 절 · 항 체계도 (2027-01-01) ── */
+#fmap .lvbd,.lvb{display:inline-flex;align-items:center;justify-content:center;flex:none;font:900 9.5px/1 -apple-system,"Noto Sans KR",sans-serif;border-radius:5px;padding:3px 4px;letter-spacing:.3px}
+#fmap .lvd{display:inline-block;font:900 9.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;border-radius:5px;padding:1px 4px;margin:0 1px;letter-spacing:.3px}
+#fmap .lvbd.lj,#fmap .lvd.lj{background:#1F4E99;color:#fff}
+#fmap .lvbd.ljl,#fmap .lvd.ljl{background:#DCE9FF;color:#1F4E99;border:1px solid #9FBEF0}
+#fmap .lvbd.lx,#fmap .lvd.lx{background:#FFF3C4;color:#7A5A00;border:1px solid #E8C95A}
+#fmap .fmc .fmar{flex:none;font:900 13px/1 sans-serif;color:#1F4E99;margin-left:2px}
+#fmap .fmc b{background:#1F4E99}
+#fmap .fmrow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;border-top:1px dashed #DDD8CC;padding:5px 1px 4px}
+#fmap .fmsb{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:4px;border:1.5px solid #C9D6E8;border-radius:8px;background:#F5F9FF;padding:4px 6px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;text-align:left;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2940}
+#fmap .fmsb:hover{background:#E2EDFB;border-color:#5E87C4}
+#fmap .fmsb:active{background:#D2E3F8}
+#fmap .fmsb:focus-visible,#fmap .fmss:focus-visible,#fmap .fmtg:focus-visible,#fmap .fmq:focus-visible,#fmap .fmc:focus-visible{outline:3px solid #FFB300;outline-offset:1px}
+#fmap .fmsn{flex:1 1 auto;min-width:0;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#1F2940;overflow-wrap:anywhere}
+#fmap .fmsid{font-style:normal;font-weight:900;color:#1F4E99;margin-right:2px}
+#fmap .fmsb .fmar{flex:none;font:900 12px/1 sans-serif;color:#2F6FD0}
+#fmap .fmsc{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:2px 3px}
+#fmap .fmss{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#fff;background:#1F4E99;border:0;border-radius:999px;padding:4px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
+#fmap .fmss:hover{background:#163C7A}
+#fmap .fmtg{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#1F4E99;background:#EAF2FE;border:1.5px solid #B9CFF3;border-radius:999px;padding:3px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
+#fmap .fmtg[aria-expanded="true"]{background:#1F4E99;color:#fff;border-color:#1F4E99}
+#fmap .fmcaprow{display:flex;align-items:flex-start;gap:4px;margin:0 2px 2px}
+#fmap .fmcaprow .fmcap{margin:0;flex:1 1 auto;min-width:0}
+#fmap .fmks{flex:none;font:800 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#1F4E99;background:#fff;border:1.5px solid #1F4E99;border-radius:999px;padding:2px 7px;cursor:pointer;-webkit-appearance:none;appearance:none}
+#fmap .fmks:hover{background:#EAF2FE}
+#fmap .fmks:focus-visible{outline:3px solid #FFB300;outline-offset:1px}
+#fmap .fmz{flex:none;font:700 9.5px/1.2 -apple-system,"Noto Sans KR",sans-serif;color:#8A909A;background:#F1F2F4;border:1px solid #D9DCE1;border-radius:999px;padding:3px 6px}
+#fmap .fmqs{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:3px;margin:1px 0 2px 4px;padding:3px 0 2px 7px;border-left:3px solid #B9CFF3}
+#fmap .fmqs[hidden]{display:none}
+#fmap .fmq{display:flex;align-items:center;gap:4px;width:100%;min-width:0;text-align:left;border:1px solid #DCE3EC;border-radius:7px;background:#fff;padding:4px 5px;cursor:pointer;-webkit-appearance:none;appearance:none;margin:0;font:700 10.5px/1.3 -apple-system,"Noto Sans KR",sans-serif;color:#374151}
+#fmap .fmq:hover{background:#FFF8DC;border-color:#E8C95A}
+#fmap .fmq:active{background:#FFEFB0}
+#fmap .fmqe{flex:none;font:800 9.5px/1.2 sans-serif;color:#0E7C86;background:#E0F4F6;border-radius:5px;padding:2px 4px;white-space:nowrap}
+#fmap .fmq.ej .fmqe{color:#6B7280;background:#EEF0F3}
+#fmap .fmqn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#fmap .fmqg{flex:none;font:900 10px/1 sans-serif;color:#1F4E99}
+@media (max-width:520px){#fmap .fmsb{font-size:10px;padding:4px 5px}#fmap .fmsn{font-size:10px}#fmap .fmss,#fmap .fmtg{font-size:9px;padding:3px 6px}#fmap .fmq{font-size:10px;padding:4px}#fmap .fmar{font-size:11px}}
+/* 본문(#m) 장·절·항 배지 */
+h2 .lbj{flex:none;background:#fff;color:#1F4E99;font:900 12px/1 sans-serif;border-radius:6px;padding:4px 6px;align-self:center}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:3px;scroll-margin-top:52px}
+h3 .lbj2{background:#1F4E99;color:#fff;font:900 10px/1 sans-serif;border-radius:5px;padding:3px 5px}
+.q .lvq{flex:none;font:900 9px/1 sans-serif;color:#7A5A00;background:#FFF3C4;border:1px solid #E8C95A;border-radius:4px;padding:3px 3px}
+.q,.sk .skl{scroll-margin-top:56px}
+.sk .skl{display:flex;align-items:center;gap:4px;padding:1px 2px;border-radius:6px}
+.sk .lvbd.lj2{background:#1F4E99;color:#fff}
+.hit{animation:hitbg 1.8s ease-out;outline:3px solid #FFD23F;outline-offset:1px;border-radius:8px}
+@keyframes hitbg{0%{background:#FFE79A}65%{background:#FFE79A}100%{background:transparent}}
+#tst{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);max-width:min(92vw,420px);background:#12151C;color:#FFD23F;font:800 12.5px/1.45 -apple-system,"Noto Sans KR",sans-serif;padding:9px 13px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;text-align:center;word-break:keep-all}
+#tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style></head><body>
 <div id="bar"><b>재무회계 영상 복기</b><span id="nv"></span><label><input type="checkbox" id="ro"> 1차 기출만 보기</label></div>
 <div id="top2"><span id="fa">🎬 눈 감고 떠올리기 — 장마다 영상 한 편</span></div>
 <main id="m"></main>
+<div id="tst" role="status" aria-live="polite"></div>
 <div id="ov"><div id="os"></div><div id="ovl"><div class="spin"></div><div id="ovlt">불러오고 있어요…</div><div class="lbs"><button type="button" id="ovlr" class="rty">다시 시도</button><button type="button" id="ovlc" class="cls">닫기</button></div></div><iframe id="ovf"></iframe></div>
 <div id="fv"><div id="fvl"><div class="spin"></div><div id="fvlt">불러오고 있어요…</div><div class="lbs"><button type="button" id="fvlr" class="rty">다시 시도</button><button type="button" id="fvlc" class="cls">닫기</button></div></div><iframe id="fvf"></iframe></div>
 <script>
@@ -131,7 +182,7 @@ const FMAP=[['① 뼈대 · 출발점','모든 장이 서는 바닥 — 개념 �
  ['⑤ 여러 회사 합치기','관계기업 · 사업결합 · 연결',['23','24','25']]];
 const byK={};D.forEach(c=>byK[c.k]=c);
 const shortT=c=>String(c.t).replace(/^\d+\s*/,'');
-function flowK(k){const h=document.getElementById('c'+k);if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}
+function flowK(k){const h=document.getElementById('c'+k);if(h){h.scrollIntoView({behavior:'smooth',block:'start'});flashEl(h)}}
 // ── #fmap 출제 비중 배지 = 00 맥 › W 의 공식 칩(APL) 그대로 (2026-12-28 사용자: 단순 횟수 🔥·⭐ 배지 철거)
 //    임베드 장(<script id="apg"> 자리)의 SECS · APL 을 그대로 읽는다 — APL["0"] = 장, APL[큰 절 id] = 그 큰 절. 새로 세지 않는다
 const APLD={};let _APLB=0;
@@ -143,6 +194,44 @@ function apCls(k0){return 'ap '+(k0==='1'?'ap1':k0==='예감'?'apy':'ap2')}
 // ── #fmap: 장 = 제목 + 1줄 개괄만 · 절(SECS) 옆에 실제 기출 체크 (2026-12-28 사용자: 장에는 개괄만, 절에다가 체크)
 //   1차 = D의 5개년(2022~2026) 실제 1차 문항을 장면 → 절로 센 것 · 2차 = APG(2차 기출)에 적힌 실제 연도만 · 없는 절·연도는 생략
 const FMAPSEC={"01":[["3","일반목적 재무보고의 목적",1,[]],["4","유용한 재무정보의 질적특성",1,[]],["5","일반목적의 재무제표와 재무제표의 요소",1,[]],["7","재무제표 요소의 측정",1,[]]],"02":[["1","자본과 자본유지개념",1,[]],["4","공정가치 측정",1,[]]],"03":[["4","기타의 재무제표",3,[]]],"05":[["1","재고자산 취득원가의 결정",1,[]],["2","재고자산의 원가배분",3,[2017,2022]],["3","재고자산의 감모손실과 평가손실",2,[]],["4","추정에 의한 재고자산 평가",2,[]],["5","농림어업자산",3,[]]],"06":[["1","유형자산의 취득원가",3,[2021,2023]],["2","감가상각",4,[]],["5","유형자산의 손상",1,[]],["6","유형자산의 재평가모형",3,[2020,2021,2022,2023,2026]],["7","투자부동산",5,[]]],"07":[["1","차입원가의 자본화",3,[2022]]],"08":[["1","무형자산의 인식",1,[]],["2","무형자산의 회계처리",2,[]],["3","무형자산의 내부창출",1,[]]],"09":[["2","상각후원가 측정 금융부채 : 사채",9,[2016,2018]]],"10":[["1","충당부채, 우발부채 및 우발자산",5,[]],["2","보고기간후 사건",0,[2022]],["3","종업원급여",4,[2021,2025]]],"11":[["2","자본거래",4,[2018]],["4","미처분이익잉여금의 처분",1,[]]],"12":[["2","계약관련 수익인식의 5단계",1,[2018]],["3","수익과 관련하여 인식할 자산과 부채",1,[]],["5","거래형태별 수익인식",4,[2024,2026]],["6","건설계약의 수익인식",1,[2017]]],"13":[["1","금융상품의 인식",1,[]],["2","금융자산의 최초인식과 후속측정",1,[]],["4","금융자산의 손상",2,[]],["5","금융자산관련 기타의 사항",1,[2023,2026]]],"14":[["1","복합금융상품",1,[2023,2026]],["2","전환사채",2,[2023]],["3","신주인수권부사채",2,[2018,2026]],["4","전환우선주",1,[]]],"15":[["2","주식결제형 주식기준보상거래",2,[2024]],["3","현금결제형 주식기준보상거래",0,[2021,2024]],["4","선택형 주식기준보상거래",2,[]]],"16":[["2","기본주당이익",2,[]],["3","희석주당이익",3,[2018,2025]]],"17":[["2","리스제공자의 리스회계처리",1,[2019]],["3","리스이용자의 리스회계처리",2,[2020]],["4","리스계약의 변경",0,[2020]],["5","특수한 형태의 리스",1,[2026]]],"18":[["2","법인세 기간간배분 회계",2,[2016,2023]]],"19":[["1","회계변경과 오류수정의 의의",1,[2022]],["2","회계처리",3,[]],["3","오류수정의 회계처리 방법",0,[2017,2022]]],"20":[["1","현금흐름표의 의의",1,[]],["2","현금흐름표의 작성논리",4,[2017,2019,2022,2025]]],"21":[["1","매각예정비유동자산과 중단영업",2,[]],["2","중간재무보고",1,[]],["3","재무비율분석",1,[]]],"22":[["1","환율변동회계",1,[2025]],["2","파생상품회계",1,[2022]]],"23":[["2","지분법의 특수모형",1,[2020,2022]]],"24":[["1","사업결합",1,[]],["2","취득법의 회계처리",0,[2025,2026]],["3","취득법의 특수상황",0,[2025]]],"25":[["25.1","연결의 기초",1,[]],["25.2","내부거래가 없는 경우 연결재무제표상 각 항목의 계산",1,[]],["25.3","내부거래의 제거",1,[2023]],["25.4","내부거래가 존재하는 경우 연결재무제표상 각 항목의 계산",1,[]]]};
+
+// ── 장 · 절 · 항 체계도 (2027-01-01 사용자: 절만 눌러도 그 절로 이동 · 장 누르면 그 장 슬라이드 · 체계도를 장·절·항으로)
+//    장 = D의 k/t · 절 = 교재 목차(APLD[덱].secs)에서 그 장에 속한 절 전부 · 항 = 그 절의 문항(j.q, 누르면 그 슬라이드가 열림)
+//    SECSLD = 각 절의 첫 슬라이드(덱#번호, fa-decks를 그대로 읽어 뽑음 — 새로 지어낸 것 없음)
+const SECSLD={"00":{"00":"d00#1"},"01":{"1":"d01#2","2":"d01#3","3":"d01#4","4":"d01#9","5":"d01#14","6":"d01#22","7":"d01#23","8":"d01#28"},"02":{"1":"d02#2","2":"d02#7","3":"d02#9","4":"d02#11"},"03":{"1":"d03#2","2":"d03#8","3":"d03#11","4":"d03#16"},"04":{"1":"d04#2","2":"d04#9"},"05":{"1":"d05#2","2":"d05#9","3":"d05#24","4":"d05#33","5":"d05#41"},"06":{"1":"d06#2","2":"d06#25","3":"d06#36","4":"d06#38","5":"d06#40","6":"d06#43","7":"d06t#2"},"07":{"1":"d07#2"},"08":{"1":"d08#2","2":"d08#6","3":"d08#14","6":"d08#23"},"09":{"1":"d09#2","2":"d09#4","3":"d09#43"},"10":{"1":"d10#2","2":"d10#22","3":"d10e#2"},"11":{"1":"d11#2","2":"d11#4","3":"d11#27","4":"d11#29","5":"d11#34"},"12":{"1":"d12#2","2":"d12#4","3":"d12#39","4":"d12#41","5":"d12#42","6":"d12#65"},"13":{"1":"d13#2","2":"d13#22","3":"d13#41","4":"d13#44","5":"d13#54"},"14":{"1":"d14#2","2":"d14#14","3":"d14#29","4":"d14#35"},"15":{"1":"d15#2","2":"d15#3","3":"d15#16","4":"d15#21"},"16":{"1":"d16#2","2":"d16#4","3":"d16#16"},"17":{"1":"d17#2","2":"d17#6","3":"d17#13","4":"d17#32","5":"d17#36"},"18":{"1":"d18#2","2":"d18#5","3":"d18#25"},"19":{"1":"d19#2","2":"d19#7","3":"d19#17"},"20":{"1":"d20#2","2":"d20#16"},"21":{"1":"d21#2","2":"d21#13","3":"d21#17"},"22":{"1":"d22#2","2":"d22#16"},"23":{"1":"d23#2","2":"d23#9","3":"d23#22"},"24":{"1":"d24#2","2":"d24#7","3":"d24#16","4":"d24#23","5":"d24#26"},"25":{"25.1":"d23#24","25.2":"d23#33","25.3":"d23#37","25.4":"d23#45","25.5":"d23#50","25.6":"d23#53","25.7":"d23#55"}};
+let OPENQ={};
+const _nrm=s=>String(s).replace(/\s+/g,'');
+function chapterSecs(c){
+ const k=c.k,out=[],seen={};
+ if(k==='00'){const j=(c.j||[])[0];return[{sid:'00',nm:'분개의 맥 — 28장면',jt:null,q:j?j.q:[],sk:-1,row:null}]}
+ const jBy={},skBy={},rowBy={};
+ (c.j||[]).forEach(j=>{if(j.t)jBy[_nrm(String(j.t).replace(/^\d+\s*/,''))]=j});
+ (c.sk||[]).forEach((t,i)=>{skBy[_nrm(String(t).replace(/^\d+\s*/,''))]=i});
+ (FMAPSEC[k]||[]).forEach(r=>{rowBy[_nrm(r[1])]=r});
+ const decks=deckOfChapter(c),shared={};
+ decks.forEach(dk=>{D.forEach(c2=>{if(c2.k===k)return;(c2.j||[]).forEach(j=>(j.q||[]).forEach(q=>{if(String(q.h).split('#')[0].replace('.html','')===dk)shared[dk]=1}))})});
+ decks.forEach(dk=>{const A=APLD[dk];if(!A)return;
+  (A.secs||[]).forEach(([sid0,nm])=>{const sid=String(sid0),key=_nrm(nm);
+   if(shared[dk]){let ok=(sid.indexOf(k+'.')===0)||jBy[key]||skBy[key]!=null||rowBy[key];if(k==='23'&&sid.indexOf('25.')===0)ok=false;if(!ok)return}
+   if(seen[key])return;seen[key]=1;const j=jBy[key];
+   out.push({sid:sid,nm:nm,jt:j?j.t:null,q:j?j.q:[],sk:skBy[key]!=null?skBy[key]:-1,row:rowBy[key]||null})})});
+ return out;
+}
+function secSlide(k,sid){const v=(SECSLD[k]||{})[sid];if(!v)return null;const p=v.split('#');return [p[0],+p[1]]}
+function flashEl(el){if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');clearTimeout(el._ht);el._ht=setTimeout(()=>el.classList.remove('hit'),1900)}
+let _TT=0;
+function toast(msg){let t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(_TT);_TT=setTimeout(()=>t.classList.remove('on'),3400)}
+function jumpSec(k,sid){
+ const c=byK[k];if(!c)return;const s=chapterSecs(c).find(x=>x.sid===sid);
+ let t=document.getElementById('s'+k+'-'+sid);
+ if(!t){const f=document.querySelector('.q[data-sec="'+k+':'+sid+'"]');if(f)t=f}
+ if(!t){const sk=document.getElementById('sk'+k+'-'+sid);if(sk)t=sk}
+ if(t){t.scrollIntoView({behavior:'smooth',block:'start'});flashEl(t);return}
+ const h=document.getElementById('c'+k);if(h){h.scrollIntoView({behavior:'smooth',block:'start'});flashEl(h)}
+ if(s&&RO&&s.q.length)toast('절 '+sid+' '+s.nm+' — 1차 기출이 없어 「1차 기출만 보기」에서 가려져 있어요. 체크를 풀면 보여요.');
+ else toast('절 '+sid+' '+s.nm+' — 본문에 문항이 없어요'+(secSlide(k,sid)?' ▶ 슬라이드로 열어 보세요.':' (슬라이드도 없어요)'));
+}
+
 function fmChip1(n){if(!n)return '';const r=n/5;if(r>=1)return '1차 해마다 '+Math.round(r)+'문제';if(n===1)return '1차 5년 1문제';if(n===2)return '1차 2~3년 1문제';if(n===3)return '1차 1~2년 1문제';return '1차 해마다 1문제'}
 function fmYrs(ys){return ys.map(y=>"'"+String(y).slice(2)).join('·')}
 function fmYegamOf(c){
@@ -154,26 +243,53 @@ function fmYegamOf(c){
  return out;
 }
 function fmChip(c){
- const b=E('button','fmc');b.type='button';b.appendChild(E('b','',c.k));b.appendChild(E('span','nm',shortT(c)));if(FM.k&&FM.k[c.k])b.appendChild(E('em','','🎬'));
- b.title=c.k+' '+shortT(c)+' — 누르면 이 장으로 이동해요';b.onclick=()=>flowK(c.k);
- const w=E('div','fmcw');w.appendChild(b);
- const cap=(c.th&&c.th[0])||'';if(cap)w.appendChild(E('div','fmcap',cap));
- const rows=FMAPSEC[c.k]||[];
- if(rows.length){const box=E('div','fmsec');const YG=fmYegamOf(c);
-  rows.forEach(([sid,nm,n1,ys])=>{const r=E('div','fmrow');r.appendChild(E('span','fmsn',sid+' '+nm));const ch=E('span','fmsc');
-   const t1=fmChip1(n1);if(t1){const a=E('span','ap ap1',t1);a.title='2022~2026년 1차 시험에 '+n1+'문제 나왔어요';ch.appendChild(a)}
-   if(ys&&ys.length){const a=E('span','ap ap2','2차 '+fmYrs(ys));a.title='2차 시험에 나온 해: '+ys.join(' · ');ch.appendChild(a)}
-   const yg=YG[sid];if(yg&&yg.keys.length){const a=E('span','ap apy','2차 예감');a.title='2차 출제 예감 — '+yg.txt+' (슬라이드 '+yg.keys.join(' · ')+')';ch.appendChild(a)}
-   if(ch.childNodes.length)r.appendChild(ch);box.appendChild(r)});
-  w.appendChild(box)}
- else if(c.k==='04')w.appendChild(E('div','fmcap','최근 기출이 없어요(1차 2022~2026 · 2차 2016~2026). 기본 원리만 가볍게 보고 넘어가세요.'));
+ const k=c.k,w=E('div','fmcw');w.dataset.k=k;
+ const b=E('button','fmc');b.type='button';b.appendChild(E('b','','장 '+k));b.appendChild(E('span','nm',shortT(c)));if(FM.k&&FM.k[k])b.appendChild(E('em','','🎬'));b.appendChild(E('span','fmar','→'));
+ b.title='장 '+k+' '+shortT(c)+' — 누르면 본문 이 장으로 이동해요';b.onclick=()=>flowK(k);
+ w.appendChild(b);
+ const cap=(c.th&&c.th[0])||'';
+ const gd=startDeckOf(k);
+ if(cap||gd){const cr=E('div','fmcaprow');cr.appendChild(E('div','fmcap',cap));if(gd){const gs=E('button','fmks','▶ 슬라이드');gs.type='button';gs.title='장 '+k+' '+shortT(c)+' — 이 장 첫 슬라이드('+gd[0]+' '+gd[1]+'번 슬라이드) 열기';gs.onclick=()=>openStart(k);cr.appendChild(gs)}w.appendChild(cr)}
+ const secs=chapterSecs(c);
+ if(secs.length){
+  const box=E('div','fmsec');const YG=(k==='00')?{}:fmYegamOf(c);
+  secs.forEach(s=>{
+   const r=E('div','fmrow');r.dataset.sid=s.sid;
+   const sb=E('button','fmsb');sb.type='button';sb.appendChild(E('span','lvbd lj','절'));
+   const sn=E('span','fmsn');sn.appendChild(E('i','fmsid',s.sid));sn.appendChild(document.createTextNode(' '+s.nm));
+   sb.appendChild(sn);sb.appendChild(E('span','fmar','→'));
+   sb.title='절 '+s.sid+' '+s.nm+' — 누르면 본문 이 절로 이동해요';sb.onclick=()=>jumpSec(k,s.sid);
+   r.appendChild(sb);
+   const ch=E('span','fmsc');
+   if(s.row){const [rsid,rnm,n1,ys]=s.row;
+    const t1=fmChip1(n1);if(t1){const a=E('span','ap ap1',t1);a.title='2022~2026년 1차 시험에 '+n1+'문제 나왔어요';ch.appendChild(a)}
+    if(ys&&ys.length){const a=E('span','ap ap2','2차 '+fmYrs(ys));a.title='2차 시험에 나온 해: '+ys.join(' · ');ch.appendChild(a)}
+   }
+   const yg=YG[s.sid];if(yg&&yg.keys.length){const a=E('span','ap apy','2차 예감');a.title='2차 출제 예감 — '+yg.txt+' (슬라이드 '+yg.keys.join(' · ')+')';ch.appendChild(a)}
+   if(ch.childNodes.length)r.appendChild(ch);
+   const sl=secSlide(k,s.sid);
+   if(sl){const ss=E('button','fmss','▶ 슬라이드');ss.type='button';ss.title='절 '+s.sid+' '+s.nm+' — 첫 슬라이드('+sl[0]+' '+sl[1]+'번 슬라이드) 열기';ss.onclick=()=>openStart(k,sl[0],sl[1],'절 '+s.sid+' '+s.nm);r.appendChild(ss)}
+   const qv=s.q.filter(q=>!RO||GI(q));
+   if(qv.length){
+    const key=k+':'+s.sid,open=!!OPENQ[key];
+    const tg=E('button','fmtg','항 '+qv.length+(open?' ▴':' ▾'));tg.type='button';tg.setAttribute('aria-expanded',open?'true':'false');
+    tg.title='이 절의 항(문항) '+qv.length+'개 — 누르면 펼쳐요';tg.onclick=()=>{const now=!OPENQ[key];OPENQ[key]=now;qbox.hidden=!now;tg.textContent='항 '+qv.length+(now?' ▴':' ▾');tg.setAttribute('aria-expanded',now?'true':'false')};
+    const qbox=E('div','fmqs');qbox.hidden=!open;
+    qv.forEach(q=>{const qb=E('button','fmq'+(/^\d\d-/.test(q.e)?' gi':' ej'));qb.type='button';qb.appendChild(E('span','lvbd lx','항'));qb.appendChild(E('b','fmqe',q.e));qb.appendChild(E('span','fmqn',q.n));qb.appendChild(E('span','fmqg','▶'));qb.title='항 '+q.e+' '+q.n+' — 누르면 이 슬라이드가 열려요';qb.onclick=()=>show(q.i);qbox.appendChild(qb)});
+    r.appendChild(tg);r.appendChild(qbox);
+   } else if(s.q.length){const z=E('span','fmz','항 0 · 1차 기출 숨김');z.title='예제 '+s.q.length+'개 — 「1차 기출만 보기」를 풀면 항으로 보여요';r.appendChild(z)}
+   box.appendChild(r);
+  });
+  w.appendChild(box);
+  if(k==='04')w.appendChild(E('div','fmcap','최근 기출이 없어요(1차 2022~2026 · 2차 2016~2026). 기본 원리만 가볍게 보고 넘어가세요.'));
+ }
  return w}
 function fmBlock(i,sub){const g=FMAP[i],b=E('div','fmb'),h=E('div','fmb-h');h.appendChild(E('b','',g[0]));h.appendChild(E('span','',sub==null?g[1]:sub));b.appendChild(h);
  const cs=E('div','fmchips');g[2].forEach(k=>cs.appendChild(fmChip(byK[k])));b.appendChild(cs);return b}
 function buildMap(m){const S=document.createElement('section');S.id='fmap';
- S.appendChild(E('div','fmap-t','🗺️ 재무회계 한눈에 보기 — 다섯 묶음'));
- S.appendChild(E('div','fmap-s','장 이름을 누르면 그 장으로 이동해요. T계정처럼 왼쪽은 차변(자산), 오른쪽은 대변(부채 · 자본 · 수익)이에요.'));
- const _lg=E('div','fmap-leg','');_lg.innerHTML='<b>절 옆의 색 표시는 실제 기출이에요.</b> <span class="lgc l1">1차 해마다 N문제</span> 2022~2026년 1차 120문제를 절별로 센 횟수 · <span class="lgc l2">2차 \x2717·\x2722</span> 2차 시험에 나온 해 · <span class=\"lgc ly\">2차 예감</span> 다음 2차에 나올 수 있어 눈여겨볼 절. 표시가 없으면 확인된 기출이 없다는 뜻이에요. <span class="lgw" id="lgw">출제 비중 전체 보기</span>';S.appendChild(_lg);const _lw=_lg.querySelector('#lgw');if(_lw)_lw.onclick=()=>{const i=Q.findIndex(q=>q.h==='d00.html#28');if(i>=0)show(i)};
+ S.appendChild(E('div','fmap-t','🗺️ 재무회계 한눈에 보기 — 장 · 절 · 항 체계도'));
+ S.appendChild(E('div','fmap-s','장을 누르면 본문 그 장으로, 절을 누르면 본문 그 절로, 항을 누르면 그 슬라이드가 바로 열려요. ▶ 슬라이드는 그 장 · 절의 첫 슬라이드를 열어요. T계정처럼 왼쪽은 차변(자산), 오른쪽은 대변(부채 · 자본 · 수익)이에요.'));
+ const _lg=E('div','fmap-leg','');_lg.innerHTML='<b>장 → 절 → 항 세 단계예요.</b> <span class="lvd lj">장</span> 이름 · <span class="lvd ljl">절</span> 이름 · <span class="lvd lx">항</span> 문항(누르면 슬라이드) · <b>절 옆의 색 표시는 실제 기출이에요.</b> <span class="lgc l1">1차 해마다 N문제</span> 2022~2026년 1차 120문제를 절별로 센 횟수 · <span class="lgc l2">2차 \x2717·\x2722</span> 2차 시험에 나온 해 · <span class=\"lgc ly\">2차 예감</span> 다음 2차에 나올 수 있어 눈여겨볼 절. 표시가 없으면 확인된 기출이 없다는 뜻이에요. <span class="lgw" id="lgw">출제 비중 전체 보기</span>';S.appendChild(_lg);const _lw=_lg.querySelector('#lgw');if(_lw)_lw.onclick=()=>{const i=Q.findIndex(q=>q.h==='d00.html#28');if(i>=0)show(i)};
  S.appendChild(fmBlock(0));
  const tw=E('div','tacc');
  const L=E('div','tcol fmb'),Lh=E('div','fmb-h');Lh.appendChild(E('b','',FMAP[1][0]));Lh.appendChild(E('span','',FMAP[1][1]));L.appendChild(Lh);
@@ -185,10 +301,15 @@ function buildMap(m){const S=document.createElement('section');S.id='fmap';
  m.appendChild(S)}
 function nvBuild(nv){nv.innerHTML='';
  const jb=document.createElement('button');jb.type='button';jb.id='njmap';jb.textContent='🗺️ 한눈에 보기';jb.onclick=()=>{const f=document.getElementById('fmap');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})};
- const sel=document.createElement('select');sel.id='njsel';sel.setAttribute('aria-label','장으로 이동');
- const ph=document.createElement('option');ph.value='';ph.textContent='장 고르기 ▾';sel.appendChild(ph);
- FMAP.forEach(g=>{const og=document.createElement('optgroup');og.label=g[0];g[2].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' '+shortT(byK[k]);og.appendChild(o)});sel.appendChild(og)});
- sel.onchange=()=>{if(sel.value){flowK(sel.value);sel.value=''}};
+ const sel=document.createElement('select');sel.id='njsel';sel.setAttribute('aria-label','장 · 절 · 항으로 이동');
+ const ph=document.createElement('option');ph.value='';ph.textContent='장 · 절 · 항 고르기 ▾';sel.appendChild(ph);
+ FMAP.forEach(g=>{g[2].forEach(k=>{const c=byK[k],og=document.createElement('optgroup');og.label='장 '+k+' · '+shortT(c);
+  chapterSecs(c).forEach(s=>{
+   const o=document.createElement('option');o.value='s:'+k+':'+s.sid;o.textContent='절 '+s.sid+' '+s.nm;og.appendChild(o);
+   s.q.filter(q=>!RO||GI(q)).forEach(q=>{const oo=document.createElement('option');oo.value='q:'+q.i;oo.textContent='└ 항 '+q.e+' '+q.n;og.appendChild(oo)});
+  });
+  sel.appendChild(og)})});
+ sel.onchange=()=>{const v=sel.value;sel.value='';if(!v)return;if(v.indexOf('q:')===0){show(+v.slice(2));return}const p=v.split(':');jumpSec(p[1],p[2])};
  nv.appendChild(jb);nv.appendChild(sel)}
 let CUR=-1;const GI=q=>q.ch.m||/^\d\d-/.test(q.e),VQ=q=>q.h+(q.ch.m?',f':VF); // 00 맥은 '1차 기출만'에도 남고, 가리지 않고 엶
 function load(h){const [a,k]=h.replace('.html','').split('#');_openDeck(a,'#'+(k||1))}
@@ -238,10 +359,12 @@ function stripStart(c,at,lab){const o=$('#os');o.innerHTML='';
 function openStart(k,dk,at,lab){const c=byK[k];if(!c)return;const gd=dk?[dk,at||1]:startDeckOf(k);if(!gd)return;_prefetch(gd[0]);const o=$('#ov');if(o.style.display!=='flex'){history.pushState({ov:1},'');lockScroll();o.style.display='flex'}stripStart(c,gd[1],lab);load(gd[0]+'.html#'+gd[1])}
 function render(){const m=$('#m'),nv=$('#nv');m.innerHTML='';nv.innerHTML='';nvBuild(nv);buildMap(m);
  D.forEach(c=>{
-  const h=E('h2','');h.id='c'+c.k;h.appendChild(E('span','ht',c.t));const _gd=startDeckOf(c.k);if(_gd){const _b=E('button','hgo','▶ 처음부터 보기');_b.type='button';_b.title=c.t+' — 첫 개념 슬라이드부터 봐요';_b.onclick=z=>{z.stopPropagation();openStart(c.k)};h.appendChild(_b);const _ex=c.k==='06'?['d06t','▶ 투자부동산']:c.k==='10'?['d10e','▶ 종업원급여']:null;if(_ex){const _eb=E('button','hgo alt',_ex[1]);_eb.type='button';_eb.title=_ex[1].replace(/^▶ /,'')+' — 첫 슬라이드부터 봐요';_eb.onclick=z=>{z.stopPropagation();openStart(c.k,_ex[0],1,_ex[1].replace(/^▶ /,'')+' · 처음부터')};h.appendChild(_eb)}}m.appendChild(h);c.th.forEach(t=>m.appendChild(E('div','th',t)));if(c.x)h.style.background='#9AA0A8';(FM.k[c.k]||[]).forEach(f=>{const b=E('div','fm');const im=E('img');im.src=f.img;im.alt='';b.appendChild(im);const r=E('div');r.appendChild(E('b','','🎬 '+f.p));r.appendChild(E('i','',f.b.map((x,i)=>(i+1)+' '+x).join('  →  ')));b.appendChild(r);b.onclick=()=>film(f.k+'.1');m.appendChild(b)});
-  c.j.forEach(j=>{const qs=j.q.filter(q=>!RO||GI(q));if(!qs.length)return;if(j.t)m.appendChild(E('h3','',j.t));
-   qs.forEach(q=>{const d=E('div','q'+(SEEN[q.h]?' seen':''));d.id='q'+q.i;d.appendChild(E('span','e'+(/^\d\d-/.test(q.e)?'':' x'),q.e));d.appendChild(E('span','n',q.n));if(FM.q[q.e]&&!q.ch.m){const [k,i]=FM.q[q.e][0].split('.'),b=E('span','bt2','🎬 '+(FM.n[FM.q[q.e][0]]||''));b.onclick=z=>{z.stopPropagation();film(FM.q[q.e][0])};d.appendChild(b)}d.appendChild(E('span','ok','✓'));d.onclick=()=>show(q.i);m.appendChild(d)})});
-  if(c.sk&&c.sk.length){const b=E('div','sk');const im=E('img');im.src=SKIMG;b.appendChild(im);const r=E('div');r.appendChild(E('b','','TREAT YO SELF 🎉 쿨하게 재끼세요'+(c.x?' — '+c.x:' — 5년 동안 1차 0문제')));c.sk.forEach(t=>r.appendChild(E('div','',t)));b.appendChild(r);m.appendChild(b)}})}
+  const h=E('h2','');h.id='c'+c.k;h.appendChild(E('span','lbj','장'));h.appendChild(E('span','ht',c.t));const _gd=startDeckOf(c.k);if(_gd){const _b=E('button','hgo','▶ 처음부터 보기');_b.type='button';_b.title=c.t+' — 첫 개념 슬라이드부터 봐요';_b.onclick=z=>{z.stopPropagation();openStart(c.k)};h.appendChild(_b);const _ex=c.k==='06'?['d06t','▶ 투자부동산']:c.k==='10'?['d10e','▶ 종업원급여']:null;if(_ex){const _eb=E('button','hgo alt',_ex[1]);_eb.type='button';_eb.title=_ex[1].replace(/^▶ /,'')+' — 첫 슬라이드부터 봐요';_eb.onclick=z=>{z.stopPropagation();openStart(c.k,_ex[0],1,_ex[1].replace(/^▶ /,'')+' · 처음부터')};h.appendChild(_eb)}}m.appendChild(h);c.th.forEach(t=>m.appendChild(E('div','th',t)));if(c.x)h.style.background='#9AA0A8';(FM.k[c.k]||[]).forEach(f=>{const b=E('div','fm');const im=E('img');im.src=f.img;im.alt='';b.appendChild(im);const r=E('div');r.appendChild(E('b','','🎬 '+f.p));r.appendChild(E('i','',f.b.map((x,i)=>(i+1)+' '+x).join('  →  ')));b.appendChild(r);b.onclick=()=>film(f.k+'.1');m.appendChild(b)});
+  const _SECS=chapterSecs(c),_JSEC={},_KSK={};_SECS.forEach(s=>{if(s.jt)_JSEC[_nrm(String(s.jt).replace(/^\d+\s*/,''))]=s.sid;if(s.sk>=0)_KSK[s.sk]=s.sid});
+  c.j.forEach(j=>{const qs=j.q.filter(q=>!RO||GI(q));if(!qs.length)return;const _sid=(c.k==='00')?'00':(_JSEC[_nrm(String(j.t||'').replace(/^\d+\s*/,''))]||String(j.t||'').replace(/^0+/,'').split(' ')[0]||'x');
+   if(j.t){const h3=E('h3','');h3.id='s'+c.k+'-'+_sid;h3.dataset.sec=c.k+':'+_sid;h3.appendChild(E('span','lvb lbj2','절'));h3.appendChild(E('span','',j.t));m.appendChild(h3)}
+   qs.forEach(q=>{const d=E('div','q'+(SEEN[q.h]?' seen':''));d.id='q'+q.i;d.dataset.sec=c.k+':'+_sid;d.appendChild(E('span','lvq','항'));d.appendChild(E('span','e'+(/^\d\d-/.test(q.e)?'':' x'),q.e));d.appendChild(E('span','n',q.n));if(FM.q[q.e]&&!q.ch.m){const [k,i]=FM.q[q.e][0].split('.'),b=E('span','bt2','🎬 '+(FM.n[FM.q[q.e][0]]||''));b.onclick=z=>{z.stopPropagation();film(FM.q[q.e][0])};d.appendChild(b)}d.appendChild(E('span','ok','✓'));d.onclick=()=>show(q.i);m.appendChild(d)})});
+  if(c.sk&&c.sk.length){const b=E('div','sk');const im=E('img');im.src=SKIMG;b.appendChild(im);const r=E('div');r.appendChild(E('b','','TREAT YO SELF 🎉 쿨하게 재끼세요'+(c.x?' — '+c.x:' — 5년 동안 1차 0문제')));c.sk.forEach((t,i)=>{const sd=E('div','skl');if(_KSK[i]!=null){sd.id='sk'+c.k+'-'+_KSK[i];sd.dataset.sec=c.k+':'+_KSK[i]}sd.appendChild(E('span','lvbd lj2','절'));sd.appendChild(document.createTextNode(t));r.appendChild(sd)});b.appendChild(r);m.appendChild(b)}})}
 $('#ro').checked=RO;$('#ro').onchange=e=>{RO=e.target.checked;try{localStorage.setItem('fqRO',RO?'1':'0')}catch(e){}render()};
 render();
 </script>
