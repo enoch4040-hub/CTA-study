@@ -174,6 +174,17 @@ h3 .lbj2{background:#1F4E99;color:#fff;font:900 10px/1 sans-serif;border-radius:
 @keyframes hitbg{0%{background:#FFE79A}65%{background:#FFE79A}100%{background:transparent}}
 #tst{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);max-width:min(92vw,420px);background:#12151C;color:#FFD23F;font:800 12.5px/1.45 -apple-system,"Noto Sans KR",sans-serif;padding:9px 13px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:70;text-align:center;word-break:keep-all}
 #tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ── 2027-01-01 #fmap 여백·줄바꿈 정리 — 데스크톱 넓은 2열 · 장 00 전폭 띠 · 카드 높이 자연스럽게 ── */
+#fmap .fmlead{margin:0 0 2px}
+#fmap .fm2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:start}
+#fmap .fmcol{min-width:0}
+#fmap .fm2col>.fmcol+.fmcol{border-left:1px solid #EEEAE0;padding-left:12px}
+#fmap .fmchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 8px;align-items:start}
+#fmap .tacc{align-items:start}
+#fmap .tacc .tline{align-self:stretch}
+#fmap .bot2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (min-width:1160px){#fmap{width:1100px;margin-left:-130px}}
+@media (max-width:900px){#fmap .fm2col{grid-template-columns:minmax(0,1fr)}#fmap .fm2col>.fmcol+.fmcol{border-left:0;padding-left:0}#fmap .tacc{grid-template-columns:minmax(0,1fr);row-gap:8px}#fmap .tacc .tline{display:none}#fmap .bot2{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div id="bar"><b>재무회계 영상 복기</b><span id="nv"></span><label><input type="checkbox" id="ro"> 1차 기출만 보기</label></div>
 <div id="top2"><span id="fa">🎬 눈 감고 떠올리기 — 장마다 영상 한 편</span></div>
@@ -322,7 +333,14 @@ function buildMap(m){const S=document.createElement('section');S.id='fmap';
  S.appendChild(E('div','fmap-t','🗺️ 재무회계 한눈에 보기 — 장 · 절 · 항 체계도'));
  S.appendChild(E('div','fmap-s','장·절 이름을 누르면 본문으로, 항을 누르면 그 슬라이드가 열려요. 오른쪽 ▶는 그 장·절 첫 슬라이드.'));
  const _lg=E('div','fmap-leg','');_lg.innerHTML='<span class="lvd lj">장</span> <span class="lvd ljl">절</span> <span class="lvd lx">항</span> 3단계 · <span class="lgc l1">1차 해마다 N문제</span> <span class="lgc l2">2차 \'17·\'22</span> <span class="lgc ly">2차 예감</span> = 실제 기출 · <span class="lgw" id="lgw">출제 비중 전체 보기</span>';S.appendChild(_lg);const _lw=_lg.querySelector('#lgw');if(_lw)_lw.onclick=()=>{const i=Q.findIndex(q=>q.h==='d00.html#28');if(i>=0)show(i)};
- S.appendChild(fmBlock(0));
+ // ① 뼈대·출발점: 장 00(한 줄)은 전폭 띠로, 장 01은 왼칸, 장 02·03은 오른칸에 쌓아 카드 밑 빈 여백 제거
+ const b0=E('div','fmb'),h0=E('div','fmb-h');h0.appendChild(E('b','',FMAP[0][0]));h0.appendChild(E('span','',FMAP[0][1]));b0.appendChild(h0);
+ const _k0=FMAP[0][2];
+ const lead=E('div','fmlead');lead.appendChild(fmChip(byK[_k0[0]]));b0.appendChild(lead);
+ const g2=E('div','fm2col');
+ const cL=E('div','fmcol');cL.appendChild(fmChip(byK[_k0[1]]));g2.appendChild(cL);
+ const cR=E('div','fmcol');_k0.slice(2).forEach(k=>cR.appendChild(fmChip(byK[k])));g2.appendChild(cR);
+ b0.appendChild(g2);S.appendChild(b0);
  const tw=E('div','tacc');
  const L=E('div','tcol fmb'),Lh=E('div','fmb-h');Lh.appendChild(E('b','',FMAP[1][0]));Lh.appendChild(E('span','',FMAP[1][1]));L.appendChild(Lh);
  const Lc=E('div','fmchips');FMAP[1][2].forEach(k=>Lc.appendChild(fmChip(byK[k])));L.appendChild(Lc);
