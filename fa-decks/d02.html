@@ -1210,7 +1210,7 @@ function BAL3(t,t0,dur,bB,D,Cc,o){o=o||{};let u=(t-t0)/dur;if(u<=0||(u>=1&&!o.ho
  if(m>0){const a=PJ(D[0].x-14,top),b=PJ(Cc[0].x+Cc[0].w+14,top),s2=o.lab||'차변 = 대변 · 같은 높이',tw=TW(s2,14,900)+20,cx=(a[0]+b[0])/2;LN(a[0],a[1],b[0],b[1],C.teal,2.6,[7,4],m);RR(cx-tw/2,a[1]-36,tw,26,13,'#E6FCF5',C.teal,1.6,m);T_(s2,cx,a[1]-18,{s:14,w:900,c:C.teal,a:'center',al:m,nx:1})}}
 const K3L=[C.red,C.redL],K3C=['#8A9099','#E9ECEF'],K3E=[C.blue,C.blueL],K3P=[C.ylw,C.ylwL];
 // 2026-12-09 한 장면 틀: ① 처음 분개 | ② n년(끝까지) 합계 — 두 판 같은 축척의 입체 기둥. o={no,title,sub,dur,note,tools,P:[{ti,je,lab,D:[[이름,금액,종류]],C:[…]},{…}]} 종류 a 자산·부채 · c 현금 · e 자본 · p 손익
-function BALSC(o){const KK={a:K3L,c:K3C,e:K3E,p:K3P},TC={c:'#495057',p:'#7A5A00'},sum=a=>a.reduce((q,r)=>q+r[1],0),mx=Math.max(...o.P.map(p=>Math.max(sum(p.D),sum(p.C)))),sc=(o.h||340)/mx;
+function BALSC(o){const KK={a:K3L,o:[C.org,C.orgL],c:K3C,e:K3E,p:K3P},TC={o:C.org,c:'#495057',p:'#7A5A00'},sum=a=>a.reduce((q,r)=>q+r[1],0),mx=Math.max(...o.P.map(p=>Math.max(sum(p.D),sum(p.C)))),sc=(o.h||340)/mx;
  add(o.dur||13,(t)=>{head(o.no,o.title,o.sub);
   o.P.forEach((p,i)=>{const x0=40+i*620,t0=i?5.2:.9,al=seg(t,t0-.6,t0);if(al<=0)return;RR(x0,112,580,520,14,'#fff',C.line,1.2,al);
    T_(p.ti,x0+20,146,{s:17,w:900,c:C.ink,al,nx:1});TL(p.je,x0+20,172,{s:fitS(p.je.split('\n')[0],540,12.8,700),w:700,lh:19,c:C.sub,al});
